@@ -129,7 +129,7 @@ dialog::backdrop{background:rgba(20,18,15,.5)}
 .dlg label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
 .dlg label.chk{flex-direction:row;align-items:center;gap:8px}
 .dlg input,.dlg select,.dlg textarea{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;min-height:44px}
-.dlg textarea{min-height:110px;resize:vertical}.dlg textarea.big{min-height:150px;tab-size:12;font-size:14px}
+.dlg textarea{min-height:110px;resize:vertical}.dlg textarea.big{min-height:150px;tab-size:12;font-size:14px}.uimg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 4px}.uth{position:relative;display:inline-block}.uth img{height:72px;max-width:160px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.uth button{position:absolute;top:-8px;right:-8px;min-height:24px;min-width:24px;padding:0;border-radius:50%;line-height:1}.uadd{cursor:pointer}
 .dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dlg .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding-top:10px;border-top:1px solid var(--line)}
 .dlg .foot .sp{flex:1}
@@ -573,7 +573,7 @@ function card(k,x){
   const body=s.f.filter(fd=>fd[2]==='textarea').map(fd=>x[fd[0]]?(multi?(s.full?`<b>${esc(fd[1])}</b>\n`:esc(fd[1])+': '):'')+esc(x[fd[0]]):'').filter(Boolean).join('\n\n');
   const file=s.f.find(fd=>fd[2]==='file'),url=s.f.find(fd=>fd[2]==='url');
   const flag=(k==='uebergabe'&&!x.erledigt)?'<span class="pill r">offen</span> ':(k==='uebergabe'?'<span class="pill g">erledigt</span> ':'')+(x.wichtig?'<span class="pill r">wichtig</span> ':'')+(x._feed?'<span class="pill auto">auto</span> ':'');
-  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${s.f.filter(fd=>fd[2]==='url').map((fd,i)=>safeUrl(x[fd[0]])?`<a href="${esc(safeUrl(x[fd[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${i?esc(fd[1]):'Link öffnen'}</a>`:'').join('')}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}${k==='uebergabe'?`<button class="btn sm pri" type="button" data-uedruck="${esc(x._id)}">Drucken / PDF</button>`:''}</div></article>`;
+  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${s.f.filter(fd=>fd[2]==='url').map((fd,i)=>safeUrl(x[fd[0]])?`<a href="${esc(safeUrl(x[fd[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${i?esc(fd[1]):'Link öffnen'}</a>`:'').join('')}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}${k==='uebergabe'?`<button class="btn sm pri" type="button" data-uedruck="${esc(x._id)}">Drucken / PDF</button>`:''}${k==='uebergabe'&&x.bilder&&Object.values(x.bilder).flat().length?`<span class="hint">${Object.values(x.bilder).flat().length} Bild(er)</span>`:''}</div></article>`;
 }
 function route(){return (location.hash||'#start').slice(1)}
 function render(){
@@ -612,7 +612,7 @@ function render(){
 function stamp(o,isNew){const now=Date.now();o._t=now;if(isNew){o._c=now;o._by=(user&&user.email)||''}for(const k of Object.keys(o))if(o[k]===undefined)delete o[k];return o}
 function fieldHtml(fd,v){
   const[k,l,ty,opts]=fd,id='f_'+k;
-  if(ty==='textarea')return `<label for="${id}">${esc(l)}<textarea id="${id}" name="${k}"${opts?` class="big" placeholder="${esc(opts)}"`:''}>${esc(v||'')}</textarea></label>`;
+  if(ty==='textarea')return `<label for="${id}">${esc(l)}<textarea id="${id}" name="${k}"${opts?` class="big" placeholder="${esc(opts)}"`:''}>${esc(v||'')}</textarea></label>${opts?`<div class="uimg" data-uimg="${k}"></div>`:''}`;
   if(ty==='select')return `<label for="${id}">${esc(l)}<select id="${id}" name="${k}"><option value=""></option>${opts.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}${v&&!opts.includes(v)?`<option selected>${esc(v)}</option>`:''}</select></label>`;
   if(ty==='check')return `<label class="chk"><input type="checkbox" name="${k}" ${v?'checked':''}> ${esc(l)}</label>`;
   if(ty==='file')return `<label for="${id}">${esc(l)}${v&&v.id?`<span class="hint">Aktuell: ${fileLink(v)} (neue Datei ersetzt sie)</span>`:''}<input type="file" id="${id}" name="${k}" accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.txt"><span class="hint">Bis 700 KB. Grössere Dateien bitte als Link in ein Textfeld.</span></label>`;
@@ -629,7 +629,7 @@ function edit(k,x){
   if(!w)dlg.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);
   dlg.showModal();
   $('#cx').onclick=()=>dlg.close();
-  const ued=$('#ued');if(ued)ued.onclick=()=>{const fdata=new FormData($('#frm')),o={...(x||{})};for(const[key,,ty]of fs){if(ty!=='file')o[key]=ty==='check'?fdata.get(key)==='on':String(fdata.get(key)||'').trim()}druckUeb(o)};
+  const ued=$('#ued');if(ued)ued.onclick=()=>{const fdata=new FormData($('#frm')),o={...(x||{})};for(const[key,,ty]of fs){if(ty!=='file')o[key]=ty==='check'?fdata.get(key)==='on':String(fdata.get(key)||'').trim()}druckUeb(o,UEB_IMG)};if(k==='uebergabe')uebImgInit(x);
   const rm=$('#rm');if(rm)rm.onclick=async()=>{if(rm.dataset.sure!=='1'){rm.dataset.sure='1';rm.textContent='Wirklich löschen?';return}
     try{await db.collection(k).doc(x._id).delete();dlg.close();render();toast('Gelöscht')}catch{toast('Löschen fehlgeschlagen')}};
   $('#frm').onsubmit=async e=>{e.preventDefault();const sv=$('#sv');sv.disabled=true;sv.textContent='Speichert …';
@@ -639,6 +639,7 @@ function edit(k,x){
         if(ty==='check')o[key]=fdata.get(key)==='on';
         else if(ty==='file'){const file=fdata.get(key);if(file&&file.size){o[key]=await uploadFile(file)}else if(x&&x[key])o[key]=x[key]}
         else o[key]=String(fdata.get(key)||'').trim()}
+      if(k==='uebergabe')o.bilder=await uebImgCollect();
       if(x){const base={...x};delete base._id;delete base._feed;await db.collection(k).doc(x._id).set(stamp({...base,...o},!!x._feed))}
       else await db.collection(k).add(stamp(o,true));
       dlg.close();render();toast('Gespeichert')
@@ -673,7 +674,7 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute','reiseziele','events'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'];
+const FEEDS_PLAIN=['neu','heute','reiseziele','events'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'],FEEDS_ADD={eventshaus:'events'};
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
@@ -687,6 +688,7 @@ async function loadFeeds(){
   const put=(k,o)=>{FEED[k]=(o&&Array.isArray(o.eintraege)?o.eintraege:[]).map(x=>({...x,_feed:1,_id:'feed-'+(x._id||Math.random().toString(36).slice(2))}));if(o&&o.stand&&(!FEED_STAND||o.stand>FEED_STAND))FEED_STAND=o.stand;mergeD(k)};
   for(const k of FEEDS_PLAIN){try{const r=await fetch('feeds/'+k+'.json?t='+Date.now(),{cache:'no-store'});if(r.ok)put(k,await r.json())}catch(e){}}
   if(FKEY)for(const k of FEEDS_ENC){try{const r=await fetch('feeds/'+k+'.enc?t='+Date.now(),{cache:'no-store'});if(r.ok)put(k,await decryptJson(await r.json(),FKEY))}catch(e){}}
+  if(FKEY)for(const[f,k]of Object.entries(FEEDS_ADD)){try{const r=await fetch('feeds/'+f+'.enc?t='+Date.now(),{cache:'no-store'});if(r.ok){const o=await decryptJson(await r.json(),FKEY);FEED[k]=FEED[k].concat((o&&Array.isArray(o.eintraege)?o.eintraege:[]).map(x=>({...x,_feed:1,_id:'feed-'+f+'-'+(x._id||Math.random().toString(36).slice(2))})));mergeD(k)}}catch(e){}}
   if(!$('#dlg').open)render();
 }
 async function uploadFile(file){
@@ -782,15 +784,54 @@ function uebAuto(o){
   const vip=(D.vips||[]).filter(x=>x.anreise&&x.anreise<=d&&(x.abreise||x.anreise)>=d).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
   return{d,nx,lim,ev,vip};
 }
-function uebHtml(o){
-  const A=uebAuto(o),d=A.d,P={};for(const f of['anreisen','abreisen','vips','limos','eventshaus','essen'])P[f]=uebParse(o[f]);
+// Bilder (Screenshots/Fotos) pro Einfügefeld: werden verkleinert in „dateien“ gespeichert und mitgedruckt
+let UEB_IMG={},UEB_RM=[];
+function uebImgCompress(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);let sc=Math.min(1,1800/Math.max(im.naturalWidth||1,im.naturalHeight||1)),d='';
+    for(let t=0;t<6;t++){const w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),c=document.createElement('canvas');c.width=w;c.height=h;
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);d=c.toDataURL('image/jpeg',0.8);if(d.length<=880000)break;sc*=0.75}
+    d.length<=880000?res(d):rej(new Error('zu_gross'))};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bild'))};im.src=u})}
+async function uebImgAdd(f,files){for(const file of files){if(!file||!/^image\//.test(file.type||''))continue;
+  try{const data=await uebImgCompress(file);(UEB_IMG[f]=UEB_IMG[f]||[]).push({data,name:file.name&&file.name!=='image.png'?file.name:'Bild.jpg'})}catch(e){toast('Bild konnte nicht übernommen werden')}}
+  uebImgRow(f)}
+function uebImgRow(f){const el=document.querySelector(`[data-uimg="${f}"]`);if(!el)return;const L=UEB_IMG[f]||[];
+  el.innerHTML=L.map((b,i)=>`<span class="uth">${b.data?`<img src="${esc(b.data)}" alt="Bild ${i+1}">`:'<span class="hint">lädt …</span>'}<button type="button" class="btn sm" data-uirm="${i}" aria-label="Bild ${i+1} entfernen">×</button></span>`).join('')+
+   `<label class="btn sm uadd">${L.length?'Weiteres Bild':'Bild oder Foto hinzufügen'}<input type="file" accept="image/*" multiple hidden></label><span class="hint">oder Screenshot mit Strg+V ins Feld einfügen</span>`;
+  el.querySelector('input[type=file]').onchange=e=>{uebImgAdd(f,[...e.target.files]);e.target.value=''};
+  el.querySelectorAll('[data-uirm]').forEach(b=>b.onclick=()=>{const r=(UEB_IMG[f]||[]).splice(+b.dataset.uirm,1)[0];if(r&&r.id)UEB_RM.push(r.id);uebImgRow(f)});
+}
+function uebImgInit(x){UEB_IMG={};UEB_RM=[];const B=(x&&x.bilder)||{},dlg=$('#dlg');
+  for(const f of Object.keys(B))UEB_IMG[f]=(B[f]||[]).filter(b=>b&&b.id).map(b=>({id:b.id,name:b.name||'Bild.jpg'}));
+  document.querySelectorAll('[data-uimg]').forEach(el=>uebImgRow(el.dataset.uimg));
+  const pick=dt=>[...((dt&&dt.files)||[])].filter(fl=>/^image\//.test(fl.type||''));
+  dlg.onpaste=e=>{const ta=e.target.closest&&e.target.closest('textarea');if(!ta||!document.querySelector(`[data-uimg="${ta.name}"]`))return;
+    const cd=e.clipboardData;if(!cd||String(cd.getData('text/plain')||'').trim())return;
+    const fl=[...(cd.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);if(!fl.length)return;e.preventDefault();uebImgAdd(ta.name,fl)};
+  dlg.ondragover=e=>{if(e.target.closest&&e.target.closest('textarea')&&[...(e.dataTransfer&&e.dataTransfer.types||[])].includes('Files'))e.preventDefault()};
+  dlg.ondrop=e=>{const ta=e.target.closest&&e.target.closest('textarea');if(!ta||!document.querySelector(`[data-uimg="${ta.name}"]`))return;const fl=pick(e.dataTransfer);if(!fl.length)return;e.preventDefault();uebImgAdd(ta.name,fl)};
+  for(const f of Object.keys(UEB_IMG))for(const b of UEB_IMG[f])(async()=>{try{const d=await db.collection('dateien').doc(b.id).get();if(d.exists){b.data=d.data().data;uebImgRow(f)}}catch(e){}})();
+}
+async function uebImgCollect(){const out={};
+  for(const f of Object.keys(UEB_IMG)){const L=[];for(const b of UEB_IMG[f]){
+    if(!b.id){const ref=await db.collection('dateien').add({name:b.name,type:'image/jpeg',data:b.data,_t:Date.now(),_by:(user&&user.email)||''});b.id=ref.id}
+    L.push({id:b.id,name:b.name})}if(L.length)out[f]=L}
+  for(const id of UEB_RM){try{await db.collection('dateien').doc(id).delete()}catch(e){}}UEB_RM=[];
+  return out}
+async function uebImgsFor(o,live){const R={},B=live||o.bilder||{};
+  for(const f of Object.keys(B)){R[f]=[];for(const b of B[f]||[]){let d=b.data;
+    if(!d&&b.id){try{const s=await db.collection('dateien').doc(b.id).get();if(s.exists)d=s.data().data}catch(e){}}
+    if(d&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(d))R[f].push(d)}}
+  return R}
+function uebHtml(o,I){
+  const A=uebAuto(o),d=A.d,P={};I=I||{};for(const f of['anreisen','abreisen','vips','limos','eventshaus','essen']){P[f]=uebParse(o[f]);const im=(I[f]||[]);P[f].img=im.length;if(im.length)P[f].html+=`<div class="pis">${im.map((u,i)=>`<img class="pi" src="${u}" alt="Bild ${i+1}">`).join('')}</div>`}
   const dt=new Date(d+'T12:00:00'),dl=isNaN(dt)?d:dt.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const now=new Date(),gedr=now.toLocaleDateString('de-CH')+' '+pad(now.getHours())+':'+pad(now.getMinutes());
   const tbl=(hd,rows)=>`<table class="px"><thead><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const limRows=A.lim.map(x=>[esc((x.datum!==d?'+1 ':'')+(x.zeit||'')),esc(x.service||''),esc(x.gast||''),esc(x.zimmer||''),esc(x.flug||''),esc([x.abholung,x.ziel].filter(Boolean).join(' → ')),esc(x.fahrzeug||''),esc([x.status,x.comp?'Compl.':''].filter(Boolean).join(' · '))]);
   const evRows=A.ev.map(x=>[esc(x.zeit||''),esc(x.titel||''),esc(x.ort||''),esc(x.kategorie||''),esc(x.notiz||'')]);
   const vipRows=A.vip.map(x=>[esc(x.name||''),esc(x.zimmer||''),esc(fmtD(x.anreise)||''),esc(fmtD(x.abreise)||''),esc(x.stufe||''),esc(x.vorlieben||'')]);
-  const kpi=(l,p,auto)=>{const n=p.n!=null?p.n:auto;return`<div class="k"><b>${n!=null&&n!==''?n:'–'}</b><span>${esc(l)}${p.n!=null&&p.counted?' <i>(gezählt)</i>':''}</span></div>`};
+  const kpi=(l,p,auto)=>{const n=p.n!=null?p.n:p.img?'Bild':auto;return`<div class="k"><b>${n!=null&&n!==''?n:'–'}</b><span>${esc(l)}${p.n!=null&&p.counted?' <i>(gezählt)</i>':''}</span></div>`};
   const sec=(t,inner,note)=>inner?`<section><h2>${esc(t)}${note?` <small>${esc(note)}</small>`:''}</h2>${inner}</section>`:'';
   const txt=v=>String(v||'').trim()?`<div class="tx">${esc(String(v).trim())}</div>`:'';
   const dien=uebDienst(d),dienH=dien.some(g=>g.r.length)?`<div class="cols">${dien.map(g=>`<div><h3>${g.tm}</h3>${g.r.length?`<ul class="pl">${g.r.map(x=>`<li><b>${esc(x.name)}</b> ${esc([String(x.zeit||'').replace(/-/g,'–'),x.schicht!=='Tag'&&x.schicht?x.schicht:'',x.notiz].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'<p class="none">Kein Eintrag</p>'}</div>`).join('')}</div>`:'';
@@ -840,22 +881,24 @@ table.px{width:100%;border-collapse:collapse;font-size:11.5px}
 .pm{font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:0}
 .tx{white-space:pre-wrap}
 .none{color:var(--mute);margin:0}
+.pis{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pi{display:block;max-width:100%;max-height:150mm;border:1px solid var(--line);break-inside:avoid}.pi.inv{filter:invert(1) hue-rotate(180deg)}
 footer{margin-top:14px;border-top:1px solid var(--line);padding-top:4px;color:var(--mute);font-size:10px;display:flex;justify-content:space-between}
 @media print{@page{size:A4;margin:11mm 12mm}body{background:#fff;font-size:11px;line-height:1.35}.bar{display:none}main{width:auto;min-height:0;margin:0;padding:0}h1{font-size:24px}header{margin-bottom:8px;padding-bottom:6px}.kpis{margin-bottom:8px}.k{padding:4px 7px}.k b{font-size:20px}.k span{font-size:9.5px}section{margin:0 0 8px}h2{font-size:15.5px;margin-bottom:4px}h3{font-size:13px}table.px{font-size:10.5px}.px th{font-size:9px;padding:2px 4px}.px td{padding:2px 4px}.pl li{margin:0}footer{margin-top:8px}}
 @media screen and (max-width:820px){main{width:auto;margin:0;padding:16px}.kpis{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}}
 </style></head><body>
 <div class="bar"><span>Übergabe ${esc(dl)}</span><button onclick="window.print()">Drucken oder als PDF sichern</button></div>
 <main><header><div><p class="ey">Concierge · Übergabe</p><h1>${esc(dl)}</h1></div><div class="who">${who?`<b>${esc(who)}</b>`:''}Gedruckt ${esc(gedr)}</div></header>
-<div class="kpis">${kpi('Anreisen',P.anreisen,null)}${kpi('Abreisen',P.abreisen,null)}${kpi('VIPs',P.vips,A.vip.length||null)}${kpi('Limousinen',P.limos,A.lim.length||null)}${kpi('Events im Haus',P.eventshaus,A.ev.length||null)}</div>
+<div class="kpis">${kpi('Anreisen',P.anreisen,null)}${kpi('Abreisen',P.abreisen,null)}${kpi('VIPs',P.vips,P.vips.html?null:A.vip.length||null)}${kpi('Limousinen',P.limos,P.limos.html?null:A.lim.length||null)}${kpi('Events im Haus',P.eventshaus,P.eventshaus.html?null:A.ev.length||null)}</div>
 ${body||'<p class="none">Noch nichts eingetragen.</p>'}
 <footer><span>Vertraulich · nur für den internen Gebrauch</span><span>Concierge Desk</span></footer></main>
-<script>document.fonts&&document.fonts.ready?document.fonts.ready.then(()=>setTimeout(()=>window.print(),300)):setTimeout(()=>window.print(),800)<\/script>
+<script>(async()=>{const im=[...document.images];await Promise.all(im.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));for(const i of im){try{const c=document.createElement('canvas');c.width=40;c.height=40;const g=c.getContext('2d');g.drawImage(i,0,0,40,40);const d=g.getImageData(0,0,40,40).data;let t=0;for(let k=0;k<d.length;k+=4)t+=d[k]*.299+d[k+1]*.587+d[k+2]*.114;if(t/(d.length/4)<80)i.classList.add('inv')}catch(e){}}try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}setTimeout(()=>window.print(),300)})()<\/script>
 </body></html>`;
 }
-function druckUeb(o){
-  const u=URL.createObjectURL(new Blob([uebHtml(o)],{type:'text/html'}));
-  const w=window.open(u,'_blank');if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
-  setTimeout(()=>URL.revokeObjectURL(u),120000);
+function druckUeb(o,live){
+  const w=window.open('','_blank');try{if(w)w.document.write('<p style="font:16px system-ui;padding:24px">Übergabe wird vorbereitet …</p>')}catch(e){}
+  (async()=>{const I=await uebImgsFor(o,live);const u=URL.createObjectURL(new Blob([uebHtml(o,I)],{type:'text/html'}));
+    if(w)w.location.href=u;else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+    setTimeout(()=>URL.revokeObjectURL(u),120000)})();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-uedruck]');if(!b)return;e.preventDefault();e.stopPropagation();
   const o=(D.uebergabe||[]).find(x=>x._id===b.dataset.uedruck);if(o)druckUeb(o)},true);

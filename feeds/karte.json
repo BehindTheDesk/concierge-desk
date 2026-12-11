@@ -2,7 +2,13 @@
 "eintraege": [
 {
 "_id": "01-bar-restaurant-2c93",
-"adresse": "",
+"adresse": "Limmatquai 86, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Bar und Restaurant am Limmatquai.",
 "kueche": "Bar",
 "lat": 47.373754,
 "link": "https://maps.google.com/?cid=10339156964933701837",
@@ -10,12 +16,25 @@
 "lng": 8.543025,
 "name": "01 - Bar - Restaurant",
 "preis": "",
+"stark": [
+"Cocktails",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 268 00 66",
+"tipp": "",
+"website": "https://01bar.ch"
 },
 {
 "_id": "1komma7-grill-bar-c2d3",
-"adresse": "",
+"adresse": "Claridenstrasse 14, 8002 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Grill und Bar nahe Hotel.",
 "kueche": "Grillrestaurant",
 "lat": 47.366439,
 "link": "https://maps.google.com/?cid=14352405124494743039",
@@ -23,25 +42,51 @@
 "lng": 8.538322,
 "name": "1KOMMA7 grill & bar",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 208 24 04",
+"tipp": "",
+"website": "https://1komma7.ch"
 },
 {
 "_id": "2-akt-sportsbar-zurich-d98f",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Selnaustrasse 2, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Sportsbar mit regionalen Gerichten und DJs am Wochenende.",
+"kueche": "Sportsbar",
 "lat": 47.369795,
 "link": "https://maps.google.com/?cid=16284667446296732589",
 "liste": "Bar",
 "lng": 8.533639,
 "name": "2. Akt Sportsbar Zürich",
 "preis": "",
+"stark": [
+"Cocktails",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 201 65 64",
+"tipp": "",
+"website": "https://2akt.ch"
 },
 {
 "_id": "555-thai-food-0e2b",
-"adresse": "",
+"adresse": "Herman-Greulich-Strasse 56, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Thailändisch im Kreis 4.",
 "kueche": "Thailändisch",
 "lat": 47.378527,
 "link": "https://maps.google.com/?cid=14610377912590039615",
@@ -49,12 +94,26 @@
 "lng": 8.520535,
 "name": "555+ Thai Food",
 "preis": "CHF 40–80",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Kamin",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 243 42 42",
+"tipp": "",
+"website": "https://555thai.ch"
 },
 {
 "_id": "60-seconds-to-napoli-zurich-7e10",
 "adresse": "Kasernenstrasse 77A, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Neapolitanische Pizza, schnell gebacken.",
 "kueche": "Pizza",
 "lat": 47.376221,
 "link": "https://maps.google.com/?cid=6370054223187049612",
@@ -62,12 +121,22 @@
 "lng": 8.53389,
 "name": "60 seconds to napoli Zürich",
 "preis": "CHF 30–40",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 242 40 00",
+"tipp": "",
+"website": "https://60stn.de"
 },
 {
 "_id": "ach-i-0276",
-"adresse": "",
+"adresse": "Brauerstrasse 4, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Moderne chinesische Küche, auch einige Thai-Gerichte.",
 "kueche": "Chinesisch",
 "lat": 47.377021,
 "link": "https://maps.google.com/?cid=11114881249725952751",
@@ -75,12 +144,22 @@
 "lng": 8.528744,
 "name": "Ach'i",
 "preis": "CHF 30–40",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 542 88 85",
+"tipp": "",
+"website": "https://achi.restaurant"
 },
 {
 "_id": "afghan-anar-limmatplatz-f762",
-"adresse": "",
+"adresse": "Fierzgasse 22, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Afghanische Küche beim Limmatplatz.",
 "kueche": "Afghanisch",
 "lat": 47.38398,
 "link": "https://maps.google.com/?cid=13802766940416927214",
@@ -88,12 +167,22 @@
 "lng": 8.531811,
 "name": "Afghan Anar Limmatplatz",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 223 17 87",
+"tipp": "",
+"website": "https://afghananar.ch"
 },
 {
 "_id": "alba-sourdough-pizza-99c5",
-"adresse": "",
+"adresse": "Bremgartnerstrasse 70, 8003 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Sauerteig-Pizza in Wiedikon.",
 "kueche": "Pizza",
 "lat": 47.370443,
 "link": "https://maps.google.com/?cid=5766571738811943279",
@@ -101,12 +190,18 @@
 "lng": 8.517165,
 "name": "ALBA Sourdough Pizza",
 "preis": "CHF 30–40",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "076 651 27 37",
+"tipp": "",
+"website": "https://alba.pizza"
 },
 {
 "_id": "alex-lake-zurich-acdd",
-"adresse": "",
+"adresse": "Seestrasse 182, 8800 Thalwil",
+"auszeichnung": "GaultMillau",
+"beschreibung": "Restaurant Alex im Boutique-Hotel direkt am See in Thalwil, mit Terrasse.",
 "kueche": "Restaurant",
 "lat": 47.301247,
 "link": "https://maps.google.com/?cid=14992292979057485341",
@@ -115,11 +210,19 @@
 "name": "Alex Lake Zürich",
 "preis": "",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 552 99 99",
+"tipp": "",
+"website": "https://alexlakezurich.com/de"
 },
 {
 "_id": "all-about-crepe-f1bb",
-"adresse": "",
+"adresse": "Seestrasse 17, 8002 Zürich",
+"ambiente": [
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Crêperie in der Enge.",
 "kueche": "Crêperie",
 "lat": 47.36479,
 "link": "https://maps.google.com/?cid=10380860642011366312",
@@ -127,12 +230,24 @@
 "lng": 8.531772,
 "name": "all about crêpe",
 "preis": "",
+"stark": [
+"Desserts"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 202 07 92",
+"tipp": "",
+"website": "https://allaboutcrepe.ch"
 },
 {
 "_id": "alpenrose-6472",
-"adresse": "",
+"adresse": "Fabrikstrasse 12, 8005 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Traditionelle Schweizer Küche in hoher, holzgetäfelter Stube.",
 "kueche": "Schweizerisch",
 "lat": 47.387145,
 "link": "https://maps.google.com/?cid=11193286958775823813",
@@ -140,25 +255,50 @@
 "lng": 8.528509,
 "name": "Alpenrose",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 431 11 66",
+"tipp": "",
+"website": "https://restaurantalpenrose.ch"
 },
 {
 "_id": "alter-torkel-huus-vum-bundner-wii-f1d7",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Jeninserstrasse 3, 7307 Jenins",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Weinhaus der Bündner Herrschaft, regionale Küche und Bündner Weine.",
+"kueche": "Schweizerisch",
 "lat": 47.000697,
 "link": "https://maps.google.com/?cid=8647935489105213725",
 "liste": "Restaurant",
 "lng": 9.552603,
 "name": "Alter Torkel / Huus vum Bündner Wii",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "081 302 36 75",
+"tipp": "",
+"website": "https://alter-torkel.ch"
 },
 {
 "_id": "amia-neo-brasserie-c048",
-"adresse": "",
+"adresse": "Zwinglistrasse 7, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Neo-Brasserie im Kreis 4.",
 "kueche": "Restaurant",
 "lat": 47.377902,
 "link": "https://maps.google.com/?cid=4276597385518285805",
@@ -166,12 +306,24 @@
 "lng": 8.529422,
 "name": "Amia Neo-Brasserie",
 "preis": "",
+"stark": [
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 888 80 04",
+"tipp": "",
+"website": "https://restaurantamia.ch"
 },
 {
 "_id": "an-an-57e9",
-"adresse": "",
+"adresse": "Zentralhof, Fraumünsterstrasse 25, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Vietnamesisch im Zentralhof.",
 "kueche": "Vietnamesisch",
 "lat": 47.369331,
 "link": "https://maps.google.com/?cid=9191620439647889197",
@@ -180,11 +332,21 @@
 "name": "AN AN",
 "preis": "CHF 40–90",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 221 99 33",
+"tipp": "",
+"website": "https://anan.ch"
 },
 {
 "_id": "anna-restaurant-e31f",
 "adresse": "Anna-Heer-Strasse 2, 8057 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Gourmetrestaurant in Zürich Nord.",
 "kueche": "Gehobene Küche",
 "lat": 47.39926,
 "link": "https://maps.google.com/?cid=15492840005772845586",
@@ -192,12 +354,25 @@
 "lng": 8.540166,
 "name": "Anna Restaurant",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 552 87 44",
+"tipp": "",
+"website": "https://restaurant-anna.ch"
 },
 {
 "_id": "anoah-plant-based-a4f1",
-"adresse": "",
+"adresse": "Rigipl. 1, 8006 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Rein pflanzliche Küche am Rigiplatz.",
 "kueche": "Vegan",
 "lat": 47.384878,
 "link": "https://maps.google.com/?cid=4980818004134969507",
@@ -205,12 +380,22 @@
 "lng": 8.548624,
 "name": "ANOAH - Plant based",
 "preis": "",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 865 88 88",
+"tipp": "",
+"website": "https://anoah.ch"
 },
 {
 "_id": "august-ff0d",
-"adresse": "",
+"adresse": "Rennweg 7, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Boucherie im Widder Hotel, für Fleischliebhaber.",
 "kueche": "Schweizerisch",
 "lat": 47.372328,
 "link": "https://maps.google.com/?cid=4051504602289481090",
@@ -218,12 +403,25 @@
 "lng": 8.540003,
 "name": "AuGust",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 224 28 28",
+"tipp": "",
+"website": "https://widderhotel.com/en/eat-drink/boucherie-august"
 },
 {
 "_id": "aura-800-grill-bar-cd07",
-"adresse": "",
+"adresse": "Bleicherweg 5, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Grillrestaurant mit Bar und Eventraum am Paradeplatz.",
 "kueche": "Europäisch",
 "lat": 47.368663,
 "link": "https://maps.google.com/?cid=249417812895142119",
@@ -231,25 +429,50 @@
 "lng": 8.537953,
 "name": "AURA 800° Grill & Bar",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 448 11 44",
+"tipp": "",
+"website": "https://aura-zurich.ch"
 },
 {
 "_id": "avenue20-04c0",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Bleicherweg 20, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Café-Bar nahe Hotel.",
+"kueche": "Café-Bar",
 "lat": 47.368291,
 "link": "https://maps.google.com/?cid=10422851778035091191",
 "liste": "Bar",
 "lng": 8.536253,
 "name": "Avenue20",
 "preis": "",
+"stark": [
+"Kaffee"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://avenue20.ch"
 },
 {
 "_id": "babu-s-bakery-coffeehouse-e729",
-"adresse": "",
+"adresse": "Theaterstrasse 3, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Bäckerei-Café mit Brunch.",
 "kueche": "Café",
 "lat": 47.365408,
 "link": "https://maps.google.com/?cid=4739307830646148234",
@@ -257,12 +480,27 @@
 "lng": 8.547551,
 "name": "Babu's Bakery & Coffeehouse",
 "preis": "CHF 10–50",
+"reservation": "Mittags besser reservieren",
+"stark": [
+"Kaffee",
+"Desserts",
+"Tee"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 307 10 13",
+"tipp": "",
+"website": "https://babus.ch"
 },
 {
 "_id": "babu-s-bakery-coffeehouse-bd39",
-"adresse": "",
+"adresse": "Löwenstrasse 1, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Stilvolles Café mit leichter Küche und Kaffee.",
 "kueche": "Café",
 "lat": 47.373103,
 "link": "https://maps.google.com/?cid=9462823063812511376",
@@ -270,12 +508,26 @@
 "lng": 8.534335,
 "name": "Babu's Bakery & Coffeehouse",
 "preis": "CHF 20–30",
+"reservation": "Mittags besser reservieren",
+"stark": [
+"Kaffee",
+"Desserts",
+"Tee"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 307 10 10",
+"tipp": "",
+"website": "https://babus.ch"
 },
 {
 "_id": "ban-song-thai-restaurant-b652",
-"adresse": "",
+"adresse": "Kirchgasse 6, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Schlichtes Thai-Restaurant beim Grossmünster, würzige Currys, Mittagsbuffet.",
 "kueche": "Thailändisch",
 "lat": 47.36943,
 "link": "https://maps.google.com/?cid=2535149854397244986",
@@ -283,51 +535,99 @@
 "lng": 8.544255,
 "name": "Ban Song Thai Restaurant",
 "preis": "CHF 20–60",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 252 33 31",
+"tipp": "",
+"website": "https://bansongthai.ch"
 },
 {
 "_id": "bank-restaurant-bar-f8c8",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Molkenstrasse 15, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Trendige Bar und Restaurant im Industrie-Look.",
+"kueche": "Italienisch",
 "lat": 47.376415,
 "link": "https://maps.google.com/?cid=14104945886503343567",
 "liste": "Restaurant",
 "lng": 8.526495,
 "name": "BANK - Restaurant & Bar",
 "preis": "CHF 20–60",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 211 80 04",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/bank"
 },
 {
 "_id": "bar-am-wasser-69ee",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Stadthausquai 1, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Stilvolle Cocktailbar an der Limmat.",
+"kueche": "Cocktailbar",
 "lat": 47.367551,
 "link": "https://maps.google.com/?cid=7727828265119561840",
 "liste": "Bar",
 "lng": 8.541579,
 "name": "Bar am Wasser",
 "preis": "",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 527 80 01",
+"tipp": "",
+"website": "https://baramwasser.ch"
 },
 {
 "_id": "bar-nocciolina-0db2",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Bleicherweg 18, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Italienisches Café mit Terrasse, Espresso und Snacks.",
+"kueche": "Café-Bar",
 "lat": 47.368373,
 "link": "https://maps.google.com/?cid=14072039720177278216",
 "liste": "Bar",
 "lng": 8.536446,
 "name": "Bar Nocciolina",
 "preis": "",
+"stark": [
+"Live-Musik",
+"Sport am TV"
+],
 "status": "",
+"stil": "Casual",
+"telefon": "044 202 06 06",
 "tipp": ""
 },
 {
 "_id": "barfusser-sushi-bar-lounge-oberrieden-09ec",
-"adresse": "",
+"adresse": "Seestrasse 97, 8942 Oberrieden",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Sushi-Bar und Lounge in Oberrieden.",
 "kueche": "Sushi",
 "lat": 47.270144,
 "link": "https://maps.google.com/?cid=16429735456994890720",
@@ -335,12 +635,25 @@
 "lng": 8.586617,
 "name": "Barfüsser Sushi Bar & Lounge Oberrieden",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 212 85 85",
+"tipp": "",
+"website": "https://barfuesser.ch"
 },
 {
 "_id": "barranco-7472",
-"adresse": "",
+"adresse": "Sihlfeldstrasse 141, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Peruanisch inspirierte Fusionsküche.",
 "kueche": "Restaurant mit Fusionsküche",
 "lat": 47.379235,
 "link": "https://maps.google.com/?cid=14339344884610098049",
@@ -348,12 +661,26 @@
 "lng": 8.515796,
 "name": "Barranco",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "041 558 58 33",
+"tipp": "",
+"website": "https://barranco.ch"
 },
 {
 "_id": "baur-s-8113",
-"adresse": "",
+"adresse": "Talstrasse 1, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Elegantes Restaurant mit Kronleuchtern, neu interpretierte Klassiker und grosse Weinkarte.",
 "kueche": "Restaurant",
 "lat": 47.367651,
 "link": "https://maps.google.com/?cid=14512385908295229581",
@@ -361,25 +688,46 @@
 "lng": 8.539178,
 "name": "Baur's",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 220 50 60",
+"tipp": "",
+"website": "https://baurs-zurich.ch"
 },
 {
 "_id": "bierwerk-zuri-e8d9",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Gustav-Gull-Platz 10, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Brauereischänke beim Hauptbahnhof.",
+"kueche": "Bierbar",
 "lat": 47.379526,
 "link": "https://maps.google.com/?cid=5793704218793607219",
 "liste": "Bar",
 "lng": 8.531631,
 "name": "Bierwerk Züri",
 "preis": "",
+"stark": [
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 230 23 11",
+"tipp": "",
+"website": "https://bierwerkzueri.ch"
 },
 {
 "_id": "bimi-ea54",
-"adresse": "",
+"adresse": "Seefeldstrasse 5, 8008 Zürich",
+"beschreibung": "Klassisches Sushi, Yakitori und Sake, modern und dezent.",
 "kueche": "Japanisch",
 "lat": 47.365071,
 "link": "https://maps.google.com/?cid=11941158169535650725",
@@ -387,12 +735,22 @@
 "lng": 8.548339,
 "name": "Bimi",
 "preis": "",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "043 243 77 77",
+"tipp": "",
+"website": "https://swissbimi.ch"
 },
 {
 "_id": "blaue-ente-35a2",
 "adresse": "Kulturareal Mühle Tiefenbrunnen, Seefeldstrasse 223, 8008 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "In der alten Mühle Tiefenbrunnen, bekannt für Ente und hausgemachtes Brot.",
 "kueche": "Schweizerisch",
 "lat": 47.351935,
 "link": "https://maps.google.com/?cid=5152734673498006146",
@@ -400,12 +758,26 @@
 "lng": 8.560946,
 "name": "Blaue Ente",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 388 68 40",
+"tipp": "",
+"website": "https://blaue-ente.ch"
 },
 {
 "_id": "bodega-espanola-60b3",
 "adresse": "Münstergasse 15, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Rustikale Tapas-Bar von 1874 in der Altstadt.",
 "kueche": "Tapas",
 "lat": 47.37126,
 "link": "https://maps.google.com/?cid=615609383995948385",
@@ -413,12 +785,27 @@
 "lng": 8.544106,
 "name": "Bodega Española",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Live-Musik",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 23 10",
+"tipp": "",
+"website": "https://bodega-espanola.ch"
 },
 {
 "_id": "bohemia-42c5",
-"adresse": "",
+"adresse": "Klosbachstrasse 2, 8032 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Brasserie im amerikanischen Stil am Kreuzplatz, Holzofen, Wochenendbrunch.",
 "kueche": "Restaurant",
 "lat": 47.364806,
 "link": "https://maps.google.com/?cid=13656531420456160424",
@@ -426,12 +813,27 @@
 "lng": 8.55488,
 "name": "Bohemia",
 "preis": "CHF 20–50",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 383 70 60",
+"tipp": "",
+"website": "https://bohemia.ch"
 },
 {
 "_id": "brasserie-lipp-839d",
-"adresse": "",
+"adresse": "Uraniastrasse 9, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Klassische Pariser Brasserie mit Meeresfrüchten und Buntglas.",
 "kueche": "Französisch",
 "lat": 47.374374,
 "link": "https://maps.google.com/?cid=3358237430408884269",
@@ -439,12 +841,26 @@
 "lng": 8.53949,
 "name": "Brasserie Lipp",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "043 888 66 66",
+"tipp": "",
+"website": "https://brasserie-lipp.ch"
 },
 {
 "_id": "brasserie-louis-8101",
-"adresse": "",
+"adresse": "Niederdorfstrasse 10a, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Französisch inspirierte Brasserie im Niederdorf.",
 "kueche": "Brasserie",
 "lat": 47.373028,
 "link": "https://maps.google.com/?cid=5916056691084263521",
@@ -452,12 +868,24 @@
 "lng": 8.543902,
 "name": "Brasserie Louis",
 "preis": "CHF 40–100",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 250 76 80",
+"tipp": "",
+"website": "https://brasserie-louis.ch"
 },
 {
 "_id": "bunzai-genuine-smash-burgers-8303",
-"adresse": "",
+"adresse": "Sihlfeldstrasse 89, 8004 Zürich",
+"ambiente": [
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Smash Burger.",
 "kueche": "Hamburger",
 "lat": 47.376472,
 "link": "https://maps.google.com/?cid=11976434813398153521",
@@ -466,11 +894,20 @@
 "name": "BUNZAI - Genuine Smash Burgers",
 "preis": "CHF 20–30",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 516 66 00",
+"tipp": "",
+"website": "https://bunzai.ch"
 },
 {
 "_id": "burgli-4e2a",
-"adresse": "",
+"adresse": "Kilchbergstrasse 15, 8038 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Grosses Restaurant mit Blick auf See und Berge, Fleisch, Fisch und Vegetarisches.",
 "kueche": "Schweizerisch",
 "lat": 47.343024,
 "link": "https://maps.google.com/?cid=4459869682303102747",
@@ -478,12 +915,26 @@
 "lng": 8.533446,
 "name": "Bürgli",
 "preis": "CHF 50–100",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 482 81 00",
+"tipp": "",
+"website": "https://restaurantbuergli.ch"
 },
 {
 "_id": "cafe-conditorei-1842-0181",
-"adresse": "",
+"adresse": "Napfgasse 4, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Barockes Café mit hausgemachter Schokolade und Kuchen.",
 "kueche": "Café",
 "lat": 47.37149,
 "link": "https://maps.google.com/?cid=2441641954193595764",
@@ -491,12 +942,28 @@
 "lng": 8.544328,
 "name": "Café & Conditorei 1842",
 "preis": "CHF 10–20",
+"reservation": "Mittags besser reservieren",
+"stark": [
+"Kamin",
+"Kaffee",
+"Desserts",
+"Tee"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 51 50",
+"tipp": "",
+"website": "https://cafe1842.ch"
 },
 {
 "_id": "cafe-bar-odeon-3339",
 "adresse": "Limmatquai 2, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Legendäres Jugendstil-Café am Bellevue.",
 "kueche": "Café",
 "lat": 47.367817,
 "link": "https://maps.google.com/?cid=8739510220460937022",
@@ -504,12 +971,28 @@
 "lng": 8.545144,
 "name": "Café Bar ODEON",
 "preis": "CHF 10–60",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Kaffee",
+"Desserts",
+"Tee"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 16 50",
+"tipp": "",
+"website": "https://odeon.ch/de"
 },
 {
 "_id": "cantinetta-antinori-bb2a",
-"adresse": "",
+"adresse": "Augustinergasse 25, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Eleganter Toskaner der Antinori, Trüffel und Kalb, grosse Weinkarte.",
 "kueche": "Italienisch",
 "lat": 47.372242,
 "link": "https://maps.google.com/?cid=5265712175255520435",
@@ -517,12 +1000,25 @@
 "lng": 8.538774,
 "name": "Cantinetta Antinori",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 211 72 10",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/cantinetta-antinori"
 },
 {
 "_id": "capet-neo-bistro-ab7c",
-"adresse": "",
+"adresse": "Bertastrasse 36, 8003 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Kleines Neo-Bistro in Wiedikon mit saisonaler Küche.",
 "kueche": "Restaurant",
 "lat": 47.374071,
 "link": "https://maps.google.com/?cid=5105999160707048890",
@@ -530,12 +1026,26 @@
 "lng": 8.513583,
 "name": "Capet Neo Bistro",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 920 60 60",
+"tipp": "",
+"website": "https://capetrestaurant.ch"
 },
 {
 "_id": "capri-bistrot-5c46",
 "adresse": "Dufourstrasse 80, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Ruhig",
+"Zwanglos"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Europäisches Bistro im Seefeld.",
 "kueche": "Europäisch",
 "lat": 47.360382,
 "link": "https://maps.google.com/?cid=12874309211739505338",
@@ -543,25 +1053,52 @@
 "lng": 8.550216,
 "name": "Capri Bistrot",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 501 23 44",
+"tipp": "",
+"website": "https://capri.restaurant/bistrot-de-1"
 },
 {
 "_id": "cara-mia-ristorante-93d0",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Reusssteg 9, 6003 Luzern",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Italienisch an der Reuss in Luzern.",
+"kueche": "Italienisch",
 "lat": 47.05088,
 "link": "https://maps.google.com/?cid=17708365860560685465",
 "liste": "Restaurant",
 "lng": 8.302728,
 "name": "Cara Mia Ristorante",
 "preis": "CHF 20–60",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": "Direkt am Fluss einen Tisch"
+"stil": "Casual",
+"telefon": "041 554 02 70",
+"tipp": "Direkt am Fluss einen Tisch",
+"website": "https://caramia-luzern.ch"
 },
 {
 "_id": "carlton-8d78",
-"adresse": "",
+"adresse": "Bahnhofstrasse 41, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Stilvolles Restaurant in Rot mit internationaler Küche, Cocktailbar und Weinkeller.",
 "kueche": "Restaurant",
 "lat": 47.371339,
 "link": "https://maps.google.com/?cid=2565619230198410568",
@@ -569,12 +1106,27 @@
 "lng": 8.537681,
 "name": "Carlton",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 227 19 19",
+"tipp": "",
+"website": "https://carlton.ch"
 },
 {
 "_id": "cartell-zurich-f2ba",
-"adresse": "",
+"adresse": "Sihlporte 3, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Mexikanisch an der Sihlporte.",
 "kueche": "Mexikanisch",
 "lat": 47.372656,
 "link": "https://maps.google.com/?cid=13366270004398180763",
@@ -582,38 +1134,82 @@
 "lng": 8.533855,
 "name": "Cartell Zurich",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 558 28 27",
+"tipp": "",
+"website": "https://cartell.ch"
 },
 {
 "_id": "casa-aurelio-56f7",
 "adresse": "Langstrasse 209, 8005 Zürich",
-"kueche": "Restaurant",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Spanische Küche, intim, mit grossen Gemälden.",
+"kueche": "Spanisch",
 "lat": 47.383174,
 "link": "https://maps.google.com/?cid=9546053677773980980",
 "liste": "Restaurant",
 "lng": 8.529718,
 "name": "Casa Aurelio",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 272 77 44",
+"tipp": "",
+"website": "https://casaaurelio.ch"
 },
 {
 "_id": "casa-ferlin-ag-3849",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Stampfenbachstrasse 38, 8006 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Traditionshaus mit handgemachter Pasta nach venezianischer Art.",
+"kueche": "Italienisch",
 "lat": 47.379847,
 "link": "https://maps.google.com/?cid=2163927367593623834",
 "liste": "Restaurant",
 "lng": 8.543391,
 "name": "Casa Ferlin AG",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 362 35 09",
+"tipp": "",
+"website": "https://casaferlin.ch"
 },
 {
 "_id": "casco-viejo-tapas-bar-d1d4",
-"adresse": "",
+"adresse": "Rosengasse 7, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Spanische Tapas-Bar im Niederdorf.",
 "kueche": "Tapas",
 "lat": 47.37327,
 "link": "https://maps.google.com/?cid=5656951498436868816",
@@ -621,12 +1217,26 @@
 "lng": 8.543454,
 "name": "Casco Viejo Tapas Bar",
 "preis": "CHF 30–80",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 260 82 11",
+"tipp": "",
+"website": "https://cascoviejo.ch"
 },
 {
 "_id": "castellan-s-97d3",
-"adresse": "",
+"adresse": "Stockerstrasse 17, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Mediterranes Restaurant gleich beim Hotel.",
 "kueche": "Mediterran",
 "lat": 47.365623,
 "link": "https://maps.google.com/?cid=4669387553918467671",
@@ -634,12 +1244,25 @@
 "lng": 8.53595,
 "name": "Castellan´s",
 "preis": "CHF 40–90",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 286 94 21",
+"tipp": "",
+"website": "https://castellans.ch"
 },
 {
 "_id": "char-b30b",
-"adresse": "",
+"adresse": "Zurlindenstrasse 21, 8003 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Kleines Restaurant mit Grillküche in Wiedikon.",
 "kueche": "Restaurant",
 "lat": 47.368115,
 "link": "https://maps.google.com/?cid=11392391414942990778",
@@ -647,38 +1270,74 @@
 "lng": 8.522076,
 "name": "Char",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 451 58 94",
+"tipp": "",
+"website": "https://char-zurich.ch"
 },
 {
 "_id": "chez-fritz-99f2",
 "adresse": "Seestrasse 195b, 8802 Kilchberg",
-"kueche": "Restaurant",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Mediterran-internationale Küche, ruhig am See.",
+"kueche": "Mediterran",
 "lat": 47.319476,
 "link": "https://maps.google.com/?cid=12275027063438237565",
 "liste": "Restaurant",
 "lng": 8.553097,
 "name": "Chez Fritz",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 715 25 15",
+"tipp": "",
+"website": "https://chezfritz.ch"
 },
 {
 "_id": "chifa-izakaya-ff09",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Baumgasse 10, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Kleines Lokal mit peruanisch-asiatischer Küche.",
+"kueche": "Peruanisch-asiatisch",
 "lat": 47.382193,
 "link": "https://maps.google.com/?cid=13305799336085785426",
 "liste": "Restaurant",
 "lng": 8.5359,
 "name": "Chifa Izakaya",
 "preis": "",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "077 444 73 13",
+"tipp": "",
+"website": "https://chifa-izakaya.ch"
 },
 {
 "_id": "churrasco-b4aa",
 "adresse": "Glockengasse 9, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Argentinisches Steakhouse mit weissen Tischtüchern und grosser Weinkarte.",
 "kueche": "Steak",
 "lat": 47.371956,
 "link": "https://maps.google.com/?cid=6190031061346920615",
@@ -686,12 +1345,25 @@
 "lng": 8.540253,
 "name": "Churrasco",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 221 11 44",
+"tipp": "",
+"website": "https://churrasco.ch"
 },
 {
 "_id": "clouds-4c72",
-"adresse": "",
+"adresse": "Maagpl. 5, 8005 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Im Prime Tower: Restaurant mit Panoramablick, dazu Bistro und Cocktailbar.",
 "kueche": "Gehobene Küche",
 "lat": 47.386006,
 "link": "https://maps.google.com/?cid=10852654815929467025",
@@ -699,12 +1371,28 @@
 "lng": 8.517157,
 "name": "CLOUDS",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum",
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 404 30 00",
+"tipp": "",
+"website": "https://clouds.ch"
 },
 {
 "_id": "co-chin-chin-73d2",
-"adresse": "",
+"adresse": "Gasometerstrasse 7, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Vietnamesische Suppen und Nudeln in elegantem Rahmen.",
 "kueche": "Vietnamesisch",
 "lat": 47.383776,
 "link": "https://maps.google.com/?cid=18341852534595306291",
@@ -712,12 +1400,25 @@
 "lng": 8.528505,
 "name": "Co Chin Chin",
 "preis": "CHF 30–50",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 211 99 77",
+"tipp": "",
+"website": "https://cochinchin.ch"
 },
 {
 "_id": "co-chin-chin-brasserie-098f",
-"adresse": "",
+"adresse": "Wiesenstrasse 1, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Vietnamesische Brasserie im Seefeld.",
 "kueche": "Vietnamesisch",
 "lat": 47.362124,
 "link": "https://maps.google.com/?cid=9057295211482087064",
@@ -725,12 +1426,20 @@
 "lng": 8.551021,
 "name": "Co Chin Chin Brasserie",
 "preis": "CHF 40–50",
+"reservation": "Reservierung nötig",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 515 99 77",
+"tipp": "",
+"website": "https://brasserie.cochinchin.ch"
 },
 {
 "_id": "coco-grill-bar-51fc",
 "adresse": "at Paradeplatz, Bleicherweg 1a, 8001 Zürich",
+"beschreibung": "Holzkohlegrill mit Gourmetfleisch, dazu Thai- und Nudelgerichte, Terrasse und Bar beim Paradeplatz.",
 "kueche": "Grillrestaurant",
 "lat": 47.369103,
 "link": "https://maps.google.com/?cid=14321528101158055502",
@@ -739,24 +1448,46 @@
 "name": "Coco Grill & Bar",
 "preis": "CHF 60–70",
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 211 98 98",
+"tipp": "",
+"website": "https://restaurant-coco.ch"
 },
 {
 "_id": "commercio-bar-e-ristorante-6993",
 "adresse": "Mühlebachstrasse 2, 8008 Zürich",
-"kueche": "Restaurant",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Italienische Bar und Ristorante am Stadelhofen.",
+"kueche": "Italienisch",
 "lat": 47.365959,
 "link": "https://maps.google.com/?cid=7715671246709510982",
 "liste": "Restaurant",
 "lng": 8.548955,
 "name": "Commercio Bar e Ristorante",
 "preis": "CHF 30–70",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 250 59 30",
+"tipp": "",
+"website": "https://restaurant-commercio.ch"
 },
 {
 "_id": "confiserie-sprungli-cafe-bar-f49a",
-"adresse": "",
+"adresse": "Bahnhofstrasse 21/1. Obergeschoss, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Café-Bar des Sprüngli am Paradeplatz, Klassiker für Kaffee und Luxemburgerli.",
 "kueche": "Café",
 "lat": 47.369405,
 "link": "https://maps.google.com/?cid=14563569996262083175",
@@ -764,12 +1495,25 @@
 "lng": 8.539237,
 "name": "Confiserie Sprüngli | Café-Bar",
 "preis": "CHF 10–20",
+"stark": [
+"Kaffee",
+"Desserts",
+"Tee"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 224 47 42",
+"tipp": "",
+"website": "https://spruengli.ch"
 },
 {
 "_id": "confiserie-sprungli-restaurant-b2ae",
-"adresse": "",
+"adresse": "Bahnhofstrasse 21/1. Obergeschoss, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Restaurant im ersten Stock des Sprüngli am Paradeplatz.",
 "kueche": "Restaurant",
 "lat": 47.369504,
 "link": "https://maps.google.com/?cid=12357545351114374006",
@@ -778,11 +1522,19 @@
 "name": "Confiserie Sprüngli | Restaurant",
 "preis": "CHF 30–80",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 224 47 42",
+"tipp": "",
+"website": "https://spruengli.ch"
 },
 {
 "_id": "ctrl-cafe-bar-f096",
 "adresse": "Asylstrasse 11, 8032 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Kleines Café in Hottingen.",
 "kueche": "Café",
 "lat": 47.369553,
 "link": "https://maps.google.com/?cid=5579925693539992054",
@@ -790,12 +1542,24 @@
 "lng": 8.557384,
 "name": "CTRL Cafe Bar",
 "preis": "CHF 1–10",
+"stark": [
+"Kaffee",
+"Desserts"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://ctrl-cafe.ch"
 },
 {
 "_id": "dar-restaurant-cafe-aacf",
-"adresse": "",
+"adresse": "Weststrasse 20, 8003 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Mediterran-orientalische Küche und Café in Wiedikon.",
 "kueche": "Mediterran",
 "lat": 47.369373,
 "link": "https://maps.google.com/?cid=5016212295102998901",
@@ -803,12 +1567,27 @@
 "lng": 8.524009,
 "name": "DAR Restaurant & Cafe",
 "preis": "CHF 40–100",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 548 80 50",
+"tipp": "",
+"website": "https://restaurantdar.com"
 },
 {
 "_id": "de-koreaner-59-0bd4",
-"adresse": "",
+"adresse": "Meinrad-Lienert-Strasse 27, 8003 Zürich",
+"ambiente": [
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Koreanisches Quartierlokal in Wiedikon.",
 "kueche": "Koreanisch",
 "lat": 47.37515,
 "link": "https://maps.google.com/?cid=5287339479338958406",
@@ -817,11 +1596,20 @@
 "name": "De Koreaner 59",
 "preis": "CHF 20–30",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 991 99 59",
+"tipp": "",
+"website": "https://dekoreaner59.ch"
 },
 {
 "_id": "dupont-brasserie-bar-468e",
-"adresse": "",
+"adresse": "Beatenpl. 4, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Brasserie und Bar beim Beatenplatz.",
 "kueche": "Brasserie",
 "lat": 47.376238,
 "link": "https://maps.google.com/?cid=13897588383451879880",
@@ -829,12 +1617,27 @@
 "lng": 8.541458,
 "name": "Dupont - Brasserie & Bar",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 542 92 20",
+"tipp": "",
+"website": "https://dupont.ch"
 },
 {
 "_id": "eden-kitchen-bar-820b",
 "adresse": "Utoquai 45, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt"
+],
+"auszeichnung": "Michelin-Stern · GaultMillau",
+"beschreibung": "Restaurant im La Réserve Eden au Lac am See.",
 "kueche": "Gehobene Küche",
 "lat": 47.362773,
 "link": "https://maps.google.com/?cid=13512486781443417335",
@@ -842,12 +1645,29 @@
 "lng": 8.547421,
 "name": "Eden Kitchen & Bar",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Dachterrasse",
+"Kamin"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 266 25 25",
+"tipp": "",
+"website": "https://lareserve-zurich.com/restaurants/eden-kitchen-and-bar"
 },
 {
 "_id": "edomae-omakase-restaurant-1691",
-"adresse": "",
+"adresse": "Talstrasse 62, 8001 Zürich",
+"ambiente": [
+"Trendy",
+"Gemütlich",
+"Angesagt"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Japanisches Omakase am Tresen, Edomae-Sushi.",
 "kueche": "Japanisch",
 "lat": 47.370556,
 "link": "https://maps.google.com/?cid=14739253674718287151",
@@ -855,38 +1675,70 @@
 "lng": 8.535833,
 "name": "Edomae, Omakase Restaurant",
 "preis": "",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "043 497 26 75",
+"tipp": "",
+"website": "https://edomae.ch"
 },
 {
 "_id": "fischer-s-fritz-2c6a",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Seestrasse 557, 8038 Zürich",
+"ambiente": [
+"Romantisch",
+"Trendy",
+"Gemütlich"
+],
+"beschreibung": "Fisch und Meeresfrüchte mit Terrasse und Seeblick.",
+"kueche": "Fisch und Meeresfrüchte",
 "lat": 47.335915,
 "link": "https://maps.google.com/?cid=6470097846995443417",
 "liste": "Restaurant",
 "lng": 8.542241,
 "name": "Fischer's Fritz",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "Vorübergehend geschlossen",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 480 13 40",
+"tipp": "",
+"website": "https://fischers-fritz.ch"
 },
 {
 "_id": "fischerstube-zurihorn-feae",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Bellerivestrasse 160, 8008 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Trendy"
+],
+"beschreibung": "Fisch im Pfahlbau am Zürihorn, grosse Seeterrasse und Biergarten.",
+"kueche": "Fisch und Meeresfrüchte",
 "lat": 47.353014,
 "link": "https://maps.google.com/?cid=14180805911031382894",
 "liste": "Restaurant",
 "lng": 8.550601,
 "name": "Fischerstube Zürihorn",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 250 59 50",
+"tipp": "",
+"website": "https://fischerstube-zuerich.ch"
 },
 {
 "_id": "florhof-bar-brasserie-0231",
 "adresse": "Florhofgasse 4, 8001 Zürich",
+"beschreibung": "Bar und Brasserie in der Villa Florhof beim Kunsthaus.",
 "kueche": "Brasserie",
 "lat": 47.372289,
 "link": "https://maps.google.com/?cid=14897397864789032752",
@@ -895,11 +1747,15 @@
 "name": "Florhof Bar & Brasserie",
 "preis": "",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "043 531 33 33",
+"tipp": "",
+"website": "https://villaflorhof.com/geniessen/bar-brasserie"
 },
 {
 "_id": "fribourger-fondue-stubli-71bc",
 "adresse": "Rotwandstrasse 38, 8004 Zürich",
+"beschreibung": "Alteingesessene Fondue-Stube mit nostalgischem Dekor.",
 "kueche": "Fondue",
 "lat": 47.375046,
 "link": "https://maps.google.com/?cid=15258747240190793782",
@@ -907,12 +1763,23 @@
 "lng": 8.528144,
 "name": "Fribourger Fondue Stübli",
 "preis": "CHF 30–70",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 241 90 76",
+"tipp": "",
+"website": "https://fribourger-fondue-stuebli.ch"
 },
 {
 "_id": "frisk-fisk-24b0",
-"adresse": "",
+"adresse": "Niederdorfstrasse 31, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Fisch und Meeresfrüchte im Niederdorf.",
 "kueche": "Fisch und Meeresfrüchte",
 "lat": 47.374581,
 "link": "https://maps.google.com/?cid=11822592774113831533",
@@ -920,12 +1787,25 @@
 "lng": 8.543706,
 "name": "Frisk Fisk",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 521 60 06",
+"tipp": "",
+"website": "https://friskfisk.ch/fisch-restaurant-zuerich-niederdorf"
 },
 {
 "_id": "garibaldi-bar-6df1",
-"adresse": "",
+"adresse": "Gotthardstrasse 62, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Bar in der Enge.",
 "kueche": "Bar",
 "lat": 47.364813,
 "link": "https://maps.google.com/?cid=65691309680531536",
@@ -933,12 +1813,24 @@
 "lng": 8.532345,
 "name": "Garibaldi Bar",
 "preis": "CHF 20–30",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 666 62 62",
+"tipp": "",
+"website": "https://garibaldi.bar"
 },
 {
 "_id": "gasthof-luegeten-651a",
 "adresse": "Etzelstrasse 224, 8808 Pfäffikon",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Gasthof hoch über dem Zürichsee mit Schweizer Küche.",
 "kueche": "Schweizerisch",
 "lat": 47.192042,
 "link": "https://maps.google.com/?cid=218263097410961206",
@@ -946,25 +1838,52 @@
 "lng": 8.77539,
 "name": "Gasthof Luegeten",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "055 420 45 44",
+"tipp": "",
+"website": "https://gasthof-luegeten.ch"
 },
 {
 "_id": "gasthof-zur-sonne-fd6e",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Seestrasse 37, 8712 Stäfa",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Familiengeführter Gasthof mit Restaurant in Stäfa.",
+"kueche": "Schweizerisch",
 "lat": 47.239494,
 "link": "https://maps.google.com/?cid=1609445632163864980",
 "liste": "Restaurant",
 "lng": 8.718091,
 "name": "Gasthof zur Sonne",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "043 477 10 10",
+"tipp": "",
+"website": "https://sonnestaefa.ch"
 },
 {
 "_id": "george-bar-grill-34dd",
-"adresse": "",
+"adresse": "Gessnerallee 5, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Stilvoller Grill mit Dachterrasse, Cocktails und internationaler Küche.",
 "kueche": "Restaurant",
 "lat": 47.373756,
 "link": "https://maps.google.com/?cid=6523233689652184518",
@@ -972,12 +1891,27 @@
 "lng": 8.533095,
 "name": "George Bar & Grill",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Dachterrasse",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 444 50 60",
+"tipp": "",
+"website": "https://george-grill.ch"
 },
 {
 "_id": "georgisches-restaurant-alaverdy-1857",
-"adresse": "",
+"adresse": "Schlachthofstrasse 17, 8406 Winterthur",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Georgische Küche in Winterthur.",
 "kueche": "Georgisch",
 "lat": 47.496424,
 "link": "https://maps.google.com/?cid=1392592852460053023",
@@ -985,12 +1919,27 @@
 "lng": 8.698835,
 "name": "Georgisches Restaurant Alaverdy",
 "preis": "CHF 30–80",
+"stark": [
+"Kamin",
+"Live-Musik",
+"Privater Raum",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "076 439 95 55",
+"tipp": "",
+"website": "https://alaverdy.ch"
 },
 {
 "_id": "ginger-restaurant-446e",
-"adresse": "",
+"adresse": "Seefeldstrasse 62, 8008 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Japanisch im Seefeld, Sushi und warme Küche.",
 "kueche": "Japanisch",
 "lat": 47.361837,
 "link": "https://maps.google.com/?cid=8612921361593112312",
@@ -998,12 +1947,22 @@
 "lng": 8.550656,
 "name": "Ginger Restaurant",
 "preis": "CHF 50–100",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 422 95 09",
+"tipp": "",
+"website": "https://ginger-restaurant.ch"
 },
 {
 "_id": "grano-la-pizzeria-100-glutenfree-3fbd",
-"adresse": "",
+"adresse": "Badenerstrasse 298, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Pizzeria, komplett glutenfrei.",
 "kueche": "Pizza",
 "lat": 47.377219,
 "link": "https://maps.google.com/?cid=9042804707232206340",
@@ -1011,12 +1970,22 @@
 "lng": 8.51331,
 "name": "Granò - La Pizzeria 100% Glutenfree",
 "preis": "CHF 30–40",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 401 11 99",
+"tipp": "",
+"website": "https://gra-no.ch"
 },
 {
 "_id": "gul-restoran-f9bf",
-"adresse": "",
+"adresse": "Tellstrasse 22, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Türkische Klassiker, Cocktails und Wochenendbrunch, gemütlich.",
 "kueche": "Türkisch",
 "lat": 47.378616,
 "link": "https://maps.google.com/?cid=11187247121461059221",
@@ -1024,12 +1993,24 @@
 "lng": 8.528976,
 "name": "Gül Restoran",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 431 90 90",
+"tipp": "",
+"website": "https://guel.ch"
 },
 {
 "_id": "haifisch-restaurant-piano-bar-1ce1",
-"adresse": "",
+"adresse": "Mühlegasse 3, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Pianobar mit Restaurant im Niederdorf.",
 "kueche": "Restaurant",
 "lat": 47.374423,
 "link": "https://maps.google.com/?cid=6897578756252648659",
@@ -1037,12 +2018,24 @@
 "lng": 8.543309,
 "name": "Haifisch Restaurant & Piano-Bar",
 "preis": "",
+"stark": [
+"Live-Musik",
+"Privater Raum"
+],
 "status": "Vorübergehend geschlossen",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 260 19 65",
+"tipp": "",
+"website": "https://haifisch.ch"
 },
 {
 "_id": "haru-korean-bbq-244c",
-"adresse": "",
+"adresse": "Stüssihofstatt 15, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Koreanisches BBQ am Tisch in der Altstadt.",
 "kueche": "Koreanisch",
 "lat": 47.372476,
 "link": "https://maps.google.com/?cid=17502169996047565905",
@@ -1051,11 +2044,20 @@
 "name": "Haru Korean BBQ",
 "preis": "CHF 40–90",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 821 24 24",
+"tipp": "",
+"website": "https://harubbq.ch"
 },
 {
 "_id": "haus-zum-ruden-d94a",
-"adresse": "",
+"adresse": "Limmatquai 42, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Gotischer Saal im Zunfthaus aus dem 13. Jh., gehobene Schweizer Küche.",
 "kueche": "Schweizerisch",
 "lat": 47.370865,
 "link": "https://maps.google.com/?cid=1350314982169811867",
@@ -1063,12 +2065,27 @@
 "lng": 8.5432,
 "name": "Haus zum Rüden",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 261 95 66",
+"tipp": "",
+"website": "https://haus-zum-rueden.ch"
 },
 {
 "_id": "haute-2c90",
-"adresse": "",
+"adresse": "Talstrasse 65, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Rooftop-Restaurant mit Lounge und Panoramablick, nur für Mitglieder.",
 "kueche": "Französische Haute Cuisine",
 "lat": 47.370461,
 "link": "https://maps.google.com/?cid=16146556482988563451",
@@ -1076,13 +2093,23 @@
 "lng": 8.535265,
 "name": "Haute",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "043 344 72 72",
+"tipp": "",
+"website": "https://haute.ch"
 },
 {
 "_id": "heisswein-aca4",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Konradstrasse 40, 8005 Zürich",
+"beschreibung": "Kleine Weinbar im Kreis 5.",
+"kueche": "Weinbar",
 "lat": 47.380986,
 "link": "https://maps.google.com/?cid=15499078443995961519",
 "liste": "Restaurant",
@@ -1090,11 +2117,19 @@
 "name": "Heisswein",
 "preis": "CHF 10–60",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://heisswein.ch"
 },
 {
 "_id": "hiltl-dachterrasse-35a3",
-"adresse": "",
+"adresse": "Bahnhofstrasse 88, 8001 Zürich",
+"ambiente": [
+"Trendy",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Vegetarisch von Hiltl auf der Dachterrasse an der Bahnhofstrasse.",
 "kueche": "Vegetarisch",
 "lat": 47.375596,
 "link": "https://maps.google.com/?cid=7356366870565698991",
@@ -1102,12 +2137,21 @@
 "lng": 8.539562,
 "name": "Hiltl Dachterrasse",
 "preis": "CHF 20–30",
+"stark": [
+"Cocktails",
+"Dachterrasse",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 888 88 00",
+"tipp": "",
+"website": "https://hiltl.ch/standorte/uebersicht"
 },
 {
 "_id": "hotel-des-balances-717e",
-"adresse": "",
+"adresse": "Weinmarkt, 6004 Luzern",
+"beschreibung": "Hotel in der Luzerner Altstadt mit Terrassenrestaurant an der Reuss.",
 "kueche": "Restaurant",
 "lat": 47.051574,
 "link": "https://maps.google.com/?cid=16001431428259108127",
@@ -1116,11 +2160,15 @@
 "name": "Hotel des Balances",
 "preis": "",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "041 418 28 28",
+"tipp": "",
+"website": "https://balances.ch"
 },
 {
 "_id": "hotel-wilden-mann-0fc5",
-"adresse": "",
+"adresse": "Bahnhofstrasse 30, 6003 Luzern",
+"beschreibung": "Traditionshotel in Luzern mit gehobener französischer Küche.",
 "kueche": "Restaurant",
 "lat": 47.050308,
 "link": "https://maps.google.com/?cid=17034944247657102883",
@@ -1129,11 +2177,20 @@
 "name": "Hotel Wilden Mann",
 "preis": "",
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "041 210 16 66",
+"tipp": "",
+"website": "https://wilden-mann.ch"
 },
 {
 "_id": "hummerbar-babb",
-"adresse": "",
+"adresse": "Bahnhofstrasse 87, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Hummer und Austern im St. Gotthard an der Bahnhofstrasse.",
 "kueche": "Französisch",
 "lat": 47.376342,
 "link": "https://maps.google.com/?cid=17898409896301027220",
@@ -1141,12 +2198,27 @@
 "lng": 8.539177,
 "name": "Hummerbar",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 227 76 21",
+"tipp": "",
+"website": "https://hummerbar.ch"
 },
 {
 "_id": "iberia-tapas-972c",
-"adresse": "",
+"adresse": "Niederdorfstrasse 37, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Tapas-Bar im Niederdorf.",
 "kueche": "Tapas",
 "lat": 47.374863,
 "link": "https://maps.google.com/?cid=13911644654883034598",
@@ -1155,11 +2227,16 @@
 "name": "Iberia Tapas",
 "preis": "CHF 30–80",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 548 82 42",
+"tipp": "",
+"website": "https://iberiatapas.com/home-de/inicio-a/speisekarte/speisekarte-niederdorf"
 },
 {
 "_id": "igniv-zurich-by-andreas-caminada-f150",
-"adresse": "",
+"adresse": "Marktgasse 17, 8001 Zürich",
+"auszeichnung": "2 Michelin-Sterne · GaultMillau",
+"beschreibung": "Sharing-Fine-Dining von Andreas Caminada im Marktgasse Hotel.",
 "kueche": "Gehobene Küche",
 "lat": 47.371966,
 "link": "https://maps.google.com/?cid=14368500098506088373",
@@ -1167,12 +2244,22 @@
 "lng": 8.543677,
 "name": "IGNIV Zürich by Andreas Caminada",
 "preis": "",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 266 10 10",
+"tipp": "",
+"website": "https://marktgassehotel.ch/de/drink-dine"
 },
 {
 "_id": "il-tartufo-da4f",
-"adresse": "",
+"adresse": "Lavaterstrasse 87, 8002 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Italiener in der Enge, Trüffelgerichte.",
 "kueche": "Italienisch",
 "lat": 47.360197,
 "link": "https://maps.google.com/?cid=2711510836295700692",
@@ -1180,25 +2267,48 @@
 "lng": 8.533358,
 "name": "Il Tartufo",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 201 16 13",
+"tipp": "",
+"website": "https://iltartufozurich.com"
 },
 {
 "_id": "james-joyce-c45f",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Pelikanstrasse 8, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Pub mit originaler Dubliner Einrichtung aus dem 19. Jh., irische Biere.",
+"kueche": "Pub",
 "lat": 47.372227,
 "link": "https://maps.google.com/?cid=10889923421421393953",
 "liste": "Bar",
 "lng": 8.537009,
 "name": "James Joyce",
 "preis": "",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Bierauswahl",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 221 18 28",
+"tipp": "",
+"website": "https://jamesjoyce.ch"
 },
 {
 "_id": "john-baker-stadelhofen-0124",
-"adresse": "",
+"adresse": "Stadelhoferstrasse 28, 8001 Zürich",
+"beschreibung": "Moderne Bäckerei mit Brot, Sandwiches und Kaffee.",
 "kueche": "Bäckerei",
 "lat": 47.36728,
 "link": "https://maps.google.com/?cid=17899254817270980017",
@@ -1207,11 +2317,20 @@
 "name": "John Baker Stadelhofen",
 "preis": "CHF 10–20",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 281 00 71",
+"tipp": "",
+"website": "https://johnbaker.ch"
 },
 {
 "_id": "kafi-paradiesli-fc81",
-"adresse": "",
+"adresse": "Hofstrasse 19, 8032 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Kleines Café in einem Häuschen mit Garten.",
 "kueche": "Café",
 "lat": 47.370837,
 "link": "https://maps.google.com/?cid=12525457697390058955",
@@ -1219,12 +2338,27 @@
 "lng": 8.557212,
 "name": "Kafi Paradiesli",
 "preis": "CHF 10–30",
+"stark": [
+"Kamin",
+"Kaffee",
+"Desserts",
+"Tee"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 558 67 45",
+"tipp": "",
+"website": "https://kafiparadiesli.ch"
 },
 {
 "_id": "kai-sushi-seefeld-c3c4",
-"adresse": "",
+"adresse": "Seefeldstrasse 40, 8008 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Sushi im Seefeld.",
 "kueche": "Sushi",
 "lat": 47.363004,
 "link": "https://maps.google.com/?cid=9255480347464145786",
@@ -1232,12 +2366,22 @@
 "lng": 8.54969,
 "name": "Kai Sushi Seefeld",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 960 31 31",
+"tipp": "",
+"website": "https://kaisushi.ch"
 },
 {
 "_id": "khouris-restaurant-08a1",
-"adresse": "",
+"adresse": "Seefeldstrasse 120, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Libanesisch-arabische Küche im Seefeld.",
 "kueche": "Arabisch",
 "lat": 47.358358,
 "link": "https://maps.google.com/?cid=8176480691617498018",
@@ -1245,25 +2389,48 @@
 "lng": 8.55369,
 "name": "Khouris Restaurant",
 "preis": "CHF 40–90",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 818 55 23",
+"tipp": "",
+"website": "https://khouristherestaurant.com"
 },
 {
 "_id": "kindli-108e",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Strehlgasse 24, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Elegante, holzgetäfelte Stube im Hotel Kindli.",
+"kueche": "Schweizerisch",
 "lat": 47.372335,
 "link": "https://maps.google.com/?cid=7500382066145687264",
 "liste": "Restaurant",
 "lng": 8.540653,
 "name": "Kindli",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "043 888 76 78",
+"tipp": "",
+"website": "https://kindli.ch/restaurant"
 },
 {
 "_id": "kleine-freiheit-ac72",
-"adresse": "",
+"adresse": "Weinbergstrasse 30, 8006 Zürich",
+"ambiente": [
+"Romantisch",
+"Trendy",
+"Gemütlich"
+],
+"beschreibung": "Kleines Container-Café im Grünen.",
 "kueche": "Café",
 "lat": 47.379158,
 "link": "https://maps.google.com/?cid=3730490798324573171",
@@ -1271,12 +2438,26 @@
 "lng": 8.544535,
 "name": "Kleine Freiheit",
 "preis": "CHF 10–20",
+"stark": [
+"Kamin",
+"Live-Musik",
+"Sport am TV",
+"Kaffee"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://kleinefreiheit.ch"
 },
 {
 "_id": "klingler-s-zurich-5237",
 "adresse": "Münzpl. 3, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Mediterrane Küche beim Münzplatz.",
 "kueche": "Mediterran",
 "lat": 47.371647,
 "link": "https://www.google.com/maps/search/?api=1&query=Klingler%27s%20Z%C3%BCrich%2047.371647%2C8.539231",
@@ -1284,12 +2465,25 @@
 "lng": 8.539231,
 "name": "Klingler's Zürich",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "043 321 22 22",
+"tipp": "",
+"website": "https://klinglers-zuerich.ch"
 },
 {
 "_id": "kokoro-93ce",
-"adresse": "",
+"adresse": "Neufrankengasse 25, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Kreatives Sushi, Bento und Ramen, gemütlich.",
 "kueche": "Japanisch",
 "lat": 47.380734,
 "link": "https://maps.google.com/?cid=3854625947332668161",
@@ -1297,12 +2491,22 @@
 "lng": 8.526562,
 "name": "Kokoro",
 "preis": "CHF 30–80",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 241 37 37",
+"tipp": "",
+"website": "https://kokoro-restaurant.ch"
 },
 {
 "_id": "l-altro-025c",
-"adresse": "",
+"adresse": "Sternenstrasse 11, 8002 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Ruhig"
+],
+"beschreibung": "Italiener in der Enge.",
 "kueche": "Italienisch",
 "lat": 47.360017,
 "link": "https://maps.google.com/?cid=3407187008637634757",
@@ -1310,12 +2514,24 @@
 "lng": 8.534011,
 "name": "L'altro",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 201 43 98",
+"tipp": "",
+"website": "https://l-altro.ch"
 },
 {
 "_id": "la-bottega-di-mario-1166",
-"adresse": "",
+"adresse": "Nüschelerstrasse 6, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Italienisch mit Kamin in der City.",
 "kueche": "Italienisch",
 "lat": 47.371389,
 "link": "https://maps.google.com/?cid=15224732424396582500",
@@ -1323,38 +2539,78 @@
 "lng": 8.5375,
 "name": "La Bottega di Mario",
 "preis": "CHF 40–100",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Kamin"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 227 19 22",
+"tipp": "",
+"website": "https://labottegadimario.ch"
 },
 {
 "_id": "la-muna-21a2",
-"adresse": "",
-"kueche": "Restaurant mit Fusionsküche",
+"adresse": "Utoquai 45, 8008 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Rooftop von La Réserve Eden au Lac, peruanisch-japanisch mit Seeblick.",
+"kueche": "Peruanisch-japanisch",
 "lat": 47.362729,
 "link": "https://maps.google.com/?cid=16807996805466638757",
 "liste": "Restaurant",
 "lng": 8.547486,
 "name": "La Muña",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 266 25 25",
+"tipp": "",
+"website": "https://lareserve-zurich.com/restaurants/la-muna"
 },
 {
 "_id": "la-stanza-f376",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Bleicherweg 10, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Belebte Café-Bar mit Marmortheke, Cocktails und Pizza.",
+"kueche": "Café-Bar",
 "lat": 47.368437,
 "link": "https://maps.google.com/?cid=15443522598094011580",
 "liste": "Bar",
 "lng": 8.536783,
 "name": "La Stanza",
 "preis": "",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://lastanza.ch"
 },
 {
 "_id": "la-taqueria-badenerstrasse-d46d",
-"adresse": "",
+"adresse": "Badenerstrasse 138, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Lebhafte Taqueria im Kreis 4 mit Tacos und Margaritas.",
 "kueche": "Mexikanisch",
 "lat": 47.374436,
 "link": "https://maps.google.com/?cid=8115173628838135289",
@@ -1362,12 +2618,26 @@
 "lng": 8.522833,
 "name": "La Taqueria Badenerstrasse",
 "preis": "CHF 30–40",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Cocktails",
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 543 20 10",
+"tipp": "",
+"website": "https://lataqueria.ch"
 },
 {
 "_id": "lady-hamilton-s-rooftop-bar-1365",
-"adresse": "",
+"adresse": "Beatengasse 11, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Rooftop-Bar mit britischen Snacks über der Stadt.",
 "kueche": "Moderne britische Küche",
 "lat": 47.375704,
 "link": "https://maps.google.com/?cid=7626904355169499105",
@@ -1375,12 +2645,25 @@
 "lng": 8.540051,
 "name": "Lady Hamilton's Rooftop Bar",
 "preis": "",
+"stark": [
+"Cocktails",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "043 344 88 60",
+"tipp": "",
+"website": "https://rooftopbar.ch"
 },
 {
 "_id": "lake-side-restaurant-sushi-tagungen-4264",
-"adresse": "",
+"adresse": "Bellerivestrasse 170, 8008 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Schicker Speiseraum am See mit Terrasse, Fisch, Sushi und Bar.",
 "kueche": "Mediterran",
 "lat": 47.352839,
 "link": "https://maps.google.com/?cid=5590299384180862551",
@@ -1388,12 +2671,25 @@
 "lng": 8.55384,
 "name": "Lake Side | Restaurant, Sushi, Tagungen",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 385 86 00",
+"tipp": "",
+"website": "https://lake-side.ch"
 },
 {
 "_id": "le-petit-chef-zurich-9531",
-"adresse": "",
+"adresse": "Döltschiweg 234, 8055 Zürich",
+"ambiente": [
+"Angesagt"
+],
+"beschreibung": "Dinner mit 3D-Projektionen auf dem Tisch.",
 "kueche": "Dinner-Theater",
 "lat": 47.363102,
 "link": "https://maps.google.com/?cid=7386976745030183535",
@@ -1401,12 +2697,23 @@
 "lng": 8.495638,
 "name": "Le Petit Chef - Zürich",
 "preis": "",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"tipp": "",
+"website": "https://lepetitchef.com/zurich"
 },
 {
 "_id": "le-philosophe-0241",
-"adresse": "",
+"adresse": "Nägelihof 3, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Bar im Nägelihof.",
 "kueche": "Bar",
 "lat": 47.370768,
 "link": "https://maps.google.com/?cid=5614748084701167781",
@@ -1414,25 +2721,48 @@
 "lng": 8.543791,
 "name": "Le Philosophe",
 "preis": "",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 250 59 40",
+"tipp": "",
+"website": "https://bar-lephilosophe.ch"
 },
 {
 "_id": "le-raymond-bar-1aa1",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Bleicherweg 8, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Schicke Cocktailbar mit Holzeinrichtung.",
+"kueche": "Cocktailbar",
 "lat": 47.368896,
 "link": "https://maps.google.com/?cid=4195216696185318976",
 "liste": "Bar",
 "lng": 8.537672,
 "name": "Le Raymond Bar",
 "preis": "",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"tipp": "",
+"website": "https://leraymond.bar"
 },
 {
 "_id": "le-relais-de-l-entrecote-zurich-c8d8",
-"adresse": "",
+"adresse": "In Gassen 5, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Ein Gericht: Entrecôte mit der berühmten Sauce, ohne Reservation.",
 "kueche": "Französisch",
 "lat": 47.370597,
 "link": "https://maps.google.com/?cid=3396890047982988153",
@@ -1440,12 +2770,26 @@
 "lng": 8.540493,
 "name": "Le Relais de l'Entrecote Zürich",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 803 99 91",
+"tipp": "",
+"website": "https://relaisdelentrecote.com/en/addresses"
 },
 {
 "_id": "le-rendez-vous-restaurant-2667",
-"adresse": "",
+"adresse": "Seestrasse 3, 8002 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Ruhig"
+],
+"beschreibung": "Kleines französisches Bistro mit Terrasse, nahe Hotel.",
 "kueche": "Französisch",
 "lat": 47.365472,
 "link": "https://maps.google.com/?cid=7159970216216111085",
@@ -1453,12 +2797,25 @@
 "lng": 8.532067,
 "name": "Le Rendez-Vous Restaurant",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 201 24 20",
+"tipp": "",
+"website": "https://restaurant-le-rendez-vous.ch"
 },
 {
 "_id": "lily-s-factory-5613",
 "adresse": "Sihlfeldstrasse 58, 8003 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Panasiatisch, zwanglos und modern.",
 "kueche": "Asiatisch",
 "lat": 47.375354,
 "link": "https://maps.google.com/?cid=13635926979557554084",
@@ -1467,11 +2824,19 @@
 "name": "LILY'S FACTORY",
 "preis": "CHF 20–30",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 267 34 00",
+"tipp": "",
+"website": "https://lilys.ch"
 },
 {
 "_id": "little-portofino-ae07",
 "adresse": "Bahnhofstrasse 29, 8810 Horgen",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Italiener in Horgen.",
 "kueche": "Italienisch",
 "lat": 47.260875,
 "link": "https://maps.google.com/?cid=16864769170379220071",
@@ -1479,12 +2844,24 @@
 "lng": 8.600622,
 "name": "Little Portofino",
 "preis": "CHF 30–80",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://littleportofino.ch"
 },
 {
 "_id": "loft-five-restaurant-bar-45be",
-"adresse": "",
+"adresse": "Europaallee 15, 8004 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Grosses Restaurant mit Bar an der Europaallee, internationale Küche.",
 "kueche": "Restaurant",
 "lat": 47.378407,
 "link": "https://maps.google.com/?cid=3924349074277483835",
@@ -1492,12 +2869,28 @@
 "lng": 8.533809,
 "name": "Loft Five Restaurant & Bar",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum",
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 755 50 50",
+"tipp": "",
+"website": "https://loftfive.ch"
 },
 {
 "_id": "luigia-681d",
-"adresse": "",
+"adresse": "Talstrasse 61, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Lebhafte Pizzeria mit Dachterrasse.",
 "kueche": "Italienisch",
 "lat": 47.370487,
 "link": "https://maps.google.com/?cid=1331206940435164944",
@@ -1505,12 +2898,26 @@
 "lng": 8.535466,
 "name": "Luigia",
 "preis": "CHF 20–60",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 700 22 22",
+"tipp": "",
+"website": "https://luigia.ch"
 },
 {
 "_id": "lulu-restaurant-cafe-bar-5676",
-"adresse": "",
+"adresse": "Sechseläutenpl. 1, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Restaurant, Bar und Café am Sechseläutenplatz.",
 "kueche": "Restaurant",
 "lat": 47.365086,
 "link": "https://maps.google.com/?cid=7195009808231158708",
@@ -1518,12 +2925,26 @@
 "lng": 8.546286,
 "name": "Lulu Restaurant, Café & Bar",
 "preis": "CHF 40–100",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 715 00 26",
+"tipp": "",
+"website": "https://lulu-zh.ch/de"
 },
 {
 "_id": "lux-restaurant-bar-dc8d",
-"adresse": "",
+"adresse": "Claridenstrasse 3, 8002 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Restaurant und Bar mit Dachterrasse nahe Hotel.",
 "kueche": "Restaurant",
 "lat": 47.365904,
 "link": "https://maps.google.com/?cid=7002177467462170769",
@@ -1531,12 +2952,27 @@
 "lng": 8.538273,
 "name": "LUX Restaurant & Bar",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 206 36 40",
+"tipp": "",
+"website": "https://lux-zurich.ch/de"
 },
 {
 "_id": "machida-shoten-albisriederplatz-a5fc",
-"adresse": "",
+"adresse": "Zypressenstrasse 49, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Ramen nach Tokioter Art, schnell und unkompliziert.",
 "kueche": "Ramen",
 "lat": 47.377444,
 "link": "https://maps.google.com/?cid=7547499199281147475",
@@ -1545,11 +2981,17 @@
 "name": "Machida Shoten Albisriederplatz",
 "preis": "CHF 30–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://ch.machidashoten.com"
 },
 {
 "_id": "machida-shoten-stampfenbachplatz-46e0",
-"adresse": "",
+"adresse": "Stampfenbachpl. 4, 8006 Zürich",
+"ambiente": [
+"Zwanglos"
+],
+"beschreibung": "Ramen nach Tokioter Art, schnell und unkompliziert.",
 "kueche": "Ramen",
 "lat": 47.380444,
 "link": "https://maps.google.com/?cid=4979623524629567375",
@@ -1558,11 +3000,19 @@
 "name": "Machida Shoten Stampfenbachplatz",
 "preis": "CHF 30–40",
 "status": "",
-"tipp": "Best Ramen"
+"stil": "Casual",
+"tipp": "Best Ramen",
+"website": "https://ch.machidashoten.com"
 },
 {
 "_id": "mama-persia-zurichsee-8313",
-"adresse": "",
+"adresse": "Seestrasse 116, 8803 Rüschlikon",
+"ambiente": [
+"Gemütlich",
+"Ruhig",
+"Zwanglos"
+],
+"beschreibung": "Persische Küche in Rüschlikon.",
 "kueche": "Persisch",
 "lat": 47.302368,
 "link": "https://maps.google.com/?cid=516499159896671773",
@@ -1570,12 +3020,25 @@
 "lng": 8.560958,
 "name": "Mama Persia Zürichsee",
 "preis": "CHF 30–90",
+"reservation": "Reservierung nötig",
+"stark": [
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 388 05 15",
+"tipp": "",
+"website": "https://mamapersia.ch"
 },
 {
 "_id": "metropol-8094",
 "adresse": "Fraumünsterstrasse 12, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Elegant, japanisch geprägte Küche, Champagnerbar und Café.",
 "kueche": "Japanisch",
 "lat": 47.368229,
 "link": "https://maps.google.com/?cid=15678850448822280147",
@@ -1583,12 +3046,26 @@
 "lng": 8.541417,
 "name": "Metropol",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 200 59 00",
+"tipp": "",
+"website": "https://metropol-restaurant.ch"
 },
 {
 "_id": "metzg-a81a",
-"adresse": "",
+"adresse": "Seefeldstrasse 159, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Ruhig",
+"Zwanglos"
+],
+"beschreibung": "Fleischküche im Seefeld.",
 "kueche": "Schweizerisch",
 "lat": 47.355875,
 "link": "https://maps.google.com/?cid=5130057515089530487",
@@ -1596,25 +3073,51 @@
 "lng": 8.556422,
 "name": "Metzg",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 422 47 13",
+"tipp": "",
+"website": "https://restaurant-metzg.ch"
 },
 {
 "_id": "mill-feuille-ac3c",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Mühlenpl. 6, 6004 Luzern",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Gemütliches Lokal im Industrie-Look an der Reuss, europäische Küche und kleine Gerichte.",
+"kueche": "Europäisch",
 "lat": 47.051823,
 "link": "https://maps.google.com/?cid=580760913408941957",
 "liste": "Restaurant",
 "lng": 8.303189,
 "name": "Mill'Feuille",
 "preis": "CHF 20–50",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": "Direkt Tisch am Fluss"
+"stil": "Casual",
+"telefon": "041 410 10 92",
+"tipp": "Direkt Tisch am Fluss",
+"website": "https://millfeuille.ch"
 },
 {
 "_id": "mini-cafe-bar-2ad5",
 "adresse": "Bleicherweg 62, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Café-Bar in der Enge.",
 "kueche": "Bar",
 "lat": 47.367168,
 "link": "https://maps.google.com/?cid=3947618123733344395",
@@ -1622,12 +3125,25 @@
 "lng": 8.533437,
 "name": "MINI Café Bar",
 "preis": "CHF 20–60",
+"stark": [
+"Cocktails",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 202 84 84",
+"tipp": "",
+"website": "https://minicafe.ch"
 },
 {
 "_id": "minine-f5ce",
-"adresse": "",
+"adresse": "Zeltweg 12, 8032 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Kleines japanisches Lokal beim Kunsthaus.",
 "kueche": "Japanisch",
 "lat": 47.368998,
 "link": "https://maps.google.com/?cid=9166623276569172618",
@@ -1635,12 +3151,22 @@
 "lng": 8.550088,
 "name": "Minine",
 "preis": "CHF 20–60",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 260 89 29",
+"tipp": "",
+"website": "https://mininesushi.com"
 },
 {
 "_id": "miss-miu-zurich-europaallee-855f",
-"adresse": "",
+"adresse": "Europaallee 48, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Koreanisch im Retro-Look, Kimchi, Bibimbap, Bulgogi, mit Terrasse.",
 "kueche": "Asiatische Fusionsküche",
 "lat": 47.379187,
 "link": "https://maps.google.com/?cid=8000400649003438654",
@@ -1648,12 +3174,26 @@
 "lng": 8.532215,
 "name": "Miss Miu, Zürich Europaallee",
 "preis": "CHF 30–40",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 260 55 22",
+"tipp": "",
+"website": "https://miss-miu.ch/de/zuerich-europaallee"
 },
 {
 "_id": "montmartre-6969",
-"adresse": "",
+"adresse": "Weggengasse 4, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Kleines Restaurant in der Altstadt.",
 "kueche": "Restaurant",
 "lat": 47.371581,
 "link": "https://maps.google.com/?cid=17490326403683728515",
@@ -1661,12 +3201,25 @@
 "lng": 8.541217,
 "name": "Montmartre",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 211 19 20",
+"tipp": "",
+"website": "https://lemontmartre.ch"
 },
 {
 "_id": "mura-a506",
-"adresse": "",
+"adresse": "Fröhlichstrasse 39, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Kleines japanisches Restaurant im Seefeld.",
 "kueche": "Japanisch",
 "lat": 47.354579,
 "link": "https://maps.google.com/?cid=5542139041294183229",
@@ -1674,12 +3227,22 @@
 "lng": 8.556205,
 "name": "Mura",
 "preis": "",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 383 21 39",
+"tipp": "",
+"website": "https://mura39.ch"
 },
 {
 "_id": "mere-catherine-994e",
-"adresse": "",
+"adresse": "Nägelihof 3, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Südfranzösisches Bistro mit Balkon und efeubewachsenem Innenhof.",
 "kueche": "Französisch",
 "lat": 47.370785,
 "link": "https://www.google.com/maps/search/?api=1&query=M%C3%A8re%20Catherine%2047.370785%2C8.543812",
@@ -1687,12 +3250,26 @@
 "lng": 8.543812,
 "name": "Mère Catherine",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 250 59 40",
+"tipp": "",
+"website": "https://mere-catherine.ch"
 },
 {
 "_id": "monchhof-am-see-77ad",
 "adresse": "Seestrasse 33, 8802 Kilchberg",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Restaurant direkt am See in Kilchberg.",
 "kueche": "Restaurant",
 "lat": 47.332666,
 "link": "https://maps.google.com/?cid=14882006418495718759",
@@ -1700,8 +3277,14 @@
 "lng": 8.544608,
 "name": "Mönchhof am See",
 "preis": "",
+"stark": [
+"Weinkarte"
+],
 "status": "Vorübergehend geschlossen",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 715 50 09",
+"tipp": "",
+"website": "https://moenchhof-am-see.ch"
 },
 {
 "_id": "namaste-himalaya-74d8",
@@ -1714,11 +3297,18 @@
 "name": "Namaste Himalaya",
 "preis": "",
 "status": "Vorübergehend geschlossen",
+"stil": "Casual",
 "tipp": ""
 },
 {
 "_id": "napagrill-0675",
-"adresse": "",
+"adresse": "Brandschenkestrasse 130, 8002 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Steakhouse in der Enge mit Kamin und Weinkarte.",
 "kueche": "Steak",
 "lat": 47.364744,
 "link": "https://maps.google.com/?cid=16911775862142064313",
@@ -1726,12 +3316,27 @@
 "lng": 8.525529,
 "name": "NapaGrill",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Kamin",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 289 80 80",
+"tipp": "",
+"website": "https://napagrill.ch"
 },
 {
 "_id": "napule-pizzeria-seefeld-33ac",
-"adresse": "",
+"adresse": "Seefeldstrasse 25, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Neapolitanische Pizzeria im Seefeld.",
 "kueche": "Pizza",
 "lat": 47.3637,
 "link": "https://maps.google.com/?cid=16051224868925803296",
@@ -1740,11 +3345,19 @@
 "name": "NAPULÉ PIZZERIA SEEFELD",
 "preis": "CHF 30–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 244 03 12",
+"tipp": "",
+"website": "https://napule.ch"
 },
 {
 "_id": "napule-pizzeria-zurich-stadelhofen-3eeb",
-"adresse": "",
+"adresse": "Stadelhoferstrasse 42, 8001 Zürich",
+"ambiente": [
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Neapolitanische Pizza, vor allem zum Mitnehmen.",
 "kueche": "Pizza",
 "lat": 47.36769,
 "link": "https://maps.google.com/?cid=12677765295502871783",
@@ -1753,11 +3366,20 @@
 "name": "NAPULÉ PIZZERIA ZÜRICH Stadelhofen",
 "preis": "CHF 20–30",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 260 86 68",
+"tipp": "",
+"website": "https://napule.ch/de/stadelhofen"
 },
 {
 "_id": "negishi-urban-sushi-zurich-stadelhofen-2493",
-"adresse": "",
+"adresse": "Bahnhof Stadelhofen, Stadelhoferstrasse 22, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Sushi beim Bahnhof Stadelhofen, unkompliziert.",
 "kueche": "Sushi",
 "lat": 47.367123,
 "link": "https://maps.google.com/?cid=8895586449310316370",
@@ -1766,24 +3388,47 @@
 "name": "Negishi Urban Sushi, Zürich Stadelhofen",
 "preis": "CHF 30–80",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 252 88 30",
+"tipp": "",
+"website": "https://negishi.ch/de/zuerich-stadelhofen"
 },
 {
 "_id": "neue-taverne-d7e4",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Glockengasse 8, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"auszeichnung": "Michelin-Stern",
+"beschreibung": "Kreative vegetarische und vegane Küche, grosse Weinkarte, unkompliziert.",
+"kueche": "Vegetarisch",
 "lat": 47.372081,
 "link": "https://maps.google.com/?cid=5301562660677690098",
 "liste": "Restaurant",
 "lng": 8.540402,
 "name": "Neue Taverne",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 221 12 62",
+"tipp": "",
+"website": "https://neuetaverne.ch"
 },
 {
 "_id": "new-bombay-zurich-indian-restaurant-6041",
 "adresse": "Predigerpl. 34, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Indisch in der Altstadt.",
 "kueche": "Indisch",
 "lat": 47.373627,
 "link": "https://maps.google.com/?cid=8020253931335322834",
@@ -1791,12 +3436,22 @@
 "lng": 8.545723,
 "name": "New Bombay Zurich Indian Restaurant",
 "preis": "CHF 30–40",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 251 18 04",
+"tipp": "",
+"website": "https://newbombay-zurich.ch"
 },
 {
 "_id": "nido-restaurant-c92b",
-"adresse": "",
+"adresse": "Hopfenstrasse 2, 8045 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Restaurant in Wiedikon.",
 "kueche": "Restaurant",
 "lat": 47.365176,
 "link": "https://maps.google.com/?cid=596420897211234529",
@@ -1804,12 +3459,27 @@
 "lng": 8.521238,
 "name": "Nido Restaurant",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 243 66 22",
+"tipp": "",
+"website": "https://nido-restaurant.com"
 },
 {
 "_id": "nooba-europaallee-96fd",
 "adresse": "Europaallee 12, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Asiatische Küche an der Europaallee.",
 "kueche": "Asiatisch",
 "lat": 47.378525,
 "link": "https://maps.google.com/?cid=15571991119036864223",
@@ -1817,12 +3487,22 @@
 "lng": 8.534611,
 "name": "Nooba Europaallee",
 "preis": "CHF 20–50",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 578 49 50",
+"tipp": "",
+"website": "https://nooba.ch/shop/restaurantId/3/lang"
 },
 {
 "_id": "nooba-kreuzplatz-4094",
-"adresse": "",
+"adresse": "Kreuzpl. 5, 8032 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Modernes Asia-Lokal, bunt und unkompliziert.",
 "kueche": "Asiatisch",
 "lat": 47.365136,
 "link": "https://maps.google.com/?cid=8855270217488126196",
@@ -1831,11 +3511,20 @@
 "name": "Nooba Kreuzplatz",
 "preis": "CHF 20–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 243 60 06",
+"tipp": "",
+"website": "https://nooba.ch/shop/restaurantId/2/lang"
 },
 {
 "_id": "nooch-asian-kitchen-zurich-badenerstrasse-2893",
-"adresse": "",
+"adresse": "Badenerstrasse 101, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Asiatische Küche, unkompliziert.",
 "kueche": "Asiatisch",
 "lat": 47.374078,
 "link": "https://maps.google.com/?cid=222456708418606457",
@@ -1843,12 +3532,22 @@
 "lng": 8.52514,
 "name": "Nooch Asian Kitchen, Zürich Badenerstrasse",
 "preis": "CHF 30–60",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 317 17 70",
+"tipp": "",
+"website": "https://nooch.ch/de/zuerich-badenerstrasse"
 },
 {
 "_id": "noon-restaurant-bar-1cc4",
-"adresse": "",
+"adresse": "Oberdorfstrasse 9, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Libanesisch im Oberdorf.",
 "kueche": "Libanesisch",
 "lat": 47.368678,
 "link": "https://www.google.com/maps/search/?api=1&query=Noon%20Restaurant%20%26%20Bar%2047.368678%2C8.545457",
@@ -1856,12 +3555,22 @@
 "lng": 8.545457,
 "name": "Noon Restaurant & Bar",
 "preis": "CHF 20–60",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 343 96 88",
+"tipp": "",
+"website": "https://noonexpress.ch"
 },
 {
 "_id": "obere-fluhgasse-6bc0",
-"adresse": "",
+"adresse": "Flühgasse 69, 8008 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Historisches Quartierrestaurant im Seefeld mit Schweizer Klassikern.",
 "kueche": "Schweizerisch",
 "lat": 47.350291,
 "link": "https://maps.google.com/?cid=13616895088705568644",
@@ -1869,12 +3578,25 @@
 "lng": 8.567246,
 "name": "Obere Flühgasse",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 381 11 10",
+"tipp": "",
+"website": "https://fluehgasse.ch"
 },
 {
 "_id": "oberer-monchhof-b023",
-"adresse": "",
+"adresse": "Alte Landstrasse 98, 8802 Kilchberg",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Chalet über dem See, moderne Variationen von Schweizer Gerichten.",
 "kueche": "Schweizerisch",
 "lat": 47.325883,
 "link": "https://maps.google.com/?cid=17606954567884196436",
@@ -1882,13 +3604,22 @@
 "lng": 8.544858,
 "name": "Oberer Mönchhof",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 715 40 06",
+"tipp": "",
+"website": "https://mönchhof.ch"
 },
 {
 "_id": "old-crow-6b20",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Schwanengasse 4, 8001 Zürich",
+"beschreibung": "Spirituosen- und Cocktailbar in der Altstadt.",
+"kueche": "Cocktailbar",
 "lat": 47.372132,
 "link": "https://maps.google.com/?cid=17011662729708219552",
 "liste": "Bar",
@@ -1896,24 +3627,48 @@
 "name": "Old Crow",
 "preis": "",
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "043 233 53 35",
+"tipp": "",
+"website": "https://oldcrow.ch"
 },
 {
 "_id": "old-inn-5eb4",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Bleicherweg 47, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Restaurant mit moderner Küche in der Enge, nahe Hotel.",
+"kueche": "Moderne europäische Küche",
 "lat": 47.365831,
 "link": "https://maps.google.com/?cid=13725683913130449708",
 "liste": "Restaurant",
 "lng": 8.532583,
 "name": "Old Inn",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 241 08 08",
+"tipp": "",
+"website": "https://theoldinn.ch"
 },
 {
 "_id": "old-swiss-house-7ec8",
 "adresse": "Löwenpl. 4, 6004 Luzern",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Historisches Haus beim Löwendenkmal, Wiener Schnitzel am Tisch, Antiquitäten.",
 "kueche": "Schweizerisch",
 "lat": 47.05734,
 "link": "https://maps.google.com/?cid=15491641524214987626",
@@ -1921,12 +3676,26 @@
 "lng": 8.311131,
 "name": "Old Swiss House",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "041 410 61 71",
+"tipp": "",
+"website": "https://oldswisshouse.ch"
 },
 {
 "_id": "ooki-izakaya-c93a",
-"adresse": "",
+"adresse": "Zentralstrasse 53, 8003 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Japanisches Izakaya, schlicht und gemütlich, mit Terrasse.",
 "kueche": "Japanisch",
 "lat": 47.372124,
 "link": "https://maps.google.com/?cid=7869595986348942377",
@@ -1934,12 +3703,18 @@
 "lng": 8.518812,
 "name": "Ooki Izakaya",
 "preis": "CHF 30–40",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 461 15 86",
+"tipp": "",
+"website": "https://ooki.tokyo/home"
 },
 {
 "_id": "orsini-5c21",
-"adresse": "",
+"adresse": "Mandarin Oriental Savoy, Waaggasse 7, 8001 Zürich",
+"auszeichnung": "Michelin-Stern · GaultMillau",
+"beschreibung": "Italienisches Fine Dining im Mandarin Oriental Savoy.",
 "kueche": "Gehobene Küche",
 "lat": 47.370056,
 "link": "https://maps.google.com/?cid=1726116167071801415",
@@ -1948,24 +3723,46 @@
 "name": "ORSINI",
 "preis": "",
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "043 588 38 88",
+"tipp": "",
+"website": "https://mandarinoriental.com/en/zurich/savoy/dine/orsini"
 },
 {
 "_id": "osteria-santo-bevitore-2eca",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Rotwandstrasse 49, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Italienische Osteria im Kreis 4.",
+"kueche": "Italienisch",
 "lat": 47.375482,
 "link": "https://maps.google.com/?cid=9215314492938692670",
 "liste": "Restaurant",
 "lng": 8.528456,
 "name": "Osteria Santo Bevitore",
 "preis": "CHF 40–80",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 242 61 61",
+"tipp": "",
+"website": "https://osteria-santobevitore.ch"
 },
 {
 "_id": "outback-lodge-4db2",
-"adresse": "",
+"adresse": "Stadelhoferstrasse 18, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Australische Bar mit Fassbier und Steaks.",
 "kueche": "Australisch",
 "lat": 47.366961,
 "link": "https://maps.google.com/?cid=15024345747792421688",
@@ -1973,25 +3770,51 @@
 "lng": 8.547766,
 "name": "Outback Lodge",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Cocktails",
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 252 15 75",
+"tipp": "",
+"website": "https://outback-lodge.ch"
 },
 {
 "_id": "paddy-reilly-s-40a0",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Talstrasse 82, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Irish Pub mit Fassbier, Whiskey und Sport.",
+"kueche": "Pub",
 "lat": 47.372203,
 "link": "https://maps.google.com/?cid=7507883576252843310",
 "liste": "Bar",
 "lng": 8.534594,
 "name": "Paddy Reilly's",
 "preis": "",
+"stark": [
+"Bierauswahl",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 497 39 66",
+"tipp": "",
+"website": "https://paddys.ch/zurich"
 },
 {
 "_id": "pantheon-steakhouse-f651",
 "adresse": "Limmattalstrasse 400, 8049 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Italiener in Höngg.",
 "kueche": "Italienisch",
 "lat": 47.405322,
 "link": "https://maps.google.com/?cid=10145142974254808734",
@@ -1999,12 +3822,28 @@
 "lng": 8.480196,
 "name": "Pantheon Steakhouse",
 "preis": "CHF 30–70",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Dachterrasse",
+"Live-Musik",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 341 10 70",
+"tipp": "",
+"website": "https://ilpantheon.ch"
 },
 {
 "_id": "pizzeria-margheri-59e9",
 "adresse": "Limmatstrasse 273, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Pizzeria im Kreis 5.",
 "kueche": "Pizza",
 "lat": 47.388609,
 "link": "https://maps.google.com/?cid=9471127551523582342",
@@ -2012,12 +3851,21 @@
 "lng": 8.525336,
 "name": "Pizzeria Margherì",
 "preis": "CHF 20–40",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 366 86 04",
+"tipp": "",
+"website": "https://margheri.ch"
 },
 {
 "_id": "pizzeria-veneziana-5848",
-"adresse": "",
+"adresse": "Stampfenbachstrasse 102, 8006 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Einfache Quartier-Pizzeria, sehr beliebt.",
 "kueche": "Pizza",
 "lat": 47.383143,
 "link": "https://maps.google.com/?cid=15282533563804951170",
@@ -2026,11 +3874,20 @@
 "name": "Pizzeria Veneziana",
 "preis": "CHF 20–30",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 300 10 20",
+"tipp": "",
+"website": "https://pizzeriaveneziana.ch"
 },
 {
 "_id": "portofino-60f3",
-"adresse": "",
+"adresse": "Seestrasse 100, 8800 Thalwil",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Italiener am Seeufer in Thalwil, mit Bootsanlegestellen.",
 "kueche": "Italienisch",
 "lat": 47.294005,
 "link": "https://maps.google.com/?cid=15161909105899936786",
@@ -2038,12 +3895,25 @@
 "lng": 8.570126,
 "name": "Portofino",
 "preis": "CHF 30–80",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 720 32 40",
+"tipp": "",
+"website": "https://portofino-am-see.ch"
 },
 {
 "_id": "pretty-patty-smash-burger-zurich-301c",
 "adresse": "Usteristrasse 21, 8001 Zürich",
+"ambiente": [
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Smash Burger beim Löwenplatz.",
 "kueche": "Hamburger",
 "lat": 47.375815,
 "link": "https://maps.google.com/?cid=15678350980698204174",
@@ -2052,11 +3922,20 @@
 "name": "PRETTY PATTY - Smash Burger - Zürich",
 "preis": "CHF 20–30",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://prettypatty.ch"
 },
 {
 "_id": "pur-hurden-0163",
-"adresse": "",
+"adresse": "Hurdnerstrasse 137, 8640 Hurden",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Restaurant und Hotel am Seedamm in Hurden.",
 "kueche": "Restaurant",
 "lat": 47.21429,
 "link": "https://maps.google.com/?cid=4786274690915159530",
@@ -2064,12 +3943,28 @@
 "lng": 8.805444,
 "name": "PUR Hurden",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Kamin",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "055 416 21 21",
+"tipp": "",
+"website": "https://purhurden.ch"
 },
 {
 "_id": "pyramids-dea8",
-"adresse": "",
+"adresse": "Werdstrasse 99, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Ägyptische Spezialitäten und Dips, gemütlich.",
 "kueche": "Ägyptisch",
 "lat": 47.371523,
 "link": "https://maps.google.com/?cid=12955325161777295982",
@@ -2077,12 +3972,22 @@
 "lng": 8.526136,
 "name": "Pyramids",
 "preis": "CHF 20–60",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 242 76 55",
+"tipp": "",
+"website": "https://pyramids-restaurant.ch"
 },
 {
 "_id": "qq-sushi-taho-4653",
 "adresse": "Brandschenkestrasse 20, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Sushi nahe Hotel.",
 "kueche": "Sushi",
 "lat": 47.369354,
 "link": "https://maps.google.com/?cid=280429345336891623",
@@ -2090,12 +3995,25 @@
 "lng": 8.532528,
 "name": "QQ Sushi TAHO",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 281 28 28",
+"tipp": "",
+"website": "https://qq-sushi.ch"
 },
 {
 "_id": "raclette-factory-a182",
-"adresse": "",
+"adresse": "Rindermarkt 1, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Raclette in allen Varianten, hell und freundlich.",
 "kueche": "Schweizerisch",
 "lat": 47.37236,
 "link": "https://maps.google.com/?cid=18157326533767039375",
@@ -2103,12 +4021,24 @@
 "lng": 8.543971,
 "name": "Raclette Factory",
 "preis": "CHF 20–30",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 261 04 10",
+"tipp": "",
+"website": "https://raclette-factory.ch"
 },
 {
 "_id": "raclette-stube-402b",
 "adresse": "Zähringerstrasse 16, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Raclette und Fondue in charmanter Stube.",
 "kueche": "Schweizerisch",
 "lat": 47.374757,
 "link": "https://maps.google.com/?cid=11375278117750136266",
@@ -2116,12 +4046,24 @@
 "lng": 8.544811,
 "name": "Raclette Stube",
 "preis": "CHF 40–50",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 41 30",
+"tipp": "",
+"website": "https://raclette-stube.ch"
 },
 {
 "_id": "raro-zurigo-7e07",
-"adresse": "",
+"adresse": "Stampfenbachstrasse 6, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Kleines italienisches Lokal beim Central.",
 "kueche": "Italienisch",
 "lat": 47.377503,
 "link": "https://maps.google.com/?cid=8961570262149050531",
@@ -2130,11 +4072,20 @@
 "name": "Raro Zurigo",
 "preis": "CHF 30–60",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 243 76 10",
+"tipp": "",
+"website": "https://rarozurigo.ch"
 },
 {
 "_id": "razzia-fb41",
-"adresse": "",
+"adresse": "Seefeldstrasse 82, 8008 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Prachtvoller Saal in einem Kino der 1920er, internationale Küche, Wein und Cocktails.",
 "kueche": "Restaurant",
 "lat": 47.360761,
 "link": "https://maps.google.com/?cid=7005287872358178540",
@@ -2142,12 +4093,26 @@
 "lng": 8.551613,
 "name": "Razzia",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 296 70 70",
+"tipp": "",
+"website": "https://razzia-zuerich.ch"
 },
 {
 "_id": "rechberg-1837-689c",
-"adresse": "",
+"adresse": "Chorgasse 20, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Moderne Schweizer Küche mit Regionalprodukten und lokalen Weinen in einem Haus von 1837, mit Terrasse.",
 "kueche": "Schweizerisch",
 "lat": 47.374037,
 "link": "https://maps.google.com/?cid=14376730598440208852",
@@ -2155,12 +4120,26 @@
 "lng": 8.546195,
 "name": "Rechberg 1837",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 222 18 37",
+"tipp": "",
+"website": "https://rechberg1837.com"
 },
 {
 "_id": "restaurant-alter-tobelhof-82ff",
-"adresse": "",
+"adresse": "Tobelhofstrasse 236, 8044 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Historischer Landgasthof im Wald am Zürichberg, Schweizer Küche, Kamin.",
 "kueche": "Schweizerisch",
 "lat": 47.382298,
 "link": "https://maps.google.com/?cid=16025086652002394401",
@@ -2168,12 +4147,27 @@
 "lng": 8.588106,
 "name": "Restaurant Alter Tobelhof",
 "preis": "CHF 40–90",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Kamin",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 11 93",
+"tipp": "",
+"website": "https://tobelhof.ch"
 },
 {
 "_id": "restaurant-aurora-897b",
-"adresse": "",
+"adresse": "Bahnhofstrasse 61, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Fusionsküche an der Bahnhofstrasse.",
 "kueche": "Restaurant mit Fusionsküche",
 "lat": 47.373257,
 "link": "https://maps.google.com/?cid=5957527992314418713",
@@ -2181,12 +4175,27 @@
 "lng": 8.53801,
 "name": "Restaurant Aurora",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 210 03 18",
+"tipp": "",
+"website": "https://aurora-restaurant.ch"
 },
 {
 "_id": "restaurant-bauernschanke-3f45",
-"adresse": "",
+"adresse": "Rindermarkt 24, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Kleines Restaurant mit kreativer, saisonaler Marktküche.",
 "kueche": "Moderne europäische Küche",
 "lat": 47.372434,
 "link": "https://maps.google.com/?cid=4362903581683377512",
@@ -2194,12 +4203,25 @@
 "lng": 8.545185,
 "name": "Restaurant Bauernschänke",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 262 41 30",
+"tipp": "",
+"website": "https://bauernschaenke.ch"
 },
 {
 "_id": "restaurant-buech-1604",
-"adresse": "",
+"adresse": "Forchstrasse 267, 8704 Herrliberg",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Gehobene regionale Küche im Landgasthof mit Seeblick, trotzdem ungezwungen.",
 "kueche": "Schweizerisch",
 "lat": 47.288584,
 "link": "https://maps.google.com/?cid=14539824171368410793",
@@ -2207,25 +4229,55 @@
 "lng": 8.62965,
 "name": "Restaurant Buech",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 915 10 10",
+"tipp": "",
+"website": "https://restaurantbuech.ch"
 },
 {
 "_id": "restaurant-bundnerland-luzern-a9f9",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Eisengasse 15, 6004 Luzern",
+"ambiente": [
+"Gemütlich",
+"Ruhig",
+"Zwanglos"
+],
+"beschreibung": "Bündner Spezialitäten in der Luzerner Altstadt.",
+"kueche": "Schweizerisch",
 "lat": 47.052834,
 "link": "https://maps.google.com/?cid=6457548314461384909",
 "liste": "Restaurant",
 "lng": 8.306107,
 "name": "Restaurant Bündnerland Luzern",
 "preis": "CHF 40–80",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Live-Musik",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "041 554 13 55",
+"tipp": "",
+"website": "https://buendnerland.lu"
 },
 {
 "_id": "restaurant-chiffon-feec",
-"adresse": "",
+"adresse": "Hirschengraben 36, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Moderne französische Küche.",
 "kueche": "Französisch",
 "lat": 47.372592,
 "link": "https://maps.google.com/?cid=1154189725256031935",
@@ -2233,12 +4285,26 @@
 "lng": 8.547804,
 "name": "Restaurant Chiffon",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "043 243 60 63",
+"tipp": "",
+"website": "https://restaurant-chiffon.ch"
 },
 {
 "_id": "restaurant-drei-konige-350a",
-"adresse": "",
+"adresse": "Klosterstrasse 10, 6003 Luzern",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Hotel von 1909 in Luzern mit Restaurant.",
 "kueche": "Restaurant",
 "lat": 47.049487,
 "link": "https://maps.google.com/?cid=16570274067038365512",
@@ -2246,12 +4312,27 @@
 "lng": 8.300724,
 "name": "Restaurant Drei Könige",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "041 250 76 76",
+"tipp": "",
+"website": "https://3koenige-luzern.ch"
 },
 {
 "_id": "restaurant-drei-stuben-29e8",
-"adresse": "",
+"adresse": "Beckenhofstrasse 5, 8006 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Moderne regionale Küche in drei holzgetäfelten Stuben eines alten Hauses, mit Terrasse.",
 "kueche": "Schweizerisch",
 "lat": 47.383272,
 "link": "https://maps.google.com/?cid=14341359279705900384",
@@ -2259,25 +4340,51 @@
 "lng": 8.54161,
 "name": "Restaurant Drei Stuben",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 350 33 00",
+"tipp": "",
+"website": "https://drei-stuben.ch"
 },
 {
 "_id": "restaurant-emilio-weinhandlung-ag-689a",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Zweierstrasse 9, 8004 Zürich",
+"ambiente": [
+"Gehoben",
+"Trendy",
+"Gemütlich"
+],
+"beschreibung": "Restaurant mit Weinhandlung, bekannt für Poulet im Ofen.",
+"kueche": "Spanisch",
 "lat": 47.372949,
 "link": "https://maps.google.com/?cid=9551697185636058072",
 "liste": "Restaurant",
 "lng": 8.527159,
 "name": "Restaurant Emilio Weinhandlung AG",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 241 83 21",
+"tipp": "",
+"website": "https://emilio-restaurant.ch"
 },
 {
 "_id": "restaurant-enja-7eb6",
-"adresse": "",
+"adresse": "Sihlstrasse 9, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Stilvolles Restaurant in der Innenstadt mit moderner Küche.",
 "kueche": "Restaurant",
 "lat": 47.373726,
 "link": "https://maps.google.com/?cid=457021481312573668",
@@ -2285,12 +4392,26 @@
 "lng": 8.53743,
 "name": "Restaurant Enja",
 "preis": "CHF 50–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Kamin"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 228 75 17",
+"tipp": "",
+"website": "https://restaurant-enja.ch"
 },
 {
 "_id": "restaurant-gandria-6431",
-"adresse": "",
+"adresse": "Rudolfstrasse 6, 8008 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Italiener im Seefeld mit Dachterrasse.",
 "kueche": "Italienisch",
 "lat": 47.356971,
 "link": "https://maps.google.com/?cid=4307529105977815122",
@@ -2298,12 +4419,27 @@
 "lng": 8.557531,
 "name": "Restaurant Gandria",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Dachterrasse",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 422 72 42",
+"tipp": "",
+"website": "https://restaurantgandria.ch"
 },
 {
 "_id": "restaurant-heugumper-adasti-gmbh-84bf",
-"adresse": "",
+"adresse": "Waaggasse 4, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Schickes Restaurant mit asiatisch-mediterraner Fusionsküche beim Paradeplatz.",
 "kueche": "Restaurant mit Fusionsküche",
 "lat": 47.370276,
 "link": "https://maps.google.com/?cid=9766415561257337399",
@@ -2311,12 +4447,24 @@
 "lng": 8.540121,
 "name": "Restaurant Heugümper Adasti GmbH",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 211 16 60",
+"tipp": "",
+"website": "https://restaurantheuguemper.ch"
 },
 {
 "_id": "restaurant-hornegg-5164",
-"adresse": "",
+"adresse": "Seefeldstrasse 201, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Europäische Küche im Seefeld.",
 "kueche": "Europäisch",
 "lat": 47.352863,
 "link": "https://maps.google.com/?cid=9047693403875066032",
@@ -2325,11 +4473,20 @@
 "name": "Restaurant Hornegg",
 "preis": "CHF 40–90",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 244 53 53",
+"tipp": "",
+"website": "https://hornegg.zuerich"
 },
 {
 "_id": "restaurant-honggerhof-f048",
 "adresse": "Am Wasser 161, 8049 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Gemütliches Restaurant an der Limmat in Höngg, italienische Klassiker von Pizza bis Fisch.",
 "kueche": "Mediterran",
 "lat": 47.399426,
 "link": "https://maps.google.com/?cid=4768875071642898817",
@@ -2337,12 +4494,26 @@
 "lng": 8.495774,
 "name": "Restaurant Hönggerhof",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 296 13 13",
+"tipp": "",
+"website": "https://hoenggerhof.ch"
 },
 {
 "_id": "restaurant-kantorei-ebcf",
-"adresse": "",
+"adresse": "Neumarkt 2, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Klassische Schweizer Küche in historischem Haus am Neumarkt, unkompliziert.",
 "kueche": "Schweizerisch",
 "lat": 47.372434,
 "link": "https://maps.google.com/?cid=15671878749283414921",
@@ -2350,12 +4521,26 @@
 "lng": 8.545585,
 "name": "Restaurant Kantorei",
 "preis": "CHF 40–90",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 252 27 27",
+"tipp": "",
+"website": "https://restaurantkantorei.ch"
 },
 {
 "_id": "restaurant-kronenhalle-d6ae",
-"adresse": "",
+"adresse": "Rämistrasse 4, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Zürcher Institution: klassische Küche zwischen Originalen von Picasso, Chagall und Miró, holzgetäfelt.",
 "kueche": "Gehobene Küche",
 "lat": 47.367621,
 "link": "https://maps.google.com/?cid=6528021871218798006",
@@ -2363,12 +4548,27 @@
 "lng": 8.545814,
 "name": "Restaurant Kronenhalle",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 262 99 00",
+"tipp": "",
+"website": "https://kronenhalle.com"
 },
 {
 "_id": "restaurant-la-soupiere-39db",
-"adresse": "",
+"adresse": "Bahnhofplatz 7, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Französische Haute Cuisine am Bahnhofplatz.",
 "kueche": "Französische Haute Cuisine",
 "lat": 47.376934,
 "link": "https://maps.google.com/?cid=16725791340820443176",
@@ -2376,12 +4576,25 @@
 "lng": 8.539398,
 "name": "Restaurant La Soupière",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 218 88 20",
+"tipp": "",
+"website": "https://la-soupiere.com"
 },
 {
 "_id": "restaurant-le-dezaley-zurich-2b4d",
-"adresse": "",
+"adresse": "Römergasse 9, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Seit 1903: Waadtländer und Schweizer Spezialitäten wie Fondue und Rösti.",
 "kueche": "Schweizerisch",
 "lat": 47.370622,
 "link": "https://maps.google.com/?cid=6272269374521321314",
@@ -2389,12 +4602,27 @@
 "lng": 8.543889,
 "name": "Restaurant Le Dézaley Zürich",
 "preis": "CHF 40–90",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Dachterrasse",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 61 29",
+"tipp": "",
+"website": "https://le-dezaley.ch"
 },
 {
 "_id": "restaurant-lindenhofkeller-1396",
 "adresse": "Pfalzgasse 4, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Gewölbekeller beim Lindenhof mit Kamin.",
 "kueche": "Restaurant",
 "lat": 47.372474,
 "link": "https://maps.google.com/?cid=6564830456806425575",
@@ -2402,12 +4630,26 @@
 "lng": 8.540784,
 "name": "Restaurant Lindenhofkeller",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Kamin"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 599 95 70",
+"tipp": "",
+"website": "https://lindenhofkeller.com"
 },
 {
 "_id": "restaurant-lumiere-53ed",
-"adresse": "",
+"adresse": "Widdergasse 5, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Französische Küche mit argentinischem Rind, intim, grosse Fenster.",
 "kueche": "Französisch",
 "lat": 47.37214,
 "link": "https://maps.google.com/?cid=12750051466858316996",
@@ -2415,12 +4657,25 @@
 "lng": 8.539998,
 "name": "Restaurant Lumière",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 211 56 65",
+"tipp": "",
+"website": "https://restaurant-lumiere.ch"
 },
 {
 "_id": "restaurant-lowenzorn-f56a",
 "adresse": "Gemsberg 2, 4051 Basel",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Traditionsbeiz in der Basler Altstadt mit Schweizer Küche.",
 "kueche": "Schweizerisch",
 "lat": 47.556754,
 "link": "https://maps.google.com/?cid=225411487314118302",
@@ -2428,12 +4683,27 @@
 "lng": 7.586189,
 "name": "Restaurant Löwenzorn",
 "preis": "CHF 30–60",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "061 261 42 13",
+"tipp": "",
+"website": "https://loewenzorn-basel.ch"
 },
 {
 "_id": "restaurant-marguita-bef9",
-"adresse": "",
+"adresse": "Talstrasse 1, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Mediterrane Küche, oben im Haus von Baur's.",
 "kueche": "Mediterran",
 "lat": 47.367076,
 "link": "https://maps.google.com/?cid=3470720218492692020",
@@ -2441,12 +4711,26 @@
 "lng": 8.53939,
 "name": "Restaurant Marguita",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 220 50 22",
+"tipp": "",
+"website": "https://marguita.ch"
 },
 {
 "_id": "restaurant-misoga-2023",
-"adresse": "",
+"adresse": "Drahtzugstrasse 5, 8008 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Koreanisch mit Grill und Schüsselgerichten.",
 "kueche": "Koreanisch",
 "lat": 47.361412,
 "link": "https://maps.google.com/?cid=2245028817054061313",
@@ -2454,12 +4738,24 @@
 "lng": 8.560883,
 "name": "Restaurant Misoga",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 422 99 90",
+"tipp": "",
+"website": "https://misoga.kr"
 },
 {
 "_id": "restaurant-neue-real-4ddc",
-"adresse": "",
+"adresse": "Müllerstrasse 23, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Spanisches Restaurant im Kreis 4.",
 "kueche": "Spanisch",
 "lat": 47.374356,
 "link": "https://maps.google.com/?cid=7743268274577140019",
@@ -2467,12 +4763,25 @@
 "lng": 8.530552,
 "name": "Restaurant Neue Real",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 241 44 41",
+"tipp": "",
+"website": "https://restaurant-real.ch"
 },
 {
 "_id": "restaurant-oepfelchammer-d235",
-"adresse": "",
+"adresse": "Rindermarkt 12, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Uralte Weinstube in der Altstadt, Gottfried Keller war Stammgast.",
 "kueche": "Schweizerisch",
 "lat": 47.372291,
 "link": "https://maps.google.com/?cid=2927644436426743622",
@@ -2480,12 +4789,26 @@
 "lng": 8.544648,
 "name": "Restaurant Oepfelchammer",
 "preis": "CHF 50–100",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 23 36",
+"tipp": "",
+"website": "https://oepfelchammer.ch"
 },
 {
 "_id": "restaurant-rigiblick-30bb",
-"adresse": "",
+"adresse": "Germaniastrasse 99, 8044 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Restaurant am Zürichberg mit Terrasse und Blick über die Stadt.",
 "kueche": "Restaurant",
 "lat": 47.388404,
 "link": "https://maps.google.com/?cid=17259702883112811951",
@@ -2493,12 +4816,27 @@
 "lng": 8.553248,
 "name": "Restaurant Rigiblick",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "043 255 15 74",
+"tipp": "",
+"website": "https://restaurantrigiblick.ch"
 },
 {
 "_id": "restaurant-riithalle-1865",
-"adresse": "",
+"adresse": "Gessnerallee 8, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Lokal in der alten Reithalle mit Holzbalken, grossem Biergarten und DJs am Wochenende.",
 "kueche": "Restaurant",
 "lat": 47.374801,
 "link": "https://maps.google.com/?cid=16735952104097582211",
@@ -2506,12 +4844,27 @@
 "lng": 8.534648,
 "name": "Restaurant Riithalle",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Live-Musik",
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 212 07 66",
+"tipp": "",
+"website": "https://riithalle.ch"
 },
 {
 "_id": "restaurant-rosso-ac9c",
 "adresse": "Geroldstrasse 31, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Dünne Pizza und Pasta im ehemaligen Lagerhaus, Industrie-Chic.",
 "kueche": "Italienisch",
 "lat": 47.385414,
 "link": "https://maps.google.com/?cid=15352868426799715783",
@@ -2519,12 +4872,26 @@
 "lng": 8.518275,
 "name": "Restaurant Rosso",
 "preis": "CHF 30–80",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Kamin"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 818 22 54",
+"tipp": "",
+"website": "https://restaurant-rosso.ch"
 },
 {
 "_id": "restaurant-rossli-1abd",
-"adresse": "",
+"adresse": "Alte Landstrasse 86, 8702 Zollikon",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Historisches Gasthaus in Zollikon, Schweizer Küche.",
 "kueche": "Schweizerisch",
 "lat": 47.338119,
 "link": "https://maps.google.com/?cid=12172948442265653684",
@@ -2532,12 +4899,26 @@
 "lng": 8.574741,
 "name": "Restaurant Rössli",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 391 27 27",
+"tipp": "",
+"website": "https://roesslizollikon.ch"
 },
 {
 "_id": "restaurant-schiff-febc",
-"adresse": "",
+"adresse": "Unter der Egg 8, 6004 Luzern",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Luzerner Klassiker wie Fondue und Chügelipastete, behaglich, Tische an der Reuss.",
 "kueche": "Schweizerisch",
 "lat": 47.051673,
 "link": "https://maps.google.com/?cid=17581180870640593698",
@@ -2545,12 +4926,25 @@
 "lng": 8.305286,
 "name": "Restaurant Schiff",
 "preis": "CHF 30–60",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": "Tisch am Fluss direkt"
+"stil": "Traditionell",
+"telefon": "041 220 22 02",
+"tipp": "Tisch am Fluss direkt",
+"website": "https://schiff.lu"
 },
 {
 "_id": "restaurant-viadukt-4082",
-"adresse": "",
+"adresse": "Viaduktstrasse 69/71, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Lebhaftes Lokal in den Viaduktbögen, Frühstück, Pasta und Burger.",
 "kueche": "Schweizerisch",
 "lat": 47.386224,
 "link": "https://maps.google.com/?cid=10728907566864808038",
@@ -2558,12 +4952,23 @@
 "lng": 8.5221,
 "name": "Restaurant Viadukt",
 "preis": "CHF 20–60",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 204 18 99",
+"tipp": "",
+"website": "https://restaurant-viadukt.ch"
 },
 {
 "_id": "restaurant-woschi-d1eb",
-"adresse": "",
+"adresse": "Seestrasse 457, 8038 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"auszeichnung": "Michelin-Stern · GaultMillau",
+"beschreibung": "Gourmetrestaurant direkt am See in Wollishofen.",
 "kueche": "Gehobene Küche",
 "lat": 47.340589,
 "link": "https://maps.google.com/?cid=3842110772338793124",
@@ -2571,12 +4976,26 @@
 "lng": 8.538102,
 "name": "Restaurant Wöschi",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "043 243 18 89",
+"tipp": "",
+"website": "https://woeschi.ch"
 },
 {
 "_id": "restaurant-zeughauskeller-f0a9",
-"adresse": "",
+"adresse": "Bahnhofstrasse 28A, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Zeughaus aus dem 15. Jh. mit Eichenbalken, deftige Schweizer Küche und Fassbier.",
 "kueche": "Schweizerisch",
 "lat": 47.37042,
 "link": "https://maps.google.com/?cid=15622472877203166342",
@@ -2584,12 +5003,22 @@
 "lng": 8.539974,
 "name": "Restaurant Zeughauskeller",
 "preis": "CHF 30–50",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 220 15 15",
+"tipp": "",
+"website": "https://zeughauskeller.ch"
 },
 {
 "_id": "restaurant-zum-pflugstein-e38d",
 "adresse": "Pflugsteinstrasse 71, 8703 Erlenbach",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Landgasthof über Erlenbach mit Schweizer Küche und Seesicht.",
 "kueche": "Schweizerisch",
 "lat": 47.297049,
 "link": "https://maps.google.com/?cid=2359065961191344303",
@@ -2597,12 +5026,26 @@
 "lng": 8.60824,
 "name": "Restaurant zum Pflugstein",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Kamin",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"tipp": "",
+"website": "https://pflugstein.ch"
 },
 {
 "_id": "rico-s-cosi-2bf6",
-"adresse": "",
+"adresse": "Seestrasse 160, 8700 Küsnacht",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Restaurant an der Goldküste in Küsnacht.",
 "kueche": "Restaurant",
 "lat": 47.315512,
 "link": "https://maps.google.com/?cid=15833421611609736288",
@@ -2610,12 +5053,26 @@
 "lng": 8.579823,
 "name": "Rico's così!",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 910 07 15",
+"tipp": "",
+"website": "https://ricos-cosi.ch"
 },
 {
 "_id": "riki-ramen-ba-349f",
 "adresse": "Kasernenstrasse 2, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Ramen-Bar beim Hauptbahnhof.",
 "kueche": "Ramen",
 "lat": 47.373588,
 "link": "https://maps.google.com/?cid=12321413415396267621",
@@ -2624,11 +5081,18 @@
 "name": "RIKI RAMEN BĀ",
 "preis": "CHF 30–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://riki-ramen.com"
 },
 {
 "_id": "ristorante-33-40ea",
-"adresse": "",
+"adresse": "Bleicherweg 33, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Italiener in der Enge, nahe Hotel.",
 "kueche": "Italienisch",
 "lat": 47.366861,
 "link": "https://maps.google.com/?cid=12804599823455478213",
@@ -2636,12 +5100,24 @@
 "lng": 8.534059,
 "name": "Ristorante 33",
 "preis": "CHF 30–70",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 281 33 33",
+"tipp": "",
+"website": "https://ristorante33.ch"
 },
 {
 "_id": "ristorante-amalfi-f0c7",
 "adresse": "Mainaustrasse 23, 8008 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Süditalienische Meeresfrüchte und Risotto, Kunst von Rudolf Brem.",
 "kueche": "Italienisch",
 "lat": 47.360646,
 "link": "https://maps.google.com/?cid=62710403403716090",
@@ -2649,12 +5125,25 @@
 "lng": 8.549894,
 "name": "Ristorante Amalfi",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "043 497 96 86",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/amalfi"
 },
 {
 "_id": "ristorante-bianchi-c4ae",
-"adresse": "",
+"adresse": "Limmatquai 82, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Vornehmes Fischrestaurant am Limmatquai, mediterrane Klassiker.",
 "kueche": "Fisch und Meeresfrüchte",
 "lat": 47.373548,
 "link": "https://maps.google.com/?cid=16892741260749091107",
@@ -2662,12 +5151,25 @@
 "lng": 8.542967,
 "name": "Ristorante Bianchi",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 262 98 44",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/bianchi"
 },
 {
 "_id": "ristorante-bindella-82ef",
-"adresse": "",
+"adresse": "In Gassen 6, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Klassischer Italiener in der Altstadt.",
 "kueche": "Italienisch",
 "lat": 47.370672,
 "link": "https://maps.google.com/?cid=5681041774610587567",
@@ -2675,12 +5177,25 @@
 "lng": 8.540671,
 "name": "Ristorante Bindella",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 221 25 46",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/bindella-zuerich"
 },
 {
 "_id": "ristorante-conti-8155",
 "adresse": "Dufourstrasse 1, 8008 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Klassisch italienisch in prunkvollem Saal beim Opernhaus.",
 "kueche": "Italienisch",
 "lat": 47.364505,
 "link": "https://maps.google.com/?cid=11398400055122328444",
@@ -2688,25 +5203,52 @@
 "lng": 8.547381,
 "name": "Ristorante Conti",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 251 06 66",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/conti"
 },
 {
 "_id": "ristorante-da-angela-bd9b",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Hohlstrasse 449, 8048 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Hausgemachte Pasta, Fisch und Wein in charmantem, kunstvollem Lokal.",
+"kueche": "Italienisch",
 "lat": 47.386959,
 "link": "https://maps.google.com/?cid=12084427239087763410",
 "liste": "Restaurant",
 "lng": 8.501446,
 "name": "Ristorante Da Angela",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 492 29 31",
+"tipp": "",
+"website": "https://daangela.ch"
 },
 {
 "_id": "ristorante-italia-23d2",
-"adresse": "",
+"adresse": "Zeughausstrasse 61, 8004 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Regionale italienische Küche mit sorgfältig gewählten Zutaten, gemütlich.",
 "kueche": "Italienisch",
 "lat": 47.376387,
 "link": "https://maps.google.com/?cid=1217322503485544823",
@@ -2714,12 +5256,25 @@
 "lng": 8.52932,
 "name": "Ristorante Italia",
 "preis": "CHF 40–100",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 233 88 44",
+"tipp": "",
+"website": "https://ristorante-italia.ch"
 },
 {
 "_id": "ristorante-napoli-9a64",
 "adresse": "Sandstrasse 7, 8003 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Traditionell italienisch, voller Kunst und Antiquitäten.",
 "kueche": "Italienisch",
 "lat": 47.366253,
 "link": "https://maps.google.com/?cid=15272229163703783228",
@@ -2727,12 +5282,25 @@
 "lng": 8.521289,
 "name": "Ristorante Napoli",
 "preis": "CHF 40–90",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 462 07 64",
+"tipp": "",
+"website": "https://restaurantnapoli.ch"
 },
 {
 "_id": "ristorante-ornellaia-c072",
-"adresse": "",
+"adresse": "St. Annagasse 2, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Edler Italiener der Antinori-Weinfamilie, Pasta, Grill, grosse Weinkarte.",
 "kueche": "Italienisch",
 "lat": 47.372459,
 "link": "https://maps.google.com/?cid=12837311424795477920",
@@ -2740,12 +5308,25 @@
 "lng": 8.537706,
 "name": "Ristorante Ornellaia",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 212 00 22",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/ristorante-ornellaia"
 },
 {
 "_id": "ristorante-stapferstube-da-rizzo-7652",
-"adresse": "",
+"adresse": "Culmannstrasse 45, 8006 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Traditionsreiches Restaurant mit Schweizer und italienischer Küche, bekannt für Fleisch vom Wagen.",
 "kueche": "Schweizerisch",
 "lat": 47.382233,
 "link": "https://maps.google.com/?cid=14601545053287198217",
@@ -2753,25 +5334,45 @@
 "lng": 8.547396,
 "name": "Ristorante Stapferstube da Rizzo",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 350 11 00",
+"tipp": "",
+"website": "https://stapferstube.com"
 },
 {
 "_id": "ristorante-toto-5bf3",
 "adresse": "Seefeldstrasse 124, 8008 Zürich",
-"kueche": "Restaurant",
+"beschreibung": "Helles italienisches Lokal, hausgemachte Pasta und Holzofenpizza.",
+"kueche": "Italienisch",
 "lat": 47.358077,
 "link": "https://maps.google.com/?cid=9008290279861895458",
 "liste": "Restaurant",
 "lng": 8.553796,
 "name": "Ristorante Totò",
 "preis": "",
+"stark": [
+"Live-Musik"
+],
 "status": "Vorübergehend geschlossen",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 443 00 80",
+"tipp": "",
+"website": "https://ristorante-toto.ch"
 },
 {
 "_id": "ristorante-waisenhaus-0798",
-"adresse": "",
+"adresse": "Bälliz 61, 3600 Thun",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Italienisch in Thun, charmantes Haus mit Terrasse an der Aare.",
 "kueche": "Italienisch",
 "lat": 46.757647,
 "link": "https://maps.google.com/?cid=3426818027672733130",
@@ -2779,12 +5380,26 @@
 "lng": 7.629421,
 "name": "Ristorante Waisenhaus",
 "preis": "CHF 30–80",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "033 223 31 33",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/waisenhaus"
 },
 {
 "_id": "ristorante-zafferano-b90a",
-"adresse": "",
+"adresse": "Limmatquai 54, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Italienisch am Limmatquai.",
 "kueche": "Italienisch",
 "lat": 47.371548,
 "link": "https://www.google.com/maps/search/?api=1&query=Ristorante%20Zafferano%2047.371548%2C8.543298",
@@ -2792,12 +5407,25 @@
 "lng": 8.543298,
 "name": "Ristorante Zafferano",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 272 33 22",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/zafferano"
 },
 {
 "_id": "rosaly-s-restaurant-bar-3336",
-"adresse": "",
+"adresse": "Freieckgasse 7, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Moderne Küche in stilvollem Lokal mit Terrasse beim Bellevue.",
 "kueche": "Restaurant",
 "lat": 47.367419,
 "link": "https://maps.google.com/?cid=18322207992177876997",
@@ -2805,12 +5433,24 @@
 "lng": 8.545874,
 "name": "Rosaly's Restaurant & Bar",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 261 44 30",
+"tipp": "",
+"website": "https://rosalys.ch"
 },
 {
 "_id": "rosita-s-food-drinks-e12b",
-"adresse": "",
+"adresse": "Lagerstrasse 95, 8004 Zürich",
+"ambiente": [
+"Zwanglos"
+],
+"beschreibung": "Sandwiches beim Hauptbahnhof.",
 "kueche": "Sandwich",
 "lat": 47.379333,
 "link": "https://maps.google.com/?cid=10761996166747477192",
@@ -2818,12 +5458,23 @@
 "lng": 8.529806,
 "name": "Rosita's Food & Drinks",
 "preis": "CHF 10–20",
+"stark": [
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "076 702 08 94",
+"tipp": "",
+"website": "https://instagram.com/rositasfoodanddrinks"
 },
 {
 "_id": "ruen-thai-by-suthita-c5a2",
-"adresse": "",
+"adresse": "General-Wille-Strasse 18, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Thailändisch in der Enge.",
 "kueche": "Thailändisch",
 "lat": 47.363716,
 "link": "https://maps.google.com/?cid=3674780156730787728",
@@ -2831,12 +5482,22 @@
 "lng": 8.532562,
 "name": "Ruen Thai by Suthita",
 "preis": "CHF 30–40",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 281 14 14",
+"tipp": "",
+"website": "https://ruenthairestaurant.ch/suthita"
 },
 {
 "_id": "sala-of-tokyo-972f",
 "adresse": "Schützengasse 5, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Edles Japanisch mit Sushi, Wagyu und Grill, versteckte Terrasse.",
 "kueche": "Japanisch",
 "lat": 47.376209,
 "link": "https://maps.google.com/?cid=14002991187267667940",
@@ -2844,12 +5505,22 @@
 "lng": 8.540199,
 "name": "Sala of Tokyo",
 "preis": "",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 271 52 90",
+"tipp": "",
+"website": "https://sala-of-tokyo.ch"
 },
 {
 "_id": "samigo-amusement-23da",
-"adresse": "",
+"adresse": "Mythenquai 59, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Hippes Lokal am Wasser, kleine Gerichte, Burger, Pizza, Sonntagsbrunch.",
 "kueche": "Restaurant",
 "lat": 47.358862,
 "link": "https://maps.google.com/?cid=7584982947263159334",
@@ -2857,12 +5528,27 @@
 "lng": 8.537022,
 "name": "Samigo Amusement",
 "preis": "CHF 20–70",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Dachterrasse",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 405 61 61",
+"tipp": "",
+"website": "https://samigo.ch/de/garden-restaurant"
 },
 {
 "_id": "sando-9e08",
 "adresse": "Niederdorfstrasse 60, 8001 Zürich",
+"ambiente": [
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Burger im Niederdorf.",
 "kueche": "Hamburger",
 "lat": 47.375336,
 "link": "https://maps.google.com/?cid=1141230601759026153",
@@ -2870,12 +5556,23 @@
 "lng": 8.543971,
 "name": "Sando",
 "preis": "CHF 20–30",
+"stark": [
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://sandoburger.com"
 },
 {
 "_id": "santa-lucia-corso-e94f",
-"adresse": "",
+"adresse": "Theaterstrasse 10, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Holzofenpizza und Pasta, hell und geräumig, am Bellevue.",
 "kueche": "Pizza",
 "lat": 47.366385,
 "link": "https://maps.google.com/?cid=4242897731483707124",
@@ -2884,11 +5581,20 @@
 "name": "Santa Lucia Corso",
 "preis": "CHF 30–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 261 80 70",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/santa-lucia-corso"
 },
 {
 "_id": "santa-lucia-niederdorf-01bb",
-"adresse": "",
+"adresse": "Marktgasse 21, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Pizzeria im Niederdorf.",
 "kueche": "Pizza",
 "lat": 47.37218,
 "link": "https://maps.google.com/?cid=12048269788833112421",
@@ -2897,11 +5603,20 @@
 "name": "Santa Lucia Niederdorf",
 "preis": "CHF 20–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 262 36 26",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/santa-lucia-niederdorf"
 },
 {
 "_id": "santa-lucia-paradeplatz-4336",
-"adresse": "",
+"adresse": "Waaggasse 5, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Pizzeria beim Paradeplatz.",
 "kueche": "Pizza",
 "lat": 47.370043,
 "link": "https://maps.google.com/?cid=7820526370760954241",
@@ -2910,11 +5625,20 @@
 "name": "Santa Lucia Paradeplatz",
 "preis": "CHF 20–60",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 211 65 25",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/santa-lucia-paradeplatz"
 },
 {
 "_id": "sapa-canteen-zurich-a254",
-"adresse": "",
+"adresse": "Walchestrasse 11, 8006 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Vietnamesische Kantine, frisch und unkompliziert.",
 "kueche": "Vietnamesisch",
 "lat": 47.380112,
 "link": "https://maps.google.com/?cid=8792561086796693920",
@@ -2922,12 +5646,22 @@
 "lng": 8.542226,
 "name": "Sapa Canteen Zürich",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 364 93 93",
+"tipp": "",
+"website": "https://sapacanteen.ch"
 },
 {
 "_id": "sappo-ramen-904d",
-"adresse": "",
+"adresse": "Josefstrasse 140, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Ramen-Bar im Kreis 5.",
 "kueche": "Ramen",
 "lat": 47.384495,
 "link": "https://maps.google.com/?cid=18107319270032221501",
@@ -2936,11 +5670,20 @@
 "name": "Sappo Ramen",
 "preis": "CHF 30–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 548 83 27",
+"tipp": "",
+"website": "https://sappo.ch"
 },
 {
 "_id": "saravanaa-bhavan-7659",
-"adresse": "",
+"adresse": "Limmatstrasse 50, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Südindisch-vegetarische Kette, bekannt für Dosa.",
 "kueche": "Indisch",
 "lat": 47.381894,
 "link": "https://maps.google.com/?cid=9026670358851990292",
@@ -2949,24 +5692,45 @@
 "name": "Saravanaa Bhavan",
 "preis": "CHF 20–30",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://saravanaa.swiss"
 },
 {
 "_id": "schlussel-mels-b7b3",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Oberdorfstrasse 5, 8887 Mels",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"auszeichnung": "Michelin-Stern",
+"beschreibung": "Gasthaus Schlüssel in Mels, mit Gourmetstube.",
+"kueche": "Gehobene Küche",
 "lat": 47.046362,
 "link": "https://maps.google.com/?cid=15356012073052909073",
 "liste": "Restaurant",
 "lng": 9.418673,
 "name": "Schlüssel Mels",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "081 723 12 38",
+"tipp": "",
+"website": "https://schluesselmels.ch"
 },
 {
 "_id": "seam-japanese-kappo-cuisine-988d",
 "adresse": "Löwenstrasse 29, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Japanische Kappo-Küche am Tresen.",
 "kueche": "Japanisch",
 "lat": 47.374785,
 "link": "https://maps.google.com/?cid=13183503367446068683",
@@ -2974,12 +5738,22 @@
 "lng": 8.535792,
 "name": "SEAM – Japanese Kappo Cuisine",
 "preis": "",
+"reservation": "Abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "043 810 29 29",
+"tipp": "",
+"website": "https://kappo-seam.ch"
 },
 {
 "_id": "seehaus-6c1a",
-"adresse": "",
+"adresse": "Seestrasse 144, 8704 Herrliberg",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Saisonale Küche im Bootshaus auf Pfählen am See.",
 "kueche": "Restaurant",
 "lat": 47.287405,
 "link": "https://maps.google.com/?cid=15657677808491681543",
@@ -2987,12 +5761,26 @@
 "lng": 8.606138,
 "name": "Seehaus",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "Vorübergehend geschlossen",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 915 20 00",
+"tipp": "",
+"website": "https://seehaus.ch"
 },
 {
 "_id": "seeli-6145",
-"adresse": "",
+"adresse": "Seestrasse 189, 8806 Bäch SZ",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Schweizer Küche am See in Bäch.",
 "kueche": "Schweizerisch",
 "lat": 47.204739,
 "link": "https://maps.google.com/?cid=1618612337199963019",
@@ -3000,12 +5788,25 @@
 "lng": 8.73955,
 "name": "Seeli",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 784 03 00",
+"tipp": "",
+"website": "https://seeli-bäch.ch"
 },
 {
 "_id": "seerestaurant-l-o-horgen-cb06",
 "adresse": "Bahnhofstrasse 29, 8810 Horgen",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Seerestaurant in Horgen.",
 "kueche": "Europäisch",
 "lat": 47.261054,
 "link": "https://maps.google.com/?cid=3445027235713876565",
@@ -3013,12 +5814,27 @@
 "lng": 8.599698,
 "name": "Seerestaurant L'O Horgen",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Kamin"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 725 25 25",
+"tipp": "",
+"website": "https://lo-horgen.ch"
 },
 {
 "_id": "seerose-9e52",
 "adresse": "Seestrasse 493, 8038 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Grosse Seeterrasse in Wollishofen, Fleisch aus der Region und leichte Küche.",
 "kueche": "Mediterran",
 "lat": 47.338388,
 "link": "https://maps.google.com/?cid=7134533772514434730",
@@ -3026,12 +5842,27 @@
 "lng": 8.540525,
 "name": "Seerose",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 481 63 83",
+"tipp": "",
+"website": "https://seerose.dinning.ch"
 },
 {
 "_id": "sham-restaurant-32f8",
-"adresse": "",
+"adresse": "Konradstrasse 6, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Kreative syrische Küche, stilvoll, mit Aussenbereich.",
 "kueche": "Syrisch",
 "lat": 47.380111,
 "link": "https://maps.google.com/?cid=5108116699262499655",
@@ -3039,12 +5870,26 @@
 "lng": 8.537128,
 "name": "Sham Restaurant",
 "preis": "CHF 20–60",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 440 09 09",
+"tipp": "",
+"website": "https://restaurant-sham.ch"
 },
 {
 "_id": "shin-2a26",
-"adresse": "",
+"adresse": "Zinnengasse 7, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"auszeichnung": "Michelin-Stern · GaultMillau",
+"beschreibung": "Japanisches Fine Dining, kleines Haus.",
 "kueche": "Asiatische Fusionsküche",
 "lat": 47.370558,
 "link": "https://maps.google.com/?cid=13077415623293986256",
@@ -3052,12 +5897,24 @@
 "lng": 8.541383,
 "name": "SHIN",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 400 99 89",
+"tipp": "",
+"website": "https://shinrestaurant.ch"
 },
 {
 "_id": "shokudo-izakaya-2c2f",
-"adresse": "",
+"adresse": "Rotwandstrasse 62, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Japanisches Izakaya im Kreis 4.",
 "kueche": "Japanisch",
 "lat": 47.37572,
 "link": "https://maps.google.com/?cid=8915014568511761309",
@@ -3066,11 +5923,21 @@
 "name": "SHOKUDO Izakaya",
 "preis": "CHF 20–60",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 322 00 53",
+"tipp": "",
+"website": "https://shokudo.ch"
 },
 {
 "_id": "silex-restaurant-mit-wein-fokus-fce8",
-"adresse": "",
+"adresse": "Freyastrasse 3, 8004 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"auszeichnung": "GaultMillau",
+"beschreibung": "Modernes Restaurant mit Wein-Fokus.",
 "kueche": "Moderne europäische Küche",
 "lat": 47.371503,
 "link": "https://maps.google.com/?cid=10790224849292843796",
@@ -3078,12 +5945,25 @@
 "lng": 8.524525,
 "name": "Silex - Restaurant mit Wein-Fokus",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 210 30 30",
+"tipp": "",
+"website": "https://silexrestaurant.ch"
 },
 {
 "_id": "simon-s-steakhouse-grill-restaurant-bar-b192",
-"adresse": "",
+"adresse": "Niederdorfstrasse 13, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Steakhouse mit trocken gereiftem Rind und grosser Weinkarte, hipper Rahmen.",
 "kueche": "Steak",
 "lat": 47.373386,
 "link": "https://maps.google.com/?cid=4070323092511957203",
@@ -3091,8 +5971,16 @@
 "lng": 8.543575,
 "name": "Simon's Steakhouse Grill & Restaurant & Bar",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 260 56 46",
+"tipp": "",
+"website": "https://simonsteakhouse.ch"
 },
 {
 "_id": "sorry-nonna-horgen-29e5",
@@ -3105,11 +5993,18 @@
 "name": "Sorry Nonna Horgen",
 "preis": "CHF 20–50",
 "status": "",
+"stil": "Casual",
 "tipp": ""
 },
 {
 "_id": "soul-ce93",
-"adresse": "",
+"adresse": "Limmatquai 94, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Brunch-Lokal am Limmatquai.",
 "kueche": "Brunch",
 "lat": 47.374126,
 "link": "https://maps.google.com/?cid=9790979399136869947",
@@ -3117,12 +6012,26 @@
 "lng": 8.543155,
 "name": "Soul",
 "preis": "CHF 20–30",
+"stark": [
+"Cocktails",
+"Kaffee",
+"Desserts",
+"Tee"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 599 13 66",
+"tipp": "",
+"website": "https://soulzuerich.ch"
 },
 {
 "_id": "soi-28-by-stefan-heilemann-5bb6",
 "adresse": "Augustinergasse 28, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Asiatische Küche von Stefan Heilemann in der Augustinergasse.",
 "kueche": "Asiatisch",
 "lat": 47.372239,
 "link": "https://maps.google.com/?cid=11779247280403290275",
@@ -3131,12 +6040,21 @@
 "name": "Soï 28 by Stefan Heilemann",
 "preis": "",
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 224 25 26",
+"tipp": "",
+"website": "https://soi-28.ch"
 },
 {
 "_id": "sternen-grill-sternen-grill-restaurant-im-oberen-s-779f",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Theaterstrasse 22, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Kult-Imbiss am Bellevue für Bratwurst und Güggeli, oben ein Restaurant.",
+"kueche": "Bratwurst und Grill",
 "lat": 47.367322,
 "link": "https://maps.google.com/?cid=713698209979259651",
 "liste": "Restaurant",
@@ -3144,11 +6062,21 @@
 "name": "Sternen Grill + Sternen Grill Restaurant im oberen Stock.",
 "preis": "CHF 10–20",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 268 20 80",
+"tipp": "",
+"website": "https://sternengrill.ch"
 },
 {
 "_id": "storchen-zurich-la-rotisserie-65ad",
-"adresse": "",
+"adresse": "Weinpl. 2, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"auszeichnung": "Michelin-Stern · GaultMillau",
+"beschreibung": "Fein angerichtete Schweizer Küche im Hotel Storchen, grosse Fenster zur Limmat.",
 "kueche": "Gehobene Küche",
 "lat": 47.371294,
 "link": "https://maps.google.com/?cid=9221381037796658645",
@@ -3156,12 +6084,27 @@
 "lng": 8.54178,
 "name": "Storchen Zürich: La Rôtisserie",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Kamin"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 227 27 27",
+"tipp": "",
+"website": "https://storchen.ch/de/restaurants/la-rotisserie"
 },
 {
 "_id": "strozzi-s-pelikan-4e5e",
 "adresse": "Pelikanstrasse 37, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Italienisch beim Pelikanplatz.",
 "kueche": "Italienisch",
 "lat": 47.371024,
 "link": "https://maps.google.com/?cid=15079222049079090303",
@@ -3169,25 +6112,55 @@
 "lng": 8.535992,
 "name": "Strozzi's Pelikan",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Live-Musik",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 211 13 13",
+"tipp": "",
+"website": "https://strozzis.ch/pelikan"
 },
 {
 "_id": "strozzi-s-strandhaus-ee9e",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Seestrasse 146, 8704 Herrliberg",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Mediterran direkt am See in Herrliberg.",
+"kueche": "Mediterran",
 "lat": 47.286905,
 "link": "https://maps.google.com/?cid=17152469176937008607",
 "liste": "Restaurant",
 "lng": 8.606603,
 "name": "Strozzi's Strandhaus",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 915 14 18",
+"tipp": "",
+"website": "https://strozzis.ch"
 },
 {
 "_id": "swiss-chuchi-restaurant-acdd",
-"adresse": "",
+"adresse": "Rosengasse 10, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Fondue, Raclette und Schweizer Klassiker im Niederdorf, bei Touristen beliebt.",
 "kueche": "Schweizerisch",
 "lat": 47.373164,
 "link": "https://maps.google.com/?cid=1831317199510827319",
@@ -3195,25 +6168,52 @@
 "lng": 8.543659,
 "name": "Swiss Chuchi Restaurant",
 "preis": "CHF 30–80",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 266 96 66",
+"tipp": "",
+"website": "https://hotel-adler.ch/swiss-chuchi-restaurant"
 },
 {
 "_id": "sud-4a11",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Bahnhofplatz 15, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Brasserie im Hauptbahnhof.",
+"kueche": "Brasserie",
 "lat": 47.377327,
 "link": "https://maps.google.com/?cid=7923868183987872711",
 "liste": "Restaurant",
 "lng": 8.540255,
 "name": "Süd",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "Vorübergehend geschlossen",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 244 32 15",
+"tipp": "",
+"website": "https://brasserie-sued.ch"
 },
 {
 "_id": "tadka-indian-restaurant-c3f7",
-"adresse": "",
+"adresse": "Ackerstrasse 56, 8005 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Indisch, entspannt, mit Biergarten und Schweizer Fleisch und Fisch.",
 "kueche": "Indisch",
 "lat": 47.383238,
 "link": "https://maps.google.com/?cid=2110953129580296388",
@@ -3221,25 +6221,47 @@
 "lng": 8.533213,
 "name": "Tadka Indian Restaurant",
 "preis": "CHF 20–60",
+"reservation": "Reservierung nötig",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 578 06 41",
+"tipp": "",
+"website": "https://tadka.ch/de"
 },
 {
 "_id": "tales-bar-3b23",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Selnaustrasse 29, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Kleine Cocktail-Lounge, Drinks nach Wunsch, bis spät offen.",
+"kueche": "Cocktailbar",
 "lat": 47.372812,
 "link": "https://maps.google.com/?cid=2331834084249452264",
 "liste": "Bar",
 "lng": 8.532682,
 "name": "Tales Bar",
 "preis": "",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 542 38 02",
+"tipp": "",
+"website": "https://tales-bar.ch"
 },
 {
 "_id": "tanukiya-1a91",
 "adresse": "Zwinglistrasse 12, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Japanisches Lokal im Kreis 4.",
 "kueche": "Japanisch",
 "lat": 47.378209,
 "link": "https://maps.google.com/?cid=17279340868671511835",
@@ -3248,11 +6270,20 @@
 "name": "Tanukiya",
 "preis": "CHF 30–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 243 99 99",
+"tipp": "",
+"website": "https://tanukiya.ch"
 },
 {
 "_id": "tao-s-restaurant-bar-8397",
-"adresse": "",
+"adresse": "Augustinergasse 3, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Thai-japanische Küche, dunkles Holz, Garten und Bar-Lounge.",
 "kueche": "Restaurant mit Fusionsküche",
 "lat": 47.371448,
 "link": "https://maps.google.com/?cid=7302601090526584395",
@@ -3260,90 +6291,189 @@
 "lng": 8.540199,
 "name": "TAO'S Restaurant & Bar",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 448 11 22",
+"tipp": "",
+"website": "https://taos-zurich.ch"
 },
 {
 "_id": "terrasse-restaurant-fc94",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Limmatquai 3, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Eleganter Italiener mit hohen Decken und grosser Terrasse am Bellevue.",
+"kueche": "Italienisch",
 "lat": 47.367902,
 "link": "https://maps.google.com/?cid=7845361752223659784",
 "liste": "Restaurant",
 "lng": 8.544546,
 "name": "terrasse Restaurant",
 "preis": "CHF 40–100",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 251 10 74",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/terrasse-restaurant"
 },
 {
 "_id": "the-alehouse-palmhof-22f4",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Universitätstrasse 23, 8006 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Rustikale Kneipe mit Craftbier.",
+"kueche": "Pub",
 "lat": 47.379106,
 "link": "https://maps.google.com/?cid=15437341076346874365",
 "liste": "Bar",
 "lng": 8.547987,
 "name": "The Alehouse - Palmhof",
 "preis": "",
+"stark": [
+"Privater Raum",
+"Bierauswahl",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 542 87 45",
+"tipp": "",
+"website": "https://alehouse.ch"
 },
 {
 "_id": "the-lion-pub-d8c1",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Oetenbachgasse 6, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Englischer Pub mit deftigen Klassikern.",
+"kueche": "Pub",
 "lat": 47.374049,
 "link": "https://maps.google.com/?cid=10564010866094758202",
 "liste": "Bar",
 "lng": 8.539339,
 "name": "The Lion Pub",
 "preis": "",
+"stark": [
+"Cocktails",
+"Live-Musik",
+"Bierauswahl",
+"Sport am TV"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 888 66 69",
+"tipp": "",
+"website": "https://thelion.ch"
 },
 {
 "_id": "the-nest-1f91",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Weinpl. 2, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Rooftop-Bar des Hotel Storchen.",
+"kueche": "Rooftop-Bar",
 "lat": 47.371111,
 "link": "https://maps.google.com/?cid=11484621234197159434",
 "liste": "Bar",
 "lng": 8.541798,
 "name": "The Nest",
 "preis": "",
+"stark": [
+"Cocktails",
+"Dachterrasse"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 227 27 27",
+"tipp": "",
+"website": "https://storchen.ch/en/eat-drink/the-nest"
 },
 {
 "_id": "toro-bar-16c2",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Schöneggstrasse 25, 8004 Zürich",
+"ambiente": [
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Grosse Bar mit spanischen Weinen, Tapas, Karaoke und Fussball.",
+"kueche": "Tapas-Bar",
 "lat": 47.380345,
 "link": "https://maps.google.com/?cid=9014255274004667099",
 "liste": "Bar",
 "lng": 8.526103,
 "name": "Toro Bar",
 "preis": "",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik",
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 291 52 55",
+"tipp": "",
+"website": "https://torobar.com"
 },
 {
 "_id": "tracht-ein-haus-am-see-ba40",
-"adresse": "",
-"kueche": "Restaurant",
+"adresse": "Seestrasse 25, 8803 Rüschlikon",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Europäische Küche mit asiatischem Einschlag, Terrasse direkt am See.",
+"kueche": "Europäisch",
 "lat": 47.312274,
 "link": "https://maps.google.com/?cid=8663345695762755571",
 "liste": "Restaurant",
 "lng": 8.556789,
 "name": "Tracht - EIN HAUS AM SEE",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 724 25 25",
+"tipp": "",
+"website": "https://einhausamsee.ch"
 },
 {
 "_id": "trattoria-sempre-zurich-6a70",
-"adresse": "",
+"adresse": "Niederdorfstrasse 7, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Trattoria im Niederdorf.",
 "kueche": "Italienisch",
 "lat": 47.37299,
 "link": "https://maps.google.com/?cid=7028092011946891826",
@@ -3351,12 +6481,20 @@
 "lng": 8.543629,
 "name": "Trattoria Sempre Zürich",
 "preis": "CHF 30–70",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 262 54 62",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/trattoria-sempre-zuerich"
 },
 {
 "_id": "tsugi-bread-wine-76a3",
 "adresse": "Stauffacherstrasse 178, 8004 Zürich",
+"beschreibung": "Bäckerei mit Weinbar.",
 "kueche": "Bäckerei",
 "lat": 47.378315,
 "link": "https://maps.google.com/?cid=15707582264944276626",
@@ -3365,11 +6503,14 @@
 "name": "Tsugi Bread & Wine",
 "preis": "CHF 10–20",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://tsugi.ch"
 },
 {
 "_id": "urban-buns-2330",
-"adresse": "",
+"adresse": "Badenerstrasse 249, 8003 Zürich",
+"beschreibung": "Gefüllte Buns zum schnellen Essen.",
 "kueche": "Rumänisch",
 "lat": 47.375651,
 "link": "https://maps.google.com/?cid=7839076250740665848",
@@ -3378,11 +6519,20 @@
 "name": "Urban Buns",
 "preis": "CHF 10–20",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "076 255 51 98",
+"tipp": "",
+"website": "https://urbansbuns.ch"
 },
 {
 "_id": "vallocaia-00cc",
-"adresse": "",
+"adresse": "Niederdorfstrasse 15, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Toskanisch im Niederdorf.",
 "kueche": "Italienisch",
 "lat": 47.373495,
 "link": "https://maps.google.com/?cid=14815151836999761593",
@@ -3390,12 +6540,24 @@
 "lng": 8.543663,
 "name": "Vallocaia",
 "preis": "",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 268 51 68",
+"tipp": "",
+"website": "https://bindella.ch/restaurants/vallocaia"
 },
 {
 "_id": "vees-bistro-thai-restaurant-ff5d",
-"adresse": "",
+"adresse": "Alfred-Escher-Strasse 11, 8002 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Kleines Thai-Bistro in der Enge.",
 "kueche": "Thailändisch",
 "lat": 47.365069,
 "link": "https://maps.google.com/?cid=11911753926370857315",
@@ -3403,12 +6565,21 @@
 "lng": 8.532926,
 "name": "Vees Bistro - Thai Restaurant",
 "preis": "CHF 30–40",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"tipp": "",
+"website": "https://veesbistro.ch"
 },
 {
 "_id": "veltliner-keller-zurich-1162",
-"adresse": "",
+"adresse": "Schlüsselgasse 8, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Holzgetäfelter ehemaliger Weinkeller, regionale Klassiker in historischem Rahmen.",
 "kueche": "Schweizerisch",
 "lat": 47.370965,
 "link": "https://maps.google.com/?cid=13716461551189799207",
@@ -3416,12 +6587,25 @@
 "lng": 8.541197,
 "name": "Veltliner Keller (ZURICH)",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 225 40 40",
+"tipp": "",
+"website": "https://veltlinerkeller.ch"
 },
 {
 "_id": "walliser-kanne-4036",
 "adresse": "Lintheschergasse 21, 8001 Zürich",
+"ambiente": [
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Walliser Spezialitäten wie Raclette nahe Bahnhofstrasse.",
 "kueche": "Schweizerisch",
 "lat": 47.376717,
 "link": "https://maps.google.com/?cid=2665469912637143776",
@@ -3429,12 +6613,25 @@
 "lng": 8.538872,
 "name": "Walliser Kanne",
 "preis": "",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 211 31 33",
+"tipp": "",
+"website": "https://walliserkanne-zuerich.ch"
 },
 {
 "_id": "weisses-rossli-4c02",
-"adresse": "",
+"adresse": "Bederstrasse 96, 8002 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Leichte, kreative französisch-mediterrane Küche und gute Weine, herzliche Atmosphäre.",
 "kueche": "Gehobene Küche",
 "lat": 47.361912,
 "link": "https://maps.google.com/?cid=13044423730852852",
@@ -3442,12 +6639,25 @@
 "lng": 8.526144,
 "name": "Weisses Rössli",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Fine Dining",
+"telefon": "044 212 63 00",
+"tipp": "",
+"website": "https://weisses-roessli.ch"
 },
 {
 "_id": "white-elephant-restaurant-81dc",
-"adresse": "",
+"adresse": "Neumühlequai 42, 8006 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Thailändisch im Marriott an der Limmat, modern und einladend.",
 "kueche": "Thailändisch",
 "lat": 47.382793,
 "link": "https://maps.google.com/?cid=1666179129872023540",
@@ -3455,25 +6665,52 @@
 "lng": 8.540278,
 "name": "White Elephant Restaurant",
 "preis": "CHF 40–100",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 360 73 22",
+"tipp": "",
+"website": "https://marriott.com/en-us/hotels/zrhdt-zurich-marriott-hotel/dining"
 },
 {
 "_id": "widder-bar-6675",
-"adresse": "",
-"kueche": "Bar",
+"adresse": "Widdergasse 6, 8001 Zürich",
+"ambiente": [
+"Romantisch",
+"Gehoben",
+"Gemütlich"
+],
+"beschreibung": "Hotelbar mit rund 250 Malt Whiskys und Jazzkonzerten.",
+"kueche": "Hotelbar",
 "lat": 47.372198,
 "link": "https://maps.google.com/?cid=6189210733526334454",
 "liste": "Bar",
 "lng": 8.539803,
 "name": "Widder Bar",
 "preis": "",
+"stark": [
+"Weinkarte",
+"Cocktails",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Elegant",
+"telefon": "044 224 25 26",
+"tipp": "",
+"website": "https://widderhotel.com/en/eat-drink/widder-bar"
 },
 {
 "_id": "williams-butcherstable-am-bellevue-zurich-e356",
-"adresse": "",
+"adresse": "Schifflände 6, 8001 Zürich",
+"ambiente": [
+"Gehoben",
+"Gemütlich",
+"Angesagt"
+],
+"beschreibung": "Steakhouse am Bellevue.",
 "kueche": "Steak",
 "lat": 47.368295,
 "link": "https://maps.google.com/?cid=7512159732419393639",
@@ -3481,12 +6718,25 @@
 "lng": 8.545155,
 "name": "Williams ButchersTable am Bellevue - Zürich",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Trendig",
+"telefon": "044 506 75 06",
+"tipp": "",
+"website": "https://williamsbutcherstable.ch"
 },
 {
 "_id": "wirtschaft-ziegelhutte-97a5",
-"adresse": "",
+"adresse": "Hüttenkopfstrasse 70, 8051 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Ausflugsbeiz im Grünen in Schwamendingen, Schweizer Küche.",
 "kueche": "Gastrokneipe",
 "lat": 47.399605,
 "link": "https://maps.google.com/?cid=17905968408084939996",
@@ -3494,12 +6744,27 @@
 "lng": 8.572568,
 "name": "Wirtschaft Ziegelhütte",
 "preis": "CHF 30–80",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum",
+"Bierauswahl"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 322 40 03",
+"tipp": "",
+"website": "https://wirtschaft-ziegelhuette.ch"
 },
 {
 "_id": "wirtshaus-taube-luzern-3f02",
-"adresse": "",
+"adresse": "Burgerstrasse 3, 6003 Luzern",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Luzerner Wirtshaus mit Klassikern.",
 "kueche": "Schweizerisch",
 "lat": 47.050749,
 "link": "https://maps.google.com/?cid=6848452715088441594",
@@ -3507,12 +6772,25 @@
 "lng": 8.303078,
 "name": "Wirtshaus Taube Luzern",
 "preis": "CHF 30–60",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "041 210 07 47",
+"tipp": "",
+"website": "https://taube-luzern.ch"
 },
 {
 "_id": "wirtsstube-munsterhofli-a405",
-"adresse": "",
+"adresse": "Münsterhof 6, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Wirtsstube am Münsterhof mit Schweizer Küche.",
 "kueche": "Schweizerisch",
 "lat": 47.369999,
 "link": "https://maps.google.com/?cid=6753697792358538766",
@@ -3520,12 +6798,25 @@
 "lng": 8.540301,
 "name": "Wirtsstube Münsterhöfli",
 "preis": "CHF 40–80",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 262 33 00",
+"tipp": "",
+"website": "https://muensterhoefli.ch"
 },
 {
 "_id": "yuma-9286",
 "adresse": "Badenerstrasse 120, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Hausgemachte Dumplings und asiatisches Streetfood.",
 "kueche": "Restaurant mit Fusionsküche",
 "lat": 47.3744,
 "link": "https://maps.google.com/?cid=15713952421554292094",
@@ -3533,12 +6824,25 @@
 "lng": 8.523961,
 "name": "Yuma",
 "preis": "CHF 30–70",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Cocktails"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "043 243 88 88",
+"tipp": "",
+"website": "https://yuma-zurich.ch"
 },
 {
 "_id": "yume-ramen-668b",
-"adresse": "",
+"adresse": "Reitergasse 6, 8004 Zürich",
+"ambiente": [
+"Gemütlich",
+"Angesagt",
+"Zwanglos"
+],
+"beschreibung": "Gemütliches Ramen-Lokal mit Bar und Terrasse, auch Bento.",
 "kueche": "Ramen",
 "lat": 47.376669,
 "link": "https://maps.google.com/?cid=12801674504602783366",
@@ -3546,12 +6850,17 @@
 "lng": 8.533292,
 "name": "yume Ramen",
 "preis": "CHF 30–40",
+"reservation": "Mittags und abends besser reservieren",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 271 72 73",
+"tipp": "",
+"website": "https://yume-ramen.ch"
 },
 {
 "_id": "zart-b783",
-"adresse": "",
+"adresse": "Zähringerstrasse 27, 8001 Zürich",
+"beschreibung": "Patisserie im Niederdorf.",
 "kueche": "Patisserie",
 "lat": 47.375385,
 "link": "https://maps.google.com/?cid=7212536224999942405",
@@ -3559,12 +6868,22 @@
 "lng": 8.544488,
 "name": "Zart",
 "preis": "",
+"stark": [
+"Desserts"
+],
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "079 444 90 33",
+"tipp": "",
+"website": "https://zart.ch"
 },
 {
 "_id": "zum-chalte-brunne-b1f6",
-"adresse": "",
+"adresse": "Stüssihofstatt 10, 8001 Zürich",
+"ambiente": [
+"Zwanglos"
+],
+"beschreibung": "Kleines Lokal in der Altstadt.",
 "kueche": "Restaurant",
 "lat": 47.372511,
 "link": "https://maps.google.com/?cid=1942193167819806980",
@@ -3573,11 +6892,20 @@
 "name": "Zum chalte Brunne",
 "preis": "CHF 20–40",
 "status": "",
-"tipp": ""
+"stil": "Casual",
+"telefon": "044 304 66 09",
+"tipp": "",
+"website": "https://zumchaltebrunne.ch"
 },
 {
 "_id": "zum-kropf-5f59",
-"adresse": "",
+"adresse": "In Gassen 16, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Gemütlich",
+"Zwanglos"
+],
+"beschreibung": "Prächtige Bierhalle aus dem 15. Jh. mit Wandmalereien, schweizerisch-bayerisch.",
 "kueche": "Schweizerisch",
 "lat": 47.370625,
 "link": "https://maps.google.com/?cid=1065246878851569722",
@@ -3585,12 +6913,26 @@
 "lng": 8.540253,
 "name": "zum Kropf",
 "preis": "CHF 40–80",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 221 18 05",
+"tipp": "",
+"website": "https://zumkropf.ch"
 },
 {
 "_id": "zum-konigstuhl-7f52",
-"adresse": "",
+"adresse": "Stüssihofstatt 3, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gemütlich"
+],
+"beschreibung": "Historisches Haus in der Altstadt mit Dachterrasse.",
 "kueche": "Schweizerisch",
 "lat": 47.372593,
 "link": "https://maps.google.com/?cid=7791919373020130187",
@@ -3598,12 +6940,27 @@
 "lng": 8.543272,
 "name": "Zum Königstuhl",
 "preis": "CHF 30–80",
+"reservation": "Mittags und abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Dachterrasse",
+"Live-Musik"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 261 76 18",
+"tipp": "",
+"website": "https://koenigstuhl.ch"
 },
 {
 "_id": "zunfthaus-zur-saffran-cb1d",
-"adresse": "",
+"adresse": "Limmatquai 54, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Elegantes Zunfthaus am Limmatquai, gehobene Schweizer und internationale Menüs, gut für Anlässe.",
 "kueche": "Schweizerisch",
 "lat": 47.371539,
 "link": "https://maps.google.com/?cid=4788936750970813086",
@@ -3611,12 +6968,27 @@
 "lng": 8.543199,
 "name": "Zunfthaus zur Saffran",
 "preis": "CHF 40–50",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Live-Musik",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 251 37 40",
+"tipp": "",
+"website": "https://zunfthauszursaffran.ch"
 },
 {
 "_id": "zunfthaus-zur-waag-d527",
-"adresse": "",
+"adresse": "Münsterhof 8, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Elegantes Zunfthaus am Münsterhof, Klassiker wie Geschnetzeltes und Rösti.",
 "kueche": "Schweizerisch",
 "lat": 47.370219,
 "link": "https://maps.google.com/?cid=15164138473851273810",
@@ -3624,12 +6996,26 @@
 "lng": 8.540326,
 "name": "Zunfthaus zur Waag",
 "preis": "",
+"reservation": "Reservierung nötig",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 216 99 66",
+"tipp": "",
+"website": "https://zunfthaus-zur-waag.ch"
 },
 {
 "_id": "zunfthaus-zur-zimmerleuten-990e",
-"adresse": "",
+"adresse": "Limmatquai 40, 8001 Zürich",
+"ambiente": [
+"Historisch",
+"Romantisch",
+"Gehoben"
+],
+"beschreibung": "Zunfthaus an der Limmat mit traditioneller Küche und beheizter Terrasse.",
 "kueche": "Schweizerisch",
 "lat": 47.37064,
 "link": "https://maps.google.com/?cid=5602726371217182106",
@@ -3637,8 +7023,16 @@
 "lng": 8.543329,
 "name": "Zunfthaus zur Zimmerleuten",
 "preis": "CHF 40–100",
+"reservation": "Abends besser reservieren",
+"stark": [
+"Weinkarte",
+"Privater Raum"
+],
 "status": "",
-"tipp": ""
+"stil": "Traditionell",
+"telefon": "044 250 53 63",
+"tipp": "",
+"website": "https://zunfthaus-zimmerleuten.ch"
 }
 ],
 "hotel": {
@@ -3646,5 +7040,5 @@
 "lng": 8.536055,
 "name": "Park Hyatt Zürich"
 },
-"stand": "2026-12-11T16:32:17Z"
+"stand": "2026-12-11T16:58:42Z"
 }

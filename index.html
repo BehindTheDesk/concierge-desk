@@ -91,6 +91,11 @@ td.nw{white-space:nowrap}
 .kpop .kt{color:#8a6a3e}
 .kpop .hint{color:#6b645a}
 .kpop .kl{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.kpop .kd{margin:2px 0}
+.kaw{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8a6a3e;font-weight:600}
+.kps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kps .kaw{display:inline}
+.kli .kaw{color:var(--blue);margin-top:2px}
 .kpop a{color:#8a6a3e}
 .kmap .leaflet-tile-pane{filter:saturate(.7) sepia(.12)}
 .khotel{font:600 13px Jost,system-ui,sans-serif}
@@ -356,7 +361,8 @@ function renderVerkehr(){
   <div class="dash" id="vkRest" style="margin-top:16px">${vkRest()}</div>${statusLine()}`;
 }
 // Karte: Restaurants & Bars (feeds/karte.json, Leaflet + OpenStreetMap)
-const KA={list:[],hotel:null,stand:'',err:'',busy:false,t:0,map:null,layer:null,mk:{},q:'',liste:'',kueche:'',zu:false};
+const KA={list:[],hotel:null,stand:'',err:'',busy:false,t:0,map:null,layer:null,mk:{},q:'',liste:'',kueche:'',stil:'',zu:false};
+const KSTIL=['Fine Dining','Elegant','Traditionell','Trendig','Casual'];
 const KCOL={Restaurant:'#8a6a3e','Französisch':'#2f4a6b',Bar:'#9c3b2e'};
 let LEAF=null;
 function loadLeaflet(){
@@ -381,22 +387,31 @@ function kWeg(km){if(km==null)return '';if(km<2.5){const m=Math.max(1,Math.round
 function kRoute(x){const h=KA.hotel;if(!h)return '';const km=kDist(x);
   return `https://www.google.com/maps/dir/?api=1&origin=${h.lat},${h.lng}&destination=${x.lat},${x.lng}&travelmode=${km!=null&&km<2.5?'walking':'driving'}`}
 function kFilt(){const q=KA.q.trim().toLowerCase();
-  return KA.list.filter(x=>(!KA.liste||x.liste===KA.liste)&&(!KA.kueche||x.kueche===KA.kueche)&&(KA.zu||!x.status)&&
-    (!q||[x.name,x.kueche,x.adresse,x.tipp].join(' ').toLowerCase().includes(q)))
+  return KA.list.filter(x=>(!KA.liste||x.liste===KA.liste)&&(!KA.kueche||x.kueche===KA.kueche)&&(!KA.stil||x.stil===KA.stil)&&(KA.zu||!x.status)&&
+    (!q||[x.name,x.kueche,x.adresse,x.tipp,x.beschreibung,x.stil,(x.ambiente||[]).join(' '),x.auszeichnung].join(' ').toLowerCase().includes(q)))
    .map(x=>({x,km:kDist(x)})).sort((a,b)=>(a.km??1e9)-(b.km??1e9))}
-function kPopup(x){const km=kDist(x);
+const kTel=t=>String(t||'').replace(/[^+\d]/g,'').replace(/^0(?=\d)/,'+41');
+function kPopup(x){const km=kDist(x),amb=(x.ambiente||[]).join(', ');
   return `<div class="kpop"><b>${esc(x.name)}</b><div>${esc([x.kueche,x.preis].filter(Boolean).join(' · '))}</div>`+
+   ((x.stil||x.auszeichnung)?`<div class="kps">${x.stil?`<span class="pill">${esc(x.stil)}</span>`:''}${x.auszeichnung?` <span class="kaw">${esc(x.auszeichnung)}</span>`:''}</div>`:'')+
    (x.status?`<div><span class="pill r">${esc(x.status)}</span></div>`:'')+
+   (x.beschreibung?`<div class="kd">${esc(x.beschreibung)}</div>`:'')+
+   (amb?`<div><span class="hint">Ambiente:</span> ${esc(amb)}</div>`:'')+
+   (x.stark&&x.stark.length?`<div><span class="hint">Stark bei:</span> ${esc(x.stark.join(', '))}</div>`:'')+
+   (x.reservation?`<div class="hint">${esc(x.reservation)}</div>`:'')+
    (x.tipp?`<div class="kt">Tipp: ${esc(x.tipp)}</div>`:'')+
    (x.adresse?`<div class="hint">${esc(x.adresse)}</div>`:'')+
    (km!=null?`<div class="hint">${esc(kWeg(km))} ab Hotel</div>`:'')+
-   `<div class="kl"><a href="${esc(x.link)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(kRoute(x))}" target="_blank" rel="noopener">Route ab Hotel ↗</a></div></div>`}
-function kOptions(){const c={};for(const x of KA.list){if(KA.liste&&x.liste!==KA.liste)continue;if(!KA.zu&&x.status)continue;c[x.kueche]=(c[x.kueche]||0)+1}
+   `<div class="kl">${x.telefon?`<a href="tel:${esc(kTel(x.telefon))}">${esc(x.telefon)}</a>`:''}${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener">Website ↗</a>`:''}<a href="${esc(x.link)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(kRoute(x))}" target="_blank" rel="noopener">Route ab Hotel ↗</a></div></div>`}
+function kOptions(){const c={};for(const x of KA.list){if(KA.liste&&x.liste!==KA.liste)continue;if(KA.stil&&x.stil!==KA.stil)continue;if(!KA.zu&&x.status)continue;c[x.kueche]=(c[x.kueche]||0)+1}
   return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de'))}
+function kStile(){const c={};for(const x of KA.list){if(KA.liste&&x.liste!==KA.liste)continue;if(!KA.zu&&x.status)continue;if(x.stil)c[x.stil]=(c[x.stil]||0)+1}
+  return KSTIL.filter(s=>c[s]).map(s=>[s,c[s]])}
 function kBar(){const n=l=>KA.list.filter(x=>(!l||x.liste===l)&&(KA.zu||!x.status)).length;
   const b=(l,t)=>`<button class="btn${KA.liste===l?' pri':''}" type="button" data-kl="${l}" aria-pressed="${KA.liste===l}">${t} <span class="hint">${n(l)}</span></button>`;
   const opts=kOptions();if(KA.kueche&&!opts.some(o=>o[0]===KA.kueche))KA.kueche='';
   return `${b('','Alle')}${b('Restaurant','Restaurants')}${b('Französisch','Französisch')}${b('Bar','Bars')}
+   ${(()=>{const st=kStile();if(KA.stil&&!st.some(o=>o[0]===KA.stil))KA.stil='';return st.length?`<select id="kSt" aria-label="Stil"><option value="">Alle Stile</option>${st.map(([k,c])=>`<option value="${esc(k)}"${k===KA.stil?' selected':''}>${esc(k)} (${c})</option>`).join('')}</select>`:''})()}
    <select id="kKu" aria-label="Küche"><option value="">Alle Küchen</option>${opts.map(([k,c])=>`<option value="${esc(k)}"${k===KA.kueche?' selected':''}>${esc(k)} (${c})</option>`).join('')}</select>
    <input type="search" id="kQ" placeholder="Name oder Küche suchen …" value="${esc(KA.q)}" aria-label="Suchen">
    <label class="hint kzu"><input type="checkbox" id="kZu"${KA.zu?' checked':''}> auch vorübergehend geschlossene</label>`}
@@ -404,20 +419,21 @@ function kListHtml(rows){
   if(KA.err)return `<p class="none">${esc(KA.err)}</p>`;
   if(!KA.t)return '<p class="none">Karte wird geladen …</p>';
   if(!rows.length)return '<p class="none">Nichts gefunden.</p>';
-  return `<p class="hint" style="margin:0 0 8px">${rows.length} Orte, nach Entfernung zum Hotel</p><ul class="kli">${rows.map(({x,km})=>`<li><button type="button" data-kid="${esc(x._id)}"><span class="kdot" style="background:${x.status?'#9b948a':KCOL[x.liste]||KCOL.Restaurant}"></span><span><b>${esc(x.name)}</b><span class="hint">${esc([x.kueche,x.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>${x.tipp?`<span class="kt">Tipp: ${esc(x.tipp)}</span>`:''}${x.status?' <span class="pill r">'+esc(x.status)+'</span>':''}</span></button></li>`).join('')}</ul>`}
+  return `<p class="hint" style="margin:0 0 8px">${rows.length} Orte, nach Entfernung zum Hotel</p><ul class="kli">${rows.map(({x,km})=>`<li><button type="button" data-kid="${esc(x._id)}"><span class="kdot" style="background:${x.status?'#9b948a':KCOL[x.liste]||KCOL.Restaurant}"></span><span><b>${esc(x.name)}</b><span class="hint">${esc([x.stil,x.kueche,x.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>${x.auszeichnung?`<span class="kaw">${esc(x.auszeichnung)}</span>`:''}${x.tipp?`<span class="kt">Tipp: ${esc(x.tipp)}</span>`:''}${x.status?' <span class="pill r">'+esc(x.status)+'</span>':''}</span></button></li>`).join('')}</ul>`}
 function renderKarte(){
   if(KA.map){try{KA.map.remove()}catch(e){}KA.map=null;KA.layer=null;KA.mk={}}
   if(!KA.t&&!KA.busy)setTimeout(()=>loadKarte(),0);
   const st=KA.stand?new Date(KA.stand):null;
-  return `<div class="head"><div><h2>Karte</h2><p class="lead">Unsere Restaurants und Bars auf einen Blick. Punkt oder Namen anklicken für Details, Google Maps und Route ab Hotel.</p></div></div>
+  return `<div class="head"><div><h2>Karte</h2><p class="lead">Unsere Restaurants und Bars auf einen Blick. Punkt oder Namen anklicken für Küche, Stil, Ambiente, Telefon, Google Maps und Route ab Hotel.</p></div></div>
   <div class="bar" id="kBar">${kBar()}</div>
   <div class="kwrap"><div id="kMap" class="kmap" role="region" aria-label="Karte"></div><div class="box klist" id="kList">${kListHtml(kFilt())}</div></div>
-  <p class="hint" style="margin-top:10px">${st&&!isNaN(st)?'Stand '+esc(st.toLocaleDateString('de-CH'))+' · ':''}Kartendaten © OpenStreetMap-Mitwirkende</p>${statusLine()}`;
+  <p class="hint" style="margin-top:10px">${st&&!isNaN(st)?'Stand '+esc(st.toLocaleDateString('de-CH'))+' · ':''}Auszeichnungen laut Guide Michelin 2026 und GaultMillau 2026 · Stil und Ambiente als Orientierung · Kartendaten © OpenStreetMap-Mitwirkende</p>${statusLine()}`;
 }
 function kBindBar(){
   const m=$('#kBar');if(!m)return;
   m.querySelectorAll('[data-kl]').forEach(b=>b.onclick=()=>{KA.liste=b.dataset.kl;kRefresh(true)});
-  const ku=$('#kKu');if(ku)ku.onchange=()=>{KA.kueche=ku.value;kRefresh(false)};
+  const ku=$('#kKu');if(ku)ku.onchange=()=>{KA.kueche=ku.value;kRefresh(true)};
+  const ks=$('#kSt');if(ks)ks.onchange=()=>{KA.stil=ks.value;kRefresh(true)};
   const zu=$('#kZu');if(zu)zu.onchange=()=>{KA.zu=zu.checked;kRefresh(true)};
   const q=$('#kQ');if(q)q.oninput=()=>{KA.q=q.value;kRefresh(false)};
 }

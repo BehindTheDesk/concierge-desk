@@ -72,6 +72,30 @@ td.nw{white-space:nowrap}
 .vkframe{width:100%;height:760px;border:1px solid var(--line);border-radius:4px;background:#fff;display:block}
 .gate{max-width:520px;margin:10vh auto}
 .pill.auto{font-size:11px;padding:0 7px;color:var(--mute)}
+.kwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.kmap{position:relative;z-index:0;height:72vh;min-height:420px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.klist{max-height:72vh;min-height:420px;overflow:auto;padding:14px 16px}
+.kli{list-style:none;margin:0;padding:0}
+.klist .kli li{display:block;padding:0}
+.kli button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:flex-start;width:100%;padding:10px 4px;cursor:pointer;min-height:44px}
+.kli button:hover b{text-decoration:underline}
+.kli button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.kli button>span:last-child{flex:1 1 auto;min-width:0}
+.kli b{display:block;font-weight:500}
+.kli .hint{display:block}
+.kdot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.kt{display:block;font-size:13px;color:var(--blue);font-style:italic}
+.kzu{display:flex;align-items:center;gap:6px;min-height:44px}
+.kpop{font:14px/1.45 Jost,system-ui,sans-serif;color:#22201c;display:flex;flex-direction:column;gap:3px}
+.kpop b{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:500;line-height:1.15}
+.kpop .kt{color:#8a6a3e}
+.kpop .hint{color:#6b645a}
+.kpop .kl{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.kpop a{color:#8a6a3e}
+.kmap .leaflet-tile-pane{filter:saturate(.7) sepia(.12)}
+.khotel{font:600 13px Jost,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.kmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}}
+@media(max-width:900px){.kwrap{grid-template-columns:1fr}.kmap{height:58vh}.klist{max-height:none;min-height:0}}
 .card .body{white-space:pre-wrap;font-size:15px;max-height:12em;overflow:hidden}.card .body.full{max-height:none}.card .body b{font-weight:600;color:var(--blue)}
 .card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
@@ -226,7 +250,7 @@ function rows(k){
 }
 function nav(cur){
   let h='',g='';
-  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a>`;
+  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a>`;
   for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`}
     h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${D[k].length||''}</span></a>`}
   if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
@@ -331,6 +355,104 @@ function renderVerkehr(){
   <div class="dash">${tab==='hb'?trainBox():flightFrame(tab)}</div>
   <div class="dash" id="vkRest" style="margin-top:16px">${vkRest()}</div>${statusLine()}`;
 }
+// Karte: Restaurants & Bars (feeds/karte.json, Leaflet + OpenStreetMap)
+const KA={list:[],hotel:null,stand:'',err:'',busy:false,t:0,map:null,layer:null,mk:{},q:'',liste:'',kueche:'',zu:false};
+const KCOL={Restaurant:'#8a6a3e','Französisch':'#2f4a6b',Bar:'#9c3b2e'};
+let LEAF=null;
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  if(LEAF)return LEAF;
+  LEAF=new Promise((res,rej)=>{
+    const c=document.createElement('link');c.rel='stylesheet';c.href='lib/leaflet/leaflet.css';document.head.appendChild(c);
+    const s=document.createElement('script');s.src='lib/leaflet/leaflet.js';s.onload=()=>res();s.onerror=()=>{LEAF=null;rej(new Error('leaflet'))};document.head.appendChild(s)});
+  return LEAF;
+}
+async function loadKarte(){
+  if(KA.busy||KA.t)return;KA.busy=true;
+  try{const r=await fetch('feeds/karte.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+    const d=await r.json();KA.list=Array.isArray(d.eintraege)?d.eintraege.filter(x=>isFinite(x.lat)&&isFinite(x.lng)):[];KA.hotel=d.hotel||null;KA.stand=d.stand||'';KA.t=Date.now();KA.err=''}
+  catch(e){KA.err='Die Karte konnte nicht geladen werden. Bitte Seite neu laden.'}
+  KA.busy=false;
+  if(route()==='karte'){if($('#kMap')){kRefresh(true);karteInit()}else render()}
+}
+function kDist(x){const h=KA.hotel;if(!h)return null;const R=6371,r=Math.PI/180,dl=(x.lat-h.lat)*r,dn=(x.lng-h.lng)*r;
+  const a=Math.sin(dl/2)**2+Math.cos(h.lat*r)*Math.cos(x.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
+function kWeg(km){if(km==null)return '';if(km<2.5){const m=Math.max(1,Math.round(km*1.3/4.8*60));return `ca. ${m} Min. zu Fuss`}return `${km<10?km.toFixed(1).replace('.',','):Math.round(km)} km`}
+function kRoute(x){const h=KA.hotel;if(!h)return '';const km=kDist(x);
+  return `https://www.google.com/maps/dir/?api=1&origin=${h.lat},${h.lng}&destination=${x.lat},${x.lng}&travelmode=${km!=null&&km<2.5?'walking':'driving'}`}
+function kFilt(){const q=KA.q.trim().toLowerCase();
+  return KA.list.filter(x=>(!KA.liste||x.liste===KA.liste)&&(!KA.kueche||x.kueche===KA.kueche)&&(KA.zu||!x.status)&&
+    (!q||[x.name,x.kueche,x.adresse,x.tipp].join(' ').toLowerCase().includes(q)))
+   .map(x=>({x,km:kDist(x)})).sort((a,b)=>(a.km??1e9)-(b.km??1e9))}
+function kPopup(x){const km=kDist(x);
+  return `<div class="kpop"><b>${esc(x.name)}</b><div>${esc([x.kueche,x.preis].filter(Boolean).join(' · '))}</div>`+
+   (x.status?`<div><span class="pill r">${esc(x.status)}</span></div>`:'')+
+   (x.tipp?`<div class="kt">Tipp: ${esc(x.tipp)}</div>`:'')+
+   (x.adresse?`<div class="hint">${esc(x.adresse)}</div>`:'')+
+   (km!=null?`<div class="hint">${esc(kWeg(km))} ab Hotel</div>`:'')+
+   `<div class="kl"><a href="${esc(x.link)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(kRoute(x))}" target="_blank" rel="noopener">Route ab Hotel ↗</a></div></div>`}
+function kOptions(){const c={};for(const x of KA.list){if(KA.liste&&x.liste!==KA.liste)continue;if(!KA.zu&&x.status)continue;c[x.kueche]=(c[x.kueche]||0)+1}
+  return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de'))}
+function kBar(){const n=l=>KA.list.filter(x=>(!l||x.liste===l)&&(KA.zu||!x.status)).length;
+  const b=(l,t)=>`<button class="btn${KA.liste===l?' pri':''}" type="button" data-kl="${l}" aria-pressed="${KA.liste===l}">${t} <span class="hint">${n(l)}</span></button>`;
+  const opts=kOptions();if(KA.kueche&&!opts.some(o=>o[0]===KA.kueche))KA.kueche='';
+  return `${b('','Alle')}${b('Restaurant','Restaurants')}${b('Französisch','Französisch')}${b('Bar','Bars')}
+   <select id="kKu" aria-label="Küche"><option value="">Alle Küchen</option>${opts.map(([k,c])=>`<option value="${esc(k)}"${k===KA.kueche?' selected':''}>${esc(k)} (${c})</option>`).join('')}</select>
+   <input type="search" id="kQ" placeholder="Name oder Küche suchen …" value="${esc(KA.q)}" aria-label="Suchen">
+   <label class="hint kzu"><input type="checkbox" id="kZu"${KA.zu?' checked':''}> auch vorübergehend geschlossene</label>`}
+function kListHtml(rows){
+  if(KA.err)return `<p class="none">${esc(KA.err)}</p>`;
+  if(!KA.t)return '<p class="none">Karte wird geladen …</p>';
+  if(!rows.length)return '<p class="none">Nichts gefunden.</p>';
+  return `<p class="hint" style="margin:0 0 8px">${rows.length} Orte, nach Entfernung zum Hotel</p><ul class="kli">${rows.map(({x,km})=>`<li><button type="button" data-kid="${esc(x._id)}"><span class="kdot" style="background:${x.status?'#9b948a':KCOL[x.liste]||KCOL.Restaurant}"></span><span><b>${esc(x.name)}</b><span class="hint">${esc([x.kueche,x.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>${x.tipp?`<span class="kt">Tipp: ${esc(x.tipp)}</span>`:''}${x.status?' <span class="pill r">'+esc(x.status)+'</span>':''}</span></button></li>`).join('')}</ul>`}
+function renderKarte(){
+  if(KA.map){try{KA.map.remove()}catch(e){}KA.map=null;KA.layer=null;KA.mk={}}
+  if(!KA.t&&!KA.busy)setTimeout(()=>loadKarte(),0);
+  const st=KA.stand?new Date(KA.stand):null;
+  return `<div class="head"><div><h2>Karte</h2><p class="lead">Unsere Restaurants und Bars auf einen Blick. Punkt oder Namen anklicken für Details, Google Maps und Route ab Hotel.</p></div></div>
+  <div class="bar" id="kBar">${kBar()}</div>
+  <div class="kwrap"><div id="kMap" class="kmap" role="region" aria-label="Karte"></div><div class="box klist" id="kList">${kListHtml(kFilt())}</div></div>
+  <p class="hint" style="margin-top:10px">${st&&!isNaN(st)?'Stand '+esc(st.toLocaleDateString('de-CH'))+' · ':''}Kartendaten © OpenStreetMap-Mitwirkende</p>${statusLine()}`;
+}
+function kBindBar(){
+  const m=$('#kBar');if(!m)return;
+  m.querySelectorAll('[data-kl]').forEach(b=>b.onclick=()=>{KA.liste=b.dataset.kl;kRefresh(true)});
+  const ku=$('#kKu');if(ku)ku.onchange=()=>{KA.kueche=ku.value;kRefresh(false)};
+  const zu=$('#kZu');if(zu)zu.onchange=()=>{KA.zu=zu.checked;kRefresh(true)};
+  const q=$('#kQ');if(q)q.oninput=()=>{KA.q=q.value;kRefresh(false)};
+}
+function kRefresh(bar){
+  if(bar){const p=$('#kBar');if(p){p.innerHTML=kBar();kBindBar()}}
+  const rows=kFilt(),l=$('#kList');if(l){l.innerHTML=kListHtml(rows);kBindList()}
+  kMarkers(rows);
+}
+function kBindList(){const l=$('#kList');if(!l)return;l.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>kShow(b.dataset.kid))}
+function kShow(id){const mk=KA.mk[id];if(!mk||!KA.map)return;
+  KA.map.setView(mk.getLatLng(),Math.max(KA.map.getZoom(),16),{animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});mk.openPopup();
+  const el=$('#kMap');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})}
+function kMarkers(rows){
+  if(!KA.map||!window.L)return;
+  if(KA.layer)KA.layer.clearLayers();else KA.layer=L.layerGroup().addTo(KA.map);
+  KA.mk={};
+  for(const {x} of rows){const c=x.status?'#9b948a':KCOL[x.liste]||KCOL.Restaurant;
+    const mk=L.circleMarker([x.lat,x.lng],{radius:7,color:'#fff',weight:1.5,fillColor:c,fillOpacity:.95,dashArray:x.status?'3 3':null})
+      .bindPopup(kPopup(x),{maxWidth:280}).bindTooltip(x.name,{direction:'top',offset:[0,-6]});
+    KA.layer.addLayer(mk);KA.mk[x._id]=mk}
+}
+function karteInit(){
+  const el=$('#kMap');if(!el||KA.map||!window.L)return;
+  const h=KA.hotel||{lat:47.366321,lng:8.536055,name:'Hotel'};
+  KA.map=L.map(el,{zoomControl:true,scrollWheelZoom:true}).setView([h.lat,h.lng],14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',
+    attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(KA.map);
+  L.circleMarker([h.lat,h.lng],{radius:10,color:'#c9a66b',weight:3,fillColor:'#22201c',fillOpacity:1}).addTo(KA.map)
+    .bindTooltip(h.name||'Hotel',{permanent:true,direction:'right',offset:[10,0],className:'khotel'});
+  KA.layer=null;kRefresh(false);
+}
+function bindKarte(){
+  kBindBar();kBindList();
+  loadLeaflet().then(()=>{if(KA.t)karteInit();else if(!KA.busy)loadKarte()}).catch(()=>{const l=$('#kMap');if(l)l.innerHTML='<p class="none" style="padding:16px">Die Karte konnte nicht geladen werden.</p>'});
+}
 function dashList(items,fn){return items.length?'<ul>'+items.map(fn).join('')+'</ul>':'<p class="none">Nichts für heute eingetragen.</p>'}
 function shiftSegs(z){return String(z||'').split('+').map(s=>s.trim().match(/^(\d{1,2})(?:[:.](\d\d))?\s*[-–]\s*(\d{1,2})(?:[:.](\d\d))?$/)).filter(Boolean).map(m=>{const a=+m[1]*60+(+m[2]||0);let b=+m[3]*60+(+m[4]||0);if(b<=a)b+=1440;return[a,b]})}
 const DP_OFF=['Frei','Ferien','Kompensation','Feiertag'];
@@ -414,15 +536,17 @@ function card(k,x){
 }
 function route(){return (location.hash||'#start').slice(1)}
 function render(){
-  const cur=route(),k=S[cur]||cur==='verkehr'||cur==='daten'?cur:'start';nav(k);
+  const cur=route(),k=S[cur]||cur==='verkehr'||cur==='daten'||cur==='karte'?cur:'start';nav(k);
   const m=$('#main'),qf=document.activeElement&&document.activeElement.id==='q',pos=qf?document.activeElement.selectionStart:0;
   if(!CFG||!window.firebase){m.dataset.view='';m.innerHTML=setupHtml();return}
   if(!authReady){m.dataset.view='';m.innerHTML='<p class="lead">Lädt …</p>';return}
   if(!user){if(m.dataset.view!=='login'||!$('#lgForm')){m.dataset.view='login';m.innerHTML=loginHtml()}bindLogin();return}
   if(k==='verkehr'&&m.dataset.view==='verkehr'&&m.dataset.tab===curTab()&&curTab()!=='hb'&&$('#vkRest')){$('#vkRest').innerHTML=vkRest();bindLid(m);return}
+  if(k==='karte'&&m.dataset.view==='karte'&&$('#kMap'))return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():renderSec(k);
   if(k==='daten'){bindDaten();return}
+  if(k==='karte'){bindKarte();return}
   if(k==='verkehr'&&curTab()==='hb'&&!HB.t&&!HB.busy)setTimeout(()=>loadHB(),0);
   if(k==='verkehr'){const sel=$('#vkAus');if(sel)sel.onchange=()=>{vkAus=sel.value;render()};
     m.querySelectorAll('[data-vk]').forEach(b=>b.onclick=()=>{vkTab=b.dataset.vk;try{localStorage.setItem('vkTab',vkTab)}catch(e){}render()});

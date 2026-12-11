@@ -192,8 +192,8 @@ const S={
   cols:['anreise','abreise','name','zimmer','stufe','vorlieben'],filt:['stufe']},
  restaurants:{t:'Restaurants',g:'Empfehlungen',d:'Unsere Empfehlungen, sortierbar nach Kategorie, Küche, Stil, Kreis und Preis.',sort:'name',ovr:1,
   auto:'Alle Orte der Karte und unser Gäste-Guide sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
-  f:[['name','Name'],['kategorie','Kategorie','select',['Park Hyatt Zurich','Alpine Cuisine','Modern Fine Dining','Italian','Surf and Turf','The Far East','Vegetarian and Vegan','Bars','Weitere']],['kueche','Cuisine'],['stil','Stil','select',['Fine Dining','Elegant','Traditionell','Trendig','Casual']],['ambiente','Ambiente','select',['Elegant','Romantisch','Trendy','Gemütlich','Business','Familie','Terrasse / See','Bar']],['kreis','Kreis / Ort'],['preis','Preis','select',['CHF','CHF CHF','CHF CHF CHF','CHF CHF CHF CHF']],['bewertung','Unsere Bewertung','select',['★','★★','★★★','★★★★','★★★★★']],['auszeichnung','Auszeichnung'],['adresse','Adresse'],['telefon','Telefon'],['link','Webseite','url'],['expert','Expert Knowledge','textarea']],
-  cols:['name','kategorie','kueche','stil','kreis','preis','bewertung','expert'],filt:['kategorie','kueche','stil','ambiente','kreis','preis']},
+  f:[['name','Name'],['kategorie','Kategorie','select',['Park Hyatt Zurich','Alpine Cuisine','Modern Fine Dining','Italian','Surf and Turf','The Far East','Vegetarian and Vegan','Bars','Weitere']],['kueche','Cuisine'],['stil','Stil','select',['Fine Dining','Elegant','Traditionell','Trendig','Casual']],['ambiente','Ambiente','select',['Elegant','Romantisch','Trendy','Gemütlich','Business','Familie','Terrasse / See','Bar']],['kreis','Kreis / Ort'],['preis','Preis','select',['CHF','CHF CHF','CHF CHF CHF','CHF CHF CHF CHF']],['bewertung','Unsere Bewertung','select',['★','★★','★★★','★★★★','★★★★★']],['auszeichnung','Auszeichnung'],['adresse','Adresse'],['telefon','Telefon'],['link','Webseite','url'],['buchung','Tisch online prüfen','url'],['expert','Expert Knowledge','textarea']],
+  cols:['name','kategorie','kueche','stil','kreis','preis','bewertung','buchung','expert'],filt:['kategorie','kueche','stil','ambiente','kreis','preis']},
  neu:{t:'Neue Restaurants',g:'Empfehlungen',d:'Neueröffnungen in Zürich. Mit einem Klick in die Empfehlungen übernehmen.',auto:'Neueröffnungen werden regelmässig automatisch ergänzt. Mit „Übernehmen“ kommen sie in die Empfehlungen.',sort:'eroeffnet',desc:1,
   f:[['name','Name'],['kueche','Cuisine'],['adresse','Adresse'],['eroeffnet','Eröffnet','date'],['bis','Pop-up bis','date'],['beschreibung','Beschreibung','textarea'],['quelle','Quelle','url']],
   cols:['name','kueche','adresse','eroeffnet','bis','beschreibung'],filt:['kueche']},
@@ -236,6 +236,7 @@ function cell(k,fd,v){
   const ty=fd[2];
   if(ty==='date')return fmtD(v);
   if(ty==='file')return fileLink(v);
+  if(fd[0]==='buchung'){const u=safeUrl(v);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="nw">Tisch prüfen ↗</a>`:''}
   if(ty==='url'){const u=safeUrl(v);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Öffnen</a>`:''}
   if(ty==='check')return v?(fd[0]==='comp'?'<span class="pill b">Comp</span>':'Ja'):'';
   if(fd[0]==='telefon'&&v){const t=String(v).replace(/[^+\d]/g,'');return `<a href="tel:${esc(t)}" onclick="event.stopPropagation()" class="nw">${esc(v)}</a>`}

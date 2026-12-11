@@ -1,10 +1,12 @@
-// Zugangsdaten des Firebase-Projekts (sind nicht geheim; geschützt wird über Login und Sicherheitsregeln).
-// Firebase-Konsole > Projekteinstellungen > Allgemein > Meine Apps > Web-App > "Konfiguration".
+// Zugangsdaten des Firebase-Projekts (öffentlich, kein Geheimnis: geschützt wird über Login und Regeln).
 window.FIREBASE_CONFIG = {
-  apiKey: "EINTRAGEN",
-  authDomain: "EINTRAGEN.firebaseapp.com",
-  projectId: "EINTRAGEN",
-  appId: "EINTRAGEN"
+  apiKey: "AIzaSyDL7YhOVTiqQU50z0aYEQjeTEsnAnsxgm8",
+  authDomain: "concierge-tool.firebaseapp.com",
+  projectId: "concierge-tool",
+  storageBucket: "concierge-tool.firebasestorage.app",
+  messagingSenderId: "896993166892",
+  appId: "1:896993166892:web:e1e84d7d55b5f9ca5f3389"
 };
-// E-Mail-Adressen, die den Bereich "Daten & Team" sehen (muss zu den Sicherheitsregeln passen).
-window.CD_ADMINS = ["EINTRAGEN@beispiel.ch"];
+// E-Mail-Adressen der Admins (dürfen Kollegen freischalten und Daten importieren).
+// Muss zur Admin-Adresse in den Firestore-Regeln passen.
+window.CD_ADMINS = [];

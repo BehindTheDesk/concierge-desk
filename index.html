@@ -620,7 +620,7 @@ function edit(k,x){
   dlg.showModal();
   $('#cx').onclick=()=>dlg.close();
   const rm=$('#rm');if(rm)rm.onclick=async()=>{if(rm.dataset.sure!=='1'){rm.dataset.sure='1';rm.textContent='Wirklich löschen?';return}
-    try{await db.collection(k).doc(x._id).delete();dlg.close();toast('Gelöscht')}catch{toast('Löschen fehlgeschlagen')}};
+    try{await db.collection(k).doc(x._id).delete();dlg.close();render();toast('Gelöscht')}catch{toast('Löschen fehlgeschlagen')}};
   $('#frm').onsubmit=async e=>{e.preventDefault();const sv=$('#sv');sv.disabled=true;sv.textContent='Speichert …';
     const fdata=new FormData(e.target),o={};
     try{
@@ -630,7 +630,7 @@ function edit(k,x){
         else o[key]=String(fdata.get(key)||'').trim()}
       if(x){const base={...x};delete base._id;delete base._feed;await db.collection(k).doc(x._id).set(stamp({...base,...o},!!x._feed))}
       else await db.collection(k).add(stamp(o,true));
-      dlg.close();toast('Gespeichert')
+      dlg.close();render();toast('Gespeichert')
     }catch(err){sv.disabled=false;sv.textContent='Speichern';toast(err&&err.message==='zu_gross'?'Datei zu gross (max. 700 KB)':err&&err.code==='permission-denied'?'Keine Berechtigung zum Speichern':'Speichern fehlgeschlagen')}
   };
 }
@@ -657,7 +657,7 @@ function csvDlg(k){
     const b=$('#ci');b.disabled=true;let n=0;
     try{for(const row of r.slice(1)){const o={};m.forEach((f,i)=>{if(!f||f[2]==='file')return;let v=(row[i]||'').trim();if(f[2]==='date')v=normDate(v);if(f[2]==='check')v=/^(ja|x|1|true|yes)$/i.test(v);o[f[0]]=v});
       await db.collection(k).add(stamp(o,true));n++;b.textContent=`${n} / ${r.length-1} …`}
-      dlg.close();toast(n+' Einträge importiert')}
+      dlg.close();render();toast(n+' Einträge importiert')}
     catch(err){b.disabled=false;b.textContent='Importieren';toast(`Abgebrochen nach ${n} Einträgen`)}};
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};

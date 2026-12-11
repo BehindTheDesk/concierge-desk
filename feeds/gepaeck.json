@@ -1,0 +1,47 @@
+{
+"eintraege": [
+{
+"_id": "cgs",
+"ablauf": "Buchung über das Online-Formular auf cgs-ltd.com, spätestens am Vortag. Premium mindestens 24 Std. vorher, sonst Zuschlag CHF 70.\nStorno: weniger als 48 Std. vorher 50 %, weniger als 24 Std. vorher 100 %.\nZahlung: Karte, Überweisung, bar, ab CHF 100 auch auf Rechnung.",
+"email": "dispo.zrh@cgs-ltd.com",
+"kategorie": "Flughafen Zürich",
+"kontakt": "Porter-Hotline ZRH (Disposition)",
+"link": "https://www.cgs-ltd.com/en/services/",
+"name": "CGS Customer Ground Service (Porter und Assistenz am Flughafen)",
+"notiz": "Adresse: CGS Customer Ground Service AG, Operation Center 1, 8058 Zürich-Flughafen. Preisliste ZRH Stand November 2026.",
+"preise": "Porter (Gepäckträger) pro Auftrag:\n• Drop-off-Zone ↔ Check-in oder Gepäckband: CHF 35\n• Parkhaus, Hotel oder Bahnhof am Flughafen ↔ Check-in oder Gepäckband: CHF 50\n• Zusätzliche Gepäckstücke: CHF 5 bzw. 6 pro Stück (Zuordnung in der Preisliste unklar, bei Buchung bestätigen lassen)\nRollstuhl-Begleitung: CHF 35 / 50 (gleiche Strecken)\nBegleitung / Tour Guide: CHF 27 pro halbe Stunde\nAssistance Premium (persönliche Begleitung, exkl. MWST): bis 3 Personen CHF 200, bis 5 Personen CHF 225, jede weitere Person CHF 50. 30 Min. inbegriffen, danach CHF 27 pro halbe Stunde. Für 2027 nennt die Liste CHF 225 / 250 (prüfen).\nLounge-Zugang: CHF 35 (Formular nennt CHF 40, prüfen)\nLimousine: auf Anfrage",
+"telefon": "+41 43 816 67 07"
+},
+{
+"_id": "sbb-fluggepaeck",
+"ablauf": "Koffer am Vortag am Gepäckschalter im Hauptbahnhof aufgeben, der Gast reist ohne Gepäck zum Flughafen. Abholung am SBB-Gepäckschalter im Flughafen, täglich 06:30–21:00.\nMax. 23 kg pro Stück. Der Gast braucht ein gültiges Bahnbillett.",
+"kategorie": "Bahn",
+"kontakt": "SBB Gepäckschalter Zürich HB",
+"link": "https://www.sbb.ch/de/billette-angebote/reservation-gepaeck/fluggepaeck/zuerich-flughafen/zuerich-bahnhof.html",
+"name": "SBB Fluggepäck: Koffer am HB aufgeben, am Flughafen abholen",
+"notiz": "Das Gepäck muss der Gast am Flughafen selbst einchecken.",
+"preise": "CHF 24 pro Gepäckstück. Express: CHF 30 (prüfen, ob pro Stück oder pauschal)."
+},
+{
+"_id": "airportr",
+"ablauf": "Abholung im Hotel bis 72 Std. vor dem Abflug. Airportr checkt das Gepäck direkt auf den Flug ein, der Gast sieht es erst am Ziel wieder.\nNur für bestimmte Airlines, u. a. SWISS (LX), Lufthansa (LH), British Airways (BA), Eurowings (EW), Austrian (OS), Singapore (SQ), easyJet (U2), Condor (DE), KLM (KL).",
+"kategorie": "Ab Hotel",
+"kontakt": "Online-Buchung",
+"link": "https://www.airportr.com",
+"name": "Koffer ab Hotel direkt bis zum Flug (Airportr)",
+"notiz": "Buchung durch den Gast oder für den Gast auf airportr.com. Nur Adressen, die mit dem Auto erreichbar sind.",
+"preise": "Preis wird bei der Buchung angezeigt."
+},
+{
+"_id": "zrh-aufbewahrung",
+"ablauf": "Ankunft 2, Level 0, täglich 06:00–22:00. Aufbewahrung bis max. 3 Monate.",
+"kategorie": "Flughafen Zürich",
+"kontakt": "Gepäckaufbewahrung Ankunft 2",
+"link": "https://www.flughafen-zuerich.ch/de/passagiere/praktisches/services/services-fuer-reisende/gepaeckservice",
+"name": "Gepäckaufbewahrung am Flughafen Zürich",
+"notiz": "Praktisch, wenn Gäste nach dem Check-out noch einen Tag ohne Koffer in der Stadt verbringen und abends fliegen.",
+"preise": "Pro Stück (4 Std. / 8 Std. / 24 Std.):\n• Handgepäck bis 8 kg: CHF 10 / 13 / 17\n• Koffer bis 25 kg: CHF 15 / 18 / 22\n• Sperriges Gepäck: CHF 20 / 24 / 28\n• Kleidungsstück: CHF 8"
+}
+],
+"stand": "2026-12-11T22:20:20Z"
+}

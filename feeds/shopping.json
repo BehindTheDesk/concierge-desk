@@ -1,0 +1,203 @@
+{
+"eintraege": [
+{
+"_id": "info-taxfree",
+"beschreibung": "Gäste ohne Wohnsitz in der Schweiz bekommen die Mehrwertsteuer zurück, wenn sie die Ware selbst ausführen.\n• Mindestens CHF 300 inkl. MWST pro Einkauf\n• Im Laden den Tax-free-Beleg verlangen, Pass mitnehmen\n• Ware innert 90 Tagen ausführen\n• Am Flughafen vor dem Gepäck-Check-in beim Zoll stempeln lassen (Ware ungeöffnet zeigen), danach Rückerstattung",
+"kategorie": "Info",
+"name": "Tax-free einkaufen (MWST zurück)",
+"tipp": "Grosse Einkäufe lieber im Handgepäck, dann geht der Zollstempel auch nach dem Check-in. Bei mehreren kleinen Einkäufen im gleichen Laden nach einer Sammelrechnung fragen."
+},
+{
+"_id": "info-zeiten",
+"beschreibung": "Läden an der Bahnhofstrasse meist Mo–Fr 10–19 Uhr, Sa 10–18 Uhr (je Geschäft leicht anders). Sonntags sind in der Innenstadt fast alle Läden zu. Offen sind die Geschäfte im Shopville im Hauptbahnhof und am Flughafen.\nSonntagsverkäufe im Advent stehen auf der Seite „Öffnungszeiten & Feiertage“.",
+"kategorie": "Info",
+"name": "Öffnungszeiten und Sonntagseinkauf"
+},
+{
+"_id": "info-jelmoli",
+"beschreibung": "Das Warenhaus Jelmoli an der Seidengasse hat Ende Februar 2025 geschlossen. Alternativen: Globus (Schweizergasse) und Bongénie (Bahnhofstrasse 3).",
+"kategorie": "Info",
+"name": "Jelmoli ist geschlossen"
+},
+{
+"_id": "louis-vuitton",
+"adresse": "Bahnhofstrasse 30, 8001 Zürich",
+"beschreibung": "Lederwaren, Mode und Accessoires auf mehreren Etagen.",
+"kategorie": "Mode & Luxus",
+"link": "https://www.louisvuitton.com",
+"name": "Louis Vuitton",
+"oeffnung": "Mo–Fr 10–19, Sa 10–18",
+"telefon": "+41 44 221 11 00"
+},
+{
+"_id": "chanel",
+"adresse": "Bahnhofstrasse 52, 8001 Zürich",
+"beschreibung": "Mode, Taschen, Schmuck und Uhren.",
+"kategorie": "Mode & Luxus",
+"link": "https://www.chanel.com",
+"name": "Chanel",
+"oeffnung": "Mo–Fr 10–19, Sa 10–18",
+"telefon": "+41 43 330 31 00"
+},
+{
+"_id": "hermes",
+"adresse": "Bahnhofstrasse 28a, 8001 Zürich",
+"beschreibung": "Lederwaren, Seidentücher, Mode und Wohnaccessoires.",
+"kategorie": "Mode & Luxus",
+"link": "https://www.hermes.com",
+"name": "Hermès",
+"telefon": "+41 44 211 41 77",
+"tipp": "Begehrte Taschen gibt es selten ab Lager. Gäste am besten direkt beraten lassen."
+},
+{
+"_id": "trois-pommes",
+"adresse": "Bahnhofstrasse 18, 8001 Zürich",
+"beschreibung": "Designer-Boutique mit internationalen Modemarken.",
+"kategorie": "Mode & Luxus",
+"link": "https://www.bahnhofstrasse-zuerich.ch",
+"name": "Trois Pommes",
+"telefon": "+41 44 211 09 43"
+},
+{
+"_id": "pkz",
+"adresse": "Bahnhofstrasse 88, 8001 Zürich",
+"beschreibung": "Schweizer Modehaus für Damen und Herren, viele Premium-Marken.",
+"kategorie": "Mode & Luxus",
+"link": "https://www.pkz.ch",
+"name": "PKZ",
+"telefon": "+41 44 225 11 11"
+},
+{
+"_id": "beyer",
+"adresse": "Bahnhofstrasse 31, 8001 Zürich",
+"beschreibung": "Traditionsreiches Uhren- und Schmuckhaus, unter anderem Patek Philippe und Rolex.",
+"kategorie": "Uhren & Schmuck",
+"link": "https://www.beyer-ch.com",
+"name": "Beyer Chronometrie",
+"telefon": "+41 43 344 63 63",
+"tipp": "Im Untergeschoss liegt ein kleines Uhrenmuseum, schön für interessierte Gäste."
+},
+{
+"_id": "bucherer",
+"adresse": "Bahnhofstrasse 50, 8001 Zürich",
+"beschreibung": "Grosses Uhren- und Schmuckhaus mit vielen Marken unter einem Dach.",
+"kategorie": "Uhren & Schmuck",
+"link": "https://www.bucherer.com",
+"name": "Bucherer",
+"telefon": "+41 44 221 18 88"
+},
+{
+"_id": "guebelin",
+"adresse": "Bahnhofstrasse 36, 8001 Zürich",
+"beschreibung": "Schweizer Juwelier, bekannt für Edelsteine und eigene Schmuckkollektionen.",
+"kategorie": "Uhren & Schmuck",
+"link": "https://www.gubelin.com",
+"name": "Gübelin",
+"telefon": "+41 44 387 52 20"
+},
+{
+"_id": "kurz",
+"adresse": "Bahnhofstrasse 80, 8001 Zürich",
+"beschreibung": "Uhren und Schmuck, grosse Markenauswahl.",
+"kategorie": "Uhren & Schmuck",
+"link": "https://www.bahnhofstrasse-zuerich.ch",
+"name": "Kurz Schmuck & Uhren",
+"telefon": "+41 44 219 77 77"
+},
+{
+"_id": "meister",
+"adresse": "Bahnhofstrasse 33, 8001 Zürich",
+"beschreibung": "Zürcher Juwelier mit Uhren, Schmuck und Silber.",
+"kategorie": "Uhren & Schmuck",
+"link": "https://www.bahnhofstrasse-zuerich.ch",
+"name": "Meister 1881",
+"telefon": "+41 44 221 27 27"
+},
+{
+"_id": "swarovski",
+"adresse": "Bahnhofstrasse 78, 8001 Zürich",
+"beschreibung": "Kristallschmuck und Geschenke.",
+"kategorie": "Uhren & Schmuck",
+"link": "https://www.swarovski.com",
+"name": "Swarovski",
+"telefon": "+41 44 212 25 65"
+},
+{
+"_id": "spruengli",
+"adresse": "Bahnhofstrasse 21, 8001 Zürich (Paradeplatz)",
+"beschreibung": "Das Zürcher Traditionshaus am Paradeplatz, berühmt für Luxemburgerli. Mit Café.",
+"kategorie": "Schokolade & Confiserie",
+"link": "https://www.spruengli.ch",
+"name": "Confiserie Sprüngli",
+"telefon": "+41 44 224 46 46",
+"tipp": "Luxemburgerli sind nur kurz haltbar: kurz vor der Abreise kaufen und kühl lagern."
+},
+{
+"_id": "teuscher",
+"adresse": "Bahnhofstrasse 46, 8001 Zürich",
+"beschreibung": "Pralinen und Truffes, bekannt für Champagner-Truffes, schön verpackt.",
+"kategorie": "Schokolade & Confiserie",
+"link": "https://www.teuscher.com",
+"name": "Teuscher",
+"telefon": "+41 44 211 51 53"
+},
+{
+"_id": "laederach",
+"adresse": "Bahnhofstrasse 106, 8001 Zürich",
+"beschreibung": "Frische Bruchschokolade und Pralinen, nahe Hauptbahnhof.",
+"kategorie": "Schokolade & Confiserie",
+"link": "https://www.laderach.com",
+"name": "Läderach",
+"telefon": "+41 44 210 11 60"
+},
+{
+"_id": "globus",
+"adresse": "Schweizergasse 11, 8001 Zürich",
+"beschreibung": "Edles Warenhaus mit Mode, Kosmetik, Wohnen und grosser Delikatessenabteilung.",
+"kategorie": "Warenhaus",
+"link": "https://www.globus.ch",
+"name": "Globus",
+"telefon": "+41 44 504 88 01",
+"tipp": "Die Delikatessenabteilung im Untergeschoss ist ideal für Mitbringsel und Picknick."
+},
+{
+"_id": "bongenie",
+"adresse": "Bahnhofstrasse 3, 8001 Zürich",
+"beschreibung": "Mode- und Beauty-Kaufhaus mit Designer-Marken, nahe am See.",
+"kategorie": "Warenhaus",
+"link": "https://www.bongenie.ch",
+"name": "Bongénie",
+"telefon": "+41 58 330 30 30"
+},
+{
+"_id": "victorinox",
+"adresse": "Rennweg 58, 8001 Zürich",
+"beschreibung": "Schweizer Taschenmesser, Uhren und Reisegepäck.",
+"kategorie": "Swiss Made & Souvenirs",
+"link": "https://www.victorinox.com",
+"name": "Victorinox",
+"telefon": "+41 44 229 60 71",
+"tipp": "Taschenmesser nie ins Handgepäck: Gäste daran erinnern."
+},
+{
+"_id": "haus-appenzell",
+"adresse": "St. Peterstrasse 16, 8001 Zürich",
+"beschreibung": "Appenzeller Spezialitäten, Handwerk und Kultur mitten in Zürich.",
+"kategorie": "Swiss Made & Souvenirs",
+"link": "https://www.bahnhofstrasse-zuerich.ch",
+"name": "Haus Appenzell",
+"telefon": "+41 44 217 83 31"
+},
+{
+"_id": "och-sport",
+"adresse": "Bahnhofstrasse 56, 8001 Zürich",
+"beschreibung": "Sportgeschäft mit Ski-, Outdoor- und Laufausrüstung.",
+"kategorie": "Sport",
+"link": "https://www.bahnhofstrasse-zuerich.ch",
+"name": "Och Sport",
+"telefon": "+41 44 215 21 21",
+"tipp": "Für Gäste, die spontan in die Berge wollen: warme Kleidung und Skizubehör."
+}
+],
+"stand": "2026-12-11T22:20:20Z"
+}

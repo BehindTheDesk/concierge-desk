@@ -129,7 +129,22 @@ dialog::backdrop{background:rgba(20,18,15,.5)}
 .dlg label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
 .dlg label.chk{flex-direction:row;align-items:center;gap:8px}
 .dlg input,.dlg select,.dlg textarea{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;min-height:44px}
-.dlg textarea{min-height:110px;resize:vertical}.dlg textarea.big{min-height:150px;tab-size:12;font-size:14px}.uimg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 4px}.uth{position:relative;display:inline-block}.uth img{height:72px;max-width:160px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.uth button{position:absolute;top:-8px;right:-8px;min-height:24px;min-width:24px;padding:0;border-radius:50%;line-height:1}.uadd{cursor:pointer}
+.dlg textarea{min-height:110px;resize:vertical}
+.lng{display:flex;gap:0;align-self:flex-start;border:1px solid rgba(201,166,107,.5);border-radius:2px;overflow:hidden}.who .lng button{border:0;border-radius:0;min-height:30px;padding:4px 10px;font-size:12px;letter-spacing:.08em}.who .lng button.on{background:rgba(201,166,107,.28);color:#fff}
+.pkwrap,.bkwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.pkf,.bkf{display:flex;flex-direction:column;gap:14px}.bkm{font:15px/1.55 Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:16px;margin-top:8px;max-height:64vh;overflow:auto}.bkm p{margin:0 0 10px}.bkm table{border-collapse:collapse;margin:0 0 10px}.bkm td{padding:2px 18px 2px 0;border:0;vertical-align:top}.bkm td:first-child{color:var(--mute)}
+.pkf label,.bkf label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.pkf input,.pkf select,.bkf input,.bkf select,.bkf textarea{padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px;width:100%}
+.bkf textarea{min-height:90px;resize:vertical}.bkf textarea.big{min-height:180px}
+.pkf .chk,.bkf .chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}.pkf .chk input,.bkf .chk input{width:auto;min-height:0}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pkd{border:0;padding:0;margin:0}.pkd legend{font-size:14px;color:var(--mute);margin-bottom:4px;padding:0}.pkck{display:flex;flex-direction:column;gap:6px}
+.pkl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.pkl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:4px}.pkl li.best{background:var(--soft);border-color:var(--blue)}.pkn{display:flex;flex-direction:column;gap:3px}.pkn b{font-weight:500}.pkn .pill{align-self:flex-start}.pkn .hint{font-size:13px}.pkp{font-size:20px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pkw{color:var(--red);margin:0 0 8px}.pki{margin-top:14px}.pki summary{cursor:pointer;color:var(--blue);min-height:32px}.pki ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.bkt{white-space:pre-wrap;font:14px/1.5 Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:14px;margin:8px 0 0;max-height:62vh;overflow:auto}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}.bka{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:900px){.pkwrap,.bkwrap{grid-template-columns:1fr}}
+@media(max-width:600px){.pkf .row2,.bkf .row2,.pkf .row3,.bkf .row3{grid-template-columns:1fr}}.dlg textarea.big{min-height:150px;tab-size:12;font-size:14px}.uimg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 4px}.uth{position:relative;display:inline-block}.uth img{height:72px;max-width:160px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.uth button{position:absolute;top:-8px;right:-8px;min-height:24px;min-width:24px;padding:0;border-radius:50%;line-height:1}.uadd{cursor:pointer}
 .dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dlg .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding-top:10px;border-top:1px solid var(--line)}
 .dlg .foot .sp{flex:1}
@@ -199,6 +214,10 @@ const S={
  vips:{t:'VIPs',g:'Gäste',d:'Ankommende und anwesende VIP-Gäste mit Vorlieben.',lock:1,auto:'Vertraulich: nur für das Concierge-Team.',sort:'anreise',
   f:[['anreise','Anreise','date'],['abreise','Abreise','date'],['name','Name'],['zimmer','Zimmer'],['stufe','Stufe','select',['VIP 1','VIP 2','VIP 3','Stammgast','Presse','Andere']],['vorlieben','Vorlieben','textarea'],['notiz','Notiz','textarea'],['datei','Datei (Liste)','file']],
   cols:['anreise','abreise','name','zimmer','stufe','vorlieben'],filt:['stufe']},
+ tickets:{t:'Tickets & Kontingente',g:'Gäste',d:'Was gibt es noch in Oper, Schauspielhaus, Tonhalle und Hallenstadion? Dazu eure eigenen Kontingente. Vergangene werden ausgeblendet.',sort:'datum',hidePast:1,
+  auto:'Opernhaus und Schauspielhaus werden jeden Morgen automatisch geprüft (Spalte „Geprüft“). Tonhalle und Hallenstadion zeigen online keinen Status: über „Tickets“ direkt im Shop schauen. Eigene Kontingente mit + Neu und Status „Kontingent“.',
+  f:[['datum','Datum','date'],['zeit','Zeit','time'],['haus','Haus','select',['Opernhaus','Schauspielhaus','Tonhalle','Hallenstadion','Kongresshaus','Theater 11','Andere']],['titel','Vorstellung'],['ort','Bühne / Ort'],['status','Status','select',['Tickets','Wenige Tickets','Ausverkauft','Restkarten Abendkasse','Im Shop prüfen','Kontingent','Abo-Vorstellung','Eintritt frei','Anmeldung']],['kontingent','Kontingent (Anzahl)'],['vergeben','Vergeben an'],['frist','Rückgabe bis','date'],['geprueft','Geprüft'],['link','Tickets','url'],['notiz','Notiz','textarea']],
+  cols:['datum','zeit','haus','titel','status','kontingent','geprueft','link'],filt:['haus','status']},
  restaurants:{t:'Restaurants',g:'Empfehlungen',d:'Unsere Empfehlungen, sortierbar nach Kategorie, Küche, Stil, Kreis und Preis.',sort:'name',ovr:1,
   auto:'Alle Orte der Karte und unser Gäste-Guide sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
   f:[['name','Name'],['kategorie','Kategorie','select',['Park Hyatt Zurich','Alpine Cuisine','Modern Fine Dining','Italian','Surf and Turf','The Far East','Vegetarian and Vegan','Bars','Weitere']],['kueche','Cuisine'],['stil','Stil','select',['Fine Dining','Elegant','Traditionell','Trendig','Casual']],['ambiente','Ambiente','select',['Elegant','Romantisch','Trendy','Gemütlich','Business','Familie','Terrasse / See','Bar']],['kreis','Kreis / Ort'],['preis','Preis','select',['CHF','CHF CHF','CHF CHF CHF','CHF CHF CHF CHF']],['bewertung','Unsere Bewertung','select',['★','★★','★★★','★★★★','★★★★★']],['auszeichnung','Auszeichnung'],['adresse','Adresse'],['telefon','Telefon'],['link','Webseite','url'],['buchung','Tisch online prüfen','url'],['expert','Expert Knowledge','textarea']],
@@ -210,9 +229,20 @@ const S={
   full:1,ovr:1,tabs:['art',[['','Alle'],['Stadt','Städte'],['Berge','Berge'],['See','Seen'],['Ski','Ski']]],
   auto:'Vorschläge sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
   f:[['ziel','Ziel'],['region','Region / Land'],['art','Kategorie','select',['Stadt','Berge','See','Ski','Andere']],['dauer','Dauer','select',['Halbtag','Tagesausflug','Tagesausflug oder Wochenende','Wochenende','Mehrere Tage']],['fahrzeit','Fahrzeit ab Zürich'],['eckdaten','Eckdaten'],['saison','Beste Zeit'],['anreise','Bester Zug ab Zürich HB','textarea'],['sehenswert','Sehenswürdigkeiten','textarea'],['restaurants','Restaurants','textarea'],['highlights','Concierge-Tipps','textarea'],['link','Link','url'],['link2','Schneebericht / Webcams','url']],filt:['dauer']},
+ shopping:{t:'Shopping-Guide',g:'Empfehlungen',d:'Geschäfte für Gäste, von Uhren bis Schokolade, dazu Tax-free und Öffnungszeiten.',view:'cards',sort:'kategorie',full:1,ovr:1,
+  tabs:['kategorie',[['','Alle'],['Mode & Luxus','Mode & Luxus'],['Uhren & Schmuck','Uhren & Schmuck'],['Schokolade & Confiserie','Schokolade'],['Warenhaus','Warenhäuser'],['Swiss Made & Souvenirs','Swiss Made'],['Sport','Sport'],['Info','Gut zu wissen']]],
+  auto:'Vorschläge sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen. Eigene Lieblingsläden mit + Neu.',
+  f:[['name','Name'],['kategorie','Kategorie','select',['Mode & Luxus','Uhren & Schmuck','Schokolade & Confiserie','Warenhaus','Swiss Made & Souvenirs','Sport','Beauty','Info','Andere']],['adresse','Adresse'],['telefon','Telefon'],['oeffnung','Öffnungszeiten'],['beschreibung','Beschreibung','textarea'],['tipp','Concierge-Tipp','textarea'],['link','Webseite','url']]},
+ familie:{t:'Kinder & Familie',g:'Empfehlungen',d:'Ausflüge und Ideen für Familien in Zürich und Umgebung, mit Fahrzeit ab Hauptbahnhof.',view:'cards',sort:'name',full:1,ovr:1,
+  tabs:['kategorie',[['','Alle'],['Tiere & Natur','Tiere & Natur'],['Museen & Entdecken','Museen'],['Ausflüge & Bergbahnen','Ausflüge'],['Schokolade','Schokolade'],['Winter & Eis','Winter']]],
+  auto:'Vorschläge sind automatisch drin (Markierung „auto“). Öffnungszeiten und Saison vor dem Besuch kurz prüfen. Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
+  f:[['name','Name'],['kategorie','Kategorie','select',['Tiere & Natur','Museen & Entdecken','Ausflüge & Bergbahnen','Schokolade','Winter & Eis','Andere']],['ort','Ort'],['alter','Alter'],['fahrzeit','Fahrzeit ab HB'],['saison','Saison'],['adresse','Adresse'],['anreise','Anreise','textarea'],['beschreibung','Beschreibung','textarea'],['tipp','Concierge-Tipp','textarea'],['link','Webseite','url']],filt:['alter']},
  kontakte:{t:'Wichtige Kontakte',g:'Info',d:'Telefonnummern von Partnern, Taxi, Ärzten, Apotheken, Spitälern und Konsulaten.',sort:'kategorie',
   f:[['name','Name'],['kategorie','Kategorie','select',['Notfall','Arzt / Spital','Apotheke','Taxi','Limousine','Partner','Restaurant','Botschaft / Konsulat','Behörde','Andere']],['telefon','Telefon'],['email','E-Mail'],['adresse','Adresse'],['zeiten','Erreichbar'],['link','Webseite','url'],['notiz','Notiz','textarea']],
   cols:['name','kategorie','telefon','adresse','zeiten','notiz'],filt:['kategorie']},
+ gepaeck:{t:'Gepäckservice',g:'Info',d:'Gepäck zum und vom Flughafen: Porter, Koffer vorausschicken, Aufbewahrung. Mit Preisen und Kontakt.',view:'cards',sort:'name',full:1,ovr:1,
+  auto:'Aus den Preislisten der Anbieter, Stand Dezember 2026. Mit „prüfen“ markierte Punkte bei der Buchung bestätigen lassen.',
+  f:[['name','Anbieter / Service'],['kategorie','Bereich','select',['Flughafen Zürich','Bahn','Ab Hotel','Andere']],['kontakt','Ansprechpartner'],['telefon','Telefon'],['email','E-Mail'],['preise','Preise','textarea'],['ablauf','Ablauf und Buchung','textarea'],['notiz','Notiz','textarea'],['link','Webseite','url']]},
  oeffnungszeiten:{t:'Öffnungszeiten & Feiertage',g:'Info',d:'Feiertage, Sonntagsverkäufe und Öffnungszeiten von Läden und Museen. Vergangene Daten werden ausgeblendet.',view:'cards',sort:'datum',hidePast:1,
   f:[['titel','Titel'],['kategorie','Kategorie','select',['Feiertag','Sonntagsverkauf','Läden','Museum','Bank / Post','ÖV','Andere']],['datum','Datum','date'],['zeiten','Zeiten und Hinweise','textarea'],['link','Quelle','url']],filt:['kategorie']},
  wetter:{t:'Wetter-Tipps',g:'Info',d:'Was wir Gästen bei Regen, Kälte, Schnee oder Hitze empfehlen. Passende Tipps erscheinen automatisch auf der Übersicht.',view:'cards',sort:'bedingung',
@@ -223,9 +253,12 @@ const S={
   f:[['titel','Titel'],['kategorie','Kategorie','select',['Bestätigung','Reservation','Limousine','Info an Gast','Intern','Andere']],['betreff','Betreff'],['text','Text','textarea']],filt:['kategorie']},
  texte:{t:'Textbausteine',g:'Vorlagen',d:'Antworten in mehreren Sprachen zum Kopieren. [Name], [Zeit] usw. vor dem Senden ersetzen.',view:'cards',sort:'titel',copy:1,
   f:[['titel','Titel'],['sprache','Sprache','select',['Deutsch','Englisch','Französisch','Arabisch','Chinesisch','Italienisch','Spanisch','Russisch']],['kategorie','Thema','select',['Begrüssung','Restaurant','Limousine','Wegbeschreibung','Wetter','Entschuldigung','Abreise','Anderes']],['text','Text','textarea']],filt:['sprache','kategorie']},
+ signaturen:{t:'Signaturen',g:'Vorlagen',d:'Mail-Signaturen des Concierge-Teams für den Antwort-Baukasten.',view:'cards',sort:'name',
+  f:[['name','Name'],['funktion','Funktion'],['telefon','Telefon'],['email','E-Mail'],['text','Signatur wie in Outlook (freiwillig, ersetzt die Felder oben)','textarea']]},
  notizen:{t:'Notizen',g:'Team',d:'Kurze Notizen fürs Team. Wichtige erscheinen auf der Startseite.',view:'cards',sort:'_t',desc:1,
   f:[['titel','Titel'],['text','Notiz','textarea'],['wichtig','Wichtig','check']]}
 };
+let LANG='de',LANG_U='';
 const KEYS=Object.keys(S);
 const D={};KEYS.forEach(k=>D[k]=[]);
 const ST={};KEYS.forEach(k=>ST[k]={q:'',fl:{},sort:S[k].sort,desc:!!S[k].desc});
@@ -236,7 +269,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const fmtD=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return esc(s||'');const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
-const wd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'})};
+const wd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(LANG==='en'?'en-GB':'de-CH',{weekday:'long',day:'numeric',month:'long'})};
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const fileLink=f=>f&&f.id?`<a href="#" data-file="${esc(f.id)}">${esc(f.name||'Datei')}</a>`:(f&&f.name?esc(f.name):'');
 const flightLink=v=>{const c=String(v).toUpperCase().replace(/\s/g,'');return /^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(c)?`<a href="https://www.flightaware.com/live/flight/${c}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="nw">✈ ${esc(c)}</a>`:esc(v)};
@@ -246,11 +279,11 @@ function cell(k,fd,v){
   if(ty==='date')return fmtD(v);
   if(ty==='file')return fileLink(v);
   if(fd[0]==='buchung'){const u=safeUrl(v);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="nw">Tisch prüfen ↗</a>`:''}
-  if(ty==='url'){const u=safeUrl(v);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Öffnen</a>`:''}
+  if(ty==='url'){const u=safeUrl(v);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${k==='tickets'?' class="nw"':''}>${k==='tickets'?'Tickets ↗':'Öffnen'}</a>`:''}
   if(ty==='check')return v?(fd[0]==='comp'?'<span class="pill b">Comp</span>':'Ja'):'';
   if(fd[0]==='telefon'&&v){const t=String(v).replace(/[^+\d]/g,'');return `<a href="tel:${esc(t)}" onclick="event.stopPropagation()" class="nw">${esc(v)}</a>`}
   if(fd[0]==='flug'&&v)return flightLink(v);
-  if(fd[0]==='status'){const c={Bestätigt:'g',Erledigt:'g',Storniert:'r',Unterwegs:'b',Anfrage:'y',Offen:'y',Angefragt:'y',Gebucht:'b',Warteliste:'y'}[v]||'';return v?`<span class="pill ${c}">${esc(v)}</span>`:''}
+  if(fd[0]==='status'){const c={Bestätigt:'g',Erledigt:'g',Storniert:'r',Unterwegs:'b',Anfrage:'y',Offen:'y',Angefragt:'y',Gebucht:'b',Warteliste:'y',Tickets:'g','Wenige Tickets':'y',Ausverkauft:'r','Restkarten Abendkasse':'y',Kontingent:'b','Eintritt frei':'g'}[v]||'';return v?`<span class="pill ${c}">${esc(v)}</span>`:''}
   if(ty==='textarea'){const s=String(v||'');return esc(s.length>90?s.slice(0,90)+' …':s)}
   return esc(v);
 }
@@ -272,14 +305,16 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten']]},XR=['verkehr','daten','karte','paket','baukasten','taxi'];
+function bkN(){return ['signaturen','restaurants','texte','outlook'].map(k=>(D[k]||[]).length).join(',')}
 function nav(cur){
   let h='',g='';
   h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a>`;
-  for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`}
+  for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`+(NAVX[g]||[]).map(([r,t])=>`<a href="#${r}" class="${cur===r?'on':''}">${esc(t)}</a>`).join('')}
     h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${D[k].length||''}</span></a>`}
   if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
   $('#nav').innerHTML=user?h:'';
-  $('#who').innerHTML=user?`<span>Angemeldet als<br>${esc(user.email||'')}</span><button id="logout" type="button">Abmelden</button>`:'';
+  $('#who').innerHTML=user?`<span>Angemeldet als<br>${esc(user.email||'')}</span><button id="logout" type="button">Abmelden</button>${langBtns()}`:'';
   const lo=$('#logout');if(lo)lo.onclick=()=>auth.signOut();
 }
 function statusLine(){
@@ -354,7 +389,7 @@ function trainBox(){
    <p class="hint" style="margin:8px 0 0">Direkte Fernzüge aus Genf, Bern, Basel, Luzern, Lugano, St. Gallen, Chur und Paris in den nächsten 3 Stunden, alle 2 Minuten neu. "Aus" nennt den grossen Bahnhof, über den der Zug kommt; EC, ICE und TGV starten oft im Ausland. Quelle: SBB-Fahrplan über transport.opendata.ch.</p></section>`;
 }
 function flightFrame(kind){
-  const u='https://www.avionio.com/widget/de/zrh/'+(kind==='abf'?'departures':'arrivals');
+  const u='https://www.avionio.com/widget/'+(LANG==='en'?'en':'de')+'/zrh/'+(kind==='abf'?'departures':'arrivals');
   return `<section class="box" style="grid-column:1/-1"><h3>Flughafen Zürich, ${kind==='abf'?'Abflüge':'Ankünfte'} <span class="hint">Live</span></h3>
    <iframe class="vkframe" src="${u}" title="Flughafen Zürich ${kind==='abf'?'Abflüge':'Ankünfte'}" loading="lazy" referrerpolicy="no-referrer"></iframe>
    <p class="hint" style="margin:8px 0 0">Live-Tafel von avionio.com. Einzelne Flüge genauer: Flugnummer bei den Limousinen anklicken (FlightAware).</p></section>`;
@@ -559,7 +594,7 @@ function renderSec(k){
 function sgsPanel(){
   const t=todayStr().slice(0,7);
   const used=D.limousinen.filter(x=>x.comp&&x.status!=='Storniert'&&String(x.datum||'').startsWith(t)).length;
-  const left=Math.max(0,7-used),mon=new Date().toLocaleDateString('de-CH',{month:'long'});
+  const left=Math.max(0,7-used),mon=new Date().toLocaleDateString(LANG==='en'?'en-GB':'de-CH',{month:'long'});
   return `<div class="sgs"><div class="comp"><span class="big">${left}</span><span>von 7 Complimentary-Fahrten im ${esc(mon)} frei<br><span class="hint">${used} eingetragen · kein Übertrag · nicht für Dispo</span></span></div>
   <ul class="rules"><li><b>3 Std.</b> Mindestvorlauf online, kürzer: anrufen</li><li><b>22–06 Uhr</b> gebucht: frühestens für den nächsten Tag</li><li><b>8 Std.</b> vorher stornieren ist kostenlos, danach 100 %</li><li><b>Arrival</b> immer mit Flugnummer, Gast-Handy für die SMS</li><li><b>SGS-Büro</b> +41 44 310 77 77</li></ul>
   <details><summary>Preisliste 2027 (CHF pro Fahrzeug, exkl. MWST)</summary><div class="scroll"><table><thead><tr><th>Strecke</th><th>S-Klasse</th><th>V-Klasse</th><th>Maybach</th><th>GLS</th></tr></thead><tbody>
@@ -577,17 +612,24 @@ function card(k,x){
 }
 function route(){return (location.hash||'#start').slice(1)}
 function render(){
-  const cur=route(),k=S[cur]||cur==='verkehr'||cur==='daten'||cur==='karte'?cur:'start';nav(k);
+  if(user&&LANG_U!==user.email){LANG_U=user.email;loadLang()}
+  const cur=route(),k=S[cur]||XR.includes(cur)?cur:'start';nav(k);
   const m=$('#main'),qf=document.activeElement&&document.activeElement.id==='q',pos=qf?document.activeElement.selectionStart:0;
   if(!CFG||!window.firebase){m.dataset.view='';m.innerHTML=setupHtml();return}
   if(!authReady){m.dataset.view='';m.innerHTML='<p class="lead">Lädt …</p>';return}
   if(!user){if(m.dataset.view!=='login'||!$('#lgForm')){m.dataset.view='login';m.innerHTML=loginHtml()}bindLogin();return}
   if(k==='verkehr'&&m.dataset.view==='verkehr'&&m.dataset.tab===curTab()&&curTab()!=='hb'&&$('#vkRest')){$('#vkRest').innerHTML=vkRest();bindLid(m);return}
   if(k==='karte'&&m.dataset.view==='karte'&&$('#kMap'))return;
+  if(k==='paket'&&m.dataset.view==='paket'&&$('#pkF'))return;
+  if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
+  if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():renderSec(k);
   if(k==='daten'){bindDaten();return}
   if(k==='karte'){bindKarte();return}
+  if(k==='paket'){bindPaket();return}
+  if(k==='taxi'){bindTaxi();return}
+  if(k==='baukasten'){const a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.bk:null;m.dataset.bkn=bkN();bindBaukasten();if(a){const e=$(`[data-bk="${a}"]`);if(e)e.focus()}return}
   if(k==='verkehr'&&curTab()==='hb'&&!HB.t&&!HB.busy)setTimeout(()=>loadHB(),0);
   if(k==='verkehr'){const sel=$('#vkAus');if(sel)sel.onchange=()=>{vkAus=sel.value;render()};
     m.querySelectorAll('[data-vk]').forEach(b=>b.onclick=()=>{vkTab=b.dataset.vk;try{localStorage.setItem('vkTab',vkTab)}catch(e){}render()});
@@ -674,12 +716,12 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute','reiseziele','events'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'],FEEDS_ADD={eventshaus:'events'};
+const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'],FEEDS_ADD={eventshaus:'events'};
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
 const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
-const NMF={restaurants:'name',reiseziele:'ziel'};
+const NMF={restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name'};
 function mergeD(k){const f=NMF[k],ids=new Set(FS[k].map(x=>x._id)),nm=new Set(f?FS[k].map(x=>nmKey(x[f])).filter(Boolean):[]);
   D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
@@ -902,6 +944,411 @@ function druckUeb(o,live){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-uedruck]');if(!b)return;e.preventDefault();e.stopPropagation();
   const o=(D.uebergabe||[]).find(x=>x._id===b.dataset.uedruck);if(o)druckUeb(o)},true);
+// ---- Paketservice: Post-Rechner (Listenpreise Die Post, Stand Dez. 2026; Briefe Schweiz ab 1.1.2027 neu) ----
+const PK={was:'brief',ziel:'CH',gw:'',unit:'g',fmt:'klein',dicke:'2',l:'',b:'',h:'',dat:'',reg:false,sig:false,ass:false,fra:false,sam:false,vers:false,track:false};
+const pkNum=v=>{const n=parseFloat(String(v||'').replace(',','.'));return n>0?n:0};
+const chf=n=>'CHF '+n.toFixed(2);
+function pkJahr(){return (PK.dat||todayStr())>='2027-01-01'?2027:2026}
+function pkGramm(){const v=pkNum(PK.gw);return PK.unit==='kg'?v*1000:v}
+function pkCalc(){
+  const g=pkGramm(),y=pkJahr(),out=[],warn=[],ch=PK.ziel==='CH',eu=PK.ziel==='EU';
+  const add=(prod,preis,zeit,hint)=>out.push({prod,preis,zeit:zeit||'',hint:hint||''});
+  if(!g)return{out,warn:['Bitte Gewicht eingeben.']};
+  const dims=[PK.l,PK.b,PK.h].map(pkNum).sort((a,b)=>b-a),hasD=dims.every(v=>v>0);
+  if(PK.was==='brief'&&ch){
+    const dick=PK.dicke==='5';
+    if(g>1000){warn.push('Über 1 kg geht nicht als Brief. Bitte „Paket“ wählen.');return{out,warn}}
+    let a,b,typ;
+    if(y>=2027){
+      if(dick){if(PK.fmt==='gross'||g>500){warn.push('Ab 2027 sind Briefe höchstens 2 cm dick. Dicker und grösser als B5 oder über 500 g: als Paket senden.');return{out,warn}}
+        add('Volumenbrief (2–5 cm, bis 500 g, max. B5)',5.2,'mit Sendungsnummer','Online frankiert CHF 1.00 günstiger');}
+      else{if(PK.fmt==='gross'||g>500){typ='Grossbrief (bis B4, bis 1 kg)';a=2.75;b=2.25}else if(g<=50){typ='Standardbrief (bis B5, bis 50 g)';a=1.4;b=1.1}else{typ='Midibrief (bis B5, 51–500 g)';a=1.7;b=1.35}
+        add('A-Post · '+typ,a,'nächster Werktag');add('B-Post · '+typ,b,'innert 3 Werktagen');
+        if(PK.reg)add('Einschreiben (Brief bis 2 cm)',7,'nächster Werktag, mit Unterschrift','Grundpreis, Gross- oder schwere Briefe am Schalter prüfen');}
+    }else{
+      if(PK.fmt==='gross'||g>500){typ='Grossbrief (bis B4, bis 1 kg)';a=2.5;b=2}else if(g<=100){typ='Standardbrief (bis B5, bis 100 g)';a=1.2;b=1}else{typ='Midibrief (bis B5, 101–500 g)';a=1.7;b=1.4}
+      const z=dick?2:0,zh=dick?'inkl. CHF 2.00 Zuschlag für 2–5 cm Dicke (prüfen)':'';
+      add('A-Post · '+typ,a+z,'nächster Werktag',zh);add('B-Post · '+typ,b+z,'innert 3 Werktagen',zh);
+      if(PK.reg)add('Einschreiben',6.8+z,'nächster Werktag, mit Unterschrift','Online frankiert CHF 5.80. Grundpreis, Grossformat am Schalter prüfen');
+    }
+    return{out,warn};
+  }
+  if(PK.was==='brief'){
+    const T={std:[[20,1.9,2.5],[50,3.1,4.2],[100,4.3,5.5]],gross:[[100,4.3,6],[250,7.5,9.5],[500,12,16]],maxi:[[500,13,17],[1000,19,28],[2000,26,35]]};
+    const pick=(tab)=>{for(const[w,e,o]of tab)if(g<=w)return eu?e:o;return 0};
+    let typ,p;
+    if(g>2000){warn.push('Über 2 kg: bitte „Paket“ wählen.');return{out,warn}}
+    if(PK.dicke==='5'||g>500){
+      if(y>=2027){warn.push('Ab 2027 gibt es den Maxibrief International nicht mehr (max. 3 cm dick). Dicke oder schwere Sendungen als „Kleinware“ oder Paket senden.');return{out,warn}}
+      typ='Maxibrief International (bis 2 kg)';p=pick(T.maxi)}
+    else if(PK.fmt==='gross'||g>100){typ='Grossbrief International (bis B4)';p=pick(T.gross)}
+    else{typ='Standardbrief International (bis B5)';p=pick(T.std)}
+    let h='Dokumente ohne Warenwert. Laufzeit je nach Land.';
+    if(y>=2027){if(typ.startsWith('Standard')&&eu&&g<=20)p=2;else h+=' Preis ab 2027 noch nicht bestätigt, im Post-Rechner prüfen.'}
+    add(typ,p,'',h);
+    if(PK.reg)add(typ+' + Einschreiben',p+6.8,'mit Unterschrift',y>=2027?'Zuschlag 2027 prüfen':'');
+    return{out,warn};
+  }
+  if(PK.was==='klein'){
+    if(ch){warn.push('Kleinwaren gibt es nur ins Ausland. In der Schweiz als Brief oder Paket senden.');return{out,warn}}
+    const kw=pkKlein(g,eu,dims,hasD,warn);if(kw)add(kw.typ,kw.p+(PK.track?5:0),'',kw.h+(PK.track?' Inkl. Sendungsverfolgung (PRIORITY Plus).':''));
+    return{out,warn};
+  }
+  // Paket
+  if(g>30000){warn.push('Über 30 kg geht nicht als PostPac. Bitte Spediteur oder Kurier anfragen.');return{out,warn}}
+  const sperr=hasD&&(dims[0]>100||dims[1]>60||dims[2]>60);
+  if(ch){
+    const t=g<=2000?0:g<=10000?1:2,kl=['bis 2 kg','bis 10 kg','bis 30 kg'][t];
+    const eco=sperr?31:[9,12,21][t],pri=sperr?32.5:[10.5,13.5,22.5][t],exp=sperr?38:[17,23,29][t];
+    let extra=0,eh=[];if(PK.sig){extra+=1.5;eh.push('Signatur')}if(PK.ass){extra+=7;eh.push('Assurance')}if(PK.fra){extra+=7.5;eh.push('Fragile')}if(PK.sam){extra+=3.8;eh.push('Samstagzustellung')}
+    const s=sperr?'Sperrgut':kl;
+    add('PostPac Economy · '+s,eco,'2 Werktage','Online frankiert CHF 1.50 günstiger');
+    add('PostPac Priority · '+s+(eh.length?' + '+eh.join(', '):''),pri+extra,'nächster Werktag','Online frankiert CHF 1.50 günstiger');
+    add('Swiss-Express «Mond» · '+s,exp,'Expresszustellung über Nacht','');
+    return{out,warn};
+  }
+  const tiers=[[2000,36],[5000,46],[10000,52],[15000,59],[20000,65],[25000,71],[30000,76]];
+  let p=0,bis='';for(const[w,pr]of tiers)if(g<=w){p=pr;bis='bis '+(w/1000)+' kg';break}
+  let h='Gleicher Preis für alle Länder. Zollinhaltserklärung nötig. Manche Länder nur bis 20 oder 10 kg.';
+  if(sperr){p+=15;h='Inkl. CHF 15 Sperrgut. '+h}
+  if(PK.vers){p+=15;h='Inkl. CHF 15 Versicherung. '+h}
+  add('PostPac International · '+bis,p,'je nach Land',h+' Frachtbrief am Schalter: + CHF 5.');
+  if(g<=2000){const kw=pkKlein(g,eu,dims,hasD,[]);if(kw)add(kw.typ+' (günstiger für kleine Waren)',kw.p+(PK.track?5:0),'',kw.h)}
+  return{out,warn};
+}
+function pkKlein(g,eu,dims,hasD,warn){
+  if(g>2000){warn.push('Kleinwaren nur bis 2 kg.');return null}
+  if(hasD&&(dims[0]>60||dims[0]+dims[1]+dims[2]>90)){warn.push('Für Kleinwaren zu gross: Länge + Breite + Höhe max. 90 cm, längste Seite max. 60 cm.');return null}
+  const T=[[100,4.5,7.5],[250,9.5,12.5],[500,14.5,17.5],[1000,20.5,27.5],[1500,25.5,32.5],[2000,30.5,37.5]];
+  for(const[w,e,o]of T)if(g<=w)return{typ:'Kleinwaren International · bis '+(w>=1000?(w/1000)+' kg':w+' g'),p:eu?e:o,h:'Waren bis 2 kg. Zollinhaltserklärung nötig.'+(PK.track?'':' Mit Sendungsverfolgung + CHF 5.')};
+  return null;
+}
+function pkOut(){
+  const{out,warn}=pkCalc(),y=pkJahr();
+  let h=`<p class="hint" style="margin:0 0 8px">Tarif ${y===2027?'ab 1.1.2027':'2026'} (nach Versanddatum)</p>`;
+  if(warn.length)h+=warn.map(w=>`<p class="pkw">${esc(TP(w))}</p>`).join('');
+  if(out.length){out.sort((a,b)=>a.preis-b.preis);
+    h+=`<ul class="pkl">${out.map((r,i)=>`<li${i===0?' class="best"':''}><div class="pkn"><b>${esc(TP(r.prod))}</b>${i===0&&out.length>1?' <span class="pill g">günstigste</span>':''}<span class="hint">${esc([TP(r.zeit),TP(r.hint)].filter(Boolean).join(' · '))}</span></div><div class="pkp">${esc(chf(r.preis))}</div><button class="btn sm" type="button" data-pkc="${i}">Kopieren</button></li>`).join('')}</ul>`}
+  PK._out=out;return h;
+}
+function renderPaket(){
+  const o=(v,t,cur)=>`<option value="${v}"${cur===v?' selected':''}>${esc(t)}</option>`;
+  const ck=(k,t)=>`<label class="chk"><input type="checkbox" data-pk="${k}"${PK[k]?' checked':''}> ${esc(t)}</label>`;
+  const brief=PK.was==='brief',paket=PK.was==='paket';
+  return `<div class="head"><div><h2>Paketservice</h2><p class="lead">Was kostet der Versand mit der Post? Angaben eintragen, der Preis steht sofort da und lässt sich dem Gast direkt sagen.</p></div></div>
+  <div class="auto"><i>Stand</i><span>Listenpreise der Schweizerischen Post, Stand Dezember 2026. Ab 1. Januar 2027 werden Briefe teurer: die Seite rechnet nach dem Versanddatum. Im Zweifel <a href="https://service.post.ch/vsc?lang=de&service=vsc" target="_blank" rel="noopener">Post-Rechner ↗</a></span></div>
+  <div class="pkwrap"><form class="box pkf" id="pkF" onsubmit="return false">
+   <label>Was wird verschickt?<select data-pk="was">${o('brief','Brief / Dokumente',PK.was)}${o('paket','Paket',PK.was)}${o('klein','Kleine Ware ins Ausland (bis 2 kg)',PK.was)}</select></label>
+   <label>Wohin?<select data-pk="ziel">${o('CH','Schweiz und Liechtenstein',PK.ziel)}${o('EU','Europa',PK.ziel)}${o('W','Übrige Welt (USA, Asien …)',PK.ziel)}</select></label>
+   <div class="row2"><label>Gewicht<input data-pk="gw" inputmode="decimal" value="${esc(PK.gw)}" placeholder="z. B. 250"></label>
+   <label>Einheit<select data-pk="unit">${o('g','Gramm',PK.unit)}${o('kg','Kilogramm',PK.unit)}</select></label></div>
+   ${brief?`<div class="row2"><label>Format<select data-pk="fmt">${o('klein','Bis B5 (max. 25 × 17,6 cm)',PK.fmt)}${o('gross','Bis B4 (max. 35,3 × 25 cm)',PK.fmt)}</select></label>
+   <label>Dicke<select data-pk="dicke">${o('2','Bis 2 cm',PK.dicke)}${o('5','2 bis 5 cm',PK.dicke)}</select></label></div>${ck('reg','Einschreiben (mit Unterschrift)')}`:''}
+   ${!brief?`<fieldset class="pkd"><legend>Masse in cm (für Sperrgut, freiwillig)</legend><div class="row3"><input data-pk="l" inputmode="decimal" aria-label="Länge" placeholder="Länge" value="${esc(PK.l)}"><input data-pk="b" inputmode="decimal" aria-label="Breite" placeholder="Breite" value="${esc(PK.b)}"><input data-pk="h" inputmode="decimal" aria-label="Höhe" placeholder="Höhe" value="${esc(PK.h)}"></div></fieldset>`:''}
+   ${paket&&PK.ziel==='CH'?`<div class="pkck">${ck('sig','Signatur (+1.50)')}${ck('ass','Assurance bis CHF 5000 (+7.00)')}${ck('fra','Fragile (+7.50)')}${ck('sam','Samstagzustellung (+3.80)')}</div><p class="hint" style="margin:0">Zusatzleistungen gelten für Priority.</p>`:''}
+   ${paket&&PK.ziel!=='CH'?ck('vers','Versichert (+15.00)'):''}
+   ${PK.ziel!=='CH'&&!brief?ck('track','Kleinware mit Sendungsverfolgung (+5.00)'):''}
+   <label>Versanddatum<input type="date" data-pk="dat" value="${esc(PK.dat||todayStr())}"></label>
+  </form>
+  <section class="box pkr"><h3>Preis</h3><div id="pkOut">${pkOut()}</div>
+   <details class="pki"><summary>Gut zu wissen</summary><ul>
+    <li>Briefe Schweiz: A-Post kommt am nächsten Werktag, B-Post innert 3 Werktagen.</li>
+    <li>Ab 2027: Standardbrief nur noch bis 50 g, Briefe höchstens 2 cm dick. Für 2–5 cm gibt es den neuen Volumenbrief.</li>
+    <li>Pakete Schweiz: bis 100 × 60 × 60 cm und 30 kg, grösser ist Sperrgut.</li>
+    <li>Ausland: Für Waren braucht es immer eine Zollinhaltserklärung. Für Dokumente nicht.</li>
+    <li>Paketpreise bleiben laut Post bis 2029 gleich.</li>
+   </ul></details></section></div>`;
+}
+function bindPaket(){
+  const f=$('#pkF');if(!f)return;
+  const upd=full=>{if(full){const a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.pk:null;$('#main').innerHTML=renderPaket();bindPaket();if(a){const e=$(`[data-pk="${a}"]`);if(e)e.focus()}return}$('#pkOut').innerHTML=pkOut()};
+  f.querySelectorAll('[data-pk]').forEach(el=>{const k=el.dataset.pk;
+    const h=()=>{PK[k]=el.type==='checkbox'?el.checked:el.value;upd(['was','ziel','unit'].includes(k))};
+    if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date')el.onchange=h;else el.oninput=h});
+  $('#main').querySelector('.pkr').onclick=async e=>{const b=e.target.closest('[data-pkc]');if(!b)return;const r=(PK._out||[])[+b.dataset.pkc];if(!r)return;
+    const t=`${TP(r.prod)}: ${chf(r.preis)}${r.zeit?' ('+TP(r.zeit)+')':''}`;try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch(err){toast('Kopieren nicht erlaubt')}};
+}
+// ---- Antwort-Baukasten: E-Mail, Transfer- und Restaurantbestätigung (ohne KI, alles im Browser) ----
+const BK_HOTEL='Park Hyatt Zurich';
+const BK={modus:'transfer',sprache:'en',anrede:'mr',vorname:'',name:'',email:'',zimmer:'',datum:'',zeit:'',personen:'2',sig:'',
+  art:'Anreise',flug:'',abholung:'',ziel:'',fahrzeug:'Mercedes S-Klasse',dauer:'',preis:'',storno:true,
+  restaurant:'',adresse:'',reserviert:'',notiz:'',betreff:'',text:''};
+try{const s=localStorage.getItem('bkSig');if(s)BK.sig=s}catch(e){}
+const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['mrmrs','Mr. & Mrs. / Herr & Frau'],['fam','Family / Familie'],['none','Ohne Anrede (Vor- und Nachname)']];
+const BK_CAR={'Mercedes S-Klasse':['Mercedes-Benz S-Class','Mercedes-Benz S-Klasse'],'Mercedes V-Klasse':['Mercedes-Benz V-Class (up to 6 guests)','Mercedes-Benz V-Klasse (bis 6 Gäste)'],'Maybach':['Mercedes-Maybach','Mercedes-Maybach'],'Mercedes GLS':['Mercedes-Benz GLS','Mercedes-Benz GLS'],'Sprinter':['Mercedes-Benz Sprinter','Mercedes-Benz Sprinter']};
+function bkGruss(){
+  const n=BK.name.trim(),v=BK.vorname.trim(),en=BK.sprache==='en';
+  if(!n&&!v)return en?'Dear Guest,':'Sehr geehrte Damen und Herren,';
+  const N=n||v;
+  if(en)return({mr:`Dear Mr. ${N},`,mrs:`Dear Mrs. ${N},`,ms:`Dear Ms. ${N},`,drm:`Dear Dr. ${N},`,drf:`Dear Dr. ${N},`,mrmrs:`Dear Mr. and Mrs. ${N},`,fam:`Dear ${N} Family,`,none:`Dear ${[v,n].filter(Boolean).join(' ')},`})[BK.anrede];
+  return({mr:`Sehr geehrter Herr ${N},`,mrs:`Sehr geehrte Frau ${N},`,ms:`Sehr geehrte Frau ${N},`,drm:`Sehr geehrter Herr Dr. ${N},`,drf:`Sehr geehrte Frau Dr. ${N},`,mrmrs:`Sehr geehrte Frau ${N}, sehr geehrter Herr ${N},`,fam:`Liebe Familie ${N},`,none:`Guten Tag ${[v,n].filter(Boolean).join(' ')},`})[BK.anrede];
+}
+function bkGast(){const n=BK.name.trim(),v=BK.vorname.trim(),en=BK.sprache==='en';if(!n)return v;
+  const t=en?{mr:'Mr.',mrs:'Mrs.',ms:'Ms.',drm:'Dr.',drf:'Dr.',mrmrs:'Mr. and Mrs.',fam:'Family'}[BK.anrede]:{mr:'Herr',mrs:'Frau',ms:'Frau',drm:'Herr Dr.',drf:'Frau Dr.',mrmrs:'Herr und Frau',fam:'Familie'}[BK.anrede];
+  return [t,v,n].filter(Boolean).join(' ')}
+function bkDatum(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return '';const[y,m,t]=d.split('-').map(Number);return new Date(y,m-1,t).toLocaleDateString(BK.sprache==='en'?'en-GB':'de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function bkSigs(){return [...(D.signaturen||[])].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'de'))}
+function bkSigText(){const s=bkSigs().find(x=>x._id===BK.sig);
+  if(!s)return 'Concierge\n'+BK_HOTEL;
+  if(s.text)return s.text;
+  return [s.name,s.funktion||'Concierge',BK_HOTEL,s.telefon,s.email].filter(Boolean).join('\n')}
+// Inhalt je Modus: {betreff, titel (Druck), intro, details:[[Label,Wert]], schluss}
+function bkInhalt(){
+  const en=BK.sprache==='en',d=bkDatum(BK.datum),P=BK.personen,car=(BK_CAR[BK.fahrzeug]||[BK.fahrzeug,BK.fahrzeug])[en?0:1];
+  const preis=BK.preis?(/^\d/.test(BK.preis.trim())?'CHF '+BK.preis.trim():BK.preis.trim()):'';
+  if(BK.modus==='transfer'){
+    const art=BK.art,an=art==='Anreise',ab=art==='Abreise';
+    const von=BK.abholung||(an?(en?'Zurich Airport, arrivals hall':'Flughafen Zürich, Ankunftshalle'):(en?BK_HOTEL+', main entrance':BK_HOTEL+', Haupteingang'));
+    const nach=BK.ziel||(an?BK_HOTEL:ab?(en?'Zurich Airport':'Flughafen Zürich'):'');
+    const L=en?{d:'Date',t:an?'Arrival time':ab?'Pick-up time':'Start time',f:'Flight',v:'Pick-up',z:'Destination',m:'Meeting point',du:'Duration',c:'Vehicle',p:'Passengers',pr:'Price',g:'Guest',r:'Room'}:{d:'Datum',t:an?'Ankunftszeit':ab?'Abholzeit':'Beginn',f:'Flug',v:'Abholung',z:'Ziel',m:'Treffpunkt',du:'Dauer',c:'Fahrzeug',p:'Personen',pr:'Preis',g:'Gast',r:'Zimmer'};
+    const kopf=[[L.g,bkGast()],[L.r,BK.zimmer]].filter(r=>r[1]);
+    const det=[[L.d,d],[L.t,BK.zeit],[L.f,BK.flug],...(art==='Dispo'?[[L.m,von],[L.du,BK.dauer]]:[[L.v,von],[L.z,nach]]),[L.c,car],[L.p,P],[L.pr,preis]].filter(r=>r[1]);
+    const titel=en?{Anreise:'Arrival Transfer Confirmation',Abreise:'Departure Transfer Confirmation',Dispo:'Chauffeur Service Confirmation'}[art]:{Anreise:'Bestätigung Ankunftstransfer',Abreise:'Bestätigung Abreisetransfer',Dispo:'Bestätigung Chauffeur-Service'}[art];
+    const intro=en?{Anreise:'Thank you for your reservation. It is our pleasure to confirm your arrival transfer as follows:',Abreise:'It is our pleasure to confirm your departure transfer as follows:',Dispo:'It is our pleasure to confirm your chauffeur service as follows:'}[art]
+      :{Anreise:'Vielen Dank für Ihre Reservierung. Gerne bestätigen wir Ihnen Ihren Transfer bei der Ankunft:',Abreise:'Gerne bestätigen wir Ihnen Ihren Transfer bei der Abreise:',Dispo:'Gerne bestätigen wir Ihnen Ihren Chauffeur-Service:'}[art];
+    let s=en?{Anreise:'Your chauffeur will await you in the arrivals hall with a name sign. Kindly share your mobile number with us so that the chauffeur can reach you on arrival.',Abreise:'Your chauffeur will await you at the hotel entrance at the time indicated above.',Dispo:'Your chauffeur will be at your disposal for the time booked. Extensions are possible on request.'}[art]
+      :{Anreise:'Ihr Chauffeur erwartet Sie in der Ankunftshalle mit einem Namensschild. Bitte teilen Sie uns Ihre Mobilnummer mit, damit der Chauffeur Sie bei der Ankunft erreichen kann.',Abreise:'Ihr Chauffeur erwartet Sie zur oben genannten Zeit am Hoteleingang.',Dispo:'Ihr Chauffeur steht Ihnen für die gebuchte Zeit zur Verfügung. Eine Verlängerung ist auf Anfrage möglich.'}[art];
+    if(BK.storno)s+='\n\n'+(en?'Cancellations are free of charge up to 8 hours before the scheduled time. Later cancellations will be charged in full.':'Eine Stornierung ist bis 8 Stunden vor der vereinbarten Zeit kostenlos. Spätere Stornierungen werden voll verrechnet.');
+    if(BK.notiz)s=BK.notiz+'\n\n'+s;
+    s+='\n\n'+(en?(an?'We look forward to welcoming you to '+BK_HOTEL+'.':ab?'We wish you a pleasant journey and hope to welcome you back soon.':'Should you have any further wishes, please do not hesitate to contact us.'):(an?'Wir freuen uns, Sie im '+BK_HOTEL+' willkommen zu heissen.':ab?'Wir wünschen Ihnen eine angenehme Reise und freuen uns auf Ihren nächsten Besuch.':'Für weitere Wünsche stehen wir Ihnen jederzeit gerne zur Verfügung.'));
+    const betreff=(en?{Anreise:'Your arrival transfer',Abreise:'Your departure transfer',Dispo:'Your chauffeur service'}[art]:{Anreise:'Ihr Transfer bei der Ankunft',Abreise:'Ihr Transfer bei der Abreise',Dispo:'Ihr Chauffeur-Service'}[art])+(d?(en?' on ':' am ')+d:'');
+    return{betreff,titel,intro,kopf,details:det,schluss:s};
+  }
+  if(BK.modus==='restaurant'){
+    const r=BK.restaurant.trim();
+    const L=en?{rs:'Restaurant',a:'Address',d:'Date',t:'Time',p:'Guests',n:'Reservation under',g:'Guest',r:'Room'}:{rs:'Restaurant',a:'Adresse',d:'Datum',t:'Zeit',p:'Personen',n:'Reserviert auf',g:'Gast',r:'Zimmer'};
+    const kopf=[[L.g,bkGast()],[L.r,BK.zimmer]].filter(x=>x[1]);
+    const det=[[L.rs,r],[L.a,BK.adresse],[L.d,d],[L.t,BK.zeit],[L.p,P],[L.n,BK.reserviert||BK.name]].filter(x=>x[1]);
+    const mittag=BK.zeit&&BK.zeit<'16:00';
+    let s=BK.notiz?BK.notiz+'\n\n':'';
+    s+=en?'Should your plans change, please let us know and we will gladly adjust the reservation for you.\n\nWe wish you '+(mittag?'an enjoyable lunch.':'a wonderful evening.'):'Sollten sich Ihre Pläne ändern, geben Sie uns bitte Bescheid. Wir passen die Reservierung gerne für Sie an.\n\nWir wünschen Ihnen '+(mittag?'einen genussvollen Mittag.':'einen wunderbaren Abend.');
+    return{betreff:(en?'Your table reservation':'Ihre Tischreservierung')+(r?(en?' at ':' im ')+r:'')+(d?(en?' on ':' am ')+d:''),titel:en?'Restaurant Reservation Confirmation':'Bestätigung Tischreservierung',
+      intro:en?'It is our pleasure to confirm your table reservation as follows:':'Gerne bestätigen wir Ihnen Ihre Tischreservierung:',kopf,details:det,schluss:s};
+  }
+  return{betreff:BK.betreff,titel:'',intro:BK.text,kopf:[],details:[],schluss:''};
+}
+function bkText(){const c=bkInhalt(),en=BK.sprache==='en';
+  return [bkGruss(),'',c.intro,...(c.details.length?['',...c.details.map(([l,v])=>l+': '+v)]:[]),...(c.schluss?['',c.schluss]:[]),'',en?'Kind regards,':'Freundliche Grüsse','',bkSigText()].join('\n').replace(/\n{3,}/g,'\n\n')}
+function bkHtmlMail(prev){const c=bkInhalt(),en=BK.sprache==='en',p=t=>esc(t).replace(/\n/g,'<br>');
+  return `<div${prev?'':' style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222"'}><p>${p(bkGruss())}</p><p>${p(c.intro)}</p>${c.details.length?`<table${prev?'':' style="border-collapse:collapse;font-size:11pt"'}>${c.details.map(([l,v])=>`<tr><td${prev?'':' style="padding:2px 18px 2px 0;color:#555"'}>${esc(l)}</td><td${prev?'':' style="padding:2px 0"'}><b>${esc(v)}</b></td></tr>`).join('')}</table>`:''}${c.schluss?c.schluss.split('\n\n').map(x=>`<p>${p(x)}</p>`).join(''):''}<p>${en?'Kind regards,':'Freundliche Grüsse'}</p><p>${p(bkSigText())}</p></div>`}
+function bkDruckHtml(){const c=bkInhalt(),en=BK.sprache==='en';
+  const heute=new Date().toLocaleDateString(en?'en-GB':'de-CH',{day:'numeric',month:'long',year:'numeric'});
+  return `<!DOCTYPE html><html lang="${en?'en':'de'}"><head><meta charset="utf-8"><title>${esc(c.titel)}</title>
+<style>@page{size:A4;margin:18mm 20mm}*{box-sizing:border-box}body{font:11pt/1.55 Jost,"Helvetica Neue",Arial,sans-serif;color:#22201c;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #b99868;padding-bottom:10px;margin-bottom:34px}
+.hn{font-family:"Cormorant Garamond",Georgia,serif;font-size:24pt;letter-spacing:.08em;text-transform:uppercase;line-height:1}.hs{font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:#8a6a3e}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22pt;margin:0 0 4px}.dt{color:#6b645a;font-size:10pt;margin-bottom:26px}
+table{border-collapse:collapse;width:100%;margin:18px 0 22px}td{padding:7px 0;border-bottom:1px solid #e6dfd3;vertical-align:top}td:first-child{width:34%;color:#6b645a;font-size:10pt;letter-spacing:.04em;text-transform:uppercase}
+p{margin:0 0 12px;white-space:pre-wrap}.sig{margin-top:26px;white-space:pre-wrap}.ft{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:8.5pt;color:#8a8378;letter-spacing:.12em;text-transform:uppercase}
+@media screen{body{max-width:800px;margin:30px auto;padding:0 30px}}</style></head><body>
+<div class="hd"><div><div class="hn">${esc(BK_HOTEL)}</div></div><div class="hs">Concierge</div></div>
+<h1>${esc(c.titel)}</h1><div class="dt">${esc(heute)}</div>
+<p>${esc(bkGruss())}</p><p>${esc(c.intro)}</p>
+<table>${[...c.kopf,...c.details].map(([l,v])=>`<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+${c.schluss.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('')}
+<p>${en?'Kind regards,':'Freundliche Grüsse'}</p><div class="sig">${esc(bkSigText())}</div>
+<div class="ft">${esc(BK_HOTEL)} · Concierge</div>
+<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),300))<\/script></body></html>`}
+function bkDruck(){const w=window.open('','_blank');const u=URL.createObjectURL(new Blob([bkDruckHtml()],{type:'text/html'}));
+  if(w)w.location.href=u;else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(u),120000)}
+function renderBaukasten(){
+  const o=(v,t,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(t)}</option>`;
+  const inp=(k,l,ph,ty)=>`<label>${esc(l)}<input data-bk="${k}"${ty?` type="${ty}"`:''} value="${esc(BK[k]||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
+  const m=BK.modus,sigs=bkSigs();
+  const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
+  let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Mail entsteht rechts und lässt sich in Outlook kopieren oder als PDF drucken.</p></div></div>
+  <div class="bar" role="group" aria-label="Anlass">${[['transfer','Transferbestätigung'],['restaurant','Restaurantbestätigung'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
+   <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
+  <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">
+   <div class="row2"><label>Anrede<select data-bk="anrede">${BK_ANR.map(([v,t])=>o(v,t,BK.anrede)).join('')}</select></label>${inp('name','Nachname','z. B. Smith')}</div>
+   <div class="row2">${inp('vorname','Vorname (freiwillig)')}${inp('zimmer','Zimmer (freiwillig)')}</div>`;
+  if(m!=='mail')h+=`<div class="row3">${inp('datum','Datum','','date')}${inp('zeit',m==='transfer'?(BK.art==='Anreise'?'Ankunftszeit':BK.art==='Abreise'?'Abholzeit':'Beginn'):'Zeit','','time')}${inp('personen','Personen')}</div>`;
+  if(m==='transfer')h+=`<div class="seg" role="group" aria-label="Art">${['Anreise','Abreise','Dispo'].map(v=>`<button class="btn sm${BK.art===v?' pri':''}" type="button" data-bka="${v}" aria-pressed="${BK.art===v}">${v}</button>`).join('')}</div>
+   <div class="row2">${inp('flug','Flugnummer','LX 1234')}<label>Fahrzeug<select data-bk="fahrzeug">${Object.keys(BK_CAR).map(v=>o(v,v,BK.fahrzeug)).join('')}</select></label></div>
+   <div class="row2">${inp('abholung',BK.art==='Dispo'?'Treffpunkt':'Abholung',BK.art==='Anreise'?'Flughafen Zürich (Standard)':'Hotel (Standard)')}${BK.art==='Dispo'?inp('dauer','Dauer','4 Stunden'):inp('ziel','Ziel',BK.art==='Anreise'?'Hotel (Standard)':'Flughafen Zürich (Standard)')}</div>
+   ${inp('preis','Preis','z. B. 165.00 (leer = nicht erwähnen)')}
+   <label class="chk"><input type="checkbox" data-bk="storno"${BK.storno?' checked':''}> Stornobedingungen erwähnen (bis 8 Std. vorher kostenlos)</label>`;
+  if(m==='restaurant')h+=`<label>Restaurant<input data-bk="restaurant" list="bkRl" value="${esc(BK.restaurant)}" placeholder="Name eintippen, Adresse kommt aus den Empfehlungen"></label><datalist id="bkRl">${[...new Set((D.restaurants||[]).map(x=>x.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+   <div class="row2">${inp('adresse','Adresse')}${inp('reserviert','Reserviert auf Name','leer = Nachname')}</div>`;
+  if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
+   <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
+  else h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="Erscheint vor dem Schluss, z. B. Kindersitz bestellt oder Tisch am Fenster">${esc(BK.notiz)}</textarea></label>`;
+  h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
+   ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
+   <p class="hint" style="margin:0"><a href="#" id="bkReset">Felder leeren</a></p>
+  </form>
+  <section class="box bkp"><h3>Vorschau</h3><div id="bkOut" data-notr>${bkPrev()}</div>
+   <div class="acts bka"><button class="btn pri" type="button" id="bkCopy">Mail kopieren</button><button class="btn" type="button" id="bkSub">Betreff kopieren</button><button class="btn" type="button" id="bkOl">In Outlook öffnen</button>${m!=='mail'?'<button class="btn" type="button" id="bkPdf">Drucken / PDF</button>':''}</div>
+   <p class="hint">„Mail kopieren“ übernimmt die Formatierung. In Outlook einfach einfügen (Strg+V).</p></section></div>`;
+  return h;
+}
+function bkPrev(){const c=bkInhalt();return `<div class="bks"><span class="hint">${LANG==='en'?'Subject':'Betreff'}</span><br><b>${esc(c.betreff||'')}</b></div><div class="bkm" dir="auto">${bkHtmlMail(true)}</div>`}
+function bindBaukasten(){
+  const f=$('#bkF');if(!f)return;const main=$('#main');
+  const full=()=>{const a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.bk:null;main.innerHTML=renderBaukasten();bindBaukasten();if(a){const e=$(`[data-bk="${a}"]`);if(e)e.focus()}};
+  f.querySelectorAll('[data-bk]').forEach(el=>{const k=el.dataset.bk;
+    const h=()=>{BK[k]=el.type==='checkbox'?el.checked:el.value;
+      if(k==='sig'){try{localStorage.setItem('bkSig',BK.sig)}catch(e){}}
+      if(k==='restaurant'){const r=(D.restaurants||[]).find(x=>String(x.name||'').toLowerCase()===BK.restaurant.trim().toLowerCase());if(r&&r.adresse){BK.adresse=r.adresse;const a=$('[data-bk="adresse"]');if(a)a.value=r.adresse}}
+      $('#bkOut').innerHTML=bkPrev()};
+    if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h});
+  const bb=f.querySelector('[data-bkb]');if(bb)bb.onchange=()=>{const[c,id]=bb.value.split(':');const x=(D[c]||[]).find(y=>y._id===id);if(x){BK.text=(BK.text?BK.text.trim()+'\n\n':'')+String(x.text||'').trim();if(!BK.betreff&&x.betreff)BK.betreff=x.betreff;full()}};
+  main.querySelectorAll('[data-bkm]').forEach(b=>b.onclick=()=>{BK.modus=b.dataset.bkm;full()});
+  main.querySelectorAll('[data-bkl]').forEach(b=>b.onclick=()=>{BK.sprache=b.dataset.bkl;full()});
+  main.querySelectorAll('[data-bka]').forEach(b=>b.onclick=()=>{BK.art=b.dataset.bka;full()});
+  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','zimmer','datum','zeit','flug','abholung','ziel','dauer','preis','restaurant','adresse','reserviert','notiz','betreff','text'])BK[k]='';BK.personen='2';full()};
+  $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
+  $('#bkSub').onclick=async()=>{try{await navigator.clipboard.writeText(bkInhalt().betreff||'');toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
+  $('#bkOl').onclick=()=>{const c=bkInhalt(),to=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BK.email.trim())?BK.email.trim():'';location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(c.betreff||'')+'&body='+encodeURIComponent(bkText())};
+  const pdf=$('#bkPdf');if(pdf)pdf.onclick=bkDruck;
+}
+// ---- Taxi-Rechner: ungefähre Preise Taxi, Uber und Limousine ab/zum Hotel ----
+// Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. "Typisch" = zuerich.com (ca. CHF 6 + 3.80/km),
+// "Obergrenze bis 2023" = früherer Stadtzürcher Höchsttarif (CHF 8 + 5.00/km, Warten 1.33/Min.).
+// Uber: keine aktuellen Tarife veröffentlicht; Schätzung aus der letzten öffentlichen Preisliste (UberX 3 + 1.80/km + 0.30/Min., Black 6 + 3.60/km + 0.60/Min.) mit Aufschlag.
+const TX={ziel:'zrh',km:'',min:'',pers:'1'};
+const TX_ZIELE=[
+ ['zrh','Flughafen Zürich',12,22],['hb','Zürich HB',2,8],['enge','Bahnhof Enge',0.8,4],['oper','Opernhaus',1.5,6],['kunsthaus','Kunsthaus',2.5,9],
+ ['dolder','The Dolder Grand',4.5,13],['zoo','Zoo Zürich',6,18],['messe','Messe Zürich / Hallenstadion',7,18],['letzigrund','Letzigrund',4,12],
+ ['uetliberg','Uetliberg (Uto Kulm)',10,22],['lindt','Lindt Home of Chocolate',6.5,14],['fifa','FIFA Museum',0.7,4],
+ ['baden','Baden',25,30],['winterthur','Winterthur',28,30],['zug','Zug',30,30],['rapperswil','Rapperswil',35,40],['luzern','Luzern',52,45]];
+const L2=(de,en)=>LANG==='en'?en:de;
+const r5=n=>Math.max(5,Math.round(n/5)*5);
+function txStrecke(){
+  if(TX.ziel==='manuell'){const km=pkNum(TX.km),mi=pkNum(TX.min)||Math.round(km*2+4);return km?{km,mi,name:L2('Eigene Strecke','Custom route')}:null}
+  const z=TX_ZIELE.find(x=>x[0]===TX.ziel);if(z)return{km:z[2],mi:z[3],name:z[1]};
+  const id=TX.ziel.startsWith('k:')?TX.ziel.slice(2):'';const x=(KA.list||[]).find(y=>y._id===id);
+  if(x&&KA.hotel){const d=kDist(x);if(d==null)return null;const km=Math.max(0.6,Math.round(d*1.35*10)/10);return{km,mi:Math.round(km*2.6+3),name:x.name,karte:1}}
+  return null}
+function txCalc(){
+  const s=txStrecke();if(!s)return null;const{km,mi}=s,warte=Math.max(0,mi-km*2);
+  const taxiLo=6+3.8*km,taxiHi=8+5*km+1.33*warte;
+  const ux=Math.max(6,3+1.8*km+0.3*mi),ub=Math.max(15,6+3.6*km+0.6*mi);
+  const big=+TX.pers>4;
+  const rows=[
+    {t:L2('Taxi','Taxi'),lo:r5(taxiLo+(big?8:0)),hi:r5(taxiHi+(big?8:0)),h:L2('Typischer Preis mit Taxameter. Vorher nach dem Preis fragen, manche Anbieter verlangen deutlich mehr.','Typical metered fare. Ask for the price first, some operators charge much more.')+(big?L2(' Inkl. ca. CHF 8 für Grossraumtaxi.',' Incl. approx. CHF 8 for a large taxi.'):'')},
+    {t:big?'UberXL':'UberX',lo:r5(ux*(big?1.5:1)*1.2),hi:r5(ux*(big?1.5:1)*1.7),h:L2('Grobe Schätzung. Bei hoher Nachfrage (Regen, Messe, Wochenende nachts) teurer. Genauen Preis zeigt die App.','Rough estimate. More expensive at peak demand (rain, trade fairs, weekend nights). The app shows the exact price.')},
+    {t:'Uber Black',lo:r5(ub*1.1),hi:r5(ub*1.5),h:L2('Grobe Schätzung, Preis in der App prüfen.','Rough estimate, check the price in the app.')}];
+  if(TX.ziel==='zrh')rows.push({t:L2('Limousine SGS (S-Klasse)','Limousine SGS (S-Class)'),lo:165,hi:165,h:L2('Fixpreis laut Preisliste 2027, exkl. MWST. V-Klasse CHF 180.','Fixed price per 2027 price list, excl. VAT. V-Class CHF 180.')});
+  else if(TX.ziel==='hb')rows.push({t:L2('Limousine SGS (S-Klasse)','Limousine SGS (S-Class)'),lo:120,hi:120,h:L2('Fixpreis laut Preisliste 2027, exkl. MWST.','Fixed price per 2027 price list, excl. VAT.')});
+  else if(km>=15)rows.push({t:L2('Limousine SGS (S-Klasse)','Limousine SGS (S-Class)'),lo:r5(km*8),hi:r5(km*8),h:L2('CHF 8 pro km laut Preisliste 2027, exkl. MWST. Feste Preise für Winterthur, Zug, Luzern, Basel, Bern siehe Limousinen.','CHF 8 per km per 2027 price list, excl. VAT. Fixed prices for Winterthur, Zug, Lucerne, Basel, Bern: see Limousines.')});
+  return{s,rows}}
+function txOut(){
+  const c=txCalc();if(!c)return `<p class="none">${esc(L2('Bitte Ziel wählen oder Kilometer eintragen.','Please choose a destination or enter kilometres.'))}</p>`;
+  const{s,rows}=c,fmt=r=>r.lo===r.hi?'CHF '+r.lo:'CHF '+r.lo+'–'+r.hi;
+  TX._rows=rows;TX._s=s;
+  return `<p class="hint" style="margin:0 0 10px">${esc(L2('Hotel','Hotel'))} ↔ ${esc(s.name)} · ${L2('ca.','approx.')} ${String(s.km).replace('.',LANG==='en'?'.':',')} km · ${L2('ca.','approx.')} ${s.mi} ${L2('Min.','min')}${s.karte?' '+esc(L2('(Luftlinie mal Umwegfaktor)','(straight line × detour factor)')):''}</p>
+  <ul class="pkl" data-notr>${rows.map((r,i)=>`<li><div class="pkn"><b>${esc(r.t)}</b><span class="hint">${esc(r.h)}</span></div><div class="pkp">${esc(fmt(r))}</div><button class="btn sm" type="button" data-txc="${i}">${esc(L2('Kopieren','Copy'))}</button></li>`).join('')}</ul>`}
+function renderTaxi(){
+  if(!KA.t&&!KA.busy)loadKarte().then(()=>{const sel=$('#txZ');if(sel&&$('#main').dataset.view==='taxi'){const v=TX.ziel;$('#main').innerHTML=renderTaxi();bindTaxi()}});
+  const o=(v,t,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(t)}</option>`;
+  const kl=[...(KA.list||[])].sort((a,b)=>String(a.name).localeCompare(String(b.name),'de'));
+  return `<div class="head"><div><h2>Taxi-Rechner</h2><p class="lead">Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.</p></div></div>
+  <div class="auto"><i>Stand</i><span>Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.</span></div>
+  <div class="pkwrap"><form class="box pkf" id="txF" onsubmit="return false">
+   <label>Ziel ab Hotel (oder zum Hotel)<select id="txZ" data-tx="ziel"><optgroup label="Häufige Ziele">${TX_ZIELE.map(z=>o(z[0],z[1],TX.ziel)).join('')}</optgroup>${kl.length?`<optgroup label="Restaurants und Bars (Karte)">${kl.map(x=>o('k:'+x._id,x.name,TX.ziel)).join('')}</optgroup>`:''}<option value="manuell"${TX.ziel==='manuell'?' selected':''}>Andere Strecke (km eingeben)</option></select></label>
+   ${TX.ziel==='manuell'?`<div class="row2"><label>Kilometer<input data-tx="km" inputmode="decimal" value="${esc(TX.km)}" placeholder="z. B. 8"></label><label>Minuten (freiwillig)<input data-tx="min" inputmode="numeric" value="${esc(TX.min)}" placeholder="z. B. 20"></label></div>`:''}
+   <label>Personen<select data-tx="pers">${['1','2','3','4','5','6'].map(v=>o(v,v,TX.pers)).join('')}</select></label>
+   <p class="hint" style="margin:0">Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.</p>
+  </form>
+  <section class="box pkr"><h3>Ungefährer Preis</h3><div id="txOut">${txOut()}</div></section></div>`}
+function bindTaxi(){
+  const f=$('#txF');if(!f)return;
+  f.querySelectorAll('[data-tx]').forEach(el=>{const k=el.dataset.tx;const h=()=>{TX[k]=el.value;if(k==='ziel'){$('#main').innerHTML=renderTaxi();bindTaxi();const z=$('#txZ');if(z)z.focus();return}$('#txOut').innerHTML=txOut()};
+    if(el.tagName==='SELECT')el.onchange=h;else el.oninput=h});
+  $('#main').querySelector('.pkr').onclick=async e=>{const b=e.target.closest('[data-txc]');if(!b)return;const r=(TX._rows||[])[+b.dataset.txc],s=TX._s;if(!r||!s)return;
+    const t=`${r.t} ${L2('Hotel','hotel')} ↔ ${s.name}: ${L2('ca.','approx.')} CHF ${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} (${L2('ca.','approx.')} ${s.mi} ${L2('Min.','min')})`;
+    try{await navigator.clipboard.writeText(t);toast(L2('Kopiert','Copied'))}catch(err){toast(L2('Kopieren nicht erlaubt','Copying not allowed'))}};
+}
+// ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
+const I18N={
+// Navigation, Gruppen, Seiten
+'Übersicht':'Overview','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+// Start
+'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
+// Flughafen & HB
+'Flüge am Flughafen Zürich und ankommende Fernzüge am Hauptbahnhof live, dazu unsere Gäste, die heute dort abgeholt oder hingebracht werden.':'Live flights at Zurich Airport and arriving long-distance trains at the main station, plus our guests being picked up or dropped off there today.','Ankünfte ZRH':'Arrivals ZRH','Abflüge ZRH':'Departures ZRH','Züge Zürich HB':'Trains Zurich HB','Flughafen Zürich, Ankünfte':'Zurich Airport, arrivals','Flughafen Zürich, Abflüge':'Zurich Airport, departures','Flughafen Zürich Ankünfte':'Zurich Airport arrivals','Flughafen Zürich Abflüge':'Zurich Airport departures','Live-Tafel von avionio.com. Einzelne Flüge genauer: Flugnummer bei den Limousinen anklicken (FlightAware).':'Live board from avionio.com. For details on a flight, click the flight number in Limousines (FlightAware).','Heute ab Flughafen':'Today from the airport','Heute keine Abholungen am Flughafen.':'No airport pick-ups today.','Heute zum Flughafen':'Today to the airport','Heute keine Fahrten zum Flughafen.':'No rides to the airport today.','Heute ab Zürich HB':'Today from Zurich HB','Heute keine Abholungen am HB.':'No station pick-ups today.','Heute zum Zürich HB':'Today to Zurich HB','Heute keine Fahrten zum HB.':'No rides to the station today.','Weitere Live-Tafeln':'More live boards','ZRH Ankünfte ↗':'ZRH arrivals ↗','ZRH Abflüge ↗':'ZRH departures ↗','Flughafen Zürich ↗':'Zurich Airport ↗','Zürich HB ↗':'Zurich HB ↗','Bahnhof (SBB) ↗':'Station (SBB) ↗','Bei der Ankunft am HB: Treffpunkt mit Chauffeur klar vereinbaren.':'Arrival at the station: agree a clear meeting point with the chauffeur.','Fernzüge, Ankunft Zürich HB':'Long-distance trains arriving at Zurich HB','Neu laden':'Reload','Der SBB-Fahrplan ist gerade nicht erreichbar. Bitte die Live-Tafel öffnen.':'The SBB timetable is not reachable right now. Please open the live board.','Lädt den Fahrplan …':'Loading timetable …','In den nächsten 3 Stunden keine direkten Fernzüge aus diesen Städten.':'No direct long-distance trains from these cities in the next 3 hours.','planmässig':'scheduled','pünktlich':'on time','Gleis':'Platform','Ankünfte':'Arrivals','Abflüge':'Departures','Ankunft':'Arrival',
+// Karte
+'Unsere Restaurants und Bars auf einen Blick. Punkt oder Namen anklicken für Küche, Stil, Ambiente, Telefon, Google Maps und Route ab Hotel.':'Our restaurants and bars at a glance. Click a dot or name for cuisine, style, ambience, phone, Google Maps and route from the hotel.','Französisch':'French','Alle Küchen':'All cuisines','Alle Stile':'All styles','Alle Herkunftsorte':'All sources','auch vorübergehend geschlossene':'include temporarily closed','Michelin-Stern':'Michelin star','im Guide Michelin empfohlen':'recommended by the Michelin Guide','Die Karte konnte nicht geladen werden. Bitte Seite neu laden.':'The map could not be loaded. Please reload the page.','Die Karte konnte nicht geladen werden.':'The map could not be loaded.','Karte wird geladen …':'Loading map …','Auszeichnungen laut Guide Michelin und GaultMillau 2026 · Stil und Ambiente als Orientierung · Kartendaten © OpenStreetMap-Mitwirkende':'Awards per Michelin Guide and GaultMillau 2026 · style and ambience as a guide · map data © OpenStreetMap contributors','Küche':'Cuisine','Name oder Küche suchen …':'Search name or cuisine …','Suchen':'Search','Nichts gefunden.':'Nothing found.','Route ab Hotel ↗':'Route from hotel ↗','Website ↗':'Website ↗','Stark bei:':'Strong for:','Ambiente:':'Ambience:',
+// Limousinen
+'Alle Fahrten mit SGS: Abholzeit, Gast, Flug und Status.':'All SGS rides: pick-up time, guest, flight and status.','Mindestvorlauf online, kürzer: anrufen':'minimum notice online, shorter: call','22–06 Uhr':'10 pm–6 am','gebucht: frühestens für den nächsten Tag':'booked: next day at the earliest','vorher stornieren ist kostenlos, danach 100 %':'before: free cancellation, after that 100 %','immer mit Flugnummer, Gast-Handy für die SMS':'always with flight number, guest mobile for the text message','SGS-Büro':'SGS office','Preisliste 2027 (CHF pro Fahrzeug, exkl. MWST)':'Price list 2027 (CHF per vehicle, excl. VAT)','Strecke':'Route','S-Klasse':'S-Class','V-Klasse':'V-Class','Flughafen ↔ Hotel / Stadt':'Airport ↔ hotel / city','Hotel ↔ Hauptbahnhof':'Hotel ↔ main station','Dispo pro Std.':'At disposal per hour','Halbtag 4 Std.':'Half day 4 hrs','Ganztag 8 Std.':'Full day 8 hrs','Andere Strecken pro km':'Other routes per km','Zug / Baar (55 km)':'Zug / Baar (55 km)','Luzern (70 km)':'Lucerne (70 km)','S-Klasse, Maybach, GLS bis 3 Gäste, V-Klasse bis 6. Sprinter, Reisebus und Zwischenstopps auf Anfrage. WEF Davos 17.–23.1.2027: Davos/Klosters CHF 2040 pro Fahrt, Dispo CHF 200/Std., Sonderbedingungen. Quelle: SGS-Broschüre Nov. 2026.':'S-Class, Maybach, GLS up to 3 guests, V-Class up to 6. Sprinter, coach and stopovers on request. WEF Davos 17–23 Jan 2027: Davos/Klosters CHF 2040 per ride, at disposal CHF 200/hr, special terms. Source: SGS brochure Nov 2026.','Automatisierung':'Automation','Fahrten aus dem SGS-Portal werden regelmässig automatisch übernommen (Markierung „auto“, nur lesen). Eigene Fahrten mit + Neu eintragen.':'Rides from the SGS portal are imported automatically (marked “auto”, read only). Add your own rides with + New.','Status':'Status','Service':'Service','Fahrzeug':'Vehicle','Datum':'Date','Zeit':'Time','Gast':'Guest','Zimmer':'Room','Flugnummer':'Flight number','Abholort':'Pick-up location','Ziel':'Destination','Reisebus':'Coach','Buchungsnr. SGS':'SGS booking no.','Preis CHF':'Price CHF','Anfrage':'Request','Bestätigt':'Confirmed','Unterwegs':'En route','Erledigt':'Done','Storniert':'Cancelled','Complimentary-Fahrt':'Complimentary ride','Bemerkung (Gepäck, Kindersitz, Namensschild)':'Remarks (luggage, child seat, name sign)','Dispo':'At disposal','Comp':'Comp',
+// Listen, Dialoge, allgemein
+'CSV einfügen':'Paste CSV','+ Neu':'+ New','Noch keine Einträge. Mit „+ Neu“ den ersten anlegen.':'No entries yet. Add the first one with “+ New”.','Noch keine Einträge.':'No entries yet.','Keine Treffer für diese Suche.':'No results for this search.','Lädt …':'Loading …','lädt …':'loading …','Daten werden geladen …':'Loading data …','Suchen …':'Search …','Sortieren':'Sort','↓ absteigend':'↓ descending','↑ aufsteigend':'↑ ascending','Vergangene zeigen':'Show past','Nur ab heute':'From today only','Neuer Eintrag':'New entry','Eintrag bearbeiten':'Edit entry','Eintrag':'Entry','Schliessen':'Close','Speichern':'Save','Abbrechen':'Cancel','Importieren':'Import','Löschen':'Delete','Zurücksetzen':'Reset','Gespeichert':'Saved','Gelöscht':'Deleted','Speichern fehlgeschlagen':'Saving failed','Löschen fehlgeschlagen':'Deleting failed','Keine Berechtigung zum Speichern':'No permission to save','Datei zu gross (max. 700 KB)':'File too large (max. 700 KB)','Automatisch übernommen, darum nur lesen.':'Imported automatically, therefore read only.','Automatisch übernommen. Wenn du speicherst, gilt ab dann eure Version.':'Imported automatically. If you save, your version applies from then on.','Eure Version eines automatischen Eintrags. „Zurücksetzen“ holt die automatische Version zurück.':'Your version of an automatic entry. “Reset” brings back the automatic version.','Link öffnen':'Open link','Öffnen':'Open','Text kopieren':'Copy text','Text kopiert':'Text copied','Öffnen und drucken':'Open and print','Übernehmen':'Add to list','In Empfehlungen übernommen':'Added to recommendations','Schon in den Empfehlungen':'Already in recommendations','Kopieren nicht erlaubt – bitte Text im Eintrag markieren':'Copying not allowed – please select the text in the entry','Kopieren nicht erlaubt':'Copying not allowed','Kopiert':'Copied','Kopieren':'Copy','Ja':'Yes','auto':'auto','offen':'open','erledigt':'done','wichtig':'important','Tisch prüfen ↗':'Check table ↗','Tickets ↗':'Tickets ↗','Vertraulich':'Confidential','Bis 700 KB. Grössere Dateien bitte als Link in ein Textfeld.':'Up to 700 KB. Please add larger files as a link in a text field.','Datei nicht gefunden':'File not found','Datei konnte nicht geöffnet werden':'File could not be opened','Keine Spalte erkannt':'No column recognised','Einträge importiert':'entries imported','Hinweis':'Note','https://…':'https://…','– auswählen –':'– select –',
+'Die gemeinsamen Daten sind gerade nicht erreichbar. Bitte Internetverbindung prüfen.':'The shared data is not reachable right now. Please check the internet connection.','Dein Konto ist noch nicht freigeschaltet. Bitte die verantwortliche Person bitten, dich im Bereich „Daten & Team“ freizuschalten.':'Your account is not activated yet. Please ask the person in charge to activate you under “Data & team”.',
+// Login
+'Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.':'Please sign in with your email address and password.','E-Mail':'Email','Passwort':'Password','Anmelden':'Sign in','Passwort vergessen?':'Forgot password?','E-Mail oder Passwort stimmt nicht.':'Email or password is incorrect.','Zu viele Versuche. Bitte in ein paar Minuten nochmals.':'Too many attempts. Please try again in a few minutes.','Keine Verbindung. Bitte Internet prüfen.':'No connection. Please check the internet.','Bitte zuerst die E-Mail-Adresse eingeben.':'Please enter your email address first.','Bitte eine gültige E-Mail-Adresse eingeben.':'Please enter a valid email address.',
+// Felder und Werte
+'Die tägliche Info-Seite: Wetter, Hinweise für den Desk und das Programm des Tages.':'The daily info page: weather, notes for the desk and the programme of the day.','Kommt jeden Morgen automatisch (Wetter, Hinweise, Programm). Eigene Ergänzungen mit + Neu.':'Arrives automatically every morning (weather, notes, programme). Add your own with + New.','Titel':'Title','Inhalt':'Content','Datei (PDF/Bild)':'File (PDF/image)','Termine des Teams in Tagesansicht.':'Team appointments by day.','Von':'From','Bis':'To','Ort':'Place','Wer':'Who','Notiz':'Note',
+'Veranstaltungen im Haus und in der Stadt. Vergangene werden ausgeblendet.':'Events in the hotel and in the city. Past events are hidden.','Das Stadtprogramm kommt jeden Morgen aus Zürich heute (Markierung „auto“). Events im Haus mit + Neu und Kategorie „Hotel“ oder „Bankett“ eintragen, dann erscheinen sie auch auf der Übergabe.':'The city programme arrives every morning from Zurich Today (marked “auto”). Add in-house events with + New and category “Hotel” or “Banquet”, then they also appear on the handover.','Kategorie':'Category','Tipp für Gäste':'Tip for guests','Bis (mehrtägig)':'Until (multi-day)','Event':'Event','Hotel':'Hotel','Bankett':'Banquet','Klassik & Oper':'Classical & opera','Konzert':'Concert','Show & Bühne':'Show & stage','Kultur':'Culture','Kulinarik':'Food & drink','Familie':'Family','Advent':'Advent','Sport':'Sport','Messe':'Trade fair','Andere':'Other','Link':'Link',
+'Was die nächste Schicht wissen muss. Listen aus dem Hotelsystem einfach einfügen, „Drucken / PDF“ macht daraus ein A4-Blatt.':'What the next shift needs to know. Paste lists from the hotel system, “Print / PDF” turns them into an A4 sheet.','Bleiben Limousinen, VIPs oder Events im Haus leer, kommen sie beim Drucken automatisch von der Seite dazu, ebenso wer an dem Tag im Dienst ist.':'If limousines, VIPs or in-house events are left empty, they are added automatically when printing, as is who is on duty that day.','Schicht':'Shift','Früh':'Early','Spät':'Late','Nacht':'Night','An':'To','Anreisen':'Arrivals','Abreisen':'Departures','Events im Haus':'In-house events','Mitarbeiteressen':'Staff meal','Offene Punkte':'Open items','Infos':'Info','Drucken / PDF':'Print / PDF','Bild oder Foto hinzufügen':'Add image or photo','oder Screenshot mit Strg+V ins Feld einfügen':'or paste a screenshot into the field with Ctrl+V','Anzahl (z. B. 34) oder die Liste aus dem Hotelsystem einfügen':'Number (e.g. 34) or paste the list from the hotel system','Anzahl oder Liste einfügen':'Number or paste list','VIP-Liste einfügen. Leer lassen: VIPs aus „VIPs“ für diesen Tag':'Paste VIP list. Leave empty: VIPs from “VIPs” for this day','Leer lassen: Fahrten des Tages kommen aus „Limousinen“':'Leave empty: the day’s rides come from “Limousines”','Leer lassen: Events „Hotel“ und „Bankett“ des Tages kommen aus „Events“':'Leave empty: the day’s “Hotel” and “Banquet” events come from “Events”','Menü oder Liste einfügen':'Paste menu or list','Bild konnte nicht übernommen werden':'Image could not be added','Entfernen':'Remove',
+'Wer wann arbeitet, Concierge und Belldesk. Die Startseite zeigt daraus, wer heute im Dienst ist.':'Who works when, concierge and bell desk. The overview shows who is on duty today.','Die Pläne von Concierge und Belldesk werden automatisch übernommen (Markierung „auto“). Kurzfristige Änderung: + Neu für dieselbe Person und denselben Tag, dein Eintrag gilt dann vor dem Plan.':'Concierge and bell desk rosters are imported automatically (marked “auto”). Short-notice change: + New for the same person and day, your entry then overrides the roster.','Name':'Name','Tag':'Day','Frei':'Off','Ferien':'Holiday','Kompensation':'Time off in lieu','Feiertag':'Public holiday','Kurs':'Training','Zeit (z. B. 07:30-16:30)':'Time (e.g. 07:30-16:30)','Plan als Datei':'Roster as file',
+'Alle Wünsche der Gäste mit Status und wer sie übernommen hat. Offene stehen oben.':'All guest requests with status and who took them. Open ones are at the top.','Übernommen von':'Taken by','Art':'Type','Eingang':'Received','Restaurant':'Restaurant','Limousine':'Limousine','Tickets':'Tickets','Spa':'Spa','Ausflug':'Excursion','Shopping':'Shopping','Reise':'Travel','Anderes':'Other','Offen':'Open','Gebucht':'Booked','Bis wann':'Due by',
+'Restaurant-Reservierungen als Tagesübersicht: wer wann wo reserviert ist.':'Restaurant reservations by day: who is booked where and when.','Personen':'Guests','Reserviert auf Name':'Reserved under','Angefragt':'Requested','Warteliste':'Waiting list','Gebucht von':'Booked by','Notiz (Tisch, Anlass, Allergien)':'Note (table, occasion, allergies)',
+'Ankommende und anwesende VIP-Gäste mit Vorlieben.':'Arriving and in-house VIP guests with preferences.','Vertraulich: nur für das Concierge-Team.':'Confidential: concierge team only.','Anreise':'Arrival','Abreise':'Departure','Stufe':'Level','Vorlieben':'Preferences','Stammgast':'Regular guest','Presse':'Press','Datei (Liste)':'File (list)',
+'Was gibt es noch in Oper, Schauspielhaus, Tonhalle und Hallenstadion? Dazu eure eigenen Kontingente. Vergangene werden ausgeblendet.':'What is still available at the Opera, Schauspielhaus, Tonhalle and Hallenstadion? Plus your own allocations. Past ones are hidden.','Opernhaus und Schauspielhaus werden jeden Morgen automatisch geprüft (Spalte „Geprüft“). Tonhalle und Hallenstadion zeigen online keinen Status: über „Tickets“ direkt im Shop schauen. Eigene Kontingente mit + Neu und Status „Kontingent“.':'Opera and Schauspielhaus are checked automatically every morning (column “Checked”). Tonhalle and Hallenstadion show no status online: use “Tickets” to look in the shop. Add your own allocations with + New and status “Allocation”.','Haus':'Venue','Opernhaus':'Opera House','Vorstellung':'Performance','Bühne / Ort':'Stage / venue','Wenige Tickets':'Few tickets','Ausverkauft':'Sold out','Restkarten Abendkasse':'Returns at box office','Im Shop prüfen':'Check in shop','Kontingent':'Allocation','Abo-Vorstellung':'Subscription show','Eintritt frei':'Free entry','Anmeldung':'Registration','Kontingent (Anzahl)':'Allocation (number)','Vergeben an':'Given to','Rückgabe bis':'Return by','Geprüft':'Checked',
+'Unsere Empfehlungen, sortierbar nach Kategorie, Küche, Stil, Kreis und Preis.':'Our recommendations, sortable by category, cuisine, style, district and price.','Alle Orte der Karte und unser Gäste-Guide sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.':'All places on the map and our guest guide are included automatically (marked “auto”). Changing and saving an entry makes it our own.','Stil':'Style','Ambiente':'Ambience','Kreis / Ort':'District / place','Preis':'Price','Weitere':'More','Traditionell':'Traditional','Trendig':'Trendy','Romantisch':'Romantic','Gemütlich':'Cosy','Terrasse / See':'Terrace / lake','Unsere Bewertung':'Our rating','Auszeichnung':'Award','Adresse':'Address','Telefon':'Phone','Webseite':'Website','Tisch online prüfen':'Check table online','Noch keine Restaurants mit Guide-Kategorie.':'No restaurants with a guide category yet.',
+'Neueröffnungen in Zürich. Mit einem Klick in die Empfehlungen übernehmen.':'New openings in Zurich. Add them to the recommendations with one click.','Neueröffnungen werden regelmässig automatisch ergänzt. Mit „Übernehmen“ kommen sie in die Empfehlungen.':'New openings are added automatically. “Add to list” moves them into the recommendations.','Eröffnet':'Opened','Pop-up bis':'Pop-up until','Beschreibung':'Description','Quelle':'Source',
+'Ausflüge und Reiseideen für Gäste: Städte, Berge, Seen und Skigebiete.':'Excursions and travel ideas for guests: cities, mountains, lakes and ski areas.','Vorschläge sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.':'Suggestions are included automatically (marked “auto”). Changing and saving an entry makes it our own.','Städte':'Cities','Berge':'Mountains','Seen':'Lakes','Ski':'Ski','Dauer':'Duration','Region / Land':'Region / country','Stadt':'City','See':'Lake','Halbtag':'Half day','Tagesausflug':'Day trip','Tagesausflug oder Wochenende':'Day trip or weekend','Wochenende':'Weekend','Mehrere Tage':'Several days','Fahrzeit ab Zürich':'Travel time from Zurich','Eckdaten':'Key facts','Beste Zeit':'Best time','Bester Zug ab Zürich HB':'Best train from Zurich HB','Sehenswürdigkeiten':'Sights','Concierge-Tipps':'Concierge tips','Schneebericht / Webcams':'Snow report / webcams',
+'Geschäfte für Gäste, von Uhren bis Schokolade, dazu Tax-free und Öffnungszeiten.':'Shops for guests, from watches to chocolate, plus tax-free and opening hours.','Vorschläge sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen. Eigene Lieblingsläden mit + Neu.':'Suggestions are included automatically (marked “auto”). Changing and saving an entry makes it our own. Add your favourite shops with + New.','Mode & Luxus':'Fashion & luxury','Uhren & Schmuck':'Watches & jewellery','Schokolade':'Chocolate','Warenhäuser':'Department stores','Swiss Made':'Swiss made','Gut zu wissen':'Good to know','Schokolade & Confiserie':'Chocolate & confectionery','Warenhaus':'Department store','Swiss Made & Souvenirs':'Swiss made & souvenirs','Beauty':'Beauty','Öffnungszeiten':'Opening hours','Concierge-Tipp':'Concierge tip',
+'Ausflüge und Ideen für Familien in Zürich und Umgebung, mit Fahrzeit ab Hauptbahnhof.':'Outings and ideas for families in and around Zurich, with travel time from the main station.','Vorschläge sind automatisch drin (Markierung „auto“). Öffnungszeiten und Saison vor dem Besuch kurz prüfen. Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.':'Suggestions are included automatically (marked “auto”). Check opening hours and season before visiting. Changing and saving an entry makes it our own.','Tiere & Natur':'Animals & nature','Museen':'Museums','Ausflüge':'Outings','Winter':'Winter','Alter':'Age','Museen & Entdecken':'Museums & discovery','Ausflüge & Bergbahnen':'Outings & cable cars','Winter & Eis':'Winter & ice','Fahrzeit ab HB':'Travel time from HB','Saison':'Season',
+'Telefonnummern von Partnern, Taxi, Ärzten, Apotheken, Spitälern und Konsulaten.':'Phone numbers of partners, taxis, doctors, pharmacies, hospitals and consulates.','Notfall':'Emergency','Arzt / Spital':'Doctor / hospital','Apotheke':'Pharmacy','Taxi':'Taxi','Partner':'Partner','Botschaft / Konsulat':'Embassy / consulate','Behörde':'Authority','Erreichbar':'Available',
+'Gepäck zum und vom Flughafen: Porter, Koffer vorausschicken, Aufbewahrung. Mit Preisen und Kontakt.':'Luggage to and from the airport: porters, sending suitcases ahead, storage. With prices and contacts.','Aus den Preislisten der Anbieter, Stand Dezember 2026. Mit „prüfen“ markierte Punkte bei der Buchung bestätigen lassen.':'From the providers’ price lists, as of December 2026. Have items marked “prüfen” (check) confirmed when booking.','Anbieter / Service':'Provider / service','Bereich':'Area','Flughafen Zürich':'Zurich Airport','Bahn':'Rail','Ab Hotel':'From hotel','Ansprechpartner':'Contact person','Preise':'Prices','Ablauf und Buchung':'Process and booking',
+'Feiertage, Sonntagsverkäufe und Öffnungszeiten von Läden und Museen. Vergangene Daten werden ausgeblendet.':'Public holidays, Sunday shopping and opening hours of shops and museums. Past dates are hidden.','Sonntagsverkauf':'Sunday shopping','Läden':'Shops','Museum':'Museum','Bank / Post':'Bank / post','ÖV':'Public transport','Zeiten und Hinweise':'Times and notes',
+'Was wir Gästen bei Regen, Kälte, Schnee oder Hitze empfehlen. Passende Tipps erscheinen automatisch auf der Übersicht.':'What we recommend to guests in rain, cold, snow or heat. Matching tips appear automatically on the overview.','Wetter':'Weather','Tipp':'Tip','Regen':'Rain','Kälte':'Cold','Schnee':'Snow','Wind':'Wind','Hitze':'Heat','Sonne':'Sun','Details':'Details',
+'Restaurant-Listen, Karten, Formulare und andere Dokumente zum Ausdrucken oder Mitgeben.':'Restaurant lists, maps, forms and other documents to print or hand out.','Formular':'Form','Datei':'File','E-Mail-Texte zum Kopieren in Outlook.':'Email texts to copy into Outlook.','Betreff':'Subject','Bestätigung':'Confirmation','Reservation':'Reservation','Info an Gast':'Info to guest','Intern':'Internal','Antworten in mehreren Sprachen zum Kopieren. [Name], [Zeit] usw. vor dem Senden ersetzen.':'Replies in several languages to copy. Replace [Name], [Zeit] etc. before sending.','Sprache':'Language','Thema':'Topic','Deutsch':'German','Englisch':'English','Französisch':'French','Arabisch':'Arabic','Chinesisch':'Chinese','Italienisch':'Italian','Spanisch':'Spanish','Russisch':'Russian','Begrüssung':'Welcome','Wegbeschreibung':'Directions','Entschuldigung':'Apology','Text':'Text',
+'Mail-Signaturen des Concierge-Teams für den Antwort-Baukasten.':'Email signatures of the concierge team for the reply builder.','Funktion':'Position','Signatur wie in Outlook (freiwillig, ersetzt die Felder oben)':'Signature as in Outlook (optional, replaces the fields above)','Kurze Notizen fürs Team. Wichtige erscheinen auf der Startseite.':'Short notes for the team. Important ones appear on the overview.','Wichtig':'Important',
+// Paketservice
+'Was kostet der Versand mit der Post? Angaben eintragen, der Preis steht sofort da und lässt sich dem Gast direkt sagen.':'What does sending with Swiss Post cost? Enter the details and the price appears straight away, ready to tell the guest.','Stand':'As of','Listenpreise der Schweizerischen Post, Stand Dezember 2026. Ab 1. Januar 2027 werden Briefe teurer: die Seite rechnet nach dem Versanddatum. Im Zweifel':'Swiss Post list prices, as of December 2026. Letters get more expensive from 1 January 2027: the page calculates by shipping date. If in doubt','Post-Rechner ↗':'Post calculator ↗','Was wird verschickt?':'What is being sent?','Brief / Dokumente':'Letter / documents','Paket':'Parcel','Kleine Ware ins Ausland (bis 2 kg)':'Small goods abroad (up to 2 kg)','Wohin?':'Where to?','Schweiz und Liechtenstein':'Switzerland and Liechtenstein','Europa':'Europe','Übrige Welt (USA, Asien …)':'Rest of the world (USA, Asia …)','Gewicht':'Weight','Einheit':'Unit','Gramm':'grams','Kilogramm':'kilograms','Format':'Size','Bis B5 (max. 25 × 17,6 cm)':'Up to B5 (max. 25 × 17.6 cm)','Bis B4 (max. 35,3 × 25 cm)':'Up to B4 (max. 35.3 × 25 cm)','Dicke':'Thickness','Bis 2 cm':'Up to 2 cm','2 bis 5 cm':'2 to 5 cm','Einschreiben (mit Unterschrift)':'Registered (with signature)','Versanddatum':'Shipping date','Tarif 2026 (nach Versanddatum)':'2026 rates (by shipping date)','Tarif ab 1.1.2027 (nach Versanddatum)':'Rates from 1 Jan 2027 (by shipping date)','Gut zu wissen':'Good to know','Briefe Schweiz: A-Post kommt am nächsten Werktag, B-Post innert 3 Werktagen.':'Letters in Switzerland: A-Post arrives the next working day, B-Post within 3 working days.','Ab 2027: Standardbrief nur noch bis 50 g, Briefe höchstens 2 cm dick. Für 2–5 cm gibt es den neuen Volumenbrief.':'From 2027: standard letters only up to 50 g, letters at most 2 cm thick. For 2–5 cm there is the new bulky letter.','Pakete Schweiz: bis 100 × 60 × 60 cm und 30 kg, grösser ist Sperrgut.':'Parcels in Switzerland: up to 100 × 60 × 60 cm and 30 kg, larger counts as bulky goods.','Ausland: Für Waren braucht es immer eine Zollinhaltserklärung. Für Dokumente nicht.':'Abroad: goods always need a customs declaration. Documents do not.','Paketpreise bleiben laut Post bis 2029 gleich.':'According to Swiss Post, parcel prices stay the same until 2029.','z. B. 250':'e.g. 250','günstigste':'cheapest','Masse in cm (für Sperrgut, freiwillig)':'Dimensions in cm (for bulky goods, optional)','Länge':'Length','Breite':'Width','Höhe':'Height','Signatur (+1.50)':'Signature (+1.50)','Assurance bis CHF 5000 (+7.00)':'Insurance up to CHF 5000 (+7.00)','Fragile (+7.50)':'Fragile (+7.50)','Samstagzustellung (+3.80)':'Saturday delivery (+3.80)','Zusatzleistungen gelten für Priority.':'Extras apply to Priority.','Versichert (+15.00)':'Insured (+15.00)','Kleinware mit Sendungsverfolgung (+5.00)':'Small goods with tracking (+5.00)','Preis':'Price',
+// Antwort-Baukasten
+'Anlass und Sprache wählen, Felder ausfüllen. Die Mail entsteht rechts und lässt sich in Outlook kopieren oder als PDF drucken.':'Choose the occasion and language, fill in the fields. The email appears on the right and can be copied into Outlook or printed as PDF.','Transferbestätigung':'Transfer confirmation','Restaurantbestätigung':'Restaurant confirmation','E-Mail':'Email','English':'English','Anrede':'Salutation','Ohne Anrede (Vor- und Nachname)':'No title (first and last name)','Nachname':'Last name','Vorname (freiwillig)':'First name (optional)','Zimmer (freiwillig)':'Room (optional)','Ankunftszeit':'Arrival time','Abholzeit':'Pick-up time','Beginn':'Start','Treffpunkt':'Meeting point','Abholung':'Pick-up','Mercedes S-Klasse':'Mercedes S-Class','Mercedes V-Klasse':'Mercedes V-Class','Stornobedingungen erwähnen (bis 8 Std. vorher kostenlos)':'Mention cancellation terms (free up to 8 hrs before)','Zusatz (freiwillig)':'Additional note (optional)','Signatur':'Signature','Concierge (allgemein)':'Concierge (general)','E-Mail des Gastes (für Outlook)':'Guest email (for Outlook)','Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.':'Create signatures under Templates → Signatures, then choose them here.','Felder leeren':'Clear fields','Vorschau':'Preview','Mail kopieren':'Copy email','Betreff kopieren':'Copy subject','In Outlook öffnen':'Open in Outlook','„Mail kopieren“ übernimmt die Formatierung. In Outlook einfach einfügen (Strg+V).':'“Copy email” keeps the formatting. Just paste into Outlook (Ctrl+V).','Anlass':'Occasion','Sprache der Mail':'Email language','z. B. Smith':'e.g. Smith','Flughafen Zürich (Standard)':'Zurich Airport (default)','Hotel (Standard)':'Hotel (default)','z. B. 165.00 (leer = nicht erwähnen)':'e.g. 165.00 (empty = not mentioned)','Erscheint vor dem Schluss, z. B. Kindersitz bestellt oder Tisch am Fenster':'Appears before the closing, e.g. child seat ordered or window table','4 Stunden':'4 hours','Name eintippen, Adresse kommt aus den Empfehlungen':'Type a name, the address comes from the recommendations','leer = Nachname':'empty = last name','Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.':'Your message. Salutation and closing are added automatically.','Textbaustein einfügen':'Insert text snippet','Mail kopiert':'Email copied','Mail kopiert (ohne Formatierung)':'Email copied (without formatting)','Betreff kopiert':'Subject copied','Kopieren nicht erlaubt: Text in der Vorschau markieren':'Copying not allowed: select the text in the preview','Art':'Type','Anreise':'Arrival','Abreise':'Departure','Ziel':'Destination','Dauer':'Duration',
+'Sprache / Language':'Language',
+// Taxi-Rechner
+'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
+};
+const I18R=[
+ [/^(\d+) von (\d+) Einträgen$/,'$1 of $2 entries'],
+ [/^(.+): alle$/,(m,a)=>T(a)+': all'],
+ [/^Sortieren: (.+)$/,(m,a)=>'Sort: '+T(a)],
+ [/^(Neuer Eintrag|Eintrag bearbeiten|Eintrag|CSV einfügen) · (.+)$/,(m,a,b)=>T(a)+' · '+T(b)],
+ [/^Aus Excel kopieren und hier einfügen\. Erste Zeile = Spaltenüberschriften\. Erkannt werden: (.+)\. Datum als 24\.12\.2026 oder 2026-12-24\.$/,'Copy from Excel and paste here. First row = column headings, use these German names: $1. Dates as 24.12.2026 or 2026-12-24.'],
+ [/^(\d+) Bild\(er\)$/,'$1 image(s)'],
+ [/^von 7 Complimentary-Fahrten im (.+) frei$/,'of 7 complimentary rides left in $1'],
+ [/^(\d+) eingetragen · kein Übertrag · nicht für Dispo$/,'$1 booked · no carry-over · not for disposal'],
+ [/^Live · Stand (.+)$/,'Live · as of $1'],
+ [/^(\d+) Einträge importiert\.?$/,'$1 entries imported'],
+ [/^seit gestern · (.+)$/,'since yesterday · $1'],
+ [/^.*°C.*Sonnenuntergang.*$/,m=>wxEN(m)],
+ [/^(?=.* · ).+$/,m=>m.split(' · ').map(x=>T(x)).join(' · ')],
+];
+const WX_EN={'Gewitter mit Hagel':'thunderstorm with hail','Gewitter':'thunderstorm','Nebel mit Reif':'fog with frost','Nebel':'fog','gefrierender Niesel':'freezing drizzle','gefrierender Regen':'freezing rain','heftige Regenschauer':'heavy showers','leichter Nieselregen':'light drizzle','starker Nieselregen':'heavy drizzle','Nieselregen':'drizzle','leichter Regen':'light rain','starker Regen':'heavy rain','Regenschauer':'showers','Regen':'rain','leichter Schneefall':'light snowfall','starker Schneefall':'heavy snowfall','Schneefall':'snowfall','Schneegriesel':'snow grains','Schneeschauer':'snow showers','Schnee':'snow','überwiegend sonnig':'mostly sunny','teils bewölkt':'partly cloudy','bedeckt':'overcast','sonnig':'sunny','Wetter':'weather'};
+function wxEN(s){let r=s;for(const[k,v]of Object.entries(WX_EN)){const re=new RegExp('^'+k,'i');if(re.test(r)){r=v.charAt(0).toUpperCase()+v.slice(1)+r.slice(k.length);break}}
+  return r.replace(/(-?\d+) bis (-?\d+) °C/,'$1 to $2 °C').replace(/(\d+),(\d) mm Niederschlag/,'$1.$2 mm rain').replace(/(\d+) mm Niederschlag/,'$1 mm rain').replace('Wind bis','wind up to').replace('Sonnenuntergang','sunset')}
+// Post-Rechner: zusammengesetzte Texte (längste zuerst)
+const PK_EN=[['Über 1 kg geht nicht als Brief. Bitte „Paket“ wählen.','Over 1 kg cannot go as a letter. Please choose “Parcel”.'],['Ab 2027 sind Briefe höchstens 2 cm dick. Dicker und grösser als B5 oder über 500 g: als Paket senden.','From 2027 letters are at most 2 cm thick. Thicker and larger than B5 or over 500 g: send as a parcel.'],['Über 2 kg: bitte „Paket“ wählen.','Over 2 kg: please choose “Parcel”.'],['Ab 2027 gibt es den Maxibrief International nicht mehr (max. 3 cm dick). Dicke oder schwere Sendungen als „Kleinware“ oder Paket senden.','From 2027 the international maxi letter no longer exists (max. 3 cm thick). Send thick or heavy items as “small goods” or parcel.'],['Kleinwaren gibt es nur ins Ausland. In der Schweiz als Brief oder Paket senden.','Small goods are only for abroad. Within Switzerland send as a letter or parcel.'],['Über 30 kg geht nicht als PostPac. Bitte Spediteur oder Kurier anfragen.','Over 30 kg cannot go as PostPac. Please ask a forwarder or courier.'],['Kleinwaren nur bis 2 kg.','Small goods only up to 2 kg.'],['Für Kleinwaren zu gross: Länge + Breite + Höhe max. 90 cm, längste Seite max. 60 cm.','Too large for small goods: length + width + height max. 90 cm, longest side max. 60 cm.'],['Bitte Gewicht eingeben.','Please enter a weight.'],
+ ['Online frankiert CHF 5.80. Grundpreis, Grossformat am Schalter prüfen','CHF 5.80 with online postage. Base price, check large format at the counter'],['Grundpreis, Gross- oder schwere Briefe am Schalter prüfen','Base price, check large or heavy letters at the counter'],['Online frankiert CHF 1.50 günstiger','CHF 1.50 cheaper with online postage'],['Online frankiert CHF 1.00 günstiger','CHF 1.00 cheaper with online postage'],['inkl. CHF 2.00 Zuschlag für 2–5 cm Dicke (prüfen)','incl. CHF 2.00 surcharge for 2–5 cm thickness (check)'],['Dokumente ohne Warenwert. Laufzeit je nach Land.','Documents without commercial value. Delivery time depends on the country.'],[' Preis ab 2027 noch nicht bestätigt, im Post-Rechner prüfen.',' 2027 price not confirmed yet, check the Post calculator.'],['Zuschlag 2027 prüfen','Check 2027 surcharge'],['Waren bis 2 kg. Zollinhaltserklärung nötig.','Goods up to 2 kg. Customs declaration required.'],[' Mit Sendungsverfolgung + CHF 5.',' With tracking + CHF 5.'],[' Inkl. Sendungsverfolgung (PRIORITY Plus).',' Incl. tracking (PRIORITY Plus).'],['Inkl. CHF 15 Sperrgut. ','Incl. CHF 15 bulky goods. '],['Inkl. CHF 15 Versicherung. ','Incl. CHF 15 insurance. '],['Gleicher Preis für alle Länder. Zollinhaltserklärung nötig. Manche Länder nur bis 20 oder 10 kg.','Same price for all countries. Customs declaration required. Some countries only up to 20 or 10 kg.'],[' Frachtbrief am Schalter: + CHF 5.',' Waybill at the counter: + CHF 5.'],
+ ['(günstiger für kleine Waren)','(cheaper for small goods)'],['(Brief bis 2 cm)','(letter up to 2 cm)'],['Standardbrief International','International standard letter'],['Grossbrief International','International large letter'],['Maxibrief International','International maxi letter'],['Kleinwaren International','International small goods'],['Standardbrief','Standard letter'],['Midibrief','Midi letter'],['Grossbrief','Large letter'],['Volumenbrief','Bulky letter'],['Einschreiben','Registered'],['Sperrgut','bulky goods'],['Samstagzustellung','Saturday delivery'],['Signatur','Signature'],['nächster Werktag, mit Unterschrift','next working day, with signature'],['nächster Werktag','next working day'],['innert 3 Werktagen','within 3 working days'],['2 Werktage','2 working days'],['Expresszustellung über Nacht','overnight express'],['je nach Land','depends on the country'],['mit Sendungsnummer','with tracking number'],['mit Unterschrift','with signature'],['bis ','up to '],[' g)',' g)']];
+function TP(s){if(LANG!=='en'||!s)return s;let r=s;for(const[a,b]of PK_EN)r=r.split(a).join(b);return r}
+function T(s){if(LANG!=='en')return s;const t=String(s).trim();if(Object.prototype.hasOwnProperty.call(I18N,t))return I18N[t];return t}
+function trStr(s){if(LANG!=='en')return null;const t=s.replace(/\s+/g,' ').trim();if(!t||t.length>420||!/[A-Za-zÄÖÜäöü]/.test(t))return null;
+  if(Object.prototype.hasOwnProperty.call(I18N,t)){const r=I18N[t];return r===t?null:s.replace(s.trim(),r)}
+  for(const[re,f]of I18R)if(re.test(t)){const r=t.replace(re,f);return r===t?null:s.replace(s.trim(),r)}
+  return null}
+const TR_SKIP=/^(SCRIPT|STYLE|TEXTAREA|PRE|CODE|INPUT)$/;
+function trEl(el){for(const a of ['placeholder','aria-label','title','data-l','label']){const v=el.getAttribute(a);if(v){const r=trStr(v);if(r!=null)el.setAttribute(a,r)}}}
+function trTree(root){if(LANG!=='en'||!root)return;
+  if(root.nodeType===3){const p=root.parentElement;if(p&&!TR_SKIP.test(p.tagName)&&!p.closest('[data-notr]'))trText(root);return}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.tagName)||root.closest('[data-notr]'))return;
+  trEl(root);if(/^(TEXTAREA|PRE|CODE)$/.test(root.tagName))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(n.nodeType===1){if(n.hasAttribute('data-notr')||/^(SCRIPT|STYLE)$/.test(n.tagName))return NodeFilter.FILTER_REJECT;if(/^(TEXTAREA|PRE|CODE)$/.test(n.tagName)){trEl(n);return NodeFilter.FILTER_REJECT}}return NodeFilter.FILTER_ACCEPT}});
+  let n;while(n=w.nextNode()){if(n.nodeType===1)trEl(n);else trText(n)}}
+function trText(n){const r=trStr(n.data);if(r==null||r===n.data)return;const p=n.parentElement;if(p&&p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);n.data=r}
+new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms)for(const n of m.addedNodes)trTree(n)}).observe(document.body,{childList:true,subtree:true});
+function loadLang(){let l='de';try{l=localStorage.getItem('lang:'+((user&&user.email)||''))||localStorage.getItem('lang')||'de'}catch(e){}LANG=l==='en'?'en':'de';document.documentElement.lang=LANG}
+function setLang(l){LANG=l==='en'?'en':'de';try{localStorage.setItem('lang:'+((user&&user.email)||''),LANG);localStorage.setItem('lang',LANG)}catch(e){}document.documentElement.lang=LANG;const m=$('#main');if(m)m.dataset.view='';render();trTree(document.body)}
+function langBtns(){return `<div class="lng" role="group" aria-label="Sprache / Language">${[['de','DE'],['en','EN']].map(([v,t])=>`<button type="button" data-lang="${v}" aria-pressed="${LANG===v}"${LANG===v?' class="on"':''}>${t}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.preventDefault();setLang(b.dataset.lang)});
+try{LANG=localStorage.getItem('lang')==='en'?'en':'de';document.documentElement.lang=LANG}catch(e){}
 function setupHtml(){return `<div class="gate"><h2>Concierge Desk</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Concierge Desk</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

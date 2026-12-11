@@ -190,9 +190,10 @@ const S={
  vips:{t:'VIPs',g:'Gäste',d:'Ankommende und anwesende VIP-Gäste mit Vorlieben.',lock:1,auto:'Vertraulich: nur für das Concierge-Team.',sort:'anreise',
   f:[['anreise','Anreise','date'],['abreise','Abreise','date'],['name','Name'],['zimmer','Zimmer'],['stufe','Stufe','select',['VIP 1','VIP 2','VIP 3','Stammgast','Presse','Andere']],['vorlieben','Vorlieben','textarea'],['notiz','Notiz','textarea'],['datei','Datei (Liste)','file']],
   cols:['anreise','abreise','name','zimmer','stufe','vorlieben'],filt:['stufe']},
- restaurants:{t:'Restaurants',g:'Empfehlungen',d:'Unsere Empfehlungen, sortierbar nach Küche, Ambiente, Kreis und Preis.',sort:'name',
-  f:[['name','Name'],['kueche','Cuisine'],['ambiente','Ambiente','select',['Elegant','Romantisch','Trendy','Gemütlich','Business','Familie','Terrasse / See','Bar']],['kreis','Kreis / Ort'],['preis','Preis','select',['CHF','CHF CHF','CHF CHF CHF','CHF CHF CHF CHF']],['bewertung','Unsere Bewertung','select',['★','★★','★★★','★★★★','★★★★★']],['adresse','Adresse'],['telefon','Telefon'],['link','Webseite','url'],['expert','Expert Knowledge','textarea']],
-  cols:['name','kueche','ambiente','kreis','preis','bewertung','expert'],filt:['kueche','ambiente','kreis','preis']},
+ restaurants:{t:'Restaurants',g:'Empfehlungen',d:'Unsere Empfehlungen, sortierbar nach Kategorie, Küche, Stil, Kreis und Preis.',sort:'name',ovr:1,
+  auto:'Alle Orte der Karte und unser Gäste-Guide sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
+  f:[['name','Name'],['kategorie','Kategorie','select',['Park Hyatt Zurich','Alpine Cuisine','Modern Fine Dining','Italian','Surf and Turf','The Far East','Vegetarian and Vegan','Bars','Weitere']],['kueche','Cuisine'],['stil','Stil','select',['Fine Dining','Elegant','Traditionell','Trendig','Casual']],['ambiente','Ambiente','select',['Elegant','Romantisch','Trendy','Gemütlich','Business','Familie','Terrasse / See','Bar']],['kreis','Kreis / Ort'],['preis','Preis','select',['CHF','CHF CHF','CHF CHF CHF','CHF CHF CHF CHF']],['bewertung','Unsere Bewertung','select',['★','★★','★★★','★★★★','★★★★★']],['auszeichnung','Auszeichnung'],['adresse','Adresse'],['telefon','Telefon'],['link','Webseite','url'],['expert','Expert Knowledge','textarea']],
+  cols:['name','kategorie','kueche','stil','kreis','preis','bewertung','expert'],filt:['kategorie','kueche','stil','ambiente','kreis','preis']},
  neu:{t:'Neue Restaurants',g:'Empfehlungen',d:'Neueröffnungen in Zürich. Mit einem Klick in die Empfehlungen übernehmen.',auto:'Neueröffnungen werden regelmässig automatisch ergänzt. Mit „Übernehmen“ kommen sie in die Empfehlungen.',sort:'eroeffnet',desc:1,
   f:[['name','Name'],['kueche','Cuisine'],['adresse','Adresse'],['eroeffnet','Eröffnet','date'],['bis','Pop-up bis','date'],['beschreibung','Beschreibung','textarea'],['quelle','Quelle','url']],
   cols:['name','kueche','adresse','eroeffnet','bis','beschreibung'],filt:['kueche']},
@@ -560,7 +561,7 @@ function card(k,x){
   const body=s.f.filter(fd=>fd[2]==='textarea').map(fd=>x[fd[0]]?(multi?(s.full?`<b>${esc(fd[1])}</b>\n`:esc(fd[1])+': '):'')+esc(x[fd[0]]):'').filter(Boolean).join('\n\n');
   const file=s.f.find(fd=>fd[2]==='file'),url=s.f.find(fd=>fd[2]==='url');
   const flag=(k==='uebergabe'&&!x.erledigt)?'<span class="pill r">offen</span> ':(k==='uebergabe'?'<span class="pill g">erledigt</span> ':'')+(x.wichtig?'<span class="pill r">wichtig</span> ':'')+(x._feed?'<span class="pill auto">auto</span> ':'');
-  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${url&&safeUrl(x[url[0]])?`<a href="${esc(safeUrl(x[url[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Link öffnen</a>`:''}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}</div></article>`;
+  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${url&&safeUrl(x[url[0]])?`<a href="${esc(safeUrl(x[url[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Link öffnen</a>`:''}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}</div></article>`;
 }
 function route(){return (location.hash||'#start').slice(1)}
 function render(){
@@ -605,13 +606,13 @@ function fieldHtml(fd,v){
   return `<label for="${id}">${esc(l)}<input id="${id}" name="${k}" type="${ty==='date'?'date':ty==='time'?'time':ty==='url'?'url':'text'}" value="${esc(v||'')}" ${ty==='url'?'placeholder="https://…"':''}></label>`;
 }
 function edit(k,x){
-  const s=S[k],w=canW&&db&&!(x&&x._feed),dlg=$('#dlg');
+  const s=S[k],w=canW&&db&&(!(x&&x._feed)||s.ovr),dlg=$('#dlg');
   const fs=s.f;let inner='';
   for(let i=0;i<fs.length;i++){const a=fs[i],b=fs[i+1];
     if(b&&['date','time'].includes(a[2])&&['date','time'].includes(b[2])){inner+=`<div class="row2">${fieldHtml(a,x?.[a[0]])}${fieldHtml(b,x?.[b[0]])}</div>`;i++}
     else inner+=fieldHtml(a,x?x[a[0]]:(a[2]==='date'&&['datum','anreise'].includes(a[0])?todayStr():''))}
-  dlg.innerHTML=`<form class="dlg" id="frm"><h3 style="font-size:20px">${!w?'Eintrag':x?'Eintrag bearbeiten':'Neuer Eintrag'} · ${esc(s.t)}</h3>${x&&x._feed?'<p class="hint" style="margin:0">Automatisch übernommen, darum nur lesen.</p>':''}${inner}
-   <div class="foot">${x&&w?'<button type="button" class="btn del" id="rm">Löschen</button>':''}<span class="sp"></span><button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
+  dlg.innerHTML=`<form class="dlg" id="frm"><h3 style="font-size:20px">${!w?'Eintrag':x?'Eintrag bearbeiten':'Neuer Eintrag'} · ${esc(s.t)}</h3>${x&&x._feed?`<p class="hint" style="margin:0">${s.ovr?'Automatisch übernommen. Wenn du speicherst, gilt ab dann eure Version.':'Automatisch übernommen, darum nur lesen.'}</p>`:''}${x&&!x._feed&&String(x._id).startsWith('feed-')?'<p class="hint" style="margin:0">Eure Version eines automatischen Eintrags. „Zurücksetzen“ holt die automatische Version zurück.</p>':''}${inner}
+   <div class="foot">${x&&w&&!x._feed?`<button type="button" class="btn del" id="rm">${String(x._id).startsWith('feed-')?'Zurücksetzen':'Löschen'}</button>`:''}<span class="sp"></span><button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
   if(!w)dlg.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);
   dlg.showModal();
   $('#cx').onclick=()=>dlg.close();
@@ -624,7 +625,7 @@ function edit(k,x){
         if(ty==='check')o[key]=fdata.get(key)==='on';
         else if(ty==='file'){const file=fdata.get(key);if(file&&file.size){o[key]=await uploadFile(file)}else if(x&&x[key])o[key]=x[key]}
         else o[key]=String(fdata.get(key)||'').trim()}
-      if(x){const base={...x};delete base._id;delete base._feed;await db.collection(k).doc(x._id).set(stamp({...base,...o},false))}
+      if(x){const base={...x};delete base._id;delete base._feed;await db.collection(k).doc(x._id).set(stamp({...base,...o},!!x._feed))}
       else await db.collection(k).add(stamp(o,true));
       dlg.close();toast('Gespeichert')
     }catch(err){sv.disabled=false;sv.textContent='Speichern';toast(err&&err.message==='zu_gross'?'Datei zu gross (max. 700 KB)':err&&err.code==='permission-denied'?'Keine Berechtigung zum Speichern':'Speichern fehlgeschlagen')}
@@ -658,11 +659,13 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute'],FEEDS_ENC=['limousinen','dienstplaene'];
+const FEEDS_PLAIN=['neu','heute'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'];
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
-function mergeD(k){D[k]=FS[k].concat(FEED[k])}
+const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
+function mergeD(k){const ids=new Set(FS[k].map(x=>x._id)),nm=new Set(k==='restaurants'?FS[k].map(x=>nmKey(x.name)).filter(Boolean):[]);
+  D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!nm.has(nmKey(x.name))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
 async function loadFeeds(){
   if(!user)return;
@@ -681,6 +684,52 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[data-fil
   try{const d=await db.collection('dateien').doc(a.dataset.file).get();if(!d.exists){toast('Datei nicht gefunden');return}
     const v=d.data(),blob=await (await fetch(v.data)).blob(),u=URL.createObjectURL(blob),w=window.open(u,'_blank');if(!w){const l=document.createElement('a');l.href=u;l.download=v.name||'datei';l.click()}}
   catch(err){toast('Datei konnte nicht geöffnet werden')}});
+function guideTel(t){t=String(t||'').trim();return /^0\d/.test(t)?'+41 '+t.slice(1):t}
+function guideHtml(v){
+  const kats=Array.isArray(v.kategorien)?v.kategorien:[];
+  const rows=D.restaurants.filter(x=>kats.includes(x.kategorie));
+  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+  const txt=x=>String(x.expert||x.guide_text||'').split(/\n\s*\n/).filter(p=>!/^\s*Tipp:/.test(p)).map(p=>`<p>${esc(p.trim())}</p>`).join('');
+  const sec=kats.map(k=>{const r=rows.filter(x=>x.kategorie===k).sort((a,b)=>(a.guide_nr||999)-(b.guide_nr||999)||String(a.name).localeCompare(String(b.name),'de'));
+    if(!r.length)return '';
+    return `<section><h2>${esc(k)}</h2>${r.map(x=>{const st=(String(x.auszeichnung||'').match(/★+/)||[''])[0],web=/^https?:/.test(x.link||'')&&!/google\.[a-z]+\/maps/.test(x.link)?x.link:'';
+      const meta=[x.adresse,x.telefon?guideTel(x.telefon):'',web?host(web):''].filter(Boolean).map(esc).join(' · ');
+      return `<article><h3>${esc(x.name)}${st?` <span class="st" aria-label="${st.length} Michelin star${st.length>1?'s':''}">${st}</span>`:''}</h3>${meta?`<div class="meta">${meta}</div>`:''}${txt(x)}</article>`}).join('')}</section>`}).join('');
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${esc(v.guide_titel||v.titel||'Restaurants')}</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22201c;--mute:#6b655c;--bronze:#8a6a3e;--line:#e4ddd0}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ee;color:var(--ink);font:300 15px/1.6 Jost,system-ui,sans-serif}
+.bar{position:sticky;top:0;background:#22201c;color:#f3ede3;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.bar button{font:inherit;background:#c9a66b;color:#22201c;border:0;border-radius:3px;padding:8px 14px;min-height:40px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:48px 32px 64px;background:#fffdf9}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:44px;margin:0 0 4px}
+.sub{color:var(--bronze);letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 28px}
+h2{font-size:28px;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--bronze)}
+h3{font-size:22px;margin:22px 0 2px}
+.st{color:#a3242f;font-size:16px;letter-spacing:.05em}
+.meta{color:var(--mute);font-size:13px;margin-bottom:6px}
+article p{margin:6px 0}
+.intro p{margin:0 0 12px}
+.sig{margin-top:18px;color:var(--mute);font-size:14px}
+section{break-inside:auto}article{break-inside:avoid}
+@media print{.bar{display:none}body{background:#fff}main{padding:0;max-width:none}h2{break-after:avoid}@page{margin:18mm 16mm}}
+</style></head><body>
+<div class="bar"><span>${esc(v.titel||'')}</span><button onclick="window.print()">Drucken oder als PDF sichern</button></div>
+<main><h1>${esc(v.guide_titel||'Restaurants')}</h1><p class="sub">${esc(v.guide_sub||'Zurich Restaurants')}</p>
+<div class="intro">${(v.intro||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${v.signatur?`<p class="sig">${esc(v.signatur)}</p>`:''}</div>
+${sec||'<p>Noch keine Restaurants mit Guide-Kategorie.</p>'}</main></body></html>`;
+}
+function druckGuide(v){
+  const u=URL.createObjectURL(new Blob([guideHtml(v)],{type:'text/html'}));
+  const w=window.open(u,'_blank');if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-druck]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const v=(D.vorlagen||[]).find(x=>x._id===b.dataset.druck);if(v)druckGuide(v)},true);
 function setupHtml(){return `<div class="gate"><h2>Concierge Desk</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Concierge Desk</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

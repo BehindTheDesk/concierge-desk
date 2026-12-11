@@ -542,7 +542,13 @@ function bindLogin(){const f=$('#lgForm');if(!f||f.dataset.b)return;f.dataset.b=
     try{await auth.signInWithEmailAndPassword($('#lgM').value.trim(),$('#lgP').value)}catch(err){$('#lgE').textContent=authMsg(err&&err.code);b.disabled=false}};
   $('#lgR').onclick=async()=>{const m=$('#lgM').value.trim();if(!m){$('#lgE').textContent='Bitte zuerst die E-Mail-Adresse eingeben.';return}
     try{await auth.sendPasswordResetEmail(m)}catch(e){}$('#lgE').textContent='Falls die Adresse bekannt ist, kommt gleich eine E-Mail zum Zurücksetzen (auch im Spam-Ordner schauen).'}}
-const isAdmin=()=>!!(user&&Array.isArray(window.CD_ADMINS)&&window.CD_ADMINS.map(x=>String(x).toLowerCase()).includes(String(user.email||'').toLowerCase()));
+let ADM=false;
+async function sha256hex(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function checkAdmin(u){const e=String(u&&u.email||'').trim().toLowerCase();if(!e)return false;
+  if((window.CD_ADMINS||[]).map(x=>String(x).trim().toLowerCase()).includes(e))return true;
+  const hs=(window.CD_ADMIN_HASHES||[]).map(x=>String(x).trim().toLowerCase());if(!hs.length)return false;
+  try{return hs.includes(await sha256hex(e))}catch(err){return false}}
+const isAdmin=()=>!!(user&&ADM);
 let TEAM=[];
 function renderDaten(){
   if(!isAdmin())return `<div class="head"><div><h2>Daten & Team</h2><p class="lead">Dieser Bereich ist nur für die verantwortliche Person.</p></div></div>`;
@@ -582,7 +588,8 @@ window.addEventListener('hashchange',render);
 render();
 if(CFG&&window.firebase){
   firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();
-  auth.onAuthStateChanged(u=>{
+  auth.onAuthStateChanged(async u=>{
+    ADM=u?await checkAdmin(u):false;
     user=u;authReady=true;uid=u?u.uid:null;unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];loaded.clear();denied=false;failed=false;
     KEYS.forEach(k=>{FS[k]=[];FEED[k]=[];D[k]=[]});TEAM=[];FKEY='';
     if(u){canW=true;

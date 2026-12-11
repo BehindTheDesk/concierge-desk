@@ -197,9 +197,10 @@ const S={
  neu:{t:'Neue Restaurants',g:'Empfehlungen',d:'Neueröffnungen in Zürich. Mit einem Klick in die Empfehlungen übernehmen.',auto:'Neueröffnungen werden regelmässig automatisch ergänzt. Mit „Übernehmen“ kommen sie in die Empfehlungen.',sort:'eroeffnet',desc:1,
   f:[['name','Name'],['kueche','Cuisine'],['adresse','Adresse'],['eroeffnet','Eröffnet','date'],['bis','Pop-up bis','date'],['beschreibung','Beschreibung','textarea'],['quelle','Quelle','url']],
   cols:['name','kueche','adresse','eroeffnet','bis','beschreibung'],filt:['kueche']},
- reiseziele:{t:'Reiseziele',g:'Empfehlungen',d:'Ausflüge und Reiseideen für Gäste.',view:'cards',sort:'ziel',
-  full:1,
-  f:[['ziel','Ziel'],['region','Region / Land'],['art','Art','select',['Tagesausflug','Wochenende','Ski','Stadt','See','Berge','Andere']],['saison','Beste Zeit'],['anreise','Bester Zug ab Zürich HB','textarea'],['sehenswert','Sehenswürdigkeiten','textarea'],['restaurants','Restaurants','textarea'],['highlights','Concierge-Tipps','textarea'],['link','Link','url']],filt:['art']},
+ reiseziele:{t:'Reiseziele',g:'Empfehlungen',d:'Ausflüge und Reiseideen für Gäste: Städte, Berge, Seen und Skigebiete.',view:'cards',sort:'ziel',
+  full:1,ovr:1,tabs:['art',[['','Alle'],['Stadt','Städte'],['Berge','Berge'],['See','Seen'],['Ski','Ski']]],
+  auto:'Vorschläge sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
+  f:[['ziel','Ziel'],['region','Region / Land'],['art','Kategorie','select',['Stadt','Berge','See','Ski','Andere']],['dauer','Dauer','select',['Halbtag','Tagesausflug','Tagesausflug oder Wochenende','Wochenende','Mehrere Tage']],['fahrzeit','Fahrzeit ab Zürich'],['eckdaten','Eckdaten'],['saison','Beste Zeit'],['anreise','Bester Zug ab Zürich HB','textarea'],['sehenswert','Sehenswürdigkeiten','textarea'],['restaurants','Restaurants','textarea'],['highlights','Concierge-Tipps','textarea'],['link','Link','url'],['link2','Schneebericht / Webcams','url']],filt:['dauer']},
  kontakte:{t:'Wichtige Kontakte',g:'Info',d:'Telefonnummern von Partnern, Taxi, Ärzten, Apotheken, Spitälern und Konsulaten.',sort:'kategorie',
   f:[['name','Name'],['kategorie','Kategorie','select',['Notfall','Arzt / Spital','Apotheke','Taxi','Limousine','Partner','Restaurant','Botschaft / Konsulat','Behörde','Andere']],['telefon','Telefon'],['email','E-Mail'],['adresse','Adresse'],['zeiten','Erreichbar'],['link','Webseite','url'],['notiz','Notiz','textarea']],
   cols:['name','kategorie','telefon','adresse','zeiten','notiz'],filt:['kategorie']},
@@ -526,6 +527,7 @@ function renderSec(k){
   let h=`<div class="head"><div><h2>${esc(s.t)}</h2><p class="lead">${esc(s.d)}</p></div></div>`;
   if(k==='limousinen')h+=sgsPanel();
   if(s.auto)h+=`<div class="auto ${s.lock?'lock':''}"><i>${s.lock?'Vertraulich':'Automatisierung'}</i><span>${esc(s.auto)}${s.link?` <a href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>`:''}</span></div>`;
+  if(s.tabs){const[tf,tv]=s.tabs;h+=`<div class="bar">${tv.map(([v,t])=>`<button class="btn${(st.fl[tf]||'')===v?' pri':''}" type="button" data-rtab="${esc(v)}" aria-pressed="${(st.fl[tf]||'')===v}">${esc(t)} <span class="hint">${D[k].filter(x=>!v||x[tf]===v).length}</span></button>`).join('')}</div>`}
   h+=`<div class="bar"><input type="search" id="q" placeholder="Suchen …" value="${esc(st.q)}" aria-label="Suchen">`;
   for(const f of s.filt||[]){const fd=s.f.find(x=>x[0]===f);const vals=[...new Set(D[k].map(x=>x[f]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'de'));
     h+=`<select data-fl="${f}" aria-label="${esc(fd[1])}"><option value="">${esc(fd[1])}: alle</option>${vals.map(v=>`<option ${st.fl[f]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`}
@@ -561,7 +563,7 @@ function card(k,x){
   const body=s.f.filter(fd=>fd[2]==='textarea').map(fd=>x[fd[0]]?(multi?(s.full?`<b>${esc(fd[1])}</b>\n`:esc(fd[1])+': '):'')+esc(x[fd[0]]):'').filter(Boolean).join('\n\n');
   const file=s.f.find(fd=>fd[2]==='file'),url=s.f.find(fd=>fd[2]==='url');
   const flag=(k==='uebergabe'&&!x.erledigt)?'<span class="pill r">offen</span> ':(k==='uebergabe'?'<span class="pill g">erledigt</span> ':'')+(x.wichtig?'<span class="pill r">wichtig</span> ':'')+(x._feed?'<span class="pill auto">auto</span> ':'');
-  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${url&&safeUrl(x[url[0]])?`<a href="${esc(safeUrl(x[url[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Link öffnen</a>`:''}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}</div></article>`;
+  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${s.f.filter(fd=>fd[2]==='url').map((fd,i)=>safeUrl(x[fd[0]])?`<a href="${esc(safeUrl(x[fd[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${i?esc(fd[1]):'Link öffnen'}</a>`:'').join('')}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}</div></article>`;
 }
 function route(){return (location.hash||'#start').slice(1)}
 function render(){
@@ -584,6 +586,7 @@ function render(){
   const q=$('#q');q.oninput=e=>{ST[k].q=e.target.value;render()};
   if(qf){q.focus();q.setSelectionRange(pos,pos)}
   m.querySelectorAll('[data-fl]').forEach(el=>el.onchange=()=>{ST[k].fl[el.dataset.fl]=el.value;render()});
+  if(S[k].tabs)m.querySelectorAll('[data-rtab]').forEach(el=>el.onclick=()=>{ST[k].fl[S[k].tabs[0]]=el.dataset.rtab;render()});
   m.querySelectorAll('th[data-s]').forEach(el=>el.onclick=()=>{const st=ST[k];if(st.sort===el.dataset.s)st.desc=!st.desc;else{st.sort=el.dataset.s;st.desc=false}render()});
   const srt=$('#srt');if(srt)srt.onchange=()=>{ST[k].sort=srt.value;render()};
   const pb=$('#past');if(pb)pb.onclick=()=>{ST[k].past=!ST[k].past;render()};
@@ -659,13 +662,14 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'];
+const FEEDS_PLAIN=['neu','heute','reiseziele'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'];
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
 const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
-function mergeD(k){const ids=new Set(FS[k].map(x=>x._id)),nm=new Set(k==='restaurants'?FS[k].map(x=>nmKey(x.name)).filter(Boolean):[]);
-  D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!nm.has(nmKey(x.name))))}
+const NMF={restaurants:'name',reiseziele:'ziel'};
+function mergeD(k){const f=NMF[k],ids=new Set(FS[k].map(x=>x._id)),nm=new Set(f?FS[k].map(x=>nmKey(x[f])).filter(Boolean):[]);
+  D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
 async function loadFeeds(){
   if(!user)return;

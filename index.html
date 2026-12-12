@@ -164,7 +164,7 @@ dialog::backdrop{background:rgba(20,18,15,.5)}
 .bkt{white-space:pre-wrap;font:14px/1.5 Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:14px;margin:8px 0 0;max-height:62vh;overflow:auto}
 .seg{display:inline-flex;gap:4px;flex-wrap:wrap}.bka{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 @media(max-width:900px){.pkwrap,.bkwrap{grid-template-columns:1fr}}
-@media(max-width:600px){.pkf .row2,.bkf .row2,.pkf .row3,.bkf .row3{grid-template-columns:1fr}}.dlg textarea.big{min-height:150px;tab-size:12;font-size:14px}.uimg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 4px}.uth{position:relative;display:inline-block}.uth img{height:72px;max-width:160px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.uth button{position:absolute;top:-8px;right:-8px;min-height:24px;min-width:24px;padding:0;border-radius:50%;line-height:1}.uadd{cursor:pointer}
+@media(max-width:600px){.pkf .row2,.bkf .row2,.pkf .row3,.bkf .row3{grid-template-columns:1fr}}.dlg textarea.big{min-height:150px;tab-size:12;font-size:14px}.uimg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 4px}.uth{position:relative;display:inline-block}.uth img{height:72px;max-width:160px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.uth button{position:absolute;top:-8px;right:-8px;min-height:24px;min-width:24px;padding:0;border-radius:50%;line-height:1}.uadd{cursor:pointer}.upl{font-style:italic}.uauto{margin:-2px 0 6px;padding:8px 12px;border-left:3px solid var(--bronze,#8a6a3e);background:var(--panel,#f4efe6);border-radius:4px;font-size:13px}.uauto ul{margin:4px 0 0;padding-left:18px}.uauto b{font-weight:500}.dlg textarea.big[name="anreisen"],.dlg textarea.big[name="abreisen"],.dlg textarea.big[name="limos"]{min-height:64px}
 .dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dlg .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding-top:10px;border-top:1px solid var(--line)}
 .dlg .foot .sp{flex:1}
@@ -214,13 +214,15 @@ const S={
   f:[['datum','Datum','date'],['bis','Bis (mehrtägig)','date'],['zeit','Zeit','time'],['titel','Event'],['ort','Ort'],['kategorie','Kategorie','select',['Hotel','Bankett','Klassik & Oper','Konzert','Show & Bühne','Kultur','Kulinarik','Familie','Advent','Sport','Messe','Andere']],['tipp','Tipp für Gäste','check'],['link','Link','url'],['notiz','Notiz','textarea']],
   cols:['datum','bis','zeit','titel','ort','kategorie','tipp'],filt:['kategorie','tipp']},
  uebergabe:{t:'Übergabe',g:'Tagesgeschäft',d:'Was die nächste Schicht wissen muss. Listen aus dem Hotelsystem einfach einfügen, „Drucken / PDF“ macht daraus ein A4-Blatt.',view:'cards',sort:'datum',desc:1,
-  auto:'Bleiben Limousinen, VIPs oder Events im Haus leer, kommen sie beim Drucken automatisch von der Seite dazu, ebenso wer an dem Tag im Dienst ist.',
+  auto:'Limousinen kommen immer automatisch aus „Limousinen“ dazu, ebenso wer an dem Tag im Dienst ist. Bleiben VIPs oder Events im Haus leer, kommen sie aus „VIPs“ und „Events“. An- und Abreisen am einfachsten als Bild (Strg+V), die VIP-Liste als PDF.',
   f:[['datum','Datum','date'],['schicht','Schicht','select',['Früh','Spät','Nacht']],['von','Von'],['an','An'],
-   ['anreisen','Anreisen','textarea','Anzahl (z. B. 34) oder die Liste aus dem Hotelsystem einfügen'],
-   ['abreisen','Abreisen','textarea','Anzahl oder Liste einfügen'],
-   ['vips','VIPs','textarea','VIP-Liste einfügen. Leer lassen: VIPs aus „VIPs“ für diesen Tag'],
-   ['limos','Limousinen','textarea','Leer lassen: Fahrten des Tages kommen aus „Limousinen“'],
+   ['anreisen','Anreisen','textarea','Bild der Anreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl, z. B. 34'],
+   ['abreisen','Abreisen','textarea','Bild der Abreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl'],
+   ['gruppen','Gruppenanreisen','textarea','Gruppe, Anzahl Personen, Ankunft, Ansprechperson, Besonderes. Bild oder PDF geht auch'],
+   ['vips','VIPs','textarea','VIP-Liste als PDF oder Bild hinzufügen, Notizen hier'],
+   ['limos','Limousinen','textarea','Kommt automatisch aus „Limousinen“. Hier nur Ergänzungen'],
    ['eventshaus','Events im Haus','textarea','Leer lassen: Events „Hotel“ und „Bankett“ des Tages kommen aus „Events“'],
+   ['feedback','Feedback und Beschwerden','textarea','Gast oder Gruppe, Zimmer, was ist passiert, was wurde gemacht, was ist noch offen'],
    ['essen','Mitarbeiteressen','textarea','Menü oder Liste einfügen'],
    ['offen','Offene Punkte','textarea'],['info','Infos','textarea'],['erledigt','Erledigt','check']]},
  dienstplaene:{t:'Dienstpläne',g:'Tagesgeschäft',d:'Wer wann arbeitet, Concierge und Belldesk. Die Startseite zeigt daraus, wer heute im Dienst ist.',auto:'Die Pläne von Concierge und Belldesk werden automatisch übernommen (Markierung „auto“). Kurzfristige Änderung: + Neu für dieselbe Person und denselben Tag, dein Eintrag gilt dann vor dem Plan.',sort:'datum',
@@ -863,46 +865,76 @@ function uebAuto(o){
   return{d,nx,lim,ev,vip};
 }
 // Bilder (Screenshots/Fotos) pro Einfügefeld: werden verkleinert in „dateien“ gespeichert und mitgedruckt
-let UEB_IMG={},UEB_RM=[];
+let UEB_IMG={},UEB_RM=[];const UEB_MAIN=['anreisen','abreisen','vips'];
 function uebImgCompress(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{URL.revokeObjectURL(u);let sc=Math.min(1,1800/Math.max(im.naturalWidth||1,im.naturalHeight||1)),d='';
     for(let t=0;t<6;t++){const w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),c=document.createElement('canvas');c.width=w;c.height=h;
       const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);d=c.toDataURL('image/jpeg',0.8);if(d.length<=880000)break;sc*=0.75}
     d.length<=880000?res(d):rej(new Error('zu_gross'))};
   im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bild'))};im.src=u})}
-async function uebImgAdd(f,files){for(const file of files){if(!file||!/^image\//.test(file.type||''))continue;
+// PDF (z. B. VIP-Liste): Seiten im Browser mit pdf.js in Bilder umwandeln, damit sie angezeigt und mitgedruckt werden
+let PDFJS=null;
+function uebPdfLib(){if(!PDFJS)PDFJS=import(new URL('lib/pdfjs/pdf.min.js',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('lib/pdfjs/pdf.worker.min.js',location.href).href;return m}).catch(e=>{PDFJS=null;throw e});return PDFJS}
+const uebIsPdf=fl=>fl&&(fl.type==='application/pdf'||/\.pdf$/i.test(fl.name||''));
+async function uebPdfPages(file){const lib=await uebPdfLib(),doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,n=Math.min(doc.numPages,12),out=[];
+  for(let p=1;p<=n;p++){const pg=await doc.getPage(p),w1=pg.getViewport({scale:1}).width||600;let sc=Math.min(2.5,1700/w1),d='';
+    for(let t=0;t<5;t++){const v=pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;d=c.toDataURL('image/jpeg',0.82);if(d.length<=880000)break;sc*=0.8}
+    if(d.length<=880000)out.push(d)}
+  if(doc.numPages>n)toast('Nur die ersten '+n+' Seiten übernommen');
+  try{doc.destroy()}catch(e){}
+  return out}
+async function uebImgAdd(f,files){for(const file of files){if(!file)continue;
+  if(uebIsPdf(file)){const el=document.querySelector(`[data-uimg="${f}"]`);if(el)el.insertAdjacentHTML('beforeend','<span class="hint upl">PDF wird übernommen …</span>');
+    try{const pages=await uebPdfPages(file),base=(file.name||'PDF').replace(/\.pdf$/i,'');if(!pages.length)throw new Error('leer');
+      pages.forEach((data,i)=>(UEB_IMG[f]=UEB_IMG[f]||[]).push({data,name:base+(pages.length>1?' S. '+(i+1):'')+'.jpg',pdf:1}))}
+    catch(e){toast('PDF konnte nicht gelesen werden')}continue}
+  if(!/^image\//.test(file.type||''))continue;
   try{const data=await uebImgCompress(file);(UEB_IMG[f]=UEB_IMG[f]||[]).push({data,name:file.name&&file.name!=='image.png'?file.name:'Bild.jpg'})}catch(e){toast('Bild konnte nicht übernommen werden')}}
   uebImgRow(f)}
 function uebImgRow(f){const el=document.querySelector(`[data-uimg="${f}"]`);if(!el)return;const L=UEB_IMG[f]||[];
   el.innerHTML=L.map((b,i)=>`<span class="uth">${b.data?`<img src="${esc(b.data)}" alt="Bild ${i+1}">`:'<span class="hint">lädt …</span>'}<button type="button" class="btn sm" data-uirm="${i}" aria-label="Bild ${i+1} entfernen">×</button></span>`).join('')+
-   `<label class="btn sm uadd">${L.length?'Weiteres Bild':'Bild oder Foto hinzufügen'}<input type="file" accept="image/*" multiple hidden></label><span class="hint">oder Screenshot mit Strg+V ins Feld einfügen</span>`;
+   `<label class="btn sm uadd${!L.length&&UEB_MAIN.includes(f)?' pri':''}">${L.length?'Weiteres Bild oder PDF':f==='vips'?'PDF oder Bild hinzufügen':'Bild oder PDF hinzufügen'}<input type="file" accept="image/*,application/pdf,.pdf" multiple hidden></label><span class="hint">oder Screenshot mit Strg+V ins Feld einfügen, Datei hierher ziehen</span>`;
   el.querySelector('input[type=file]').onchange=e=>{uebImgAdd(f,[...e.target.files]);e.target.value=''};
   el.querySelectorAll('[data-uirm]').forEach(b=>b.onclick=()=>{const r=(UEB_IMG[f]||[]).splice(+b.dataset.uirm,1)[0];if(r&&r.id)UEB_RM.push(r.id);uebImgRow(f)});
+  if(f==='vips'||f==='eventshaus')uebAutoInfo();
 }
 function uebImgInit(x){UEB_IMG={};UEB_RM=[];const B=(x&&x.bilder)||{},dlg=$('#dlg');
-  for(const f of Object.keys(B))UEB_IMG[f]=(B[f]||[]).filter(b=>b&&b.id).map(b=>({id:b.id,name:b.name||'Bild.jpg'}));
+  for(const f of Object.keys(B))UEB_IMG[f]=(B[f]||[]).filter(b=>b&&b.id).map(b=>({id:b.id,name:b.name||'Bild.jpg',pdf:b.pdf?1:0}));
   document.querySelectorAll('[data-uimg]').forEach(el=>uebImgRow(el.dataset.uimg));
-  const pick=dt=>[...((dt&&dt.files)||[])].filter(fl=>/^image\//.test(fl.type||''));
+  const pick=dt=>[...((dt&&dt.files)||[])].filter(fl=>/^image\//.test(fl.type||'')||uebIsPdf(fl));
+  const fieldOf=t=>{const ta=t.closest&&t.closest('textarea');if(ta&&document.querySelector(`[data-uimg="${ta.name}"]`))return ta.name;const r=t.closest&&t.closest('[data-uimg]');return r?r.dataset.uimg:null};
   dlg.onpaste=e=>{const ta=e.target.closest&&e.target.closest('textarea');if(!ta||!document.querySelector(`[data-uimg="${ta.name}"]`))return;
     const cd=e.clipboardData;if(!cd||String(cd.getData('text/plain')||'').trim())return;
     const fl=[...(cd.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);if(!fl.length)return;e.preventDefault();uebImgAdd(ta.name,fl)};
-  dlg.ondragover=e=>{if(e.target.closest&&e.target.closest('textarea')&&[...(e.dataTransfer&&e.dataTransfer.types||[])].includes('Files'))e.preventDefault()};
-  dlg.ondrop=e=>{const ta=e.target.closest&&e.target.closest('textarea');if(!ta||!document.querySelector(`[data-uimg="${ta.name}"]`))return;const fl=pick(e.dataTransfer);if(!fl.length)return;e.preventDefault();uebImgAdd(ta.name,fl)};
+  dlg.ondragover=e=>{if(fieldOf(e.target)&&[...(e.dataTransfer&&e.dataTransfer.types||[])].includes('Files'))e.preventDefault()};
+  dlg.ondrop=e=>{const f=fieldOf(e.target);if(!f)return;const fl=pick(e.dataTransfer);if(!fl.length)return;e.preventDefault();uebImgAdd(f,fl)};
+  uebAutoInfo();const fm=$('#frm');if(fm){for(const n of ['datum','schicht']){const el=fm.querySelector(`[name="${n}"]`);if(el)el.addEventListener('change',uebAutoInfo)}
+    for(const n of ['vips','eventshaus']){const el=fm.querySelector(`[name="${n}"]`);if(el)el.addEventListener('input',uebAutoInfo)}}
   for(const f of Object.keys(UEB_IMG))for(const b of UEB_IMG[f])(async()=>{try{const d=await db.collection('dateien').doc(b.id).get();if(d.exists){b.data=d.data().data;uebImgRow(f)}}catch(e){}})();
 }
+function uebAutoInfo(){const fm=$('#frm');if(!fm||!fm.querySelector('[data-uimg="limos"]'))return;
+  const dv=(fm.querySelector('[name="datum"]')||{}).value||todayStr(),sch=(fm.querySelector('[name="schicht"]')||{}).value||'',A=uebAuto({datum:dv,schicht:sch});
+  const put=(f,h)=>{let el=fm.querySelector(`[data-uauto="${f}"]`);if(!el){const r=fm.querySelector(`[data-uimg="${f}"]`);if(!r)return;el=document.createElement('div');el.className='uauto';el.dataset.uauto=f;r.after(el)}el.innerHTML=h;el.hidden=!h};
+  put('limos',A.lim.length?`<b>Automatisch aus „Limousinen“: ${A.lim.length} ${A.lim.length===1?'Fahrt':'Fahrten'}</b><ul>${A.lim.slice(0,8).map(x=>`<li>${esc([(x.datum!==A.d?'+1 ':'')+(x.zeit||''),x.service,x.gast,x.zimmer?'Zi. '+x.zimmer:'',x.fahrzeug].filter(Boolean).join(' · '))}</li>`).join('')}</ul>${A.lim.length>8?`<span>+ ${A.lim.length-8} weitere</span>`:''}`:'<b>Keine Fahrten in „Limousinen“ für diesen Tag.</b>');
+  const voll=f=>!!String((fm.querySelector(`[name="${f}"]`)||{}).value||'').trim()||!!(UEB_IMG[f]||[]).length;
+  put('vips',A.vip.length&&!voll('vips')?`<b>Leer lassen: ${A.vip.length} aus „VIPs“ kommen automatisch dazu.</b>`:'');
+  put('eventshaus',A.ev.length&&!voll('eventshaus')?`<b>Leer lassen: ${A.ev.length} aus „Events“ kommen automatisch dazu.</b>`:'')}
 async function uebImgCollect(){const out={};
   for(const f of Object.keys(UEB_IMG)){const L=[];for(const b of UEB_IMG[f]){
     if(!b.id){const ref=await db.collection('dateien').add({name:b.name,type:'image/jpeg',data:b.data,_t:Date.now(),_by:(user&&user.email)||''});b.id=ref.id}
-    L.push({id:b.id,name:b.name})}if(L.length)out[f]=L}
+    L.push(b.pdf?{id:b.id,name:b.name,pdf:1}:{id:b.id,name:b.name})}if(L.length)out[f]=L}
   for(const id of UEB_RM){try{await db.collection('dateien').doc(id).delete()}catch(e){}}UEB_RM=[];
   return out}
 async function uebImgsFor(o,live){const R={},B=live||o.bilder||{};
   for(const f of Object.keys(B)){R[f]=[];for(const b of B[f]||[]){let d=b.data;
     if(!d&&b.id){try{const s=await db.collection('dateien').doc(b.id).get();if(s.exists)d=s.data().data}catch(e){}}
-    if(d&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(d))R[f].push(d)}}
+    if(d&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(d))R[f].push({src:d,pdf:!!b.pdf})}}
   return R}
 function uebHtml(o,I){
-  const A=uebAuto(o),d=A.d,P={};I=I||{};for(const f of['anreisen','abreisen','vips','limos','eventshaus','essen']){P[f]=uebParse(o[f]);const im=(I[f]||[]);P[f].img=im.length;if(im.length)P[f].html+=`<div class="pis">${im.map((u,i)=>`<img class="pi" src="${u}" alt="Bild ${i+1}">`).join('')}</div>`}
+  const A=uebAuto(o),d=A.d,P={};I=I||{};
+  for(const f of['anreisen','abreisen','gruppen','vips','limos','eventshaus','feedback','essen']){P[f]=['gruppen','feedback'].includes(f)?{n:null,html:String(o[f]||'').trim()?`<div class="tx">${esc(String(o[f]).trim())}</div>`:'',counted:false}:uebParse(o[f]);const im=(I[f]||[]);P[f].img=im.length;
+    if(im.length)P[f].html+=`<div class="pis">${im.map((u,i)=>`<img class="pi${u.pdf?' pp':''}" src="${u.src}" alt="${u.pdf?'Seite':'Bild'} ${i+1}">`).join('')}</div>`}
   const dt=new Date(d+'T12:00:00'),dl=isNaN(dt)?d:dt.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const now=new Date(),gedr=now.toLocaleDateString('de-CH')+' '+pad(now.getHours())+':'+pad(now.getMinutes());
   const tbl=(hd,rows)=>`<table class="px"><thead><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -913,15 +945,16 @@ function uebHtml(o,I){
   const sec=(t,inner,note)=>inner?`<section><h2>${esc(t)}${note?` <small>${esc(note)}</small>`:''}</h2>${inner}</section>`:'';
   const txt=v=>String(v||'').trim()?`<div class="tx">${esc(String(v).trim())}</div>`:'';
   const dien=uebDienst(d),dienH=dien.some(g=>g.r.length)?`<div class="cols">${dien.map(g=>`<div><h3>${g.tm}</h3>${g.r.length?`<ul class="pl">${g.r.map(x=>`<li><b>${esc(x.name)}</b> ${esc([String(x.zeit||'').replace(/-/g,'–'),x.schicht!=='Tag'&&x.schicht?x.schicht:'',x.notiz].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'<p class="none">Kein Eintrag</p>'}</div>`).join('')}</div>`:'';
-  const limH=P.limos.html||(A.lim.length?tbl(['Zeit','Service','Gast','Zi.','Flug','Strecke','Fahrzeug','Status'],limRows):'');
+  const limH=(A.lim.length?tbl(['Zeit','Service','Gast','Zi.','Flug','Strecke','Fahrzeug','Status'],limRows):'')+(P.limos.html?`<div class="ex">${P.limos.html}</div>`:'');
   const evH=P.eventshaus.html||(A.ev.length?tbl(['Zeit','Event','Ort','Art','Notiz'],evRows):'');
   const vipH=P.vips.html||(A.vip.length?tbl(['Name','Zi.','Anreise','Abreise','Stufe','Vorlieben'],vipRows):'');
   const body=[
     sec('Im Dienst',dienH),
-    sec('Anreisen',P.anreisen.html),sec('Abreisen',P.abreisen.html),
+    sec('Anreisen',P.anreisen.html),sec('Abreisen',P.abreisen.html),sec('Gruppenanreisen',P.gruppen.html),
     sec('VIPs',vipH,!P.vips.html&&A.vip.length?'aus „VIPs“':''),
-    sec('Limousinen',limH,!P.limos.html&&A.lim.length?'aus „Limousinen“':''),
+    sec('Limousinen',limH,A.lim.length?'aus „Limousinen“'+(P.limos.html?' + Ergänzungen':''):''),
     sec('Events im Haus',evH,!P.eventshaus.html&&A.ev.length?'aus „Events“':''),
+    sec('Feedback und Beschwerden',P.feedback.html),
     sec('Mitarbeiteressen',P.essen.html),
     sec('Offene Punkte',txt(o.offen)),sec('Infos',txt(o.info))].join('');
   const who=[o.schicht?o.schicht+'schicht':'',o.von?'von '+o.von:'',o.an?'an '+o.an:''].filter(Boolean).join(' · ');
@@ -959,14 +992,14 @@ table.px{width:100%;border-collapse:collapse;font-size:11.5px}
 .pm{font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:0}
 .tx{white-space:pre-wrap}
 .none{color:var(--mute);margin:0}
-.pis{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pi{display:block;max-width:100%;max-height:150mm;border:1px solid var(--line);break-inside:avoid}.pi.inv{filter:invert(1) hue-rotate(180deg)}
+.pis{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pi{display:block;max-width:100%;max-height:150mm;border:1px solid var(--line);break-inside:avoid}.pi.pp{width:100%;max-height:255mm;object-fit:contain}.ex{margin-top:6px}.pi.inv{filter:invert(1) hue-rotate(180deg)}
 footer{margin-top:14px;border-top:1px solid var(--line);padding-top:4px;color:var(--mute);font-size:10px;display:flex;justify-content:space-between}
 @media print{@page{size:A4;margin:11mm 12mm}body{background:#fff;font-size:11px;line-height:1.35}.bar{display:none}main{width:auto;min-height:0;margin:0;padding:0}h1{font-size:24px}header{margin-bottom:8px;padding-bottom:6px}.kpis{margin-bottom:8px}.k{padding:4px 7px}.k b{font-size:20px}.k span{font-size:9.5px}section{margin:0 0 8px}h2{font-size:15.5px;margin-bottom:4px}h3{font-size:13px}table.px{font-size:10.5px}.px th{font-size:9px;padding:2px 4px}.px td{padding:2px 4px}.pl li{margin:0}footer{margin-top:8px}}
 @media screen and (max-width:820px){main{width:auto;margin:0;padding:16px}.kpis{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}}
 </style></head><body>
 <div class="bar"><span>Übergabe ${esc(dl)}</span><button onclick="window.print()">Drucken oder als PDF sichern</button></div>
 <main><header><div><p class="ey">Concierge · Übergabe</p><h1>${esc(dl)}</h1></div><div class="who">${who?`<b>${esc(who)}</b>`:''}Gedruckt ${esc(gedr)}</div></header>
-<div class="kpis">${kpi('Anreisen',P.anreisen,null)}${kpi('Abreisen',P.abreisen,null)}${kpi('VIPs',P.vips,P.vips.html?null:A.vip.length||null)}${kpi('Limousinen',P.limos,P.limos.html?null:A.lim.length||null)}${kpi('Events im Haus',P.eventshaus,P.eventshaus.html?null:A.ev.length||null)}</div>
+<div class="kpis">${kpi('Anreisen',P.anreisen,null)}${kpi('Abreisen',P.abreisen,null)}${kpi('VIPs',P.vips,P.vips.html?null:A.vip.length||null)}${kpi('Limousinen',A.lim.length?{n:A.lim.length}:P.limos,A.lim.length||null)}${kpi('Events im Haus',P.eventshaus,P.eventshaus.html?null:A.ev.length||null)}</div>
 ${body||'<p class="none">Noch nichts eingetragen.</p>'}
 <footer><span>Vertraulich · nur für den internen Gebrauch</span><span>Concierge Desk</span></footer></main>
 <script>(async()=>{const im=[...document.images];await Promise.all(im.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));for(const i of im){try{const c=document.createElement('canvas');c.width=40;c.height=40;const g=c.getContext('2d');g.drawImage(i,0,0,40,40);const d=g.getImageData(0,0,40,40).data;let t=0;for(let k=0;k<d.length;k+=4)t+=d[k]*.299+d[k+1]*.587+d[k+2]*.114;if(t/(d.length/4)<80)i.classList.add('inv')}catch(e){}}try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}setTimeout(()=>window.print(),300)})()<\/script>
@@ -1587,11 +1620,30 @@ const I18N={
 'Kombi (mehr Gepäck)':'Estate car (more luggage)',
 'Grossraumtaxi / Van':'Minivan',
 'VIP-Fahrzeug':'VIP vehicle',
+'Gruppenanreisen':'Group arrivals',
+'Feedback und Beschwerden':'Feedback and complaints',
+'Limousinen kommen immer automatisch aus „Limousinen“ dazu, ebenso wer an dem Tag im Dienst ist. Bleiben VIPs oder Events im Haus leer, kommen sie aus „VIPs“ und „Events“. An- und Abreisen am einfachsten als Bild (Strg+V), die VIP-Liste als PDF.':'Limousines are always added automatically from “Limousines”, as is who is on duty that day. If VIPs or in-house events are left empty, they come from “VIPs” and “Events”. Arrivals and departures are easiest as an image (Ctrl+V), the VIP list as a PDF.',
+'Bild der Anreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl, z. B. 34':'Paste the arrivals list as an image with Ctrl+V or upload it. Optionally type the number here, e.g. 34',
+'Bild der Abreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl':'Paste the departures list as an image with Ctrl+V or upload it. Optionally type the number here',
+'Gruppe, Anzahl Personen, Ankunft, Ansprechperson, Besonderes. Bild oder PDF geht auch':'Group, number of guests, arrival, contact person, special notes. Image or PDF also works',
+'VIP-Liste als PDF oder Bild hinzufügen, Notizen hier':'Add the VIP list as a PDF or image, notes here',
+'Kommt automatisch aus „Limousinen“. Hier nur Ergänzungen':'Comes automatically from “Limousines”. Only additions here',
+'Gast oder Gruppe, Zimmer, was ist passiert, was wurde gemacht, was ist noch offen':'Guest or group, room, what happened, what was done, what is still open',
+'PDF oder Bild hinzufügen':'Add PDF or image',
+'Bild oder PDF hinzufügen':'Add image or PDF',
+'Weiteres Bild oder PDF':'Another image or PDF',
+'oder Screenshot mit Strg+V ins Feld einfügen, Datei hierher ziehen':'or paste a screenshot into the field with Ctrl+V, drag a file here',
+'PDF wird übernommen …':'Reading PDF …',
+'PDF konnte nicht gelesen werden':'PDF could not be read',
+'Keine Fahrten in „Limousinen“ für diesen Tag.':'No rides in “Limousines” for this day.',
 'Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
+ [/^Automatisch aus „Limousinen“: (\d+) Fahrten?$/,(m,a)=>'Automatically from “Limousines”: '+a+(a==='1'?' ride':' rides')],
+ [/^Leer lassen: (\d+) aus „(VIPs|Events)“ kommen automatisch dazu\.$/,(m,a,b)=>'Leave empty: '+a+' from “'+b+'” are added automatically.'],
+ [/^Nur die ersten (\d+) Seiten übernommen$/,'Only the first $1 pages were added'],
  [/^(\d+) Touren von Swiss Epic Tours\. Name eintippen und auswählen\.$/,'$1 tours from Swiss Epic Tours. Type a name and choose.'],
  [/^(\d+) Anbieter aus unseren Vorlagen \(Coiffeur, Nails, Beauty …\)\. Name eintippen und auswählen\.$/,'$1 providers from our templates (hairdresser, nails, beauty …). Type a name and choose.'],
  [/^Standard: (.+?)( pro Stunde)?$/,(m,a,b)=>'Default: '+a+(b?' per hour':'')],

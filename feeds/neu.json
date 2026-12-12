@@ -1,128 +1,7 @@
 {
-"stand": "2026-12-11T13:16:26Z",
 "eintraege": [
 {
-"_t": 1796906500000,
-"adresse": "Rosengasse 5, 8001 Zürich",
-"beschreibung": "Temporäres peruanisches Restaurant im obersten Stock des Hotel Splendid.",
-"bis": "",
-"eroeffnet": "2026-11-01",
-"kueche": "Peruanisch",
-"name": "Alegria Central Pop-up",
-"quelle": "https://meetz.ch/openings/alegria-central-pop-up",
-"_id": "alegria"
-},
-{
-"_t": 1796968194674,
-"adresse": "Stampfenbachstrasse 85, 8006 Zürich",
-"beschreibung": "Kleines vietnamesisches Lokal mit Bánh mì und Tofu-Phở, zum Hieressen oder Mitnehmen.",
-"bis": "",
-"eroeffnet": "2026-08-27",
-"kueche": "Vietnamesisch, vegetarisch",
-"name": "Ashoka",
-"quelle": "https://meetz.ch/openings/ashoka",
-"_id": "ashoka"
-},
-{
-"_t": 1796906500000,
-"adresse": "Kochstrasse 2, 8004 Zürich",
-"beschreibung": "Historisches Café, tagsüber Café, abends Bar und Restaurant.",
-"bis": "",
-"eroeffnet": "2026-11-05",
-"kueche": "Bistro, Bar, Naturwein",
-"name": "Café Boy",
-"quelle": "https://meetz.ch/openings/cafe-boy-zurich",
-"_id": "cafe-boy"
-},
-{
-"_t": 1796906500000,
-"adresse": "Seefeldstrasse 96, 8008 Zürich",
-"beschreibung": "Indisches Restaurant mit Lammkoteletts vom Grill und kuratierter Getränkekarte.",
-"bis": "",
-"eroeffnet": "2026-08-12",
-"kueche": "Indisch",
-"name": "Chaat",
-"quelle": "https://meetz.ch/openings/chaat",
-"_id": "chaat"
-},
-{
-"_t": 1796906500000,
-"adresse": "Sihlhallenstrasse 1, 8004 Zürich",
-"beschreibung": "Shabu-Shabu-Pop-up im Hotel Rothaus, mit Fleisch oder vegetarisch.",
-"bis": "2026-12-23",
-"eroeffnet": "2026-11-26",
-"kueche": "Japanisch, Shabu-Shabu",
-"name": "Chambre Séparée (Hotel Rothaus)",
-"quelle": "https://meetz.ch/openings/chambre-separee-rothaus-zurich",
-"_id": "chambre-separee"
-},
-{
-"_t": 1796906500000,
-"adresse": "Maagplatz 3, 8005 Zürich",
-"beschreibung": "Weihnachts-Pop-up von Primo Piano mit Capuns und Bündner Spezialitäten.",
-"bis": "2026-12-19",
-"eroeffnet": "2026-11-26",
-"kueche": "Bündner Küche, Weihnachts-Pop-up",
-"name": "Chesa Capuns",
-"quelle": "https://meetz.ch/openings/chesa-capuns",
-"_id": "chesa-capuns"
-},
-{
-"_t": 1796906500000,
-"adresse": "Bleicherweg 1A, 8001 Zürich",
-"beschreibung": "Grill von Michel Péclard, nach Renovation wiedereröffnet, mit viel Kunst im Raum.",
-"bis": "",
-"eroeffnet": "2026-10-03",
-"kueche": "Holzkohlegrill, Klassiker",
-"name": "Coco Grill & Bar",
-"quelle": "https://meetz.ch/openings/coco-grill-bar",
-"_id": "coco"
-},
-{
-"_t": 1796906500000,
-"adresse": "Beethovenstrasse 21, 8002 Zürich",
-"beschreibung": "Hotelrestaurant und Bar rund um saisonale, auf dem Höhepunkt konservierte Produkte.",
-"bis": "",
-"eroeffnet": "2026-11-18",
-"kueche": "Saisonal, regional",
-"name": "Florea – Park Hyatt Zürich",
-"quelle": "https://meetz.ch/openings/florea-park-hyatt-zurich",
-"_id": "florea"
-},
-{
-"_t": 1796906500000,
-"adresse": "Florhofgasse 4, 8001 Zürich",
-"beschreibung": "Saisonale Brasserie in der Villa Florhof unter Küchenchef John-Benjamin Schiffmann.",
-"bis": "",
-"eroeffnet": "2026-08-01",
-"kueche": "Schweizer Brasserie",
-"name": "Florhof Bar & Brasserie",
-"quelle": "https://meetz.ch/openings/florhof-bar-brasserie",
-"_id": "florhof-brasserie"
-},
-{
-"_t": 1796968194674,
-"adresse": "Kalanderplatz, Sihlcity, 8045 Zürich",
-"beschreibung": "Winterliche Fondue-Hütte des Winterliebi-Teams in Sihlcity.",
-"bis": "2026-12-23",
-"eroeffnet": "2026-11-12",
-"kueche": "Fondue",
-"name": "Fondue Huus Sihlcity",
-"quelle": "https://meetz.ch/openings/fondue-huus-sihlcity",
-"_id": "fondue-huus-sihlcity"
-},
-{
-"_t": 1796906500000,
-"adresse": "Bellerivestrasse 170, 8008 Zürich",
-"beschreibung": "Käsefondue in beheizten Gondeln auf der Terrasse am Zürichhorn.",
-"bis": "2027-02-14",
-"eroeffnet": "2026-10-31",
-"kueche": "Fondue, am See",
-"name": "Gondola Island at Lake Side",
-"quelle": "https://meetz.ch/openings/gondola-island-lake-side-zurich",
-"_id": "gondola-island"
-},
-{
+"_id": "haerz-popup",
 "_t": 1796906500000,
 "adresse": "Hardplatz 9, 8004 Zürich",
 "beschreibung": "Dezember-Pop-up als Vorgeschmack auf das Bistro Härz, das 2027 fest eröffnet.",
@@ -130,76 +9,10 @@
 "eroeffnet": "2026-12-02",
 "kueche": "Europäisches Bistro, Tatar, Wein",
 "name": "Härz – European Bistro (Winter-Pop-up)",
-"quelle": "https://meetz.ch/openings/haerz-winter-pop-up-zurich",
-"_id": "haerz-popup"
+"quelle": "https://meetz.ch/openings/haerz-winter-pop-up-zurich"
 },
 {
-"_t": 1796968194674,
-"adresse": "Köchlistrasse 35, 8004 Zürich",
-"beschreibung": "Auf Katsu spezialisiertes Restaurant bei der Kalkbreite.",
-"bis": "",
-"eroeffnet": "2026-08-22",
-"kueche": "Japanisch, Katsu",
-"name": "Katsuya",
-"quelle": "https://meetz.ch/openings/katsuya",
-"_id": "katsuya"
-},
-{
-"_t": 1796906500000,
-"adresse": "Josefstrasse 112, 8005 Zürich",
-"beschreibung": "Casual-Fine-Dining-Brasserie im skandinavischen Design mit Vinyl-Auswahl.",
-"bis": "",
-"eroeffnet": "2026-10-08",
-"kueche": "Japanisch-nordische Fusion",
-"name": "Kjū Brasserie",
-"quelle": "https://meetz.ch/openings/kju-brasserie",
-"_id": "kju"
-},
-{
-"_t": 1796968194674,
-"adresse": "Gertrudstrasse 44, 8003 Zürich",
-"beschreibung": "Türkischer Wochenend-Brunch mit Tagesbar.",
-"bis": "",
-"eroeffnet": "2026-09-06",
-"kueche": "Türkischer Brunch",
-"name": "Lokum",
-"quelle": "https://meetz.ch/openings/lokum",
-"_id": "lokum"
-},
-{
-"_t": 1796906500000,
-"adresse": "Glockengasse 7, 8001 Zürich",
-"beschreibung": "Zwölfgängiges Menü mit kleinen Schweizer Produzenten und hauseigenen Fermenten.",
-"bis": "",
-"eroeffnet": "2026-09-08",
-"kueche": "Degustationsmenü, Fermentation",
-"name": "Marküs",
-"quelle": "https://meetz.ch/openings/markues",
-"_id": "markues"
-},
-{
-"_t": 1796906500000,
-"adresse": "Zürich",
-"beschreibung": "Neu im Guide Michelin (Okt. 2026): saisonale À-la-carte-Küche, über 250 Weine aus begehbarem Keller.",
-"bis": "",
-"eroeffnet": "2026-10-01",
-"kueche": "Italienisch",
-"name": "Neri Cantina & Cucina",
-"quelle": "https://guide.michelin.com/ch/de/article/dining-out/die-besten-neuen-restaurants-im-guide-michelin-schweiz",
-"_id": "neri"
-},
-{
-"_t": 1796906500000,
-"adresse": "Riedtlistrasse 2, 8006 Zürich",
-"beschreibung": "Osteria mit 60 Plätzen, hausgemachter Pasta, italienischen und Schweizer Weinen.",
-"bis": "",
-"eroeffnet": "2026-09-15",
-"kueche": "Italienische Osteria",
-"name": "Osteria OTTO",
-"quelle": "https://meetz.ch/openings/osteria-otto",
-"_id": "osteria-otto"
-},
-{
+"_id": "polo",
 "_t": 1796906500000,
 "adresse": "Ueberlandstrasse 327, 8051 Zürich",
 "beschreibung": "Balkanische und Schweizer Küche rund um einen Holzofen aus Serbien.",
@@ -207,43 +20,54 @@
 "eroeffnet": "2026-12-01",
 "kueche": "Balkan / Schweiz, Holzofen",
 "name": "Restaurant Polo",
-"quelle": "https://meetz.ch/openings/restaurant-polo-zurich",
-"_id": "polo"
+"quelle": "https://meetz.ch/openings/restaurant-polo-zurich"
 },
 {
+"_id": "chesa-capuns",
 "_t": 1796906500000,
-"adresse": "Hohlstrasse 49, 8004 Zürich",
-"beschreibung": "Weinstube mit regionalem Essen und Trinken.",
-"bis": "",
-"eroeffnet": "2026-10-21",
-"kueche": "Schweizer Küche und Wein",
-"name": "Schweizer Weinstube",
-"quelle": "https://meetz.ch/openings/schweizer-weinstube-zurich",
-"_id": "schweizer-weinstube"
+"adresse": "Maagplatz 3, 8005 Zürich",
+"beschreibung": "Weihnachts-Pop-up von Primo Piano mit Capuns und Bündner Spezialitäten.",
+"bis": "2026-12-19",
+"eroeffnet": "2026-11-26",
+"kueche": "Bündner Küche, Weihnachts-Pop-up",
+"name": "Chesa Capuns",
+"quelle": "https://meetz.ch/openings/chesa-capuns"
 },
 {
+"_id": "chambre-separee",
 "_t": 1796906500000,
-"adresse": "Widder Hotel, Altstadt, 8001 Zürich",
-"beschreibung": "Neu im Guide Michelin (Aug. 2026): urbanes asiatisches Street- und Comfort-Food, 20 Plätze, Vier-Gang-Sharing.",
-"bis": "",
-"eroeffnet": "2026-08-01",
-"kueche": "Asiatisch, Sharing",
-"name": "Soi 28 by Heilemann (Widder Hotel)",
-"quelle": "https://guide.michelin.com/ch/de/article/dining-out/die-besten-neuen-restaurants-im-guide-michelin-schweiz",
-"_id": "soi28"
+"adresse": "Sihlhallenstrasse 1, 8004 Zürich",
+"beschreibung": "Shabu-Shabu-Pop-up im Hotel Rothaus, mit Fleisch oder vegetarisch.",
+"bis": "2026-12-23",
+"eroeffnet": "2026-11-26",
+"kueche": "Japanisch, Shabu-Shabu",
+"name": "Chambre Séparée (Hotel Rothaus)",
+"quelle": "https://meetz.ch/openings/chambre-separee-rothaus-zurich"
 },
 {
+"_id": "florea",
 "_t": 1796906500000,
-"adresse": "Badenerstrasse 155, 8004 Zürich",
-"beschreibung": "Bistro mit monatlich wechselndem Gastkoch.",
+"adresse": "Beethovenstrasse 21, 8002 Zürich",
+"beschreibung": "Hotelrestaurant und Bar rund um saisonale, auf dem Höhepunkt konservierte Produkte.",
 "bis": "",
-"eroeffnet": "2026-10-06",
-"kueche": "Bistro, Wein",
-"name": "Trois Fois Bistrot",
-"quelle": "https://meetz.ch/openings/trois-fois-bistrot-zurich",
-"_id": "trois-fois"
+"eroeffnet": "2026-11-18",
+"kueche": "Saisonal, regional",
+"name": "Florea – Park Hyatt Zürich",
+"quelle": "https://meetz.ch/openings/florea-park-hyatt-zurich"
 },
 {
+"_id": "fondue-huus-sihlcity",
+"_t": 1796968194674,
+"adresse": "Kalanderplatz, Sihlcity, 8045 Zürich",
+"beschreibung": "Winterliche Fondue-Hütte des Winterliebi-Teams in Sihlcity.",
+"bis": "2026-12-23",
+"eroeffnet": "2026-11-12",
+"kueche": "Fondue",
+"name": "Fondue Huus Sihlcity",
+"quelle": "https://meetz.ch/openings/fondue-huus-sihlcity"
+},
+{
+"_id": "villa-florhof-signature",
 "_t": 1796906500000,
 "adresse": "Florhofgasse 4, 8001 Zürich",
 "beschreibung": "Fine-Dining-Raum mit wöchentlich wechselnden Gastköchen.",
@@ -251,10 +75,131 @@
 "eroeffnet": "2026-11-11",
 "kueche": "Fine Dining, Degustationsmenü",
 "name": "Signature Restaurant – Villa Florhof",
-"quelle": "https://meetz.ch/openings/signature-restaurant-villa-florhof",
-"_id": "villa-florhof-signature"
+"quelle": "https://meetz.ch/openings/signature-restaurant-villa-florhof"
 },
 {
+"_id": "cafe-boy",
+"_t": 1796906500000,
+"adresse": "Kochstrasse 2, 8004 Zürich",
+"beschreibung": "Historisches Café, tagsüber Café, abends Bar und Restaurant.",
+"bis": "",
+"eroeffnet": "2026-11-05",
+"kueche": "Bistro, Bar, Naturwein",
+"name": "Café Boy",
+"quelle": "https://meetz.ch/openings/cafe-boy-zurich"
+},
+{
+"_id": "alegria",
+"_t": 1796906500000,
+"adresse": "Rosengasse 5, 8001 Zürich",
+"beschreibung": "Temporäres peruanisches Restaurant im obersten Stock des Hotel Splendid.",
+"bis": "",
+"eroeffnet": "2026-11-01",
+"kueche": "Peruanisch",
+"name": "Alegria Central Pop-up",
+"quelle": "https://meetz.ch/openings/alegria-central-pop-up"
+},
+{
+"_id": "gondola-island",
+"_t": 1796906500000,
+"adresse": "Bellerivestrasse 170, 8008 Zürich",
+"beschreibung": "Käsefondue in beheizten Gondeln auf der Terrasse am Zürichhorn.",
+"bis": "2027-02-14",
+"eroeffnet": "2026-10-31",
+"kueche": "Fondue, am See",
+"name": "Gondola Island at Lake Side",
+"quelle": "https://meetz.ch/openings/gondola-island-lake-side-zurich"
+},
+{
+"_id": "schweizer-weinstube",
+"_t": 1796906500000,
+"adresse": "Hohlstrasse 49, 8004 Zürich",
+"beschreibung": "Weinstube mit regionalem Essen und Trinken.",
+"bis": "",
+"eroeffnet": "2026-10-21",
+"kueche": "Schweizer Küche und Wein",
+"name": "Schweizer Weinstube",
+"quelle": "https://meetz.ch/openings/schweizer-weinstube-zurich"
+},
+{
+"_id": "kju",
+"_t": 1796906500000,
+"adresse": "Josefstrasse 112, 8005 Zürich",
+"beschreibung": "Casual-Fine-Dining-Brasserie im skandinavischen Design mit Vinyl-Auswahl.",
+"bis": "",
+"eroeffnet": "2026-10-08",
+"kueche": "Japanisch-nordische Fusion",
+"name": "Kjū Brasserie",
+"quelle": "https://meetz.ch/openings/kju-brasserie"
+},
+{
+"_id": "trois-fois",
+"_t": 1796906500000,
+"adresse": "Badenerstrasse 155, 8004 Zürich",
+"beschreibung": "Bistro mit monatlich wechselndem Gastkoch.",
+"bis": "",
+"eroeffnet": "2026-10-06",
+"kueche": "Bistro, Wein",
+"name": "Trois Fois Bistrot",
+"quelle": "https://meetz.ch/openings/trois-fois-bistrot-zurich"
+},
+{
+"_id": "coco",
+"_t": 1796906500000,
+"adresse": "Bleicherweg 1A, 8001 Zürich",
+"beschreibung": "Grill von Michel Péclard, nach Renovation wiedereröffnet, mit viel Kunst im Raum.",
+"bis": "",
+"eroeffnet": "2026-10-03",
+"kueche": "Holzkohlegrill, Klassiker",
+"name": "Coco Grill & Bar",
+"quelle": "https://meetz.ch/openings/coco-grill-bar"
+},
+{
+"_id": "neri",
+"_t": 1796906500000,
+"adresse": "Zürich",
+"beschreibung": "Neu im Guide Michelin (Okt. 2026): saisonale À-la-carte-Küche, über 250 Weine aus begehbarem Keller.",
+"bis": "",
+"eroeffnet": "2026-10-01",
+"kueche": "Italienisch",
+"name": "Neri Cantina & Cucina",
+"quelle": "https://guide.michelin.com/ch/de/article/dining-out/die-besten-neuen-restaurants-im-guide-michelin-schweiz"
+},
+{
+"_id": "osteria-otto",
+"_t": 1796906500000,
+"adresse": "Riedtlistrasse 2, 8006 Zürich",
+"beschreibung": "Osteria mit 60 Plätzen, hausgemachter Pasta, italienischen und Schweizer Weinen.",
+"bis": "",
+"eroeffnet": "2026-09-15",
+"kueche": "Italienische Osteria",
+"name": "Osteria OTTO",
+"quelle": "https://meetz.ch/openings/osteria-otto"
+},
+{
+"_id": "markues",
+"_t": 1796906500000,
+"adresse": "Glockengasse 7, 8001 Zürich",
+"beschreibung": "Zwölfgängiges Menü mit kleinen Schweizer Produzenten und hauseigenen Fermenten.",
+"bis": "",
+"eroeffnet": "2026-09-08",
+"kueche": "Degustationsmenü, Fermentation",
+"name": "Marküs",
+"quelle": "https://meetz.ch/openings/markues"
+},
+{
+"_id": "lokum",
+"_t": 1796968194674,
+"adresse": "Gertrudstrasse 44, 8003 Zürich",
+"beschreibung": "Türkischer Wochenend-Brunch mit Tagesbar.",
+"bis": "",
+"eroeffnet": "2026-09-06",
+"kueche": "Türkischer Brunch",
+"name": "Lokum",
+"quelle": "https://meetz.ch/openings/lokum"
+},
+{
+"_id": "wilde-kaiser",
 "_t": 1796906500000,
 "adresse": "Kalanderplatz 6, 8045 Zürich",
 "beschreibung": "Wiener Beisl mit Schnitzel und Sissi Bar & Lounge in der alten Sihlpapierfabrik.",
@@ -262,8 +207,63 @@
 "eroeffnet": "2026-09-04",
 "kueche": "Österreichisch, Schnitzel",
 "name": "Der Wilde Kaiser Beisl 2.0",
-"quelle": "https://meetz.ch/openings/der-wilde-kaiser-beisl-2-0",
-"_id": "wilde-kaiser"
+"quelle": "https://meetz.ch/openings/der-wilde-kaiser-beisl-2-0"
+},
+{
+"_id": "ashoka",
+"_t": 1796968194674,
+"adresse": "Stampfenbachstrasse 85, 8006 Zürich",
+"beschreibung": "Kleines vietnamesisches Lokal mit Bánh mì und Tofu-Phở, zum Hieressen oder Mitnehmen.",
+"bis": "",
+"eroeffnet": "2026-08-27",
+"kueche": "Vietnamesisch, vegetarisch",
+"name": "Ashoka",
+"quelle": "https://meetz.ch/openings/ashoka"
+},
+{
+"_id": "katsuya",
+"_t": 1796968194674,
+"adresse": "Köchlistrasse 35, 8004 Zürich",
+"beschreibung": "Auf Katsu spezialisiertes Restaurant bei der Kalkbreite.",
+"bis": "",
+"eroeffnet": "2026-08-22",
+"kueche": "Japanisch, Katsu",
+"name": "Katsuya",
+"quelle": "https://meetz.ch/openings/katsuya"
+},
+{
+"_id": "chaat",
+"_t": 1796906500000,
+"adresse": "Seefeldstrasse 96, 8008 Zürich",
+"beschreibung": "Indisches Restaurant mit Lammkoteletts vom Grill und kuratierter Getränkekarte.",
+"bis": "",
+"eroeffnet": "2026-08-12",
+"kueche": "Indisch",
+"name": "Chaat",
+"quelle": "https://meetz.ch/openings/chaat"
+},
+{
+"_id": "soi28",
+"_t": 1796906500000,
+"adresse": "Widder Hotel, Altstadt, 8001 Zürich",
+"beschreibung": "Neu im Guide Michelin (Aug. 2026): urbanes asiatisches Street- und Comfort-Food, 20 Plätze, Vier-Gang-Sharing.",
+"bis": "",
+"eroeffnet": "2026-08-01",
+"kueche": "Asiatisch, Sharing",
+"name": "Soi 28 by Heilemann (Widder Hotel)",
+"quelle": "https://guide.michelin.com/ch/de/article/dining-out/die-besten-neuen-restaurants-im-guide-michelin-schweiz"
+},
+{
+"_id": "florhof-brasserie",
+"_t": 1796906500000,
+"adresse": "Florhofgasse 4, 8001 Zürich",
+"beschreibung": "Saisonale Brasserie in der Villa Florhof unter Küchenchef John-Benjamin Schiffmann.",
+"bis": "",
+"eroeffnet": "2026-08-01",
+"kueche": "Schweizer Brasserie",
+"name": "Florhof Bar & Brasserie",
+"quelle": "https://meetz.ch/openings/florhof-bar-brasserie"
 }
-]
+],
+"stand": "2026-12-12T05:49:39Z"
 }

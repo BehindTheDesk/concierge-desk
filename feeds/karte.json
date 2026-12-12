@@ -7844,5 +7844,114 @@
 "name": "Park Hyatt Zürich"
 },
 "michelin_stand": "11.12.2026",
-"stand": "2026-12-11T17:23:42Z"
+"saison": {
+"weihnachten": {
+"link": "https://www.zuerich.com/de/weihnachtsmaerkte",
+"orte": [
+{
+"bis": "2026-12-24",
+"lat": 47.3778,
+"lng": 8.5403,
+"name": "Polarzauber im Hauptbahnhof",
+"name_en": "Polarzauber at Zurich Main Station",
+"nr": 1,
+"ort": "Bahnhofshalle Zürich HB",
+"von": "2026-11-19",
+"zeiten": "Do–Sa 11:00–22:00 · So–Mi 11:00–21:00"
+},
+{
+"bis": "2026-12-23",
+"lat": 47.3729,
+"lng": 8.544,
+"name": "Weihnachtsmarkt im Dörfli",
+"name_en": "Christmas Market Dörfli",
+"nr": 2,
+"ort": "Niederdorf, Eisbahn auf dem Rosenhof",
+"von": "2026-11-19",
+"zeiten": "Mo–Do 11:00–21:00 · Fr–Sa 11:00–22:00 · So 11:00–20:00"
+},
+{
+"bis": "2026-12-23",
+"lat": 47.37475,
+"lng": 8.53905,
+"name": "Weihnachtsmarkt Werdmühleplatz",
+"name_en": "Christmas Market Werdmühleplatz",
+"nr": 3,
+"ort": "Werdmühleplatz",
+"von": "2026-11-19",
+"zeiten": "Mo–Do 16:00–21:00 · Fr 16:00–22:00 · Sa 13:00–22:00 · So 13:00–21:00"
+},
+{
+"bis": "2026-12-23",
+"lat": 47.37455,
+"lng": 8.5396,
+"name": "Singing Christmas Tree (Chor)",
+"name_en": "Singing Christmas Tree (choir)",
+"nr": 4,
+"ort": "Werdmühleplatz",
+"von": "2026-11-19",
+"zeiten": "Auftritte Mo–Do 17:30, 18:30 · Fr 17:30, 18:30, 19:30 · Sa–So 14:30, 15:30, 17:30, 18:30"
+},
+{
+"bis": "2026-12-24",
+"lat": 47.3699,
+"lng": 8.5409,
+"name": "Weihnachtsmarkt Münsterhof",
+"name_en": "Christmas Market Münsterhof",
+"nr": 5,
+"ort": "Münsterhof beim Fraumünster",
+"von": "2026-11-19",
+"zeiten": "Mo–Sa 11:00–21:30 · So 11:00–19:30"
+},
+{
+"bis": "2026-12-21",
+"lat": 47.3685,
+"lng": 8.5446,
+"name": "Kerzenziehen am Hechtplatz",
+"name_en": "Candle Dipping at Hechtplatz",
+"nr": 6,
+"ort": "Hechtplatz",
+"von": "2026-11-14",
+"zeiten": "So–Do 10:00–20:00 · Fr–Sa 10:00–21:00"
+},
+{
+"bis": "2026-12-23",
+"lat": 47.366,
+"lng": 8.546,
+"name": "Bellevue Noël",
+"name_en": "Bellevue Noël",
+"nr": 7,
+"ort": "Sechseläutenplatz vor dem Opernhaus",
+"von": "2026-11-19",
+"zeiten": "Mo–Sa 11:00–22:00 · So 11:00–20:00"
+},
+{
+"bis": "2026-12-23",
+"lat": 47.3776,
+"lng": 8.5352,
+"name": "Zürcher Weihnachtsallee",
+"name_en": "Zurich Christmas Avenue",
+"nr": 8,
+"ort": "Europaallee beim HB",
+"von": "2026-11-19",
+"zeiten": "Mo–Sa 11:00–22:00 · So 11:00–20:00"
+},
+{
+"bis": "2026-12-30",
+"lat": 47.3793,
+"lng": 8.5403,
+"name": "Illuminarium",
+"name_en": "Illuminarium",
+"nr": 9,
+"ort": "Innenhof Landesmuseum",
+"von": "2026-11-05",
+"zeiten": "Mo–Sa 17:00–23:00 · So 15:00–23:00"
+}
+],
+"pdf": "feeds/vorlagen/weihnachtsmaerkte.enc",
+"pdfname": "Christmas Markets Zurich.pdf",
+"titel": "Weihnachtsmärkte"
+}
+},
+"stand": "2026-12-12T13:18:34Z"
 }

@@ -114,6 +114,12 @@ td.nw{white-space:nowrap}
 .kleg .kli2{display:inline-flex;align-items:center;gap:6px}
 .kleg .kli2 .ks{margin-left:0}
 .kleg .ksep{padding-left:14px;border-left:1px solid var(--line)}
+.kic.kicx{width:22px;height:22px;border:2px solid #c9a66b;color:#fff;font:600 11px/1 Jost,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.kic.kicx.kicl{width:20px;height:20px;font-size:10px;border-width:1.5px}
+.btn .kic.kicx.kicl{width:18px;height:18px;font-size:10px}
+.kpdf{display:flex;gap:8px;flex-wrap:wrap}
+.kxh{margin:0 0 6px;font-weight:600;color:#1f6b45}
+.kxli{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.kleg .ksep{padding-left:0;border-left:0}}
 .ktag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;color:#fff;border-radius:999px;padding:1px 9px 1px 6px;font-size:12px;font-weight:500;letter-spacing:.02em}
 .ktag svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -445,7 +451,7 @@ function renderVerkehr(){
   <div class="dash" id="vkRest" style="margin-top:16px">${vkRest()}</div>${statusLine()}`;
 }
 // Karte: Restaurants & Bars (feeds/karte.json, Leaflet + OpenStreetMap)
-const KA={list:[],hotel:null,stand:'',err:'',busy:false,t:0,map:null,layer:null,mk:{},q:'',liste:'',kueche:'',stil:'',zu:false};
+const KA={list:[],hotel:null,stand:'',err:'',busy:false,t:0,map:null,layer:null,mk:{},q:'',liste:'',kueche:'',stil:'',zu:false,saison:null,xm:true,xlayer:null};
 const KSTIL=['Fine Dining','Elegant','Traditionell','Trendig','Casual'];
 const KCOL={Restaurant:'#8a6a3e','Französisch':'#2f4a6b',Bar:'#6a3d9a',Michelin:'#a3242f'};
 // Symbole: Besteck = Restaurant, Cocktailglas = Bar (eigene Form: eckig, grösser, immer obenauf)
@@ -469,7 +475,7 @@ function loadLeaflet(){
 async function loadKarte(){
   if(KA.busy||KA.t)return;KA.busy=true;
   try{const r=await fetch('feeds/karte.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
-    const d=await r.json();KA.list=Array.isArray(d.eintraege)?d.eintraege.filter(x=>isFinite(x.lat)&&isFinite(x.lng)):[];KA.hotel=d.hotel||null;KA.stand=d.stand||'';KA.mstand=d.michelin_stand||'';KA.t=Date.now();KA.err=''}
+    const d=await r.json();KA.list=Array.isArray(d.eintraege)?d.eintraege.filter(x=>isFinite(x.lat)&&isFinite(x.lng)):[];KA.hotel=d.hotel||null;KA.stand=d.stand||'';KA.mstand=d.michelin_stand||'';KA.saison=d.saison||null;KA.t=Date.now();KA.err=''}
   catch(e){KA.err='Die Karte konnte nicht geladen werden. Bitte Seite neu laden.'}
   KA.busy=false;
   if(route()==='karte'){if($('#kMap')){kRefresh(true);karteInit()}else render()}
@@ -483,6 +489,24 @@ function kFilt(){const q=KA.q.trim().toLowerCase();
   return KA.list.filter(x=>kIn(x,KA.liste)&&(!KA.kueche||x.kueche===KA.kueche)&&(!KA.stil||x.stil===KA.stil)&&(KA.zu||!x.status)&&
     (!q||[x.name,x.kueche,x.adresse,x.tipp,x.beschreibung,x.stil,(x.ambiente||[]).join(' '),x.auszeichnung].join(' ').toLowerCase().includes(q)))
    .map(x=>({x,km:kDist(x)})).sort((a,b)=>(a.km??1e9)-(b.km??1e9))}
+// Saison: Weihnachtsmärkte (feeds/karte.json "saison", nur solange sie laufen)
+const KXCOL='#1f6b45';
+function kXW(){return KA.saison&&KA.saison.weihnachten||null}
+function kXList(){const w=kXW();if(!w||!Array.isArray(w.orte))return [];const t=todayStr();return w.orte.filter(o=>isFinite(o.lat)&&isFinite(o.lng)&&(!o.bis||o.bis>=t))}
+const kXIco=(nr,cls)=>`<span class="kic kicx${cls?' '+cls:''}" style="background:${KXCOL}">${esc(String(nr))}</span>`;
+const kXDat=o=>{const f=d=>{const [y,m,t]=String(d||'').split('-');return t?(+t)+'.'+(+m)+'.':''};return o.von&&o.bis?f(o.von)+'–'+f(o.bis)+String(o.bis).slice(0,4):''};
+function kXPopup(o){const km=kDist(o),w=kXW()||{};
+  return `<div class="kpop"><span class="ktag" style="background:${KXCOL}">★ Weihnachtsmarkt ${esc(String(o.nr))}</span><b>${esc(o.name)}</b>`+
+   (o.name_en&&o.name_en!==o.name?`<div class="hint">Englisch: ${esc(o.name_en)}</div>`:'')+
+   `<div>${esc(o.ort||'')}</div>`+(kXDat(o)?`<div><span class="hint">Dauer:</span> ${esc(kXDat(o))}</div>`:'')+
+   (o.zeiten?`<div class="kd">${esc(o.zeiten)}</div>`:'')+
+   (km!=null?`<div class="hint">${esc(kWeg(km))} ab Hotel</div>`:'')+
+   `<div class="kl">${w.link?`<a href="${esc(w.link)}" target="_blank" rel="noopener">zuerich.com ↗</a>`:''}<a href="${esc(kRoute(o))}" target="_blank" rel="noopener">Route ab Hotel ↗</a></div></div>`}
+function kXFilt(){if(!KA.xm)return [];const q=KA.q.trim().toLowerCase();
+  return kXList().filter(o=>!q||[o.name,o.name_en,o.ort,'weihnacht','christmas'].join(' ').toLowerCase().includes(q))}
+function kLeg(){return `<p class="hint kleg" id="kLeg"><span class="kli2">${kIco({liste:'Restaurant'},'kicl')}<span>Restaurant</span></span><span class="kli2">${kIco({liste:'Französisch'},'kicl')}<span>Französisch</span></span><span class="kli2">${kIco({liste:'Bar'},'kicl')}<span>Bar</span></span><span class="kli2 ksep"><span class="kmi ks">★</span><span>Michelin-Stern</span></span><span class="kli2"><span class="kmi ks kbib">Bib</span><span>Bib Gourmand</span></span><span class="kli2">${kIco({liste:'Restaurant',michelin:'E'},'kicl')}<span>im Guide Michelin empfohlen</span></span>${kXList().length?`<span class="kli2 ksep">${kXIco(1,'kicl')}<span>Weihnachtsmarkt</span></span>`:''}</p>`}
+function kPdfBtns(){const w=kXW(),x=kXList().length;
+  return `<div class="kpdf" id="kPdf"><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/citymap.enc" data-was="City Map" data-pdfname="City Map Zurich.pdf">City Map (PDF)</button>${w&&w.pdf&&x?`<button class="btn sm" type="button" data-encpdf="${esc(w.pdf)}" data-was="Plan" data-pdfname="${esc(w.pdfname||'Christmas Markets.pdf')}">Weihnachtsmärkte (PDF)</button>`:''}</div>`}
 const kTel=t=>String(t||'').replace(/[^+\d]/g,'').replace(/^0(?=\d)/,'+41');
 function kPopup(x){const km=kDist(x),amb=(x.ambiente||[]).join(', ');
   return `<div class="kpop"><span class="ktag" style="background:${kCol(x)}">${kBar_(x)?KSVG.bar:KSVG.rest}${esc(kTypTxt(x))}</span><b>${esc(x.name)}</b><div>${esc([kBar_(x)&&x.kueche==='Bar'?'':x.kueche,x.preis].filter(Boolean).join(' · '))}</div>`+
@@ -503,36 +527,41 @@ function kStile(){const c={};for(const x of KA.list){if(!kIn(x,KA.liste))continu
 function kBar(){const n=l=>KA.list.filter(x=>kIn(x,l)&&(KA.zu||!x.status)).length;
   const b=(l,t)=>`<button class="btn${KA.liste===l?' pri':''}" type="button" data-kl="${l}" aria-pressed="${KA.liste===l}">${l&&l!=='Michelin'?kIco({liste:l},'kicl'):''}${t} <span class="hint">${n(l)}</span></button>`;
   const opts=kOptions();if(KA.kueche&&!opts.some(o=>o[0]===KA.kueche))KA.kueche='';
-  return `${b('','Alle')}${b('Restaurant','Restaurants')}${b('Französisch','Französisch')}${b('Bar','Bars')}${b('Michelin','Guide Michelin')}
+  return `${b('','Alle')}${b('Restaurant','Restaurants')}${b('Französisch','Französisch')}${b('Bar','Bars')}${b('Michelin','Guide Michelin')}${kXList().length?`<button class="btn${KA.xm?' pri':''}" type="button" data-kxm aria-pressed="${KA.xm}">${kXIco('★','kicl')}Weihnachtsmärkte <span class="hint">${kXList().length}</span></button>`:''}
    ${(()=>{const st=kStile();if(KA.stil&&!st.some(o=>o[0]===KA.stil))KA.stil='';return st.length?`<select id="kSt" aria-label="Stil"><option value="">Alle Stile</option>${st.map(([k,c])=>`<option value="${esc(k)}"${k===KA.stil?' selected':''}>${esc(k)} (${c})</option>`).join('')}</select>`:''})()}
    <select id="kKu" aria-label="Küche"><option value="">Alle Küchen</option>${opts.map(([k,c])=>`<option value="${esc(k)}"${k===KA.kueche?' selected':''}>${esc(k)} (${c})</option>`).join('')}</select>
    <input type="search" id="kQ" placeholder="Name oder Küche suchen …" value="${esc(KA.q)}" aria-label="Suchen">
    <label class="hint kzu"><input type="checkbox" id="kZu"${KA.zu?' checked':''}> auch vorübergehend geschlossene</label>`}
+function kXListHtml(){const xs=kXFilt();if(!xs.length)return '';
+  return `<p class="hint kxh">Weihnachtsmärkte (Nummern wie im PDF)</p><ul class="kli kxli">${xs.map(o=>{const km=kDist(o);return `<li><button type="button" data-kid="xm-${esc(String(o.nr))}">${kXIco(o.nr,'kicl')}<span><b>${esc(o.name)}</b><span class="hint">${esc([o.ort,kXDat(o)].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span><span class="kt">${esc(o.zeiten||'')}</span></span></button></li>`}).join('')}</ul>`}
 function kListHtml(rows){
   if(KA.err)return `<p class="none">${esc(KA.err)}</p>`;
   if(!KA.t)return '<p class="none">Karte wird geladen …</p>';
-  if(!rows.length)return '<p class="none">Nichts gefunden.</p>';
-  return `<p class="hint" style="margin:0 0 8px">${rows.length} Orte, nach Entfernung zum Hotel</p><ul class="kli">${rows.map(({x,km})=>`<li><button type="button" data-kid="${esc(x._id)}">${kIco(x,'kicl')}<span><b>${esc(x.name)}</b><span class="hint">${esc([kBar_(x)?'Bar':'',x.stil,x.kueche!=='Bar'||!kBar_(x)?x.kueche:'',x.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>${x.auszeichnung?`<span class="kaw">${esc(x.auszeichnung)}</span>`:''}${x.tipp?`<span class="kt">Tipp: ${esc(x.tipp)}</span>`:''}${x.status?' <span class="pill r">'+esc(x.status)+'</span>':''}</span></button></li>`).join('')}</ul>`}
+  const xh=kXListHtml();
+  if(!rows.length)return xh+'<p class="none">Nichts gefunden.</p>';
+  return xh+`<p class="hint" style="margin:0 0 8px">${rows.length} Orte, nach Entfernung zum Hotel</p><ul class="kli">${rows.map(({x,km})=>`<li><button type="button" data-kid="${esc(x._id)}">${kIco(x,'kicl')}<span><b>${esc(x.name)}</b><span class="hint">${esc([kBar_(x)?'Bar':'',x.stil,x.kueche!=='Bar'||!kBar_(x)?x.kueche:'',x.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>${x.auszeichnung?`<span class="kaw">${esc(x.auszeichnung)}</span>`:''}${x.tipp?`<span class="kt">Tipp: ${esc(x.tipp)}</span>`:''}${x.status?' <span class="pill r">'+esc(x.status)+'</span>':''}</span></button></li>`).join('')}</ul>`}
 function renderKarte(){
-  if(KA.map){try{KA.map.remove()}catch(e){}KA.map=null;KA.layer=null;KA.mk={}}
+  if(KA.map){try{KA.map.remove()}catch(e){}KA.map=null;KA.layer=null;KA.xlayer=null;KA.mk={}}
   if(!KA.t&&!KA.busy)setTimeout(()=>loadKarte(),0);
   const st=KA.stand?new Date(KA.stand):null;
-  return `<div class="head"><div><h2>Karte</h2><p class="lead">Unsere Restaurants und Bars auf einen Blick. Punkt oder Namen anklicken für Küche, Stil, Ambiente, Telefon, Google Maps und Route ab Hotel.</p></div></div>
+  return `<div class="head"><div><h2>Karte</h2><p class="lead">Unsere Restaurants und Bars auf einen Blick. Punkt oder Namen anklicken für Küche, Stil, Ambiente, Telefon, Google Maps und Route ab Hotel.</p></div>${kPdfBtns()}</div>
   <div class="bar" id="kBar">${kBar()}</div>
-  <p class="hint kleg"><span class="kli2">${kIco({liste:'Restaurant'},'kicl')}<span>Restaurant</span></span><span class="kli2">${kIco({liste:'Französisch'},'kicl')}<span>Französisch</span></span><span class="kli2">${kIco({liste:'Bar'},'kicl')}<span>Bar</span></span><span class="kli2 ksep"><span class="kmi ks">★</span><span>Michelin-Stern</span></span><span class="kli2"><span class="kmi ks kbib">Bib</span><span>Bib Gourmand</span></span><span class="kli2">${kIco({liste:'Restaurant',michelin:'E'},'kicl')}<span>im Guide Michelin empfohlen</span></span></p>
+  ${kLeg()}
   <div class="kwrap"><div id="kMap" class="kmap" role="region" aria-label="Karte"></div><div class="box klist" id="kList">${kListHtml(kFilt())}</div></div>
   <p class="hint" style="margin-top:10px">${st&&!isNaN(st)?'Stand '+esc(st.toLocaleDateString('de-CH'))+' · ':''}Auszeichnungen laut Guide Michelin${KA.mstand?' (Stand '+esc(KA.mstand)+')':''} und GaultMillau 2026 · Stil und Ambiente als Orientierung · Kartendaten © OpenStreetMap-Mitwirkende</p>${statusLine()}`;
 }
 function kBindBar(){
   const m=$('#kBar');if(!m)return;
   m.querySelectorAll('[data-kl]').forEach(b=>b.onclick=()=>{KA.liste=b.dataset.kl;kRefresh(true)});
+  const xb=m.querySelector('[data-kxm]');if(xb)xb.onclick=()=>{KA.xm=!KA.xm;kRefresh(true)};
   const ku=$('#kKu');if(ku)ku.onchange=()=>{KA.kueche=ku.value;kRefresh(true)};
   const ks=$('#kSt');if(ks)ks.onchange=()=>{KA.stil=ks.value;kRefresh(true)};
   const zu=$('#kZu');if(zu)zu.onchange=()=>{KA.zu=zu.checked;kRefresh(true)};
   const q=$('#kQ');if(q)q.oninput=()=>{KA.q=q.value;kRefresh(false)};
 }
 function kRefresh(bar){
-  if(bar){const p=$('#kBar');if(p){p.innerHTML=kBar();kBindBar()}}
+  if(bar){const p=$('#kBar');if(p){p.innerHTML=kBar();kBindBar()}
+    const pd=$('#kPdf');if(pd)pd.outerHTML=kPdfBtns();const lg=$('#kLeg');if(lg)lg.outerHTML=kLeg()}
   const rows=kFilt(),l=$('#kList');if(l){l.innerHTML=kListHtml(rows);kBindList()}
   kMarkers(rows);
 }
@@ -549,6 +578,11 @@ function kMarkers(rows){
     const mk=L.marker([x.lat,x.lng],{icon:L.divIcon({className:'kmw',html:lab?`<span class="kmi${x.michelin==='B'?' kbib':''}">${lab}</span>`:kIco(x),iconSize:[0,0]}),zIndexOffset:bar?1000:lab?(x.michelin==='B'?400:800):x.status?-200:0,title:''})
       .bindPopup(kPopup(x),{maxWidth:280,offset:[0,bar?-8:-6]}).bindTooltip((bar?'Bar · ':'')+x.name,{direction:'top',offset:[0,bar?-13:-11]});
     KA.layer.addLayer(mk);KA.mk[x._id]=mk}
+  if(KA.xlayer)KA.xlayer.clearLayers();else KA.xlayer=L.layerGroup().addTo(KA.map);
+  for(const o of kXFilt()){
+    const mk=L.marker([o.lat,o.lng],{icon:L.divIcon({className:'kmw',html:kXIco(o.nr),iconSize:[0,0]}),zIndexOffset:1500,title:''})
+      .bindPopup(kXPopup(o),{maxWidth:280,offset:[0,-8]}).bindTooltip('Weihnachtsmarkt · '+o.name,{direction:'top',offset:[0,-13]});
+    KA.xlayer.addLayer(mk);KA.mk['xm-'+o.nr]=mk}
 }
 function karteInit(){
   const el=$('#kMap');if(!el||KA.map||!window.L)return;
@@ -558,7 +592,7 @@ function karteInit(){
     attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(KA.map);
   L.circleMarker([h.lat,h.lng],{radius:10,color:'#c9a66b',weight:3,fillColor:'#22201c',fillOpacity:1}).addTo(KA.map)
     .bindTooltip(h.name||'Hotel',{permanent:true,direction:'right',offset:[10,0],className:'khotel'});
-  KA.layer=null;kRefresh(false);
+  KA.layer=null;KA.xlayer=null;kRefresh(false);
 }
 function bindKarte(){
   kBindBar();kBindList();
@@ -645,7 +679,7 @@ function card(k,x){
   const body=s.f.filter(fd=>fd[2]==='textarea').map(fd=>x[fd[0]]?(multi?(s.full?`<b>${esc(fd[1])}</b>\n`:esc(fd[1])+': '):'')+esc(x[fd[0]]):'').filter(Boolean).join('\n\n');
   const file=s.f.find(fd=>fd[2]==='file'),url=s.f.find(fd=>fd[2]==='url');
   const flag=(k==='uebergabe'&&!x.erledigt)?'<span class="pill r">offen</span> ':(k==='uebergabe'?'<span class="pill g">erledigt</span> ':'')+(x.wichtig?'<span class="pill r">wichtig</span> ':'')+(x._feed?'<span class="pill auto">auto</span> ':'');
-  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${s.f.filter(fd=>fd[2]==='url').map((fd,i)=>safeUrl(x[fd[0]])?`<a href="${esc(safeUrl(x[fd[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${i?esc(fd[1]):'Link öffnen'}</a>`:'').join('')}${k==='touren'?tourBtns(x):''}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${k==='outlook'?olBtns(x):''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}${k==='uebergabe'?`<button class="btn sm pri" type="button" data-uedruck="${esc(x._id)}">Drucken / PDF</button>`:''}${k==='uebergabe'&&x.bilder&&Object.values(x.bilder).flat().length?`<span class="hint">${Object.values(x.bilder).flat().length} Bild(er)</span>`:''}</div></article>`;
+  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${s.f.filter(fd=>fd[2]==='url').map((fd,i)=>safeUrl(x[fd[0]])?`<a href="${esc(safeUrl(x[fd[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${i?esc(fd[1]):'Link öffnen'}</a>`:'').join('')}${k==='touren'?tourBtns(x):''}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${k==='outlook'?olBtns(x):''}${k==='vorlagen'&&x.pdf?`<button class="btn sm pri" type="button" data-encpdf="${esc(x.pdf)}" data-was="PDF" data-pdfname="${esc(x.pdfname||x.titel||'Vorlage')}">PDF öffnen</button>`:''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}${k==='uebergabe'?`<button class="btn sm pri" type="button" data-uedruck="${esc(x._id)}">Drucken / PDF</button>`:''}${k==='uebergabe'&&x.bilder&&Object.values(x.bilder).flat().length?`<span class="hint">${Object.values(x.bilder).flat().length} Bild(er)</span>`:''}</div></article>`;
 }
 function route(){return (location.hash||'#start').slice(1)}
 function render(){
@@ -1636,11 +1670,14 @@ const I18N={
 'PDF wird übernommen …':'Reading PDF …',
 'PDF konnte nicht gelesen werden':'PDF could not be read',
 'Keine Fahrten in „Limousinen“ für diesen Tag.':'No rides in “Limousines” for this day.',
-'Sprache / Language':'Language',
+'Weihnachtsmärkte':'Christmas markets','Weihnachtsmarkt':'Christmas market','Weihnachtsmärkte (PDF)':'Christmas markets (PDF)',
+'City Map (PDF)':'City map (PDF)','Weihnachtsmärkte (Nummern wie im PDF)':'Christmas markets (numbers as in the PDF)','Dauer:':'Dates:',
+'PDF öffnen':'Open PDF','Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
+[/^★ Weihnachtsmarkt (\d+)$/,'★ Christmas market $1'],[/^Englisch: (.+)$/,'English: $1'],[/^Weihnachtsmarkt · (.+)$/,'Christmas market · $1'],
  [/^Automatisch aus „Limousinen“: (\d+) Fahrten?$/,(m,a)=>'Automatically from “Limousines”: '+a+(a==='1'?' ride':' rides')],
  [/^Leer lassen: (\d+) aus „(VIPs|Events)“ kommen automatisch dazu\.$/,(m,a,b)=>'Leave empty: '+a+' from “'+b+'” are added automatically.'],
  [/^Nur die ersten (\d+) Seiten übernommen$/,'Only the first $1 pages were added'],
@@ -1696,9 +1733,9 @@ function tourBtns(x){const f=x.pdf||((FEED.touren||[]).find(y=>y.name===x.name)|
   return `${f?`<button class="btn sm" type="button" data-encpdf="${esc(f)}" data-pdfname="${esc(n)}">Broschüre (PDF)</button>`:''}<button class="btn sm pri" type="button" data-bktour="${esc(x.name)}">Bestätigung schreiben</button>`}
 async function decryptBytes(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct))}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-encpdf]');if(!b)return;e.preventDefault();e.stopPropagation();
-  const pdf=(b.dataset.typ||'pdf')==='pdf',was=pdf?'Broschüre':'Datei';
+  const pdf=(b.dataset.typ||'pdf')==='pdf',was=b.dataset.was||(pdf?'Broschüre':'Datei');
   if(!FKEY){toast(was+' nicht verfügbar');return}
-  const w=pdf?window.open('','_blank'):null;try{if(w)w.document.write('<p style="font:16px system-ui;padding:24px">'+(pdf?'Broschüre':'Datei')+' wird geladen …</p>')}catch(x){}
+  const w=pdf?window.open('','_blank'):null;try{if(w)w.document.write('<p style="font:16px system-ui;padding:24px">'+was+' wird geladen …</p>')}catch(x){}
   try{const r=await fetch(b.dataset.encpdf+'?t='+Date.now(),{cache:'no-store'});const buf=await decryptBytes(await r.json(),FKEY);
     const u=URL.createObjectURL(new Blob([buf],{type:pdf?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
     if(w)w.location.href=u;else{const a=document.createElement('a');a.href=u;let n=b.dataset.pdfname||'Datei';if(pdf&&!/\.pdf$/i.test(n))n+='.pdf';a.download=n;document.body.appendChild(a);a.click();a.remove()}

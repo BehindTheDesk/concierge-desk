@@ -231,6 +231,10 @@ const S={
   full:1,ovr:1,tabs:['art',[['','Alle'],['Stadt','Städte'],['Berge','Berge'],['See','Seen'],['Ski','Ski']]],
   auto:'Vorschläge sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
   f:[['ziel','Ziel'],['region','Region / Land'],['art','Kategorie','select',['Stadt','Berge','See','Ski','Andere']],['dauer','Dauer','select',['Halbtag','Tagesausflug','Tagesausflug oder Wochenende','Wochenende','Mehrere Tage']],['fahrzeit','Fahrzeit ab Zürich'],['eckdaten','Eckdaten'],['saison','Beste Zeit'],['anreise','Bester Zug ab Zürich HB','textarea'],['sehenswert','Sehenswürdigkeiten','textarea'],['restaurants','Restaurants','textarea'],['highlights','Concierge-Tipps','textarea'],['link','Link','url'],['link2','Schneebericht / Webcams','url']],filt:['dauer']},
+ touren:{t:'Swiss Epic Tours',g:'Empfehlungen',d:'Private Touren mit Fahrer-Guide ab dem Hotel, vom Halbtag in Zürich bis zum Weihnachtsmarkt im Elsass. Preise pro Person je nach Gruppengrösse.',view:'cards',sort:'name',full:1,ovr:1,
+  auto:'Aus den Broschüren und Bestätigungs-Vorlagen von Swiss Epic Tours. Bezahlt wird direkt beim Guide. „Bestätigung schreiben“ öffnet den Antwort-Baukasten.',
+  tabs:['art',[['','Alle'],['Ganztag','Ganztag'],['Halbtag','Halbtag'],['Winter','Winter'],['Weihnachten','Weihnachten']]],
+  f:[['name','Tour'],['art','Art','select',['Ganztag','Halbtag','Winter','Weihnachten']],['dauer','Dauer'],['saison','Saison'],['route','Route'],['beschreibung','Beschreibung','textarea'],['inklusive','Inklusive','textarea'],['preise','Preise','textarea'],['optional','Optional und Hinweise','textarea'],['zahlung','Zahlung','textarea']]},
  shopping:{t:'Shopping-Guide',g:'Empfehlungen',d:'Geschäfte für Gäste, von Uhren bis Schokolade, dazu Tax-free und Öffnungszeiten.',view:'cards',sort:'kategorie',full:1,ovr:1,
   tabs:['kategorie',[['','Alle'],['Mode & Luxus','Mode & Luxus'],['Uhren & Schmuck','Uhren & Schmuck'],['Schokolade & Confiserie','Schokolade'],['Warenhaus','Warenhäuser'],['Swiss Made & Souvenirs','Swiss Made'],['Sport','Sport'],['Info','Gut zu wissen']]],
   auto:'Vorschläge sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen. Eigene Lieblingsläden mit + Neu.',
@@ -251,8 +255,9 @@ const S={
   f:[['titel','Tipp'],['bedingung','Wetter','select',['Regen','Kälte','Schnee','Wind','Hitze','Sonne']],['text','Details','textarea'],['link','Link','url']],filt:['bedingung']},
  vorlagen:{t:'Vorlagen',g:'Vorlagen',d:'Restaurant-Listen, Karten, Formulare und andere Dokumente zum Ausdrucken oder Mitgeben.',view:'cards',sort:'titel',
   f:[['titel','Titel'],['kategorie','Kategorie','select',['Restaurants','Maps','Shopping','Kultur','Formular','Andere']],['beschreibung','Beschreibung','textarea'],['link','Link','url'],['datei','Datei','file']],filt:['kategorie']},
- outlook:{t:'Outlook-Templates',g:'Vorlagen',d:'E-Mail-Texte zum Kopieren in Outlook.',view:'cards',sort:'titel',copy:1,
-  f:[['titel','Titel'],['kategorie','Kategorie','select',['Bestätigung','Reservation','Limousine','Info an Gast','Intern','Andere']],['betreff','Betreff'],['text','Text','textarea']],filt:['kategorie']},
+ outlook:{t:'Outlook-Templates',g:'Vorlagen',d:'E-Mail-Texte zum Kopieren in Outlook. [Name], [date] usw. vor dem Senden ersetzen.',view:'cards',sort:'titel',copy:1,ovr:1,
+  auto:'Unsere Word-Vorlagen sind automatisch drin (Markierung „auto“), ohne Gästedaten. „Text kopieren“ übernimmt Fettschrift und Links, in Outlook einfach einfügen. Wer eine Vorlage ändert und speichert, macht sie zur eigenen Version.',
+  f:[['titel','Titel'],['kategorie','Kategorie','select',['Bestätigung','Reservation','Limousine','Info an Gast','Ausflüge & Tipps','Familie','Versand & Gepäck','Hotel & Packages','Intern','Andere']],['sprache','Sprache','select',['Englisch','Deutsch','Französisch','Andere']],['betreff','Betreff'],['text','Text','textarea'],['hinweis','Hinweis / Alert (intern)','textarea']],filt:['kategorie','sprache']},
  texte:{t:'Textbausteine',g:'Vorlagen',d:'Antworten in mehreren Sprachen zum Kopieren. [Name], [Zeit] usw. vor dem Senden ersetzen.',view:'cards',sort:'titel',copy:1,
   f:[['titel','Titel'],['sprache','Sprache','select',['Deutsch','Englisch','Französisch','Arabisch','Chinesisch','Italienisch','Spanisch','Russisch']],['kategorie','Thema','select',['Begrüssung','Restaurant','Limousine','Wegbeschreibung','Wetter','Entschuldigung','Abreise','Anderes']],['text','Text','textarea']],filt:['sprache','kategorie']},
  signaturen:{t:'Signaturen',g:'Vorlagen',d:'Signaturen des Concierge-Teams für Briefe und Mails aus dem Antwort-Baukasten.',view:'cards',sort:'name',ovr:1,
@@ -311,7 +316,7 @@ function rows(k){
   return r;
 }
 const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten']]},XR=['verkehr','daten','karte','paket','baukasten','taxi'];
-function bkN(){return ['signaturen','restaurants','texte','outlook'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
+function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
   h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a>`;
@@ -614,7 +619,7 @@ function card(k,x){
   const body=s.f.filter(fd=>fd[2]==='textarea').map(fd=>x[fd[0]]?(multi?(s.full?`<b>${esc(fd[1])}</b>\n`:esc(fd[1])+': '):'')+esc(x[fd[0]]):'').filter(Boolean).join('\n\n');
   const file=s.f.find(fd=>fd[2]==='file'),url=s.f.find(fd=>fd[2]==='url');
   const flag=(k==='uebergabe'&&!x.erledigt)?'<span class="pill r">offen</span> ':(k==='uebergabe'?'<span class="pill g">erledigt</span> ':'')+(x.wichtig?'<span class="pill r">wichtig</span> ':'')+(x._feed?'<span class="pill auto">auto</span> ':'');
-  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${s.f.filter(fd=>fd[2]==='url').map((fd,i)=>safeUrl(x[fd[0]])?`<a href="${esc(safeUrl(x[fd[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${i?esc(fd[1]):'Link öffnen'}</a>`:'').join('')}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}${k==='uebergabe'?`<button class="btn sm pri" type="button" data-uedruck="${esc(x._id)}">Drucken / PDF</button>`:''}${k==='uebergabe'&&x.bilder&&Object.values(x.bilder).flat().length?`<span class="hint">${Object.values(x.bilder).flat().length} Bild(er)</span>`:''}</div></article>`;
+  return `<article class="card" data-id="${esc(x._id)}"><h3>${flag}${esc(tf||'Ohne Titel')}</h3>${meta?`<div class="meta">${meta}</div>`:''}${body?`<div class="body${s.full?' full':''}" dir="auto">${body}</div>`:''}<div class="acts">${file&&x[file[0]]?fileLink(x[file[0]]):''}${s.f.filter(fd=>fd[2]==='url').map((fd,i)=>safeUrl(x[fd[0]])?`<a href="${esc(safeUrl(x[fd[0]]))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${i?esc(fd[1]):'Link öffnen'}</a>`:'').join('')}${k==='touren'?tourBtns(x):''}${s.copy?`<button class="btn sm" data-copy="${esc(x._id)}">Text kopieren</button>`:''}${k==='outlook'?olBtns(x):''}${x.druck?`<button class="btn sm pri" type="button" data-druck="${esc(x._id)}">Öffnen und drucken</button>`:''}${k==='uebergabe'?`<button class="btn sm pri" type="button" data-uedruck="${esc(x._id)}">Drucken / PDF</button>`:''}${k==='uebergabe'&&x.bilder&&Object.values(x.bilder).flat().length?`<span class="hint">${Object.values(x.bilder).flat().length} Bild(er)</span>`:''}</div></article>`;
 }
 function route(){return (location.hash||'#start').slice(1)}
 function render(){
@@ -652,7 +657,7 @@ function render(){
   const add=$('#add');if(add)add.onclick=()=>edit(k,null);
   const csv=$('#csv');if(csv)csv.onclick=()=>csvDlg(k);
   m.querySelectorAll('[data-id]').forEach(el=>el.onclick=e=>{if(e.target.closest('button,a'))return;edit(k,D[k].find(x=>x._id===el.dataset.id))});
-  m.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const x=D[k].find(y=>y._id===b.dataset.copy);const txt=(x.betreff?'Betreff: '+x.betreff+'\n\n':'')+(x.text||'');try{await navigator.clipboard.writeText(txt);toast('Text kopiert')}catch{toast('Kopieren nicht erlaubt – bitte Text im Eintrag markieren')}});
+  m.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const x=D[k].find(y=>y._id===b.dataset.copy);if(await olCopyRich(k,x))return;const txt=(x.betreff?'Betreff: '+x.betreff+'\n\n':'')+(x.text||'');try{await navigator.clipboard.writeText(txt);toast('Text kopiert')}catch{toast('Kopieren nicht erlaubt – bitte Text im Eintrag markieren')}});
   m.querySelectorAll('[data-take]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const x=D.neu.find(y=>y._id===b.dataset.take);
     if(D.restaurants.some(r=>String(r.name||'').toLowerCase()===String(x.name||'').toLowerCase())){toast('Schon in den Empfehlungen');return}
     try{await db.collection('restaurants').add(stamp({name:x.name||'',kueche:x.kueche||'',adresse:x.adresse||'',link:x.quelle||'',expert:x.beschreibung||''},true));toast('In Empfehlungen übernommen')}catch(err){toast('Speichern fehlgeschlagen')}});
@@ -722,12 +727,12 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen','signaturen'],FEEDS_ADD={eventshaus:'events'};
+const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen','signaturen','touren','outlook'],FEEDS_ADD={eventshaus:'events'};
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
 const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
-const NMF={restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name',signaturen:'name'};
+const NMF={restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name',signaturen:'name',touren:'name',outlook:'titel'};
 function mergeD(k){const f=NMF[k],ids=new Set(FS[k].map(x=>x._id)),nm=new Set(f?FS[k].map(x=>nmKey(x[f])).filter(Boolean):[]);
   D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
@@ -1083,6 +1088,7 @@ const BK_HOTEL='Park Hyatt Zurich';
 let BKV={restaurants:[],stylisten:[],transfer:{},logo:'',clefs:''};
 const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'',datum:'',zeit:'',personen:'2',sig:'',
   art:'Anreise',tort:'ap',rueck:false,datum2:'',zeit2:'',flug:'',zug:'',gleis:'',abholung:'',ziel:'',ziel2:'',stops:'',fz:'S',fzfrei:'',preis:'',comp:false,kontakt:'',
+  tour:'',ttitel:'',tdauer:'',tpax:'2',tpreis:'',ttreff:'',tstorno:false,tvorlage:0,
   stn:'',sname:'',sadresse:'',stelefon:'',shinweis:'',ssh:'24',slabel:'Treatment',skosten:'treatment',leistung:'',svorlage:0,
   rart:'best',restaurant:'',rname:'',adresse:'',telefon:'',attire:'Smart Casual',sh:'6',schf:'100',swort:'',prepaid:false,rvorlage:0,
   notiz:'',betreff:'',text:''};
@@ -1091,6 +1097,11 @@ const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['dr
 const BK_FZ={S:['Mercedes-Benz S Class (for up to 2 people and 2 check-in size suitcases)','Mercedes-Benz S-Klasse (für bis zu 2 Personen und 2 Aufgabegepäckstücke)'],V:['Mercedes-Benz V Class (for up to 6 people and 6 check-in size suitcases)','Mercedes-Benz V-Klasse (für bis zu 6 Personen und 6 Gepäckstücke)'],Sprinter:['Mercedes-Benz Sprinter (for up to 15 people)','Mercedes-Benz Sprinter (für bis zu 15 Personen)']};
 const BK_FZN=[['S','Mercedes S-Klasse'],['V','Mercedes V-Klasse'],['Sprinter','Mercedes Sprinter'],['Andere','Anderes Fahrzeug (frei)']];
 function bkTrPreis(){const TV=BKV.transfer||{},pr=(TV.preise||{})[BK.fz]||{},dis=BK.art==='Dispo';return dis?pr.h:(BK.tort==='hb'?pr.hb:pr.ap)}
+function bkTour(v){v=bkNorm(v);return v?(D.touren||[]).find(x=>bkNorm(x.name)===v)||null:null}
+function bkTFind(v){const t=bkTour(v);return t?{ttitel:t.titel||t.name,tdauer:t.h!=null?String(t.h):String(t.dauer||'').replace(/[^\d.]/g,''),tstorno:!!t.storno,tvorlage:1,tpreis:''}:null}
+function bkTPreis(){const t=bkTour(BK.tour);if(!t)return '';const n=parseInt(BK.tpax,10)||0,pp=t.pp||{};
+  if(Object.keys(pp).length){const k=n<2?2:n,v=pp[String(k)];return v&&n<=6?'CHF '+(Math.max(n,2)*v):''}
+  return t.pauschal_text||(t.pauschal_n?'CHF '+t.pauschal_n:'')}
 function bkSFind(v){v=bkNorm(v);if(!v)return null;const t=(BKV.stylisten||[]).find(x=>bkNorm(x.wahl||x.name)===v);
   return t?{sname:t.name,sadresse:(t.adresse||[]).join('\n'),stelefon:t.telefon||'',shinweis:t.hinweis||'',ssh:String(t.storno_h??24),slabel:t.label||'',skosten:t.kosten||'treatment',svorlage:1}:null}
 const BK_ATT=['Casual','Smart Casual','Smart Elegant','Elegant'];
@@ -1203,6 +1214,20 @@ function bkInhalt(){
         :(en?`A waiting fee of CHF ${W} will be charged for every 30 minutes exceeding 15 minutes after your initial transfer time.`:`Eine Wartegebühr von CHF ${W} wird Ihnen für jede angefangene halbe Stunde ab 15 Minuten nach der vereinbarten Transferzeit berechnet.`),j:1})}
     return{betreff:(en?'Transfer confirmation':'Transferbestätigung')+(d1?' – '+d1:''),titel:en?'Transfer confirmation':'Transferbestätigung',blocks,fuss,layout:'tr'};
   }
+  if(BK.modus==='tour'){
+    const T=(BK.ttitel||BK.tour).trim(),d=bkDatumBrief(BK.datum),hh=String(BK.tdauer||'').trim();
+    const pv=String(BK.tpreis||'').trim(),preis=pv?(/^\d+([.,]\d+)?$/.test(pv)?'CHF '+pv:pv):bkTPreis();
+    const treff=BK.ttreff.trim();
+    const blocks=[{p:en?'Thank you for booking a private tour with our Concierge Desk and Swiss Epic Tours.':'Vielen Dank, dass Sie über unseren Concierge Desk eine private Tour mit Swiss Epic Tours gebucht haben.'},
+      {p:en?'We hereby want to confirm your private tour through':'Gerne bestätigen wir Ihnen Ihre private Tour:',l15:1},{b:[T].filter(Boolean)},
+      {p:en?'We truly hope, that you will enjoy this tour and would really appreciate your feedback afterwards.':'Wir wünschen Ihnen viel Freude und freuen uns im Anschluss über Ihr Feedback.'},
+      {p:en?'Your guide will await you '+(treff||'in our Lobby')+'.':'Ihr Guide erwartet Sie '+(treff||'in unserer Lobby')+'.'},
+      {tab:[[en?'Date':'Datum',d],[en?'Time':'Uhrzeit',bkZeitBrief(BK.zeit)],[en?'Estimated Duration':'Voraussichtliche Dauer',hh?(/^\d+([.,]\d+)?$/.test(hh)?hh+(en?' hours':' Stunden'):hh):''],[en?'PAX':'Personen',BK.tpax],[en?'Price':'Preis',preis]].filter(x=>String(x[1]||'').trim())}];
+    if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
+    blocks.push({p:en?'Please note, that the full amount must be paid directly to the tour guide either cash or by card.':'Bitte beachten Sie, dass der gesamte Betrag direkt beim Guide bar oder mit Karte bezahlt wird.'});
+    if(BK.tstorno)blocks.push({p:en?'Please note, that a cancellation is only possible up to 8 hours before the departure time.':'Bitte beachten Sie, dass eine Stornierung nur bis 8 Stunden vor Abfahrt möglich ist.'});
+    return{betreff:(en?'Your private tour':'Ihre private Tour')+(T?' – '+T:'')+(d?', '+d:''),titel:en?'Private tour confirmation':'Bestätigung private Tour',blocks,fuss:[],layout:'tr'};
+  }
   if(BK.modus==='stylist'){
     const N=(BK.sname||BK.stn).trim(),d=bkDatumBrief(BK.datum),adr=String(BK.sadresse||'').split('\n').map(x=>x.trim()).filter(Boolean);
     const lab=BK.slabel,labT=en?lab:({Treatment:'Behandlung',Service:'Leistung'}[lab]||lab),h=String(BK.ssh||'').trim()||'24',kw=BK.skosten==='service'?'service':'treatment';
@@ -1267,7 +1292,7 @@ function renderBaukasten(){
   const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
   let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
-  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['stylist','Stylist & Co.'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
+  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['stylist','Stylist & Co.'],['tour','Tour (Swiss Epic)'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
    <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
   if(m==='restaurant')h+=`<div class="seg" role="group" aria-label="Art">${[['best','Bestätigung'],['noshow','No-Show-Gebühr']].map(([v,t])=>`<button class="btn sm${BK.rart===v?' pri':''}" type="button" data-bkr="${v}" aria-pressed="${BK.rart===v}">${esc(t)}</button>`).join('')}</div>`;
@@ -1286,6 +1311,14 @@ function renderBaukasten(){
      <div class="row2"><label>Adresse<textarea data-bk="sadresse" rows="2" style="min-height:64px">${esc(BK.sadresse)}</textarea></label>${inp('stelefon','Telefon','0041 44 …')}</div>
      ${inp('shinweis','Hinweis unter der Adresse (freiwillig)','z. B. Bitte bei „Queen Nails“ klingeln')}`;
   }
+  if(m==='tour'){const n=(D.touren||[]).length,tp=bkTPreis();
+    h+=`<label>Tour<input data-bk="tour" list="bkTl" value="${esc(BK.tour)}" placeholder="Name eintippen und auswählen" autocomplete="off"></label><datalist id="bkTl">${[...new Set((D.touren||[]).map(x=>x.name))].sort((a,b)=>a.localeCompare(b,'de')).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+     <p class="hint" style="margin:-8px 0 0">${esc(BK.tvorlage?'Aus unseren Touren: Titel, Dauer und Preis übernommen.':(BK.tour.trim()?'Nicht in der Tourenliste: Felder bitte selbst ausfüllen.':n+' Touren von Swiss Epic Tours. Name eintippen und auswählen.'))}</p>
+     ${inp('ttitel','Titel im Brief (Englisch)','z. B. Lucerne and Mount Rigi')}
+     <div class="row2">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}</div>
+     <div class="row3">${inp('tdauer','Dauer (Stunden)','8')}${inp('tpax','Personen','2')}${inp('tpreis','Preis',tp?'Standard: '+tp:'Betrag oder Text')}</div>
+     ${inp('ttreff','Treffpunkt','in our Lobby')}
+     <label class="chk"><input type="checkbox" data-bk="tstorno"${BK.tstorno?' checked':''}> Hinweis: Stornierung nur bis 8 Std. vor Abfahrt</label>`}
   if(m==='restaurant')h+=`<div class="row3">${inp('datum','Datum','','date')}${inp('zeit','Zeit','','time')}${inp('personen','Personen')}</div>`;
   if(m==='stylist'||m==='transfer')h+=`${m==='transfer'?`<div class="seg" role="group" aria-label="Art">${['Anreise','Abreise','Dispo'].map(v=>`<button class="btn sm${BK.art===v?' pri':''}" type="button" data-bka="${v}" aria-pressed="${BK.art===v}">${v}</button>`).join('')}</div>${BK.art!=='Dispo'?`<div class="seg" role="group" aria-label="Ort">${[['ap','Flughafen'],['hb','Hauptbahnhof']].map(([v,t])=>`<button class="btn sm${BK.tort===v?' pri':''}" type="button" data-bkt="${v}" aria-pressed="${BK.tort===v}">${t}</button>`).join('')}</div>`:''}`:''}
    <div class="row2">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}</div>`;
@@ -1309,7 +1342,7 @@ function renderBaukasten(){
   }
   if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
    <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
-  else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
+  else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='tour'?'Erscheint nach den Details, z. B. Kindersitz im Fahrzeug':m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
   h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
    ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
    <p class="hint" style="margin:0"><a href="#" id="bkReset">Felder leeren</a></p>
@@ -1327,18 +1360,20 @@ function bindBaukasten(){
     const h=()=>{BK[k]=el.type==='checkbox'?el.checked:el.value;
       if(k==='sig'){try{localStorage.setItem('bkSig',BK.sig)}catch(e){}}
       if(k==='restaurant'){const r=bkRFind(BK.restaurant);if(r){Object.assign(BK,r);full();return}if(BK.rvorlage){BK.rvorlage=0;BK.rname=''}}
+      if(k==='tour'){const r=bkTFind(BK.tour);if(r){Object.assign(BK,r);full();return}if(BK.tvorlage){BK.tvorlage=0}}
+      if(k==='tpax'){const t=f.querySelector('[data-bk="tpreis"]');if(t){const tp=bkTPreis();t.placeholder=tp?'Standard: '+tp:'Betrag oder Text'}}
       if(k==='stn'){const r=bkSFind(BK.stn);if(r){Object.assign(BK,r);full();return}if(BK.svorlage){BK.svorlage=0;BK.sname=''}}
       if(k==='fz'||k==='rueck'||k==='slabel'){full();return}
       if(k==='anrede'||(BK.rart==='noshow'&&(k==='personen'||k==='schf'))){if(k==='anrede'){full();return}const t=f.querySelector('[data-l="Total"]');if(t){const n=parseInt(BK.personen,10)||0,g=parseFloat(BK.schf)||0;t.value=n&&g?'CHF '+bkChf(n*g)+' + 5 %':''}}
       $('#bkOut').innerHTML=bkPrev()};
     if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h});
-  const bb=f.querySelector('[data-bkb]');if(bb)bb.onchange=()=>{const[c,id]=bb.value.split(':');const x=(D[c]||[]).find(y=>y._id===id);if(x){BK.text=(BK.text?BK.text.trim()+'\n\n':'')+String(x.text||'').trim();if(!BK.betreff&&x.betreff)BK.betreff=x.betreff;full()}};
+  const bb=f.querySelector('[data-bkb]');if(bb)bb.onchange=()=>{const[c,id]=bb.value.split(':');const x=(D[c]||[]).find(y=>y._id===id);if(x){let tx=String(x.text||'').trim();if(c==='outlook')tx=tx.replace(/^(Dear \[Name\],|Sehr geehrte[^\n]*,)\s*/,'').replace(/\s*(Freundliche Grüsse|Kind regards|Best regards),?\s*$/,'').trim();BK.text=(BK.text?BK.text.trim()+'\n\n':'')+tx;if(!BK.betreff&&x.betreff)BK.betreff=x.betreff;full()}};
   main.querySelectorAll('[data-bkm]').forEach(b=>b.onclick=()=>{BK.modus=b.dataset.bkm;full()});
   main.querySelectorAll('[data-bkl]').forEach(b=>b.onclick=()=>{BK.sprache=b.dataset.bkl;full()});
   main.querySelectorAll('[data-bka]').forEach(b=>b.onclick=()=>{BK.art=b.dataset.bka;full()});
   main.querySelectorAll('[data-bkr]').forEach(b=>b.onclick=()=>{BK.rart=b.dataset.bkr;full()});
   main.querySelectorAll('[data-bkt]').forEach(b=>b.onclick=()=>{BK.tort=b.dataset.bkt;full()});
-  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,comp:false});full()};
+  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,comp:false,tpax:'2',tstorno:false,tvorlage:0});full()};
   $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
   $('#bkSub').onclick=async()=>{try{await navigator.clipboard.writeText(bkInhalt().betreff||'');toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
   $('#bkOl').onclick=()=>{const c=bkInhalt(),to=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BK.email.trim())?BK.email.trim():'';location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(c.betreff||'')+'&body='+encodeURIComponent(bkText())};
@@ -1447,11 +1482,42 @@ const I18N={
 'Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.':'Choose the occasion and language, fill in the fields. The confirmation appears on the right like our Word template and can be printed as PDF or copied into Outlook.','No-Show-Gebühr':'No-show fee','Vorname':'First name','Name eintippen und auswählen':'Type a name and choose','Aus unserer Vorlage: Adresse, Telefon, Dresscode und Storno übernommen.':'From our template: address, phone, attire and cancellation filled in.','Nicht in den Vorlagen: Adresse aus den Empfehlungen, Storno 6 Std. / CHF 100 als Standard. Bitte prüfen.':'Not in our templates: address from the recommendations, cancellation 6 hrs / CHF 100 as default. Please check.','Unbekanntes Restaurant: Felder bitte selbst ausfüllen.':'Unknown restaurant: please fill in the fields yourself.','Dresscode (Attire)':'Dress code (attire)','Storno: Stunden vorher':'Cancellation: hours before','Gebühr CHF pro Person':'Fee CHF per person','Nur mit Vorauszahlung garantiert (Hinweis im Brief)':'Only guaranteed with prepayment (note in letter)','No-Show-Gebühr CHF pro Person':'No-show fee CHF per person','Total':'Total','Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':'Appears after the details, e.g. window table or birthday cake ordered','Erscheint nach den Details, z. B. Kindersitz bestellt':'Appears after the details, e.g. child seat ordered','„Drucken / PDF“ ergibt den Brief wie die Word-Vorlage (mit Briefkopf). „Mail kopieren“ übernimmt die Formatierung, in Outlook einfach einfügen (Strg+V).':'“Print / PDF” creates the letter like the Word template (with letterhead). “Copy email” keeps the formatting, just paste into Outlook (Ctrl+V).','Signaturen des Concierge-Teams für Briefe und Mails aus dem Antwort-Baukasten.':'Signatures of the concierge team for letters and emails from the reply builder.','Unsere drei Signaturen aus den Word-Vorlagen sind automatisch drin. Wer eine ändert und speichert, macht sie zur eigenen Version.':'Our three signatures from the Word templates are included automatically. Editing and saving one makes it your own version.','Zweite Zeile (z. B. Les Clefs d’Or)':'Second line (e.g. Les Clefs d’Or)','Grussformel (Englisch)':'Closing (English)','Les Clefs d’Or-Logo im Brief':'Les Clefs d’Or logo in letter','Nein':'No','Signatur frei (ersetzt Name, Funktion und zweite Zeile)':'Free signature (replaces name, position and second line)',
 // Baukasten Transfer + Stylist nach Word-Vorlagen
 'Stylist & Co.':'Stylist & co.','Anbieter':'Provider','Aus unserer Vorlage: Adresse, Telefon und Storno übernommen.':'From our template: address, phone and cancellation filled in.','Nicht in den Vorlagen: Felder bitte selbst ausfüllen.':'Not in our templates: please fill in the fields yourself.','Hinweis unter der Adresse (freiwillig)':'Note below the address (optional)','z. B. Bitte bei „Queen Nails“ klingeln':'e.g. Please ring the bell of “Queen Nails”','Uhrzeit':'Time','Flughafen':'Airport','Hauptbahnhof':'Main station','Zeile in der Tabelle':'Row in the table','Treatment (Behandlung)':'Treatment','Service (Leistung)':'Service','Keine (z. B. Arzttermin)':'None (e.g. doctor’s appointment)','Was genau':'What exactly','z. B. Blow-dry':'e.g. Blow-dry','Flug (Nummer und Herkunft)':'Flight (number and origin)','z. B. LX 565 from Nice (NCE)':'e.g. LX 565 from Nice (NCE)','Zug (Nummer und Herkunft)':'Train (number and origin)','z. B. TGV 9211 from Paris':'e.g. TGV 9211 from Paris','Zwischenhalte / Programm':'Stops / programme','z. B. 9 Uhr Bahnhofstrasse 13, danach 11 Uhr Europaallee 21, zurück ins Hotel':'e.g. 9 am Bahnhofstrasse 13, then 11 am Europaallee 21, back to the hotel','Mercedes Sprinter':'Mercedes Sprinter','Anderes Fahrzeug (frei)':'Other vehicle (free text)','Preis pro Stunde (CHF)':'Price per hour (CHF)','Preis (CHF)':'Price (CHF)','Betrag oder Text':'Amount or text','Fahrzeug (Text im Brief)':'Vehicle (text in letter)','z. B. 1 x Sprinter plus 2 x V-Klasse':'e.g. 1 x Sprinter plus 2 x V-Class','Mit Rückfahrt (zweiter Transfer ab Hotel)':'With return (second transfer from the hotel)','Datum Rückfahrt':'Return date','Uhrzeit Rückfahrt':'Return time','Ziel Rückfahrt':'Return destination','Complimentary (ohne Preis, Kosten- und Stornohinweis)':'Complimentary (no price, cost or cancellation note)','Fahrer-Kontakt':'Driver contact','Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Appears after the details, e.g. please arrive 10 minutes early',
+'Ganztag':'Full day',
+'Weihnachten':'Christmas',
+'Tour':'Tour',
+'Route':'Route',
+'Inklusive':'Included',
+'Optional und Hinweise':'Optional and notes',
+'Zahlung':'Payment',
+'Dauer (Stunden)':'Duration (hours)',
+'Private Touren mit Fahrer-Guide ab dem Hotel, vom Halbtag in Zürich bis zum Weihnachtsmarkt im Elsass. Preise pro Person je nach Gruppengrösse.':'Private tours with a driver-guide from the hotel, from a half day in Zurich to the Christmas market in Alsace. Prices per person depending on group size.',
+'Aus den Broschüren und Bestätigungs-Vorlagen von Swiss Epic Tours. Bezahlt wird direkt beim Guide. „Bestätigung schreiben“ öffnet den Antwort-Baukasten.':'From the Swiss Epic Tours brochures and confirmation templates. Guests pay the guide directly. “Write confirmation” opens the reply builder.',
+'Broschüre (PDF)':'Brochure (PDF)',
+'Bestätigung schreiben':'Write confirmation',
+'Broschüre nicht verfügbar':'Brochure not available',
+'Broschüre konnte nicht geöffnet werden':'Brochure could not be opened',
+'Datei nicht verfügbar':'File not available',
+'Tour (Swiss Epic)':'Tour (Swiss Epic)',
+'Aus unseren Touren: Titel, Dauer und Preis übernommen.':'From our tours: title, duration and price filled in.',
+'Nicht in der Tourenliste: Felder bitte selbst ausfüllen.':'Not in the tour list: please fill in the fields yourself.',
+'Titel im Brief (Englisch)':'Title in the letter (English)',
+'z. B. Lucerne and Mount Rigi':'e.g. Lucerne and Mount Rigi',
+'Hinweis: Stornierung nur bis 8 Std. vor Abfahrt':'Note: cancellation only up to 8 hours before departure',
+'Erscheint nach den Details, z. B. Kindersitz im Fahrzeug':'Appears after the details, e.g. child seat in the vehicle',
+'E-Mail-Texte zum Kopieren in Outlook. [Name], [date] usw. vor dem Senden ersetzen.':'Email texts to copy into Outlook. Replace [Name], [date] etc. before sending.',
+'Unsere Word-Vorlagen sind automatisch drin (Markierung „auto“), ohne Gästedaten. „Text kopieren“ übernimmt Fettschrift und Links, in Outlook einfach einfügen. Wer eine Vorlage ändert und speichert, macht sie zur eigenen Version.':'Our Word templates are included automatically (marked “auto”), without guest data. “Copy text” keeps bold text and links, just paste into Outlook. Editing and saving a template makes it your own version.',
+'Ausflüge & Tipps':'Trips & tips',
+'Versand & Gepäck':'Shipping & luggage',
+'Hotel & Packages':'Hotel & packages',
+'Hinweis / Alert (intern)':'Note / alert (internal)',
+'Word-Datei (mit Fotos)':'Word file (with photos)',
+'Text mit Formatierung und Links kopiert':'Text copied with formatting and links',
 'Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
+ [/^(\d+) Touren von Swiss Epic Tours\. Name eintippen und auswählen\.$/,'$1 tours from Swiss Epic Tours. Type a name and choose.'],
  [/^(\d+) Anbieter aus unseren Vorlagen \(Coiffeur, Nails, Beauty …\)\. Name eintippen und auswählen\.$/,'$1 providers from our templates (hairdresser, nails, beauty …). Type a name and choose.'],
  [/^Standard: (.+?)( pro Stunde)?$/,(m,a,b)=>'Default: '+a+(b?' per hour':'')],
  [/^(\d+) Restaurants aus unseren Vorlagen\. Name eintippen und auswählen\.$/,'$1 restaurants from our templates. Type a name and choose.'],
@@ -1498,6 +1564,32 @@ function setLang(l){LANG=l==='en'?'en':'de';try{localStorage.setItem('lang:'+((u
 function langBtns(){return `<div class="lng" role="group" aria-label="Sprache / Language">${[['de','DE'],['en','EN']].map(([v,t])=>`<button type="button" data-lang="${v}" aria-pressed="${LANG===v}"${LANG===v?' class="on"':''}>${t}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.preventDefault();setLang(b.dataset.lang)});
 try{LANG=localStorage.getItem('lang')==='en'?'en':'de';document.documentElement.lang=LANG}catch(e){}
+// ---- Swiss Epic Tours: Knöpfe auf den Karten (Broschüre als PDF, Bestätigung im Antwort-Baukasten) ----
+function tourBtns(x){const f=x.pdf||((FEED.touren||[]).find(y=>y.name===x.name)||{}).pdf,n=x.pdfname||((FEED.touren||[]).find(y=>y.name===x.name)||{}).pdfname||x.name;
+  return `${f?`<button class="btn sm" type="button" data-encpdf="${esc(f)}" data-pdfname="${esc(n)}">Broschüre (PDF)</button>`:''}<button class="btn sm pri" type="button" data-bktour="${esc(x.name)}">Bestätigung schreiben</button>`}
+async function decryptBytes(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct))}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-encpdf]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const pdf=(b.dataset.typ||'pdf')==='pdf',was=pdf?'Broschüre':'Datei';
+  if(!FKEY){toast(was+' nicht verfügbar');return}
+  const w=pdf?window.open('','_blank'):null;try{if(w)w.document.write('<p style="font:16px system-ui;padding:24px">'+(pdf?'Broschüre':'Datei')+' wird geladen …</p>')}catch(x){}
+  try{const r=await fetch(b.dataset.encpdf+'?t='+Date.now(),{cache:'no-store'});const buf=await decryptBytes(await r.json(),FKEY);
+    const u=URL.createObjectURL(new Blob([buf],{type:pdf?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    if(w)w.location.href=u;else{const a=document.createElement('a');a.href=u;let n=b.dataset.pdfname||'Datei';if(pdf&&!/\.pdf$/i.test(n))n+='.pdf';a.download=n;document.body.appendChild(a);a.click();a.remove()}
+    setTimeout(()=>URL.revokeObjectURL(u),300000)}
+  catch(err){try{if(w)w.close()}catch(x){}toast(was+' konnte nicht geöffnet werden')}},true);
+// ---- Outlook-Templates: Text mit Formatierung kopieren, Betreff kopieren, Word-Datei ----
+function olBtns(x){const f=(FEED.outlook||[]).find(y=>y._id===x._id)||{},d=x.datei||f.datei,n=x.dateiname||f.dateiname||'Vorlage.docx';
+  return `${x.betreff?`<button class="btn sm" type="button" data-olbetreff="${esc(x._id)}">Betreff kopieren</button>`:''}${d?`<button class="btn sm" type="button" data-encpdf="${esc(d)}" data-typ="docx" data-pdfname="${esc(n)}">Word-Datei (mit Fotos)</button>`:''}`}
+async function olCopyRich(k,x){if(k!=='outlook'||!x||!x.html||!window.ClipboardItem||!navigator.clipboard||!navigator.clipboard.write)return false;
+  const f=(FEED[k]||[]).find(y=>y._id===x._id);if(f&&f.text!==x.text)return false;
+  const h='<div style="font-family:\'Times New Roman\',Times,serif;font-size:12pt">'+x.html+'</div>';
+  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([x.text||''],{type:'text/plain'})})]);toast('Text mit Formatierung und Links kopiert');return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-olbetreff]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const x=(D.outlook||[]).find(y=>y._id===b.dataset.olbetreff);if(!x)return;
+  try{await navigator.clipboard.writeText(x.betreff||'');toast('Betreff kopiert')}catch(err){toast('Kopieren nicht erlaubt – bitte Text im Eintrag markieren')}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bktour]');if(!b)return;e.preventDefault();e.stopPropagation();
+  BK.modus='tour';BK.tour=b.dataset.bktour;const r=bkTFind(BK.tour);if(r)Object.assign(BK,r);
+  if(location.hash==='#baukasten')render();else location.hash='#baukasten'},true);
 function setupHtml(){return `<div class="gate"><h2>Concierge Desk</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Concierge Desk</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

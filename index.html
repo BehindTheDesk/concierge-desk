@@ -1112,6 +1112,7 @@ const BK_HOTEL='Park Hyatt Zurich';
 let BKV={restaurants:[],stylisten:[],transfer:{},logo:'',clefs:''};
 const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'',datum:'',zeit:'',personen:'2',sig:'',
   art:'Anreise',tort:'ap',rueck:false,datum2:'',zeit2:'',flug:'',zug:'',gleis:'',abholung:'',ziel:'',ziel2:'',stops:'',fz:'S',fzfrei:'',preis:'',comp:false,kontakt:'',
+  taxi:'444',xname:'',xtel:'',xfz:'std',xnr:'',xpreis:'',xzahl:'fahrer',
   tour:'',ttitel:'',tdauer:'',tpax:'2',tpreis:'',ttreff:'',tstorno:false,tvorlage:0,
   stn:'',sname:'',sadresse:'',stelefon:'',shinweis:'',ssh:'24',slabel:'Treatment',skosten:'treatment',leistung:'',svorlage:0,
   rart:'best',restaurant:'',rname:'',adresse:'',telefon:'',attire:'Smart Casual',sh:'6',schf:'100',swort:'',prepaid:false,rvorlage:0,
@@ -1119,6 +1120,9 @@ const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'
 try{const s=localStorage.getItem('bkSig');if(s)BK.sig=s}catch(e){}
 const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['prof','Prof. Dr.'],['mrmrs','Mr. & Mrs. / Herr & Frau'],['fam','Family / Familie'],['none','Ohne Anrede (Vor- und Nachname)']];
 const BK_FZ={S:['Mercedes-Benz S Class (for up to 2 people and 2 check-in size suitcases)','Mercedes-Benz S-Klasse (für bis zu 2 Personen und 2 Aufgabegepäckstücke)'],V:['Mercedes-Benz V Class (for up to 6 people and 6 check-in size suitcases)','Mercedes-Benz V-Klasse (für bis zu 6 Personen und 6 Gepäckstücke)'],Sprinter:['Mercedes-Benz Sprinter (for up to 15 people)','Mercedes-Benz Sprinter (für bis zu 15 Personen)']};
+// Taxi: Kontakt laut taxi444.ch und 7x7.ch (Dez. 2026). Tarife stehen dort nicht, darum Taximeter oder Fixpreis von Hand.
+const BK_TAXI={'444':{n:'Taxi 444 Zürich',t:'+41 44 444 44 44',w:'https://www.taxi444.ch'},'7x7':{n:'7x7 Taxi Zürich',t:'+41 44 777 77 77',w:'https://www.7x7.ch/de/regionen/regionen-zuerich/'}};
+const BK_XFZ={std:['Standard taxi (up to 4 people)','Standard-Taxi (bis 4 Personen)','Standard-Taxi (bis 4 Pers.)'],kombi:['Estate car (extra luggage space)','Kombi (mehr Platz für Gepäck)','Kombi (mehr Gepäck)'],van:['Minivan (for larger groups and luggage)','Grossraumtaxi (für Gruppen und viel Gepäck)','Grossraumtaxi / Van'],vip:['VIP vehicle','VIP-Fahrzeug','VIP-Fahrzeug']};
 const BK_FZN=[['S','Mercedes S-Klasse'],['V','Mercedes V-Klasse'],['Sprinter','Mercedes Sprinter'],['Andere','Anderes Fahrzeug (frei)']];
 function bkTrPreis(){const TV=BKV.transfer||{},pr=(TV.preise||{})[BK.fz]||{},dis=BK.art==='Dispo';return dis?pr.h:(BK.tort==='hb'?pr.hb:pr.ap)}
 function bkTour(v){v=bkNorm(v);return v?(D.touren||[]).find(x=>bkNorm(x.name)===v)||null:null}
@@ -1238,6 +1242,24 @@ function bkInhalt(){
         :(en?`A waiting fee of CHF ${W} will be charged for every 30 minutes exceeding 15 minutes after your initial transfer time.`:`Eine Wartegebühr von CHF ${W} wird Ihnen für jede angefangene halbe Stunde ab 15 Minuten nach der vereinbarten Transferzeit berechnet.`),j:1})}
     return{betreff:(en?'Transfer confirmation':'Transferbestätigung')+(d1?' – '+d1:''),titel:en?'Transfer confirmation':'Transferbestätigung',blocks,fuss,layout:'tr'};
   }
+  if(BK.modus==='taxi'){
+    const T=BK.taxi==='andere'?{n:BK.xname.trim(),t:BK.xtel.trim()}:BK_TAXI[BK.taxi]||BK_TAXI['444'];
+    const d1=bkDatumBrief(BK.datum),von=BK.abholung.trim()||BK_HOTEL,nach=BK.ziel.trim(),hot=von===BK_HOTEL;
+    const pv=String(BK.xpreis||'').trim(),fix=/^\d+([.,]\d+)?$/.test(pv);
+    const preis=pv?(fix?`CHF ${parseFloat(pv.replace(',','.')).toFixed(2)} ${en?'(fixed price)':'(Fixpreis)'}`:pv):(en?'According to the taximeter':'Nach Taxameter');
+    const zahl={fahrer:en?'Directly to the driver, cash or card':'Direkt beim Fahrer, bar oder mit Karte',zimmer:en?'Charged to your room':'Wird Ihrem Zimmer belastet',online:en?'Already paid':'Bereits bezahlt'}[BK.xzahl]||'';
+    const L=en?{d:'Date',t:'Time',v:'Pick up',n:'Drop off',f:'Taxi company',c:'Vehicle',x:'Passengers',b:'Booking number',p:'Price',z:'Payment',k:'Contact taxi company'}:{d:'Datum',t:'Uhrzeit',v:'Abholung',n:'Ziel',f:'Taxiunternehmen',c:'Fahrzeug',x:'Personen',b:'Buchungsnummer',p:'Preis',z:'Bezahlung',k:'Kontakt Taxiunternehmen'};
+    const fz=(BK_XFZ[BK.xfz]||BK_XFZ.std)[en?0:1];
+    const blocks=[{p:en?'Thank you for booking a taxi with our Concierge Desk.':'Vielen Dank, dass Sie ein Taxi über unseren Concierge Desk gebucht haben.'},
+      {p:en?'We hereby want to confirm your taxi for:':'Gerne bestätigen wir Ihnen Ihr Taxi wie folgt:'},
+      {tab:[[L.d,d1],[L.t,bkZeitBrief(BK.zeit)],[L.v,von],[L.n,nach],[L.f,T.n],[L.c,fz],[L.x,BK.personen],[L.b,BK.xnr.trim()],[L.p,preis],[L.z,zahl]].filter(x=>String(x[1]||'').trim())}];
+    if(T.t)blocks.push({tab:[[L.k,T.t]]});
+    if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
+    blocks.push({p:hot?(en?'The taxi will await you in front of the main entrance of our hotel. Our team at the door will be happy to assist you with your luggage.':'Das Taxi erwartet Sie vor dem Haupteingang unseres Hotels. Unser Team an der Tür hilft Ihnen gerne mit dem Gepäck.')
+      :(en?'The taxi will pick you up at the address mentioned above.':'Das Taxi holt Sie an der oben genannten Adresse ab.'),gap:1});
+    blocks.push({p:en?`Please note, that waiting time is charged according to the taximeter. In case of any delay or change of plans, please let us know or contact ${T.n||'the taxi company'} directly${T.t?' at '+T.t:''}.`:`Bitte beachten Sie, dass Wartezeit nach Taxameter berechnet wird. Falls sich Ihre Pläne ändern oder Sie sich verspäten, geben Sie uns bitte Bescheid oder kontaktieren Sie ${T.n||'das Taxiunternehmen'} direkt${T.t?' unter '+T.t:''}.`});
+    return{betreff:(en?'Taxi confirmation':'Taxibestätigung')+(d1?' – '+d1:''),titel:en?'Taxi confirmation':'Taxibestätigung',blocks,fuss:[],layout:'tr'};
+  }
   if(BK.modus==='tour'){
     const T=(BK.ttitel||BK.tour).trim(),d=bkDatumBrief(BK.datum),hh=String(BK.tdauer||'').trim();
     const pv=String(BK.tpreis||'').trim(),preis=pv?(/^\d+([.,]\d+)?$/.test(pv)?'CHF '+pv:pv):bkTPreis();
@@ -1316,7 +1338,7 @@ function renderBaukasten(){
   const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
   let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
-  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['stylist','Stylist & Co.'],['tour','Tour (Swiss Epic)'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
+  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['taxi','Taxibestätigung'],['stylist','Stylist & Co.'],['tour','Tour (Swiss Epic)'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
    <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
   if(m==='restaurant')h+=`<div class="seg" role="group" aria-label="Art">${[['best','Bestätigung'],['noshow','No-Show-Gebühr']].map(([v,t])=>`<button class="btn sm${BK.rart===v?' pri':''}" type="button" data-bkr="${v}" aria-pressed="${BK.rart===v}">${esc(t)}</button>`).join('')}</div>`;
@@ -1335,6 +1357,13 @@ function renderBaukasten(){
      <div class="row2"><label>Adresse<textarea data-bk="sadresse" rows="2" style="min-height:64px">${esc(BK.sadresse)}</textarea></label>${inp('stelefon','Telefon','0041 44 …')}</div>
      ${inp('shinweis','Hinweis unter der Adresse (freiwillig)','z. B. Bitte bei „Queen Nails“ klingeln')}`;
   }
+  if(m==='taxi'){const T=BK_TAXI[BK.taxi];
+    h+=`<div class="seg" role="group" aria-label="Taxiunternehmen">${[['444','Taxi 444'],['7x7','7x7'],['andere','Anderes']].map(([v,t])=>`<button class="btn sm${BK.taxi===v?' pri':''}" type="button" data-bkx="${v}" aria-pressed="${BK.taxi===v}">${esc(t)}</button>`).join('')}</div>
+     ${T?`<p class="hint" style="margin:-8px 0 0">Buchen: <a href="tel:${esc(T.t.replace(/\s/g,''))}">${esc(T.t)}</a> · <a href="${esc(T.w)}" target="_blank" rel="noopener">Webseite</a></p>`:`<div class="row2">${inp('xname','Taxiunternehmen','z. B. Taxi Zürich AG')}${inp('xtel','Telefon','+41 44 …')}</div>`}
+     <div class="row2">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}</div>
+     <div class="row2">${inp('abholung','Abholung',BK_HOTEL)}${inp('ziel','Ziel','z. B. Zurich Airport (ZRH)')}</div>
+     <div class="row3"><label>Fahrzeug<select data-bk="xfz">${Object.entries(BK_XFZ).map(([v,t])=>o(v,t[2],BK.xfz)).join('')}</select></label>${inp('personen','Personen','2')}${inp('xnr','Buchungsnummer','freiwillig')}</div>
+     <div class="row2">${inp('xpreis','Preis (CHF, leer = Taxameter)','z. B. 75 als Fixpreis')}<label>Bezahlung<select data-bk="xzahl">${[['fahrer','Direkt beim Fahrer (bar/Karte)'],['zimmer','Aufs Zimmer'],['online','Bereits bezahlt']].map(([v,t])=>o(v,t,BK.xzahl)).join('')}</select></label></div>`}
   if(m==='tour'){const n=(D.touren||[]).length,tp=bkTPreis();
     h+=`<label>Tour<input data-bk="tour" list="bkTl" value="${esc(BK.tour)}" placeholder="Name eintippen und auswählen" autocomplete="off"></label><datalist id="bkTl">${[...new Set((D.touren||[]).map(x=>x.name))].sort((a,b)=>a.localeCompare(b,'de')).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
      <p class="hint" style="margin:-8px 0 0">${esc(BK.tvorlage?'Aus unseren Touren: Titel, Dauer und Preis übernommen.':(BK.tour.trim()?'Nicht in der Tourenliste: Felder bitte selbst ausfüllen.':n+' Touren von Swiss Epic Tours. Name eintippen und auswählen.'))}</p>
@@ -1396,8 +1425,9 @@ function bindBaukasten(){
   main.querySelectorAll('[data-bkl]').forEach(b=>b.onclick=()=>{BK.sprache=b.dataset.bkl;full()});
   main.querySelectorAll('[data-bka]').forEach(b=>b.onclick=()=>{BK.art=b.dataset.bka;full()});
   main.querySelectorAll('[data-bkr]').forEach(b=>b.onclick=()=>{BK.rart=b.dataset.bkr;full()});
+  main.querySelectorAll('[data-bkx]').forEach(b=>b.onclick=()=>{BK.taxi=b.dataset.bkx;full()});
   main.querySelectorAll('[data-bkt]').forEach(b=>b.onclick=()=>{BK.tort=b.dataset.bkt;full()});
-  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,comp:false,tpax:'2',tstorno:false,tvorlage:0});full()};
+  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','xname','xtel','xnr','xpreis','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,comp:false,tpax:'2',tstorno:false,tvorlage:0,xfz:'std',xzahl:'fahrer'});full()};
   $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
   $('#bkSub').onclick=async()=>{try{await navigator.clipboard.writeText(bkInhalt().betreff||'');toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
   $('#bkOl').onclick=()=>{const c=bkInhalt(),to=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BK.email.trim())?BK.email.trim():'';location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(c.betreff||'')+'&body='+encodeURIComponent(bkText())};
@@ -1540,6 +1570,23 @@ const I18N={
 'Restaurant (französisch)':'Restaurant (French)',
 'Restaurant (Guide Michelin)':'Restaurant (Michelin Guide)',
 'Bib Gourmand':'Bib Gourmand',
+'Taxibestätigung':'Taxi confirmation',
+'Taxiunternehmen':'Taxi company',
+'Buchen:':'Book:',
+'z. B. Taxi Zürich AG':'e.g. Taxi Zürich AG',
+'z. B. Zurich Airport (ZRH)':'e.g. Zurich Airport (ZRH)',
+'Buchungsnummer':'Booking number',
+'freiwillig':'optional',
+'Preis (CHF, leer = Taxameter)':'Price (CHF, empty = taximeter)',
+'z. B. 75 als Fixpreis':'e.g. 75 as a fixed price',
+'Bezahlung':'Payment',
+'Direkt beim Fahrer (bar/Karte)':'Directly to the driver (cash/card)',
+'Aufs Zimmer':'Charged to the room',
+'Bereits bezahlt':'Already paid',
+'Standard-Taxi (bis 4 Pers.)':'Standard taxi (up to 4 people)',
+'Kombi (mehr Gepäck)':'Estate car (more luggage)',
+'Grossraumtaxi / Van':'Minivan',
+'VIP-Fahrzeug':'VIP vehicle',
 'Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'

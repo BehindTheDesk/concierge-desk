@@ -134,6 +134,7 @@ dialog::backdrop{background:rgba(20,18,15,.5)}
 .lng{display:flex;gap:0;align-self:flex-start;border:1px solid rgba(201,166,107,.5);border-radius:2px;overflow:hidden}.who .lng button{border:0;border-radius:0;min-height:30px;padding:4px 10px;font-size:12px;letter-spacing:.08em}.who .lng button.on{background:rgba(201,166,107,.28);color:#fff}
 .pkwrap,.bkwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
 .pkf,.bkf{display:flex;flex-direction:column;gap:14px}.bkm{font:15px/1.55 Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:16px;margin-top:8px;max-height:64vh;overflow:auto}.bkm p{margin:0 0 10px}.bkm table{border-collapse:collapse;margin:0 0 10px}.bkm td{padding:2px 18px 2px 0;border:0;vertical-align:top}.bkm td:first-child{color:var(--mute)}
+.bkm.bkbrief{font:16px/1.5 "Times New Roman",Times,serif}.bkbrief p{margin:0 0 12px}.bkbrief td{padding:1px 26px 1px 0}.bkbrief td:first-child{color:inherit}
 .pkf label,.bkf label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
 .pkf input,.pkf select,.bkf input,.bkf select,.bkf textarea{padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px;width:100%}
 .bkf textarea{min-height:90px;resize:vertical}.bkf textarea.big{min-height:180px}
@@ -254,8 +255,9 @@ const S={
   f:[['titel','Titel'],['kategorie','Kategorie','select',['Bestätigung','Reservation','Limousine','Info an Gast','Intern','Andere']],['betreff','Betreff'],['text','Text','textarea']],filt:['kategorie']},
  texte:{t:'Textbausteine',g:'Vorlagen',d:'Antworten in mehreren Sprachen zum Kopieren. [Name], [Zeit] usw. vor dem Senden ersetzen.',view:'cards',sort:'titel',copy:1,
   f:[['titel','Titel'],['sprache','Sprache','select',['Deutsch','Englisch','Französisch','Arabisch','Chinesisch','Italienisch','Spanisch','Russisch']],['kategorie','Thema','select',['Begrüssung','Restaurant','Limousine','Wegbeschreibung','Wetter','Entschuldigung','Abreise','Anderes']],['text','Text','textarea']],filt:['sprache','kategorie']},
- signaturen:{t:'Signaturen',g:'Vorlagen',d:'Mail-Signaturen des Concierge-Teams für den Antwort-Baukasten.',view:'cards',sort:'name',
-  f:[['name','Name'],['funktion','Funktion'],['telefon','Telefon'],['email','E-Mail'],['text','Signatur wie in Outlook (freiwillig, ersetzt die Felder oben)','textarea']]},
+ signaturen:{t:'Signaturen',g:'Vorlagen',d:'Signaturen des Concierge-Teams für Briefe und Mails aus dem Antwort-Baukasten.',view:'cards',sort:'name',ovr:1,
+  auto:'Unsere drei Signaturen aus den Word-Vorlagen sind automatisch drin. Wer eine ändert und speichert, macht sie zur eigenen Version.',
+  f:[['name','Name'],['funktion','Funktion'],['zusatz','Zweite Zeile (z. B. Les Clefs d’Or)'],['gruss','Grussformel (Englisch)','select',['Kind regards','Best regards,','Kind regards,','Best regards','Warm regards,']],['clefs','Les Clefs d’Or-Logo im Brief','select',['Nein','Ja']],['telefon','Telefon'],['email','E-Mail'],['text','Signatur frei (ersetzt Name, Funktion und zweite Zeile)','textarea']]},
  notizen:{t:'Notizen',g:'Team',d:'Kurze Notizen fürs Team. Wichtige erscheinen auf der Startseite.',view:'cards',sort:'_t',desc:1,
   f:[['titel','Titel'],['text','Notiz','textarea'],['wichtig','Wichtig','check']]}
 };
@@ -309,7 +311,7 @@ function rows(k){
   return r;
 }
 const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten']]},XR=['verkehr','daten','karte','paket','baukasten','taxi'];
-function bkN(){return ['signaturen','restaurants','texte','outlook'].map(k=>(D[k]||[]).length).join(',')}
+function bkN(){return ['signaturen','restaurants','texte','outlook'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
   h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a>`;
@@ -720,12 +722,12 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen'],FEEDS_ADD={eventshaus:'events'};
+const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen','signaturen'],FEEDS_ADD={eventshaus:'events'};
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
 const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
-const NMF={restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name'};
+const NMF={restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name',signaturen:'name'};
 function mergeD(k){const f=NMF[k],ids=new Set(FS[k].map(x=>x._id)),nm=new Set(f?FS[k].map(x=>nmKey(x[f])).filter(Boolean):[]);
   D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
@@ -735,6 +737,7 @@ async function loadFeeds(){
   for(const k of FEEDS_PLAIN){try{const r=await fetch('feeds/'+k+'.json?t='+Date.now(),{cache:'no-store'});if(r.ok)put(k,await r.json())}catch(e){}}
   if(FKEY)for(const k of FEEDS_ENC){try{const r=await fetch('feeds/'+k+'.enc?t='+Date.now(),{cache:'no-store'});if(r.ok)put(k,await decryptJson(await r.json(),FKEY))}catch(e){}}
   if(FKEY)for(const[f,k]of Object.entries(FEEDS_ADD)){try{const r=await fetch('feeds/'+f+'.enc?t='+Date.now(),{cache:'no-store'});if(r.ok){const o=await decryptJson(await r.json(),FKEY);FEED[k]=FEED[k].concat((o&&Array.isArray(o.eintraege)?o.eintraege:[]).map(x=>({...x,_feed:1,_id:'feed-'+f+'-'+(x._id||Math.random().toString(36).slice(2))})));mergeD(k)}}catch(e){}}
+  if(FKEY){try{const r=await fetch('feeds/bkvorlagen.enc?t='+Date.now(),{cache:'no-store'});if(r.ok){const o=await decryptJson(await r.json(),FKEY);if(o&&Array.isArray(o.restaurants))BKV=o}}catch(e){}}
   if(!$('#dlg').open)render();
 }
 async function uploadFile(file){
@@ -1072,86 +1075,159 @@ function bindPaket(){
   $('#main').querySelector('.pkr').onclick=async e=>{const b=e.target.closest('[data-pkc]');if(!b)return;const r=(PK._out||[])[+b.dataset.pkc];if(!r)return;
     const t=`${TP(r.prod)}: ${chf(r.preis)}${r.zeit?' ('+TP(r.zeit)+')':''}`;try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch(err){toast('Kopieren nicht erlaubt')}};
 }
-// ---- Antwort-Baukasten: E-Mail, Transfer- und Restaurantbestätigung (ohne KI, alles im Browser) ----
+// ---- Antwort-Baukasten: Restaurant- und Transferbestätigung, No-Show, E-Mail (ohne KI, alles im Browser) ----
+// Layout und Texte der Restaurantbestätigung folgen den Word-Vorlagen des Concierge-Teams (Stand 12.12.2026).
+// Restaurantdaten (Adresse, Telefon, Dresscode, Stornofrist), Briefkopf und Signaturen kommen verschlüsselt
+// aus feeds/bkvorlagen.enc und feeds/signaturen.enc (Quelle privat, siehe bkvorlagen_build.py).
 const BK_HOTEL='Park Hyatt Zurich';
-const BK={modus:'transfer',sprache:'en',anrede:'mr',vorname:'',name:'',email:'',zimmer:'',datum:'',zeit:'',personen:'2',sig:'',
+let BKV={restaurants:[],logo:'',clefs:''};
+const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'',datum:'',zeit:'',personen:'2',sig:'',
   art:'Anreise',flug:'',abholung:'',ziel:'',fahrzeug:'Mercedes S-Klasse',dauer:'',preis:'',storno:true,
-  restaurant:'',adresse:'',reserviert:'',notiz:'',betreff:'',text:''};
+  rart:'best',restaurant:'',rname:'',adresse:'',telefon:'',attire:'Smart Casual',sh:'6',schf:'100',swort:'',prepaid:false,rvorlage:0,
+  notiz:'',betreff:'',text:''};
 try{const s=localStorage.getItem('bkSig');if(s)BK.sig=s}catch(e){}
-const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['mrmrs','Mr. & Mrs. / Herr & Frau'],['fam','Family / Familie'],['none','Ohne Anrede (Vor- und Nachname)']];
+const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['prof','Prof. Dr.'],['mrmrs','Mr. & Mrs. / Herr & Frau'],['fam','Family / Familie'],['none','Ohne Anrede (Vor- und Nachname)']];
 const BK_CAR={'Mercedes S-Klasse':['Mercedes-Benz S-Class','Mercedes-Benz S-Klasse'],'Mercedes V-Klasse':['Mercedes-Benz V-Class (up to 6 guests)','Mercedes-Benz V-Klasse (bis 6 Gäste)'],'Maybach':['Mercedes-Maybach','Mercedes-Maybach'],'Mercedes GLS':['Mercedes-Benz GLS','Mercedes-Benz GLS'],'Sprinter':['Mercedes-Benz Sprinter','Mercedes-Benz Sprinter']};
+const BK_ATT=['Casual','Smart Casual','Smart Elegant','Elegant'];
+const BK_MON_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const BK_MON_DE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function bkGruss(){
   const n=BK.name.trim(),v=BK.vorname.trim(),en=BK.sprache==='en';
   if(!n&&!v)return en?'Dear Guest,':'Sehr geehrte Damen und Herren,';
   const N=n||v;
-  if(en)return({mr:`Dear Mr. ${N},`,mrs:`Dear Mrs. ${N},`,ms:`Dear Ms. ${N},`,drm:`Dear Dr. ${N},`,drf:`Dear Dr. ${N},`,mrmrs:`Dear Mr. and Mrs. ${N},`,fam:`Dear ${N} Family,`,none:`Dear ${[v,n].filter(Boolean).join(' ')},`})[BK.anrede];
-  return({mr:`Sehr geehrter Herr ${N},`,mrs:`Sehr geehrte Frau ${N},`,ms:`Sehr geehrte Frau ${N},`,drm:`Sehr geehrter Herr Dr. ${N},`,drf:`Sehr geehrte Frau Dr. ${N},`,mrmrs:`Sehr geehrte Frau ${N}, sehr geehrter Herr ${N},`,fam:`Liebe Familie ${N},`,none:`Guten Tag ${[v,n].filter(Boolean).join(' ')},`})[BK.anrede];
+  if(en)return({mr:`Dear Mr. ${N},`,mrs:`Dear Mrs. ${N},`,ms:`Dear Ms. ${N},`,drm:`Dear Dr. ${N},`,drf:`Dear Dr. ${N},`,prof:`Dear Prof. Dr. ${N},`,mrmrs:`Dear Mr. and Mrs. ${N},`,fam:`Dear ${N} Family,`,none:`Dear ${[v,n].filter(Boolean).join(' ')},`})[BK.anrede];
+  return({mr:`Sehr geehrter Herr ${N},`,mrs:`Sehr geehrte Frau ${N},`,ms:`Sehr geehrte Frau ${N},`,drm:`Sehr geehrter Herr Dr. ${N},`,drf:`Sehr geehrte Frau Dr. ${N},`,prof:`Sehr geehrte/r Prof. Dr. ${N},`,mrmrs:`Sehr geehrte Frau ${N}, sehr geehrter Herr ${N},`,fam:`Liebe Familie ${N},`,none:`Guten Tag ${[v,n].filter(Boolean).join(' ')},`})[BK.anrede];
 }
-function bkGast(){const n=BK.name.trim(),v=BK.vorname.trim(),en=BK.sprache==='en';if(!n)return v;
-  const t=en?{mr:'Mr.',mrs:'Mrs.',ms:'Ms.',drm:'Dr.',drf:'Dr.',mrmrs:'Mr. and Mrs.',fam:'Family'}[BK.anrede]:{mr:'Herr',mrs:'Frau',ms:'Frau',drm:'Herr Dr.',drf:'Frau Dr.',mrmrs:'Herr und Frau',fam:'Familie'}[BK.anrede];
-  return [t,v,n].filter(Boolean).join(' ')}
-function bkDatum(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return '';const[y,m,t]=d.split('-').map(Number);return new Date(y,m-1,t).toLocaleDateString(BK.sprache==='en'?'en-GB':'de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function bkYmd(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||'')?d.split('-').map(Number):null}
+function bkDatum(d){const a=bkYmd(d);if(!a)return '';return new Date(a[0],a[1]-1,a[2]).toLocaleDateString(BK.sprache==='en'?'en-GB':'de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+// wie in den Vorlagen: "24th of November 2026" / "24. November 2026"
+function bkDatumBrief(d){const a=bkYmd(d);if(!a)return '';const[y,m,t]=a;
+  if(BK.sprache!=='en')return `${t}. ${BK_MON_DE[m-1]} ${y}`;
+  const suf=t%100>=11&&t%100<=13?'th':({1:'st',2:'nd',3:'rd'}[t%10]||'th');return `${String(t).padStart(2,'0')}${suf} of ${BK_MON_EN[m-1]} ${y}`}
+// wie in den Vorlagen: "07:00 pm" / "19:00 Uhr"
+function bkZeitBrief(z,kurz){if(!/^\d{1,2}:\d{2}$/.test(z||''))return z||'';const[h,mi]=z.split(':').map(Number);
+  if(BK.sprache!=='en')return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')} Uhr`;
+  const h12=h%12||12;return kurz?`${h12}:${String(mi).padStart(2,'0')} ${h<12?'AM':'PM'}`:`${String(h12).padStart(2,'0')}:${String(mi).padStart(2,'0')} ${h<12?'am':'pm'}`}
 function bkSigs(){return [...(D.signaturen||[])].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'de'))}
-function bkSigText(){const s=bkSigs().find(x=>x._id===BK.sig);
-  if(!s)return 'Concierge\n'+BK_HOTEL;
-  if(s.text)return s.text;
-  return [s.name,s.funktion||'Concierge',BK_HOTEL,s.telefon,s.email].filter(Boolean).join('\n')}
-// Inhalt je Modus: {betreff, titel (Druck), intro, details:[[Label,Wert]], schluss}
+function bkSig(){return bkSigs().find(x=>x._id===BK.sig)||null}
+// Signaturzeilen: [Text, kursiv?]
+function bkSigZeilen(){const s=bkSig();
+  if(!s)return [['Concierge',0],[BK_HOTEL,0]];
+  if(s.text)return String(s.text).split('\n').map(t=>[t,0]);
+  return [[s.name,0],[s.funktion||'Concierge',1],[s.zusatz,1]].filter(x=>x[0])}
+function bkSigText(){return bkSigZeilen().map(x=>x[0]).join('\n')}
+function bkGrussformel(){const s=bkSig();return BK.sprache==='en'?((s&&s.gruss)||'Kind regards'):'Freundliche Grüsse'}
+function bkClefs(){const s=bkSig();return !!(s&&/^(ja|yes|1|true)$/i.test(String(s.clefs||'')))}
+function bkTel(t){t=String(t||'').trim();if(!t)return '';const d=t.replace(/[^\d+]/g,'');let n=d.startsWith('+41')?d.slice(3):d.startsWith('0041')?d.slice(4):d.startsWith('0')?d.slice(1):'';
+  return n.length===9?`0041 ${n.slice(0,2)} ${n.slice(2,5)} ${n.slice(5,7)} ${n.slice(7)}`:t}
+const bkNorm=v=>String(v||'').trim().toLowerCase();
+function bkRListe(){const vs=(BKV.restaurants||[]).map(x=>x.wahl||x.name),have=new Set(vs.map(bkNorm).concat((BKV.restaurants||[]).map(x=>bkNorm(x.name))));
+  const rest=[...new Set((D.restaurants||[]).map(x=>x.name).filter(n=>n&&!have.has(bkNorm(n))))];
+  return [...vs,...rest].sort((a,b)=>a.localeCompare(b,'de'))}
+function bkRFind(v){v=bkNorm(v);if(!v)return null;const L=BKV.restaurants||[];
+  const t=L.find(x=>bkNorm(x.wahl)===v)||L.find(x=>bkNorm(x.name)===v);
+  if(t)return{rname:t.name,adresse:(t.adresse||[]).join('\n'),telefon:t.telefon||'',attire:t.attire||'Smart Casual',sh:String(t.storno_h??6),schf:String(t.storno_chf??100),swort:t.storno_wort||'',prepaid:!!t.vorauszahlung,rvorlage:1};
+  const r=(D.restaurants||[]).find(x=>bkNorm(x.name)===v);
+  if(r)return{rname:r.name,adresse:r.adresse||'',telefon:bkTel(r.telefon),attire:'Smart Casual',sh:'6',schf:'100',swort:'',prepaid:false,rvorlage:2};
+  return null}
+const bkChf=v=>{const n=parseFloat(String(v||'').replace(/[^\d.]/g,''));return isFinite(n)?(Number.isInteger(n)?String(n):n.toFixed(2)):''};
+// Brief als Blöcke: {p:text} Absatz, {b:[zeilen]} fett, {tab:[[l,v]]}, {h:text} Überschrift; fuss = unten auf der Seite
 function bkInhalt(){
-  const en=BK.sprache==='en',d=bkDatum(BK.datum),P=BK.personen,car=(BK_CAR[BK.fahrzeug]||[BK.fahrzeug,BK.fahrzeug])[en?0:1];
-  const preis=BK.preis?(/^\d/.test(BK.preis.trim())?'CHF '+BK.preis.trim():BK.preis.trim()):'';
+  const en=BK.sprache==='en',P=String(BK.personen||'').trim();
+  if(BK.modus==='restaurant'){
+    const R=(BK.rname||BK.restaurant).trim(),d=bkDatumBrief(BK.datum),z=bkZeitBrief(BK.zeit),adr=String(BK.adresse||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const mittag=BK.zeit&&BK.zeit<'16:00',meal=en?(mittag?'lunch':'dinner'):(mittag?'Mittagessen':'Abendessen');
+    if(BK.rart==='noshow'){
+      const fee=bkChf(BK.schf),n=parseInt(P,10)||0,tot=fee&&n?bkChf(n*parseFloat(fee)):'';
+      const dk=(()=>{const a=bkYmd(BK.datum);return a?(en?`${BK_MON_EN[a[1]-1]} ${a[2]}`:`${a[2]}. ${BK_MON_DE[a[1]-1]}`):''})(),zk=bkZeitBrief(BK.zeit,1);
+      const blocks=en?[
+        {p:`We have been informed by ${R||'the restaurant'} that the ${meal} reservation under your name${dk?' on '+dk:''}${zk?' at '+zk:''} was not attended.`},
+        {p:`As the booking was made for ${n>1?'a total of '+n+' guests':n===1?'1 guest':'your party'}, the restaurant has advised us that a no-show fee of CHF ${fee||'…'} per person applies, as outlined in the reservation confirmation previously shared with you.`},
+        {p:`We would like to inform you that the total amount of CHF ${tot||'…'}, plus a 5% service charge, has been charged to your room account.`},
+        {p:`For your reference, I have reattached the original ${meal} confirmation outlining the cancellation policy.`},
+        {p:'We kindly ask for your understanding, as maintaining strong relationships with our partner restaurants is essential for securing exclusive bookings for our guests.'},
+        {p:'Please don’t hesitate to contact us if you have any questions.'}]:[
+        {p:`${R?'Das Restaurant '+R:'Das Restaurant'} hat uns mitgeteilt, dass die Reservierung zum ${meal} auf Ihren Namen${dk?' am '+dk:''}${BK.zeit?' um '+bkZeitBrief(BK.zeit):''} nicht wahrgenommen wurde.`},
+        {p:`Da die Reservierung für ${n>1?'insgesamt '+n+' Personen':n===1?'1 Person':'Ihre Gruppe'} bestand, verrechnet das Restaurant gemäss der Ihnen zugestellten Reservierungsbestätigung eine No-Show-Gebühr von CHF ${fee||'…'} pro Person.`},
+        {p:`Der Gesamtbetrag von CHF ${tot||'…'} zuzüglich 5 % Servicegebühr wurde Ihrem Zimmerkonto belastet.`},
+        {p:'Zu Ihrer Information habe ich die ursprüngliche Reservierungsbestätigung mit den Stornobedingungen nochmals angehängt.'},
+        {p:'Wir bitten um Ihr Verständnis. Gute Beziehungen zu unseren Partnerrestaurants sind wichtig, damit wir unseren Gästen auch künftig besondere Reservierungen ermöglichen können.'},
+        {p:'Bei Fragen stehen wir Ihnen jederzeit gerne zur Verfügung.'}];
+      return{betreff:(en?'No-show fee':'No-Show-Gebühr')+(R?' – '+R:'')+(dk?', '+dk:''),titel:en?'No-show fee':'No-Show-Gebühr',blocks,fuss:[]};
+    }
+    const L=en?['Date','Time','People','Attire']:['Datum','Zeit','Personen','Dresscode'];
+    const h=String(BK.sh||'').trim()||'6',chf=bkChf(BK.schf)||'100',wort=BK.swort==='after'?'after':'prior to';
+    const blocks=[{p:en?'Thank you for making a reservation through our Concierge Desk.':'Vielen Dank für Ihre Reservierung über unseren Concierge Desk.',l15:1},
+      {p:en?'We hereby want to confirm your reservation at':'Hiermit bestätigen wir Ihnen gerne Ihre Reservierung:',l15:1},
+      {b:[R,...adr,BK.telefon].filter(Boolean)},
+      {p:en?'The reservation takes place on':'Die Reservierung findet statt am',l15:1},
+      {tab:[[L[0],d],[L[1],z],[L[2],P],[L[3],BK.attire]]}];
+    if(BK.prepaid)blocks.push({p:en?'Kindly note that the reservation is only guaranteed once confirmed and prepaid.':'Bitte beachten Sie, dass die Reservierung erst nach Bestätigung und Vorauszahlung garantiert ist.'});
+    if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
+    blocks.push({p:en?'To constantly improve our service, we would appreciate if you share your feedback about the experience you had at this restaurant.':'Damit wir unseren Service stetig verbessern können, freuen wir uns über Ihr Feedback zu Ihrem Besuch in diesem Restaurant.',gap:1});
+    const fuss=[{h:en?'No Show and Last Minute Cancellation:':'No-Show und kurzfristige Stornierung:'},
+      {p:en?`We understand that your plans may change, though we would like to inform you that in case of a No-Show or a cancellation ${wort} ${h} hours before the reservation time a cancellation fee of CHF ${chf} per person may be issued. This may be charged to your room incl. a 5% hotel fee.`
+        :`Wir verstehen, dass sich Pläne ändern können. Bitte beachten Sie jedoch, dass bei Nichterscheinen oder einer Stornierung weniger als ${h} Stunden vor der Reservierung eine Gebühr von CHF ${chf} pro Person erhoben werden kann. Diese kann Ihrem Zimmer zuzüglich 5 % Hotelgebühr belastet werden.`,j:1}];
+    return{betreff:(en?'Reservation confirmation':'Reservierungsbestätigung')+(R?' – '+R:'')+(d?', '+d:''),titel:en?'Reservation confirmation':'Reservierungsbestätigung',blocks,fuss};
+  }
   if(BK.modus==='transfer'){
+    const d=bkDatum(BK.datum),car=(BK_CAR[BK.fahrzeug]||[BK.fahrzeug,BK.fahrzeug])[en?0:1];
+    const preis=BK.preis?(/^\d/.test(BK.preis.trim())?'CHF '+BK.preis.trim():BK.preis.trim()):'';
     const art=BK.art,an=art==='Anreise',ab=art==='Abreise';
     const von=BK.abholung||(an?(en?'Zurich Airport, arrivals hall':'Flughafen Zürich, Ankunftshalle'):(en?BK_HOTEL+', main entrance':BK_HOTEL+', Haupteingang'));
     const nach=BK.ziel||(an?BK_HOTEL:ab?(en?'Zurich Airport':'Flughafen Zürich'):'');
-    const L=en?{d:'Date',t:an?'Arrival time':ab?'Pick-up time':'Start time',f:'Flight',v:'Pick-up',z:'Destination',m:'Meeting point',du:'Duration',c:'Vehicle',p:'Passengers',pr:'Price',g:'Guest',r:'Room'}:{d:'Datum',t:an?'Ankunftszeit':ab?'Abholzeit':'Beginn',f:'Flug',v:'Abholung',z:'Ziel',m:'Treffpunkt',du:'Dauer',c:'Fahrzeug',p:'Personen',pr:'Preis',g:'Gast',r:'Zimmer'};
-    const kopf=[[L.g,bkGast()],[L.r,BK.zimmer]].filter(r=>r[1]);
-    const det=[[L.d,d],[L.t,BK.zeit],[L.f,BK.flug],...(art==='Dispo'?[[L.m,von],[L.du,BK.dauer]]:[[L.v,von],[L.z,nach]]),[L.c,car],[L.p,P],[L.pr,preis]].filter(r=>r[1]);
+    const L=en?{d:'Date',t:an?'Arrival time':ab?'Pick-up time':'Start time',f:'Flight',v:'Pick-up',z:'Destination',m:'Meeting point',du:'Duration',c:'Vehicle',p:'Passengers',pr:'Price'}:{d:'Datum',t:an?'Ankunftszeit':ab?'Abholzeit':'Beginn',f:'Flug',v:'Abholung',z:'Ziel',m:'Treffpunkt',du:'Dauer',c:'Fahrzeug',p:'Personen',pr:'Preis'};
+    const det=[[L.d,d],[L.t,bkZeitBrief(BK.zeit)],[L.f,BK.flug],...(art==='Dispo'?[[L.m,von],[L.du,BK.dauer]]:[[L.v,von],[L.z,nach]]),[L.c,car],[L.p,P],[L.pr,preis]].filter(r=>r[1]);
     const titel=en?{Anreise:'Arrival Transfer Confirmation',Abreise:'Departure Transfer Confirmation',Dispo:'Chauffeur Service Confirmation'}[art]:{Anreise:'Bestätigung Ankunftstransfer',Abreise:'Bestätigung Abreisetransfer',Dispo:'Bestätigung Chauffeur-Service'}[art];
     const intro=en?{Anreise:'Thank you for your reservation. It is our pleasure to confirm your arrival transfer as follows:',Abreise:'It is our pleasure to confirm your departure transfer as follows:',Dispo:'It is our pleasure to confirm your chauffeur service as follows:'}[art]
       :{Anreise:'Vielen Dank für Ihre Reservierung. Gerne bestätigen wir Ihnen Ihren Transfer bei der Ankunft:',Abreise:'Gerne bestätigen wir Ihnen Ihren Transfer bei der Abreise:',Dispo:'Gerne bestätigen wir Ihnen Ihren Chauffeur-Service:'}[art];
-    let s=en?{Anreise:'Your chauffeur will await you in the arrivals hall with a name sign. Kindly share your mobile number with us so that the chauffeur can reach you on arrival.',Abreise:'Your chauffeur will await you at the hotel entrance at the time indicated above.',Dispo:'Your chauffeur will be at your disposal for the time booked. Extensions are possible on request.'}[art]
-      :{Anreise:'Ihr Chauffeur erwartet Sie in der Ankunftshalle mit einem Namensschild. Bitte teilen Sie uns Ihre Mobilnummer mit, damit der Chauffeur Sie bei der Ankunft erreichen kann.',Abreise:'Ihr Chauffeur erwartet Sie zur oben genannten Zeit am Hoteleingang.',Dispo:'Ihr Chauffeur steht Ihnen für die gebuchte Zeit zur Verfügung. Eine Verlängerung ist auf Anfrage möglich.'}[art];
-    if(BK.storno)s+='\n\n'+(en?'Cancellations are free of charge up to 8 hours before the scheduled time. Later cancellations will be charged in full.':'Eine Stornierung ist bis 8 Stunden vor der vereinbarten Zeit kostenlos. Spätere Stornierungen werden voll verrechnet.');
-    if(BK.notiz)s=BK.notiz+'\n\n'+s;
-    s+='\n\n'+(en?(an?'We look forward to welcoming you to '+BK_HOTEL+'.':ab?'We wish you a pleasant journey and hope to welcome you back soon.':'Should you have any further wishes, please do not hesitate to contact us.'):(an?'Wir freuen uns, Sie im '+BK_HOTEL+' willkommen zu heissen.':ab?'Wir wünschen Ihnen eine angenehme Reise und freuen uns auf Ihren nächsten Besuch.':'Für weitere Wünsche stehen wir Ihnen jederzeit gerne zur Verfügung.'));
+    const blocks=[{p:intro,l15:1},{tab:det,lw:1}];
+    if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
+    blocks.push({p:en?{Anreise:'Your chauffeur will await you in the arrivals hall with a name sign. Kindly share your mobile number with us so that the chauffeur can reach you on arrival.',Abreise:'Your chauffeur will await you at the hotel entrance at the time indicated above.',Dispo:'Your chauffeur will be at your disposal for the time booked. Extensions are possible on request.'}[art]
+      :{Anreise:'Ihr Chauffeur erwartet Sie in der Ankunftshalle mit einem Namensschild. Bitte teilen Sie uns Ihre Mobilnummer mit, damit der Chauffeur Sie bei der Ankunft erreichen kann.',Abreise:'Ihr Chauffeur erwartet Sie zur oben genannten Zeit am Hoteleingang.',Dispo:'Ihr Chauffeur steht Ihnen für die gebuchte Zeit zur Verfügung. Eine Verlängerung ist auf Anfrage möglich.'}[art]});
+    blocks.push({p:en?(an?'We look forward to welcoming you to '+BK_HOTEL+'.':ab?'We wish you a pleasant journey and hope to welcome you back soon.':'Should you have any further wishes, please do not hesitate to contact us.'):(an?'Wir freuen uns, Sie im '+BK_HOTEL+' willkommen zu heissen.':ab?'Wir wünschen Ihnen eine angenehme Reise und freuen uns auf Ihren nächsten Besuch.':'Für weitere Wünsche stehen wir Ihnen jederzeit gerne zur Verfügung.')});
+    const fuss=BK.storno?[{h:en?'Cancellation:':'Stornierung:'},{p:en?'Cancellations are free of charge up to 8 hours before the scheduled time. Later cancellations will be charged in full.':'Eine Stornierung ist bis 8 Stunden vor der vereinbarten Zeit kostenlos. Spätere Stornierungen werden voll verrechnet.',j:1}]:[];
     const betreff=(en?{Anreise:'Your arrival transfer',Abreise:'Your departure transfer',Dispo:'Your chauffeur service'}[art]:{Anreise:'Ihr Transfer bei der Ankunft',Abreise:'Ihr Transfer bei der Abreise',Dispo:'Ihr Chauffeur-Service'}[art])+(d?(en?' on ':' am ')+d:'');
-    return{betreff,titel,intro,kopf,details:det,schluss:s};
+    return{betreff,titel,blocks,fuss};
   }
-  if(BK.modus==='restaurant'){
-    const r=BK.restaurant.trim();
-    const L=en?{rs:'Restaurant',a:'Address',d:'Date',t:'Time',p:'Guests',n:'Reservation under',g:'Guest',r:'Room'}:{rs:'Restaurant',a:'Adresse',d:'Datum',t:'Zeit',p:'Personen',n:'Reserviert auf',g:'Gast',r:'Zimmer'};
-    const kopf=[[L.g,bkGast()],[L.r,BK.zimmer]].filter(x=>x[1]);
-    const det=[[L.rs,r],[L.a,BK.adresse],[L.d,d],[L.t,BK.zeit],[L.p,P],[L.n,BK.reserviert||BK.name]].filter(x=>x[1]);
-    const mittag=BK.zeit&&BK.zeit<'16:00';
-    let s=BK.notiz?BK.notiz+'\n\n':'';
-    s+=en?'Should your plans change, please let us know and we will gladly adjust the reservation for you.\n\nWe wish you '+(mittag?'an enjoyable lunch.':'a wonderful evening.'):'Sollten sich Ihre Pläne ändern, geben Sie uns bitte Bescheid. Wir passen die Reservierung gerne für Sie an.\n\nWir wünschen Ihnen '+(mittag?'einen genussvollen Mittag.':'einen wunderbaren Abend.');
-    return{betreff:(en?'Your table reservation':'Ihre Tischreservierung')+(r?(en?' at ':' im ')+r:'')+(d?(en?' on ':' am ')+d:''),titel:en?'Restaurant Reservation Confirmation':'Bestätigung Tischreservierung',
-      intro:en?'It is our pleasure to confirm your table reservation as follows:':'Gerne bestätigen wir Ihnen Ihre Tischreservierung:',kopf,details:det,schluss:s};
-  }
-  return{betreff:BK.betreff,titel:'',intro:BK.text,kopf:[],details:[],schluss:''};
+  return{betreff:BK.betreff,titel:BK.betreff||'',blocks:String(BK.text||'').split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).map(p=>({p})),fuss:[]};
 }
-function bkText(){const c=bkInhalt(),en=BK.sprache==='en';
-  return [bkGruss(),'',c.intro,...(c.details.length?['',...c.details.map(([l,v])=>l+': '+v)]:[]),...(c.schluss?['',c.schluss]:[]),'',en?'Kind regards,':'Freundliche Grüsse','',bkSigText()].join('\n').replace(/\n{3,}/g,'\n\n')}
-function bkHtmlMail(prev){const c=bkInhalt(),en=BK.sprache==='en',p=t=>esc(t).replace(/\n/g,'<br>');
-  return `<div${prev?'':' style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222"'}><p>${p(bkGruss())}</p><p>${p(c.intro)}</p>${c.details.length?`<table${prev?'':' style="border-collapse:collapse;font-size:11pt"'}>${c.details.map(([l,v])=>`<tr><td${prev?'':' style="padding:2px 18px 2px 0;color:#555"'}>${esc(l)}</td><td${prev?'':' style="padding:2px 0"'}><b>${esc(v)}</b></td></tr>`).join('')}</table>`:''}${c.schluss?c.schluss.split('\n\n').map(x=>`<p>${p(x)}</p>`).join(''):''}<p>${en?'Kind regards,':'Freundliche Grüsse'}</p><p>${p(bkSigText())}</p></div>`}
+function bkText(){const c=bkInhalt(),out=[bkGruss(),''];
+  const blk=b=>b.p!=null?[b.p,'']:b.h?[b.h]:b.b?[...b.b,'']:b.tab?[...b.tab.filter(r=>r[1]).map(([l,v])=>l+': '+v),'']:[];
+  for(const b of c.blocks)out.push(...blk(b));
+  out.push(bkGrussformel(),'',bkSigText());
+  if(c.fuss.length){out.push('');for(const b of c.fuss)out.push(...blk(b))}
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function bkHtmlMail(prev){const c=bkInhalt(),p=t=>esc(t).replace(/\n/g,'<br>');
+  const st=x=>prev?'':` style="${x}"`;
+  const blk=b=>b.p!=null?`<p${st('margin:0 0 11pt'+(b.j?';text-align:justify':''))}>${p(b.p)}</p>`:b.h?`<p${st('margin:0 0 6pt')}>${esc(b.h)}</p>`
+    :b.b?`<p${st('margin:0 0 11pt')}><b>${b.b.map(esc).join('<br>')}</b></p>`
+    :b.tab?`<table${st('border-collapse:collapse;margin:0 0 11pt;font-family:\'Times New Roman\',Times,serif;font-size:11pt')}>${b.tab.map(([l,v])=>`<tr><td${st('padding:0 24pt 0 0;vertical-align:top')}><b>${esc(l)}</b></td><td${st('padding:0;vertical-align:top')}><b>${esc(v||'')}</b></td></tr>`).join('')}</table>`:'';
+  return `<div${st("font-family:'Times New Roman',Times,serif;font-size:11pt;color:#000")}><p${st('margin:0 0 22pt')}>${p(bkGruss())}</p>${c.blocks.map(blk).join('')}<p${st('margin:11pt 0 22pt')}>${esc(bkGrussformel())}</p><p${st('margin:0 0 11pt')}>${bkSigZeilen().map(([t,i])=>i?`<i>${esc(t)}</i>`:esc(t)).join('<br>')}</p>${c.fuss.length?`<p${st('margin:0')}>&nbsp;</p>`+c.fuss.map(blk).join(''):''}</div>`}
 function bkDruckHtml(){const c=bkInhalt(),en=BK.sprache==='en';
-  const heute=new Date().toLocaleDateString(en?'en-GB':'de-CH',{day:'numeric',month:'long',year:'numeric'});
-  return `<!DOCTYPE html><html lang="${en?'en':'de'}"><head><meta charset="utf-8"><title>${esc(c.titel)}</title>
-<style>@page{size:A4;margin:18mm 20mm}*{box-sizing:border-box}body{font:11pt/1.55 Jost,"Helvetica Neue",Arial,sans-serif;color:#22201c;margin:0}
-.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #b99868;padding-bottom:10px;margin-bottom:34px}
-.hn{font-family:"Cormorant Garamond",Georgia,serif;font-size:24pt;letter-spacing:.08em;text-transform:uppercase;line-height:1}.hs{font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:#8a6a3e}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22pt;margin:0 0 4px}.dt{color:#6b645a;font-size:10pt;margin-bottom:26px}
-table{border-collapse:collapse;width:100%;margin:18px 0 22px}td{padding:7px 0;border-bottom:1px solid #e6dfd3;vertical-align:top}td:first-child{width:34%;color:#6b645a;font-size:10pt;letter-spacing:.04em;text-transform:uppercase}
-p{margin:0 0 12px;white-space:pre-wrap}.sig{margin-top:26px;white-space:pre-wrap}.ft{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:8.5pt;color:#8a8378;letter-spacing:.12em;text-transform:uppercase}
-@media screen{body{max-width:800px;margin:30px auto;padding:0 30px}}</style></head><body>
-<div class="hd"><div><div class="hn">${esc(BK_HOTEL)}</div></div><div class="hs">Concierge</div></div>
-<h1>${esc(c.titel)}</h1><div class="dt">${esc(heute)}</div>
-<p>${esc(bkGruss())}</p><p>${esc(c.intro)}</p>
-<table>${[...c.kopf,...c.details].map(([l,v])=>`<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
-${c.schluss.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('')}
-<p>${en?'Kind regards,':'Freundliche Grüsse'}</p><div class="sig">${esc(bkSigText())}</div>
-<div class="ft">${esc(BK_HOTEL)} · Concierge</div>
+  const blk=b=>b.p!=null?`<p class="${b.l15?'l15':''}${b.j?' j':''}${b.gap?' gap':''}">${esc(b.p).replace(/\n/g,'<br>')}</p>`:b.h?`<p class="h">${esc(b.h)}</p>`
+    :b.b?`<p class="b">${b.b.map(esc).join('<br>')}</p>`
+    :b.tab?`<table class="${b.lw?'lw':''}">${b.tab.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${esc(v||'')}</td></tr>`).join('')}</table>`:'';
+  const logo=BKV.logo?`<img src="${BKV.logo}" alt="${esc(BK_HOTEL)}">`:`<div class="lt"><span></span>PARK HYATT ZÜRICH<span></span></div>`;
+  return `<!DOCTYPE html><html lang="${en?'en':'de'}"><head><meta charset="utf-8"><title>${esc(c.titel+(BK.name?' – '+BK.name:''))}</title>
+<style>@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0}body{font:11pt/1.2 "Times New Roman",Times,serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:296mm;padding:0 27.5mm 0 31.75mm;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.lk{height:64.9mm;padding-top:12.7mm;text-align:center}.lk img{width:65.8mm}
+.lt{font:15pt/1 "Times New Roman",serif;letter-spacing:.32em;display:inline-flex;flex-direction:column;gap:9px;align-items:center}.lt span{display:block;width:44mm;border-top:.6pt solid #000}
+.body{flex:1;display:flex;flex-direction:column;padding-bottom:25.4mm}
+p{margin:0 0 4.2mm;text-align:justify}.dear{margin-bottom:12.6mm;text-align:left}.l15{line-height:1.5;margin:0}.l15+.b,.l15+table{margin-top:4.2mm}
+.b{font-weight:bold;text-align:left;margin:0 0 4.2mm}.gap{margin-top:8.4mm}.j{text-align:justify}.h{margin:0 0 4.2mm;text-align:left}
+table{border-collapse:collapse;font-weight:bold;margin:0 0 4.2mm}td{padding:0;vertical-align:top}td:first-child{width:30mm}table.lw td:first-child{width:38mm}
+.gr{margin:8.4mm 0 12.6mm}.sig{line-height:1.2;text-align:left}.sig i{font-style:italic}
+.fuss{margin-top:auto;padding-top:8mm}.pg.mc .body{padding-bottom:36mm}.cl{position:absolute;left:0;right:0;bottom:10mm;text-align:center}.cl img{width:63mm}
+@media screen{body{background:#e9e6e0}.pg{margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15)}}</style></head><body>
+<div class="pg${bkClefs()&&BKV.clefs?' mc':''}"><div class="lk">${logo}</div><div class="body">
+<p class="dear">${esc(bkGruss())}</p>
+${c.blocks.map(blk).join('\n')}
+<p class="gr">${esc(bkGrussformel())}</p>
+<div class="sig">${bkSigZeilen().map(([t,i])=>i?`<i>${esc(t)}</i>`:esc(t)).join('<br>')}</div>
+${c.fuss.length?`<div class="fuss">${c.fuss.map(blk).join('\n')}</div>`:''}
+</div>${bkClefs()&&BKV.clefs?`<div class="cl"><img src="${BKV.clefs}" alt="Les Clefs d’Or Suisse"></div>`:''}</div>
 <script>window.addEventListener('load',()=>setTimeout(()=>window.print(),300))<\/script></body></html>`}
 function bkDruck(){const w=window.open('','_blank');const u=URL.createObjectURL(new Blob([bkDruckHtml()],{type:'text/html'}));
   if(w)w.location.href=u;else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
@@ -1159,49 +1235,60 @@ function bkDruck(){const w=window.open('','_blank');const u=URL.createObjectURL(
 function renderBaukasten(){
   const o=(v,t,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(t)}</option>`;
   const inp=(k,l,ph,ty)=>`<label>${esc(l)}<input data-bk="${k}"${ty?` type="${ty}"`:''} value="${esc(BK[k]||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
-  const m=BK.modus,sigs=bkSigs();
+  const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
-  let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Mail entsteht rechts und lässt sich in Outlook kopieren oder als PDF drucken.</p></div></div>
-  <div class="bar" role="group" aria-label="Anlass">${[['transfer','Transferbestätigung'],['restaurant','Restaurantbestätigung'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
+  let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
+  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
    <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
-  <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">
-   <div class="row2"><label>Anrede<select data-bk="anrede">${BK_ANR.map(([v,t])=>o(v,t,BK.anrede)).join('')}</select></label>${inp('name','Nachname','z. B. Smith')}</div>
-   <div class="row2">${inp('vorname','Vorname (freiwillig)')}${inp('zimmer','Zimmer (freiwillig)')}</div>`;
+  <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
+  if(m==='restaurant')h+=`<div class="seg" role="group" aria-label="Art">${[['best','Bestätigung'],['noshow','No-Show-Gebühr']].map(([v,t])=>`<button class="btn sm${BK.rart===v?' pri':''}" type="button" data-bkr="${v}" aria-pressed="${BK.rart===v}">${esc(t)}</button>`).join('')}</div>`;
+  h+=`<div class="row2"><label>Anrede<select data-bk="anrede">${BK_ANR.map(([v,t])=>o(v,t,BK.anrede)).join('')}</select></label>${inp('name','Nachname','z. B. Smith')}</div>
+   ${BK.anrede==='none'?inp('vorname','Vorname'):''}`;
+  if(m==='restaurant'){
+    const rl=bkRListe(),hint=BK.rvorlage===1?'Aus unserer Vorlage: Adresse, Telefon, Dresscode und Storno übernommen.':BK.rvorlage===2?'Nicht in den Vorlagen: Adresse aus den Empfehlungen, Storno 6 Std. / CHF 100 als Standard. Bitte prüfen.':(BK.restaurant.trim()?'Unbekanntes Restaurant: Felder bitte selbst ausfüllen.':(BKV.restaurants||[]).length+' Restaurants aus unseren Vorlagen. Name eintippen und auswählen.');
+    h+=`<label>Restaurant<input data-bk="restaurant" list="bkRl" value="${esc(BK.restaurant)}" placeholder="Name eintippen und auswählen" autocomplete="off"></label><datalist id="bkRl">${rl.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+     <p class="hint" style="margin:-8px 0 0">${esc(hint)}</p>
+     <div class="row2"><label>Adresse<textarea data-bk="adresse" rows="2" style="min-height:64px">${esc(BK.adresse)}</textarea></label>${inp('telefon','Telefon','0041 44 …')}</div>`;
+  }
   if(m!=='mail')h+=`<div class="row3">${inp('datum','Datum','','date')}${inp('zeit',m==='transfer'?(BK.art==='Anreise'?'Ankunftszeit':BK.art==='Abreise'?'Abholzeit':'Beginn'):'Zeit','','time')}${inp('personen','Personen')}</div>`;
+  if(m==='restaurant'&&!ns)h+=`<div class="row3"><label>Dresscode (Attire)<select data-bk="attire">${[...new Set([...BK_ATT,BK.attire].filter(Boolean))].map(v=>o(v,v,BK.attire)).join('')}</select></label>${inp('sh','Storno: Stunden vorher','6')}${inp('schf','Gebühr CHF pro Person','100')}</div>
+   <label class="chk"><input type="checkbox" data-bk="prepaid"${BK.prepaid?' checked':''}> Nur mit Vorauszahlung garantiert (Hinweis im Brief)</label>`;
+  if(ns){const n=parseInt(BK.personen,10)||0,f=parseFloat(BK.schf)||0;
+    h+=`<div class="row2">${inp('schf','No-Show-Gebühr CHF pro Person','100')}<label>Total<input value="${n&&f?'CHF '+bkChf(n*f)+' + 5 %':''}" readonly tabindex="-1" data-l="Total"></label></div>`}
   if(m==='transfer')h+=`<div class="seg" role="group" aria-label="Art">${['Anreise','Abreise','Dispo'].map(v=>`<button class="btn sm${BK.art===v?' pri':''}" type="button" data-bka="${v}" aria-pressed="${BK.art===v}">${v}</button>`).join('')}</div>
    <div class="row2">${inp('flug','Flugnummer','LX 1234')}<label>Fahrzeug<select data-bk="fahrzeug">${Object.keys(BK_CAR).map(v=>o(v,v,BK.fahrzeug)).join('')}</select></label></div>
    <div class="row2">${inp('abholung',BK.art==='Dispo'?'Treffpunkt':'Abholung',BK.art==='Anreise'?'Flughafen Zürich (Standard)':'Hotel (Standard)')}${BK.art==='Dispo'?inp('dauer','Dauer','4 Stunden'):inp('ziel','Ziel',BK.art==='Anreise'?'Hotel (Standard)':'Flughafen Zürich (Standard)')}</div>
    ${inp('preis','Preis','z. B. 165.00 (leer = nicht erwähnen)')}
    <label class="chk"><input type="checkbox" data-bk="storno"${BK.storno?' checked':''}> Stornobedingungen erwähnen (bis 8 Std. vorher kostenlos)</label>`;
-  if(m==='restaurant')h+=`<label>Restaurant<input data-bk="restaurant" list="bkRl" value="${esc(BK.restaurant)}" placeholder="Name eintippen, Adresse kommt aus den Empfehlungen"></label><datalist id="bkRl">${[...new Set((D.restaurants||[]).map(x=>x.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
-   <div class="row2">${inp('adresse','Adresse')}${inp('reserviert','Reserviert auf Name','leer = Nachname')}</div>`;
   if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
    <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
-  else h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="Erscheint vor dem Schluss, z. B. Kindersitz bestellt oder Tisch am Fenster">${esc(BK.notiz)}</textarea></label>`;
+  else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
   h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
    ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
    <p class="hint" style="margin:0"><a href="#" id="bkReset">Felder leeren</a></p>
   </form>
   <section class="box bkp"><h3>Vorschau</h3><div id="bkOut" data-notr>${bkPrev()}</div>
-   <div class="acts bka"><button class="btn pri" type="button" id="bkCopy">Mail kopieren</button><button class="btn" type="button" id="bkSub">Betreff kopieren</button><button class="btn" type="button" id="bkOl">In Outlook öffnen</button>${m!=='mail'?'<button class="btn" type="button" id="bkPdf">Drucken / PDF</button>':''}</div>
-   <p class="hint">„Mail kopieren“ übernimmt die Formatierung. In Outlook einfach einfügen (Strg+V).</p></section></div>`;
+   <div class="acts bka">${m!=='mail'?'<button class="btn pri" type="button" id="bkPdf">Drucken / PDF</button>':''}<button class="btn${m==='mail'?' pri':''}" type="button" id="bkCopy">Mail kopieren</button><button class="btn" type="button" id="bkSub">Betreff kopieren</button><button class="btn" type="button" id="bkOl">In Outlook öffnen</button></div>
+   <p class="hint">„Drucken / PDF“ ergibt den Brief wie die Word-Vorlage (mit Briefkopf). „Mail kopieren“ übernimmt die Formatierung, in Outlook einfach einfügen (Strg+V).</p></section></div>`;
   return h;
 }
-function bkPrev(){const c=bkInhalt();return `<div class="bks"><span class="hint">${LANG==='en'?'Subject':'Betreff'}</span><br><b>${esc(c.betreff||'')}</b></div><div class="bkm" dir="auto">${bkHtmlMail(true)}</div>`}
+function bkPrev(){const c=bkInhalt();return `<div class="bks"><span class="hint">${LANG==='en'?'Subject':'Betreff'}</span><br><b>${esc(c.betreff||'')}</b></div><div class="bkm bkbrief" dir="auto">${bkHtmlMail(true)}</div>`}
 function bindBaukasten(){
   const f=$('#bkF');if(!f)return;const main=$('#main');
-  const full=()=>{const a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.bk:null;main.innerHTML=renderBaukasten();bindBaukasten();if(a){const e=$(`[data-bk="${a}"]`);if(e)e.focus()}};
+  const full=()=>{const ae=document.activeElement,a=ae&&ae.dataset?ae.dataset.bk:null;main.innerHTML=renderBaukasten();bindBaukasten();if(a){const e=$(`[data-bk="${a}"]`);if(e){e.focus();try{if(e.value!=null&&e.setSelectionRange&&/^(text|search|tel|email|)$/.test(e.type||''))e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}};
   f.querySelectorAll('[data-bk]').forEach(el=>{const k=el.dataset.bk;
     const h=()=>{BK[k]=el.type==='checkbox'?el.checked:el.value;
       if(k==='sig'){try{localStorage.setItem('bkSig',BK.sig)}catch(e){}}
-      if(k==='restaurant'){const r=(D.restaurants||[]).find(x=>String(x.name||'').toLowerCase()===BK.restaurant.trim().toLowerCase());if(r&&r.adresse){BK.adresse=r.adresse;const a=$('[data-bk="adresse"]');if(a)a.value=r.adresse}}
+      if(k==='restaurant'){const r=bkRFind(BK.restaurant);if(r){Object.assign(BK,r);full();return}if(BK.rvorlage){BK.rvorlage=0;BK.rname=''}}
+      if(k==='anrede'||(BK.rart==='noshow'&&(k==='personen'||k==='schf'))){if(k==='anrede'){full();return}const t=f.querySelector('[data-l="Total"]');if(t){const n=parseInt(BK.personen,10)||0,g=parseFloat(BK.schf)||0;t.value=n&&g?'CHF '+bkChf(n*g)+' + 5 %':''}}
       $('#bkOut').innerHTML=bkPrev()};
     if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h});
   const bb=f.querySelector('[data-bkb]');if(bb)bb.onchange=()=>{const[c,id]=bb.value.split(':');const x=(D[c]||[]).find(y=>y._id===id);if(x){BK.text=(BK.text?BK.text.trim()+'\n\n':'')+String(x.text||'').trim();if(!BK.betreff&&x.betreff)BK.betreff=x.betreff;full()}};
   main.querySelectorAll('[data-bkm]').forEach(b=>b.onclick=()=>{BK.modus=b.dataset.bkm;full()});
   main.querySelectorAll('[data-bkl]').forEach(b=>b.onclick=()=>{BK.sprache=b.dataset.bkl;full()});
   main.querySelectorAll('[data-bka]').forEach(b=>b.onclick=()=>{BK.art=b.dataset.bka;full()});
-  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','zimmer','datum','zeit','flug','abholung','ziel','dauer','preis','restaurant','adresse','reserviert','notiz','betreff','text'])BK[k]='';BK.personen='2';full()};
+  main.querySelectorAll('[data-bkr]').forEach(b=>b.onclick=()=>{BK.rart=b.dataset.bkr;full()});
+  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','flug','abholung','ziel','dauer','preis','restaurant','rname','adresse','telefon','swort','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0});full()};
   $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
   $('#bkSub').onclick=async()=>{try{await navigator.clipboard.writeText(bkInhalt().betreff||'');toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
   $('#bkOl').onclick=()=>{const c=bkInhalt(),to=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BK.email.trim())?BK.email.trim():'';location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(c.betreff||'')+'&body='+encodeURIComponent(bkText())};
@@ -1306,11 +1393,14 @@ const I18N={
 'Was kostet der Versand mit der Post? Angaben eintragen, der Preis steht sofort da und lässt sich dem Gast direkt sagen.':'What does sending with Swiss Post cost? Enter the details and the price appears straight away, ready to tell the guest.','Stand':'As of','Listenpreise der Schweizerischen Post, Stand Dezember 2026. Ab 1. Januar 2027 werden Briefe teurer: die Seite rechnet nach dem Versanddatum. Im Zweifel':'Swiss Post list prices, as of December 2026. Letters get more expensive from 1 January 2027: the page calculates by shipping date. If in doubt','Post-Rechner ↗':'Post calculator ↗','Was wird verschickt?':'What is being sent?','Brief / Dokumente':'Letter / documents','Paket':'Parcel','Kleine Ware ins Ausland (bis 2 kg)':'Small goods abroad (up to 2 kg)','Wohin?':'Where to?','Schweiz und Liechtenstein':'Switzerland and Liechtenstein','Europa':'Europe','Übrige Welt (USA, Asien …)':'Rest of the world (USA, Asia …)','Gewicht':'Weight','Einheit':'Unit','Gramm':'grams','Kilogramm':'kilograms','Format':'Size','Bis B5 (max. 25 × 17,6 cm)':'Up to B5 (max. 25 × 17.6 cm)','Bis B4 (max. 35,3 × 25 cm)':'Up to B4 (max. 35.3 × 25 cm)','Dicke':'Thickness','Bis 2 cm':'Up to 2 cm','2 bis 5 cm':'2 to 5 cm','Einschreiben (mit Unterschrift)':'Registered (with signature)','Versanddatum':'Shipping date','Tarif 2026 (nach Versanddatum)':'2026 rates (by shipping date)','Tarif ab 1.1.2027 (nach Versanddatum)':'Rates from 1 Jan 2027 (by shipping date)','Gut zu wissen':'Good to know','Briefe Schweiz: A-Post kommt am nächsten Werktag, B-Post innert 3 Werktagen.':'Letters in Switzerland: A-Post arrives the next working day, B-Post within 3 working days.','Ab 2027: Standardbrief nur noch bis 50 g, Briefe höchstens 2 cm dick. Für 2–5 cm gibt es den neuen Volumenbrief.':'From 2027: standard letters only up to 50 g, letters at most 2 cm thick. For 2–5 cm there is the new bulky letter.','Pakete Schweiz: bis 100 × 60 × 60 cm und 30 kg, grösser ist Sperrgut.':'Parcels in Switzerland: up to 100 × 60 × 60 cm and 30 kg, larger counts as bulky goods.','Ausland: Für Waren braucht es immer eine Zollinhaltserklärung. Für Dokumente nicht.':'Abroad: goods always need a customs declaration. Documents do not.','Paketpreise bleiben laut Post bis 2029 gleich.':'According to Swiss Post, parcel prices stay the same until 2029.','z. B. 250':'e.g. 250','günstigste':'cheapest','Masse in cm (für Sperrgut, freiwillig)':'Dimensions in cm (for bulky goods, optional)','Länge':'Length','Breite':'Width','Höhe':'Height','Signatur (+1.50)':'Signature (+1.50)','Assurance bis CHF 5000 (+7.00)':'Insurance up to CHF 5000 (+7.00)','Fragile (+7.50)':'Fragile (+7.50)','Samstagzustellung (+3.80)':'Saturday delivery (+3.80)','Zusatzleistungen gelten für Priority.':'Extras apply to Priority.','Versichert (+15.00)':'Insured (+15.00)','Kleinware mit Sendungsverfolgung (+5.00)':'Small goods with tracking (+5.00)','Preis':'Price',
 // Antwort-Baukasten
 'Anlass und Sprache wählen, Felder ausfüllen. Die Mail entsteht rechts und lässt sich in Outlook kopieren oder als PDF drucken.':'Choose the occasion and language, fill in the fields. The email appears on the right and can be copied into Outlook or printed as PDF.','Transferbestätigung':'Transfer confirmation','Restaurantbestätigung':'Restaurant confirmation','E-Mail':'Email','English':'English','Anrede':'Salutation','Ohne Anrede (Vor- und Nachname)':'No title (first and last name)','Nachname':'Last name','Vorname (freiwillig)':'First name (optional)','Zimmer (freiwillig)':'Room (optional)','Ankunftszeit':'Arrival time','Abholzeit':'Pick-up time','Beginn':'Start','Treffpunkt':'Meeting point','Abholung':'Pick-up','Mercedes S-Klasse':'Mercedes S-Class','Mercedes V-Klasse':'Mercedes V-Class','Stornobedingungen erwähnen (bis 8 Std. vorher kostenlos)':'Mention cancellation terms (free up to 8 hrs before)','Zusatz (freiwillig)':'Additional note (optional)','Signatur':'Signature','Concierge (allgemein)':'Concierge (general)','E-Mail des Gastes (für Outlook)':'Guest email (for Outlook)','Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.':'Create signatures under Templates → Signatures, then choose them here.','Felder leeren':'Clear fields','Vorschau':'Preview','Mail kopieren':'Copy email','Betreff kopieren':'Copy subject','In Outlook öffnen':'Open in Outlook','„Mail kopieren“ übernimmt die Formatierung. In Outlook einfach einfügen (Strg+V).':'“Copy email” keeps the formatting. Just paste into Outlook (Ctrl+V).','Anlass':'Occasion','Sprache der Mail':'Email language','z. B. Smith':'e.g. Smith','Flughafen Zürich (Standard)':'Zurich Airport (default)','Hotel (Standard)':'Hotel (default)','z. B. 165.00 (leer = nicht erwähnen)':'e.g. 165.00 (empty = not mentioned)','Erscheint vor dem Schluss, z. B. Kindersitz bestellt oder Tisch am Fenster':'Appears before the closing, e.g. child seat ordered or window table','4 Stunden':'4 hours','Name eintippen, Adresse kommt aus den Empfehlungen':'Type a name, the address comes from the recommendations','leer = Nachname':'empty = last name','Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.':'Your message. Salutation and closing are added automatically.','Textbaustein einfügen':'Insert text snippet','Mail kopiert':'Email copied','Mail kopiert (ohne Formatierung)':'Email copied (without formatting)','Betreff kopiert':'Subject copied','Kopieren nicht erlaubt: Text in der Vorschau markieren':'Copying not allowed: select the text in the preview','Art':'Type','Anreise':'Arrival','Abreise':'Departure','Ziel':'Destination','Dauer':'Duration',
+// Antwort-Baukasten nach Word-Vorlagen
+'Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.':'Choose the occasion and language, fill in the fields. The confirmation appears on the right like our Word template and can be printed as PDF or copied into Outlook.','No-Show-Gebühr':'No-show fee','Vorname':'First name','Name eintippen und auswählen':'Type a name and choose','Aus unserer Vorlage: Adresse, Telefon, Dresscode und Storno übernommen.':'From our template: address, phone, attire and cancellation filled in.','Nicht in den Vorlagen: Adresse aus den Empfehlungen, Storno 6 Std. / CHF 100 als Standard. Bitte prüfen.':'Not in our templates: address from the recommendations, cancellation 6 hrs / CHF 100 as default. Please check.','Unbekanntes Restaurant: Felder bitte selbst ausfüllen.':'Unknown restaurant: please fill in the fields yourself.','Dresscode (Attire)':'Dress code (attire)','Storno: Stunden vorher':'Cancellation: hours before','Gebühr CHF pro Person':'Fee CHF per person','Nur mit Vorauszahlung garantiert (Hinweis im Brief)':'Only guaranteed with prepayment (note in letter)','No-Show-Gebühr CHF pro Person':'No-show fee CHF per person','Total':'Total','Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':'Appears after the details, e.g. window table or birthday cake ordered','Erscheint nach den Details, z. B. Kindersitz bestellt':'Appears after the details, e.g. child seat ordered','„Drucken / PDF“ ergibt den Brief wie die Word-Vorlage (mit Briefkopf). „Mail kopieren“ übernimmt die Formatierung, in Outlook einfach einfügen (Strg+V).':'“Print / PDF” creates the letter like the Word template (with letterhead). “Copy email” keeps the formatting, just paste into Outlook (Ctrl+V).','Signaturen des Concierge-Teams für Briefe und Mails aus dem Antwort-Baukasten.':'Signatures of the concierge team for letters and emails from the reply builder.','Unsere drei Signaturen aus den Word-Vorlagen sind automatisch drin. Wer eine ändert und speichert, macht sie zur eigenen Version.':'Our three signatures from the Word templates are included automatically. Editing and saving one makes it your own version.','Zweite Zeile (z. B. Les Clefs d’Or)':'Second line (e.g. Les Clefs d’Or)','Grussformel (Englisch)':'Closing (English)','Les Clefs d’Or-Logo im Brief':'Les Clefs d’Or logo in letter','Nein':'No','Signatur frei (ersetzt Name, Funktion und zweite Zeile)':'Free signature (replaces name, position and second line)',
 'Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
+ [/^(\d+) Restaurants aus unseren Vorlagen\. Name eintippen und auswählen\.$/,'$1 restaurants from our templates. Type a name and choose.'],
  [/^(\d+) von (\d+) Einträgen$/,'$1 of $2 entries'],
  [/^(.+): alle$/,(m,a)=>T(a)+': all'],
  [/^Sortieren: (.+)$/,(m,a)=>'Sort: '+T(a)],

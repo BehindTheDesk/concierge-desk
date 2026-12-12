@@ -1080,14 +1080,19 @@ function bindPaket(){
 // Restaurantdaten (Adresse, Telefon, Dresscode, Stornofrist), Briefkopf und Signaturen kommen verschlüsselt
 // aus feeds/bkvorlagen.enc und feeds/signaturen.enc (Quelle privat, siehe bkvorlagen_build.py).
 const BK_HOTEL='Park Hyatt Zurich';
-let BKV={restaurants:[],logo:'',clefs:''};
+let BKV={restaurants:[],stylisten:[],transfer:{},logo:'',clefs:''};
 const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'',datum:'',zeit:'',personen:'2',sig:'',
-  art:'Anreise',flug:'',abholung:'',ziel:'',fahrzeug:'Mercedes S-Klasse',dauer:'',preis:'',storno:true,
+  art:'Anreise',tort:'ap',rueck:false,datum2:'',zeit2:'',flug:'',zug:'',gleis:'',abholung:'',ziel:'',ziel2:'',stops:'',fz:'S',fzfrei:'',preis:'',comp:false,kontakt:'',
+  stn:'',sname:'',sadresse:'',stelefon:'',shinweis:'',ssh:'24',slabel:'Treatment',skosten:'treatment',leistung:'',svorlage:0,
   rart:'best',restaurant:'',rname:'',adresse:'',telefon:'',attire:'Smart Casual',sh:'6',schf:'100',swort:'',prepaid:false,rvorlage:0,
   notiz:'',betreff:'',text:''};
 try{const s=localStorage.getItem('bkSig');if(s)BK.sig=s}catch(e){}
 const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['prof','Prof. Dr.'],['mrmrs','Mr. & Mrs. / Herr & Frau'],['fam','Family / Familie'],['none','Ohne Anrede (Vor- und Nachname)']];
-const BK_CAR={'Mercedes S-Klasse':['Mercedes-Benz S-Class','Mercedes-Benz S-Klasse'],'Mercedes V-Klasse':['Mercedes-Benz V-Class (up to 6 guests)','Mercedes-Benz V-Klasse (bis 6 Gäste)'],'Maybach':['Mercedes-Maybach','Mercedes-Maybach'],'Mercedes GLS':['Mercedes-Benz GLS','Mercedes-Benz GLS'],'Sprinter':['Mercedes-Benz Sprinter','Mercedes-Benz Sprinter']};
+const BK_FZ={S:['Mercedes-Benz S Class (for up to 2 people and 2 check-in size suitcases)','Mercedes-Benz S-Klasse (für bis zu 2 Personen und 2 Aufgabegepäckstücke)'],V:['Mercedes-Benz V Class (for up to 6 people and 6 check-in size suitcases)','Mercedes-Benz V-Klasse (für bis zu 6 Personen und 6 Gepäckstücke)'],Sprinter:['Mercedes-Benz Sprinter (for up to 15 people)','Mercedes-Benz Sprinter (für bis zu 15 Personen)']};
+const BK_FZN=[['S','Mercedes S-Klasse'],['V','Mercedes V-Klasse'],['Sprinter','Mercedes Sprinter'],['Andere','Anderes Fahrzeug (frei)']];
+function bkTrPreis(){const TV=BKV.transfer||{},pr=(TV.preise||{})[BK.fz]||{},dis=BK.art==='Dispo';return dis?pr.h:(BK.tort==='hb'?pr.hb:pr.ap)}
+function bkSFind(v){v=bkNorm(v);if(!v)return null;const t=(BKV.stylisten||[]).find(x=>bkNorm(x.wahl||x.name)===v);
+  return t?{sname:t.name,sadresse:(t.adresse||[]).join('\n'),stelefon:t.telefon||'',shinweis:t.hinweis||'',ssh:String(t.storno_h??24),slabel:t.label||'',skosten:t.kosten||'treatment',svorlage:1}:null}
 const BK_ATT=['Casual','Smart Casual','Smart Elegant','Elegant'];
 const BK_MON_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const BK_MON_DE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -1171,24 +1176,47 @@ function bkInhalt(){
     return{betreff:(en?'Reservation confirmation':'Reservierungsbestätigung')+(R?' – '+R:'')+(d?', '+d:''),titel:en?'Reservation confirmation':'Reservierungsbestätigung',blocks,fuss};
   }
   if(BK.modus==='transfer'){
-    const d=bkDatum(BK.datum),car=(BK_CAR[BK.fahrzeug]||[BK.fahrzeug,BK.fahrzeug])[en?0:1];
-    const preis=BK.preis?(/^\d/.test(BK.preis.trim())?'CHF '+BK.preis.trim():BK.preis.trim()):'';
-    const art=BK.art,an=art==='Anreise',ab=art==='Abreise';
-    const von=BK.abholung||(an?(en?'Zurich Airport, arrivals hall':'Flughafen Zürich, Ankunftshalle'):(en?BK_HOTEL+', main entrance':BK_HOTEL+', Haupteingang'));
-    const nach=BK.ziel||(an?BK_HOTEL:ab?(en?'Zurich Airport':'Flughafen Zürich'):'');
-    const L=en?{d:'Date',t:an?'Arrival time':ab?'Pick-up time':'Start time',f:'Flight',v:'Pick-up',z:'Destination',m:'Meeting point',du:'Duration',c:'Vehicle',p:'Passengers',pr:'Price'}:{d:'Datum',t:an?'Ankunftszeit':ab?'Abholzeit':'Beginn',f:'Flug',v:'Abholung',z:'Ziel',m:'Treffpunkt',du:'Dauer',c:'Fahrzeug',p:'Personen',pr:'Preis'};
-    const det=[[L.d,d],[L.t,bkZeitBrief(BK.zeit)],[L.f,BK.flug],...(art==='Dispo'?[[L.m,von],[L.du,BK.dauer]]:[[L.v,von],[L.z,nach]]),[L.c,car],[L.p,P],[L.pr,preis]].filter(r=>r[1]);
-    const titel=en?{Anreise:'Arrival Transfer Confirmation',Abreise:'Departure Transfer Confirmation',Dispo:'Chauffeur Service Confirmation'}[art]:{Anreise:'Bestätigung Ankunftstransfer',Abreise:'Bestätigung Abreisetransfer',Dispo:'Bestätigung Chauffeur-Service'}[art];
-    const intro=en?{Anreise:'Thank you for your reservation. It is our pleasure to confirm your arrival transfer as follows:',Abreise:'It is our pleasure to confirm your departure transfer as follows:',Dispo:'It is our pleasure to confirm your chauffeur service as follows:'}[art]
-      :{Anreise:'Vielen Dank für Ihre Reservierung. Gerne bestätigen wir Ihnen Ihren Transfer bei der Ankunft:',Abreise:'Gerne bestätigen wir Ihnen Ihren Transfer bei der Abreise:',Dispo:'Gerne bestätigen wir Ihnen Ihren Chauffeur-Service:'}[art];
-    const blocks=[{p:intro,l15:1},{tab:det,lw:1}];
+    const TV=BKV.transfer||{},art=BK.art,an=art==='Anreise',ab=art==='Abreise',dis=art==='Dispo',hb=!dis&&BK.tort==='hb',rk=an&&BK.rueck;
+    const HOT=BK_HOTEL,ORT=hb?(en?'Zurich Main Station (Zurich HB)':'Zürich Hauptbahnhof (Zürich HB)'):(en?'Zurich Airport (ZRH)':'Flughafen Zürich (ZRH)');
+    const fz=BK.fz==='Andere'?BK.fzfrei.trim():(BK_FZ[BK.fz]||['',''])[en?0:1];
+    const pv=String(BK.preis||'').trim(),std=bkTrPreis(),num=/^\d+([.,]\d+)?$/.test(pv)?parseFloat(pv.replace(',','.')):(pv?NaN:(std!=null?Number(std):NaN));
+    const vat=en?'(incl. VAT, gratuities are not included)':'(inkl. MWST, Trinkgelder sind nicht inkludiert)';
+    const preis=BK.comp?'':!isNaN(num)?(dis?`CHF ${num} ${en?'per hour':'pro Stunde'} ${vat}`:`CHF ${num.toFixed(2)} ${vat}`):pv;
+    const L=en?{d:'Date',t:'Time',f:'Flight',z:'Train',g:'Platform',v:'Pick up',n:'Drop off',s:'Stop by',c:'Vehicle',p:'Price',k:'Driver Details and Contact'}:{d:'Datum',t:'Uhrzeit',f:'Flugnummer',z:'Zug',g:'Gleis',v:'Abholung',n:'Ziel',s:'Zwischenhalte',c:'Fahrzeug',p:'Preis',k:'Kontaktdaten und Fahrerinformation'};
+    const d1=bkDatumBrief(BK.datum),von=BK.abholung.trim()||(an?ORT:HOT),nach=BK.ziel.trim()||(an?HOT:ab?ORT:'');
+    const leg1=[[L.d,d1],[L.t,bkZeitBrief(BK.zeit)],...(an&&!hb?[[L.f,BK.flug]]:[]),...(an&&hb?[[L.z,BK.zug],[L.g,BK.gleis]]:[]),[L.v,von],...(dis?[[L.s,BK.stops]]:[[L.n,nach]]),[L.c,fz],[L.p,preis]].filter(x=>String(x[1]||'').trim());
+    const blocks=[{p:en?`Thank you for booking ${rk?'transfers':'a transfer'} with our Concierge Desk.`:(rk?'Vielen Dank, dass Sie Ihre Transfers durch unseren Concierge Desk gebucht haben.':'Vielen Dank, dass Sie einen Transfer durch unseren Concierge Desk gebucht haben.')},
+      {p:en?'We hereby want to confirm your transportation for:':(rk?'Gerne bestätigen wir Ihnen diese wie folgt:':'Gerne bestätigen wir Ihnen diesen wie folgt:')},{tab:leg1}];
+    if(rk)blocks.push({tab:[[L.d,bkDatumBrief(BK.datum2)],[L.t,bkZeitBrief(BK.zeit2)],[L.v,HOT],[L.n,BK.ziel2.trim()||BK.abholung.trim()||ORT],[L.c,fz],[L.p,preis]].filter(x=>String(x[1]||'').trim())});
+    const kon=BK.kontakt.trim()||TV.kontakt||'';if(kon)blocks.push({tab:[[L.k,kon]]});
     if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
-    blocks.push({p:en?{Anreise:'Your chauffeur will await you in the arrivals hall with a name sign. Kindly share your mobile number with us so that the chauffeur can reach you on arrival.',Abreise:'Your chauffeur will await you at the hotel entrance at the time indicated above.',Dispo:'Your chauffeur will be at your disposal for the time booked. Extensions are possible on request.'}[art]
-      :{Anreise:'Ihr Chauffeur erwartet Sie in der Ankunftshalle mit einem Namensschild. Bitte teilen Sie uns Ihre Mobilnummer mit, damit der Chauffeur Sie bei der Ankunft erreichen kann.',Abreise:'Ihr Chauffeur erwartet Sie zur oben genannten Zeit am Hoteleingang.',Dispo:'Ihr Chauffeur steht Ihnen für die gebuchte Zeit zur Verfügung. Eine Verlängerung ist auf Anfrage möglich.'}[art]});
-    blocks.push({p:en?(an?'We look forward to welcoming you to '+BK_HOTEL+'.':ab?'We wish you a pleasant journey and hope to welcome you back soon.':'Should you have any further wishes, please do not hesitate to contact us.'):(an?'Wir freuen uns, Sie im '+BK_HOTEL+' willkommen zu heissen.':ab?'Wir wünschen Ihnen eine angenehme Reise und freuen uns auf Ihren nächsten Besuch.':'Für weitere Wünsche stehen wir Ihnen jederzeit gerne zur Verfügung.')});
-    const fuss=BK.storno?[{h:en?'Cancellation:':'Stornierung:'},{p:en?'Cancellations are free of charge up to 8 hours before the scheduled time. Later cancellations will be charged in full.':'Eine Stornierung ist bis 8 Stunden vor der vereinbarten Zeit kostenlos. Spätere Stornierungen werden voll verrechnet.',j:1}]:[];
-    const betreff=(en?{Anreise:'Your arrival transfer',Abreise:'Your departure transfer',Dispo:'Your chauffeur service'}[art]:{Anreise:'Ihr Transfer bei der Ankunft',Abreise:'Ihr Transfer bei der Abreise',Dispo:'Ihr Chauffeur-Service'}[art])+(d?(en?' on ':' am ')+d:'');
-    return{betreff,titel,blocks,fuss};
+    const meet=dis?'':an?(hb?(en?'The driver will await you with a “Park Hyatt Zurich”-sign at the end of the platform.':'Der Fahrer erwartet Sie mit einem «Park Hyatt Zürich»-Schild am Ende des Perrons.'):(en?'The driver will await you with a “Park Hyatt Zurich”-sign at the arrivals exit, just after the customs.':'Der Fahrer erwartet Sie mit einem «Park Hyatt Zürich»-Schild nach dem Zoll in der Ankunftszone.')):(en?'The driver will await you in our hotel lobby.':'Der Fahrer erwartet Sie in unserer Hotellobby.');
+    const kost=BK.comp?'':(en?'All costs will be charged to the guest room if not discussed differently.':'Alle Kosten werden auf das Zimmer belastet, sofern nicht anders kommuniziert.');
+    if(meet||kost)blocks.push({p:[meet,kost].filter(Boolean).join('\n'),gap:1});
+    if(an)blocks.push({p:hb?(en?'Please note, that the driver does track your connection and will also reach out to you through WhatsApp or SMS to communicate the exact details, in case you provided a telephone number.':'Bitte beachten Sie, dass Ihr Fahrer Ihre Verbindung verfolgt und Sie kurz vor der Ankunft via WhatsApp oder SMS kontaktiert.')
+      :(en?'Please note, that the driver does track your flight and will also reach out to you through WhatsApp or SMS to communicate the exact details, in case you provided us with a telephone number.':'Bitte beachten Sie, dass Ihr Fahrer den Flug verfolgt und Sie kurz vor der Landung via WhatsApp oder SMS kontaktiert.')});
+    const W=TV.warte_chf||90,fuss=[];
+    if(!BK.comp){fuss.push({h:en?'Last-minute cancellation and extraordinary waiting time:':'Kurzfristige Stornierung und Wartezeiten:',fett:1},
+      {p:en?'Please note, that your transfer can be cancelled free of charge up to 8 hours prior to the transfer time. In case of a cancellation afterwards, the transfer cost will be fully charged.':'Bitte beachten Sie, dass Ihr Transfer bis zu 8 Stunden vor der Transferzeit kostenfrei storniert werden kann. Bei einer Stornierung nach dieser Frist wird der volle Transferpreis berechnet.',j:1});
+      if(!dis)fuss.push({p:an?(en?`A waiting fee of CHF ${W} will be charged for every 30 minutes exceeding ${hb?15:45} minutes after your ${hb?'train’s':'flight’s'} arrival.${rk?' For the departure this applies after 15 minutes of the initial transfer time.':''}`
+          :`Eine Wartegebühr von CHF ${W} wird Ihnen für jede angefangene halbe Stunde berechnet, sobald ${hb?15:45} Minuten nach der ${hb?'Ankunft des Zuges':'Landezeit'} überschritten sind.${rk?' Für die Abreise gilt dies ab 15 Minuten nach der vereinbarten Transferzeit.':''}`)
+        :(en?`A waiting fee of CHF ${W} will be charged for every 30 minutes exceeding 15 minutes after your initial transfer time.`:`Eine Wartegebühr von CHF ${W} wird Ihnen für jede angefangene halbe Stunde ab 15 Minuten nach der vereinbarten Transferzeit berechnet.`),j:1})}
+    return{betreff:(en?'Transfer confirmation':'Transferbestätigung')+(d1?' – '+d1:''),titel:en?'Transfer confirmation':'Transferbestätigung',blocks,fuss,layout:'tr'};
+  }
+  if(BK.modus==='stylist'){
+    const N=(BK.sname||BK.stn).trim(),d=bkDatumBrief(BK.datum),adr=String(BK.sadresse||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const lab=BK.slabel,labT=en?lab:({Treatment:'Behandlung',Service:'Leistung'}[lab]||lab),h=String(BK.ssh||'').trim()||'24',kw=BK.skosten==='service'?'service':'treatment';
+    const rows=[[en?'Date':'Datum',d],[en?'Time':'Zeit',bkZeitBrief(BK.zeit)]];if(lab)rows.push([labT,BK.leistung]);
+    const blocks=[{p:en?'Thank you for making an appointment through our Concierge Desk.':'Vielen Dank für Ihre Terminbuchung über unseren Concierge Desk.',l15:1},
+      {p:en?'We hereby want to confirm your booking at':'Hiermit bestätigen wir Ihnen gerne Ihren Termin bei:',l15:1},
+      {b:[N,...adr,BK.stelefon,BK.shinweis].filter(Boolean)},
+      {p:en?'The appointment takes place on':'Der Termin findet statt am',l15:1},{tab:rows}];
+    if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
+    blocks.push({p:en?'To constantly improve our service, we would appreciate if you share your feedback about the experience you had at this facility.':'Damit wir unseren Service stetig verbessern können, freuen wir uns über Ihr Feedback zu Ihrem Besuch.',gap:1});
+    const fuss=[{h:en?'No Show and Last Minute Cancellation:':'No-Show und kurzfristige Stornierung:'},
+      {p:en?`We understand that your plans may change, though we would like to inform you that in case of a No-Show or a cancellation prior to ${h} hours before the booking time a cancellation fee of the full ${kw} cost may be issued. This amount may be charged to your room including a 5% hotel service fee.`
+        :`Wir verstehen, dass sich Pläne ändern können. Bitte beachten Sie jedoch, dass bei Nichterscheinen oder einer Stornierung weniger als ${h} Stunden vor dem Termin die vollen Kosten der ${kw==='service'?'Leistung':'Behandlung'} verrechnet werden können. Dieser Betrag kann Ihrem Zimmer zuzüglich 5 % Hotel-Servicegebühr belastet werden.`,j:1}];
+    return{betreff:(en?'Appointment confirmation':'Terminbestätigung')+(N?' – '+N:'')+(d?', '+d:''),titel:en?'Appointment confirmation':'Terminbestätigung',blocks,fuss};
   }
   return{betreff:BK.betreff,titel:BK.betreff||'',blocks:String(BK.text||'').split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).map(p=>({p})),fuss:[]};
 }
@@ -1200,12 +1228,12 @@ function bkText(){const c=bkInhalt(),out=[bkGruss(),''];
   return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 function bkHtmlMail(prev){const c=bkInhalt(),p=t=>esc(t).replace(/\n/g,'<br>');
   const st=x=>prev?'':` style="${x}"`;
-  const blk=b=>b.p!=null?`<p${st('margin:0 0 11pt'+(b.j?';text-align:justify':''))}>${p(b.p)}</p>`:b.h?`<p${st('margin:0 0 6pt')}>${esc(b.h)}</p>`
+  const blk=b=>b.p!=null?`<p${st('margin:0 0 11pt'+(b.j?';text-align:justify':''))}>${p(b.p)}</p>`:b.h?`<p${st('margin:0 0 6pt')}>${b.fett?'<b>'+esc(b.h)+'</b>':esc(b.h)}</p>`
     :b.b?`<p${st('margin:0 0 11pt')}><b>${b.b.map(esc).join('<br>')}</b></p>`
     :b.tab?`<table${st('border-collapse:collapse;margin:0 0 11pt;font-family:\'Times New Roman\',Times,serif;font-size:11pt')}>${b.tab.map(([l,v])=>`<tr><td${st('padding:0 24pt 0 0;vertical-align:top')}><b>${esc(l)}</b></td><td${st('padding:0;vertical-align:top')}><b>${esc(v||'')}</b></td></tr>`).join('')}</table>`:'';
   return `<div${st("font-family:'Times New Roman',Times,serif;font-size:11pt;color:#000")}><p${st('margin:0 0 22pt')}>${p(bkGruss())}</p>${c.blocks.map(blk).join('')}<p${st('margin:11pt 0 22pt')}>${esc(bkGrussformel())}</p><p${st('margin:0 0 11pt')}>${bkSigZeilen().map(([t,i])=>i?`<i>${esc(t)}</i>`:esc(t)).join('<br>')}</p>${c.fuss.length?`<p${st('margin:0')}>&nbsp;</p>`+c.fuss.map(blk).join(''):''}</div>`}
 function bkDruckHtml(){const c=bkInhalt(),en=BK.sprache==='en';
-  const blk=b=>b.p!=null?`<p class="${b.l15?'l15':''}${b.j?' j':''}${b.gap?' gap':''}">${esc(b.p).replace(/\n/g,'<br>')}</p>`:b.h?`<p class="h">${esc(b.h)}</p>`
+  const blk=b=>b.p!=null?`<p class="${b.l15?'l15':''}${b.j?' j':''}${b.gap?' gap':''}">${esc(b.p).replace(/\n/g,'<br>')}</p>`:b.h?`<p class="h${b.fett?' f':''}">${esc(b.h)}</p>`
     :b.b?`<p class="b">${b.b.map(esc).join('<br>')}</p>`
     :b.tab?`<table class="${b.lw?'lw':''}">${b.tab.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${esc(v||'')}</td></tr>`).join('')}</table>`:'';
   const logo=BKV.logo?`<img src="${BKV.logo}" alt="${esc(BK_HOTEL)}">`:`<div class="lt"><span></span>PARK HYATT ZÜRICH<span></span></div>`;
@@ -1219,9 +1247,10 @@ p{margin:0 0 4.2mm;text-align:justify}.dear{margin-bottom:12.6mm;text-align:left
 .b{font-weight:bold;text-align:left;margin:0 0 4.2mm}.gap{margin-top:8.4mm}.j{text-align:justify}.h{margin:0 0 4.2mm;text-align:left}
 table{border-collapse:collapse;font-weight:bold;margin:0 0 4.2mm}td{padding:0;vertical-align:top}td:first-child{width:30mm}table.lw td:first-child{width:38mm}
 .gr{margin:8.4mm 0 12.6mm}.sig{line-height:1.2;text-align:left}.sig i{font-style:italic}
-.fuss{margin-top:auto;padding-top:8mm}.pg.mc .body{padding-bottom:36mm}.cl{position:absolute;left:0;right:0;bottom:10mm;text-align:center}.cl img{width:63mm}
+.fuss{margin-top:auto;padding-top:8mm}.h.f{font-weight:bold}
+.pg.tr{padding:0 25mm;height:auto;min-height:296mm;overflow:visible}.pg.tr .lk{height:auto;padding-top:18mm;margin-bottom:14mm}.pg.tr .body{flex:none;padding-bottom:0}.pg.tr .dear{margin-bottom:4.2mm}.pg.tr .gr{margin:8.4mm 0 10mm}.pg.tr .fuss{margin-top:0;padding-top:12mm}.pg.tr td:first-child{width:30mm;padding-right:3mm}.pg.tr table{margin-bottom:5mm}.pg.mc .body{padding-bottom:36mm}.cl{position:absolute;left:0;right:0;bottom:10mm;text-align:center}.cl img{width:63mm}
 @media screen{body{background:#e9e6e0}.pg{margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15)}}</style></head><body>
-<div class="pg${bkClefs()&&BKV.clefs?' mc':''}"><div class="lk">${logo}</div><div class="body">
+<div class="pg${bkClefs()&&BKV.clefs?' mc':''}${c.layout==='tr'?' tr':''}"><div class="lk">${logo}</div><div class="body">
 <p class="dear">${esc(bkGruss())}</p>
 ${c.blocks.map(blk).join('\n')}
 <p class="gr">${esc(bkGrussformel())}</p>
@@ -1238,7 +1267,7 @@ function renderBaukasten(){
   const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
   let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
-  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
+  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['stylist','Stylist & Co.'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
    <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
   if(m==='restaurant')h+=`<div class="seg" role="group" aria-label="Art">${[['best','Bestätigung'],['noshow','No-Show-Gebühr']].map(([v,t])=>`<button class="btn sm${BK.rart===v?' pri':''}" type="button" data-bkr="${v}" aria-pressed="${BK.rart===v}">${esc(t)}</button>`).join('')}</div>`;
@@ -1250,19 +1279,37 @@ function renderBaukasten(){
      <p class="hint" style="margin:-8px 0 0">${esc(hint)}</p>
      <div class="row2"><label>Adresse<textarea data-bk="adresse" rows="2" style="min-height:64px">${esc(BK.adresse)}</textarea></label>${inp('telefon','Telefon','0041 44 …')}</div>`;
   }
-  if(m!=='mail')h+=`<div class="row3">${inp('datum','Datum','','date')}${inp('zeit',m==='transfer'?(BK.art==='Anreise'?'Ankunftszeit':BK.art==='Abreise'?'Abholzeit':'Beginn'):'Zeit','','time')}${inp('personen','Personen')}</div>`;
+  if(m==='stylist'){
+    const n=(BKV.stylisten||[]).length,hint=BK.svorlage?'Aus unserer Vorlage: Adresse, Telefon und Storno übernommen.':(BK.stn.trim()?'Nicht in den Vorlagen: Felder bitte selbst ausfüllen.':n+' Anbieter aus unseren Vorlagen (Coiffeur, Nails, Beauty …). Name eintippen und auswählen.');
+    h+=`<label>Anbieter<input data-bk="stn" list="bkSl" value="${esc(BK.stn)}" placeholder="Name eintippen und auswählen" autocomplete="off"></label><datalist id="bkSl">${(BKV.stylisten||[]).map(x=>`<option value="${esc(x.wahl||x.name)}">`).join('')}</datalist>
+     <p class="hint" style="margin:-8px 0 0">${esc(hint)}</p>
+     <div class="row2"><label>Adresse<textarea data-bk="sadresse" rows="2" style="min-height:64px">${esc(BK.sadresse)}</textarea></label>${inp('stelefon','Telefon','0041 44 …')}</div>
+     ${inp('shinweis','Hinweis unter der Adresse (freiwillig)','z. B. Bitte bei „Queen Nails“ klingeln')}`;
+  }
+  if(m==='restaurant')h+=`<div class="row3">${inp('datum','Datum','','date')}${inp('zeit','Zeit','','time')}${inp('personen','Personen')}</div>`;
+  if(m==='stylist'||m==='transfer')h+=`${m==='transfer'?`<div class="seg" role="group" aria-label="Art">${['Anreise','Abreise','Dispo'].map(v=>`<button class="btn sm${BK.art===v?' pri':''}" type="button" data-bka="${v}" aria-pressed="${BK.art===v}">${v}</button>`).join('')}</div>${BK.art!=='Dispo'?`<div class="seg" role="group" aria-label="Ort">${[['ap','Flughafen'],['hb','Hauptbahnhof']].map(([v,t])=>`<button class="btn sm${BK.tort===v?' pri':''}" type="button" data-bkt="${v}" aria-pressed="${BK.tort===v}">${t}</button>`).join('')}</div>`:''}`:''}
+   <div class="row2">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}</div>`;
+  if(m==='stylist')h+=`<div class="row3"><label>Zeile in der Tabelle<select data-bk="slabel">${[['Treatment','Treatment (Behandlung)'],['Service','Service (Leistung)'],['','Keine (z. B. Arzttermin)']].map(([v,t])=>o(v,t,BK.slabel)).join('')}</select></label>${BK.slabel?inp('leistung','Was genau','z. B. Blow-dry'):'<span></span>'}${inp('ssh','Storno: Stunden vorher','24')}</div>`;
   if(m==='restaurant'&&!ns)h+=`<div class="row3"><label>Dresscode (Attire)<select data-bk="attire">${[...new Set([...BK_ATT,BK.attire].filter(Boolean))].map(v=>o(v,v,BK.attire)).join('')}</select></label>${inp('sh','Storno: Stunden vorher','6')}${inp('schf','Gebühr CHF pro Person','100')}</div>
    <label class="chk"><input type="checkbox" data-bk="prepaid"${BK.prepaid?' checked':''}> Nur mit Vorauszahlung garantiert (Hinweis im Brief)</label>`;
   if(ns){const n=parseInt(BK.personen,10)||0,f=parseFloat(BK.schf)||0;
     h+=`<div class="row2">${inp('schf','No-Show-Gebühr CHF pro Person','100')}<label>Total<input value="${n&&f?'CHF '+bkChf(n*f)+' + 5 %':''}" readonly tabindex="-1" data-l="Total"></label></div>`}
-  if(m==='transfer')h+=`<div class="seg" role="group" aria-label="Art">${['Anreise','Abreise','Dispo'].map(v=>`<button class="btn sm${BK.art===v?' pri':''}" type="button" data-bka="${v}" aria-pressed="${BK.art===v}">${v}</button>`).join('')}</div>
-   <div class="row2">${inp('flug','Flugnummer','LX 1234')}<label>Fahrzeug<select data-bk="fahrzeug">${Object.keys(BK_CAR).map(v=>o(v,v,BK.fahrzeug)).join('')}</select></label></div>
-   <div class="row2">${inp('abholung',BK.art==='Dispo'?'Treffpunkt':'Abholung',BK.art==='Anreise'?'Flughafen Zürich (Standard)':'Hotel (Standard)')}${BK.art==='Dispo'?inp('dauer','Dauer','4 Stunden'):inp('ziel','Ziel',BK.art==='Anreise'?'Hotel (Standard)':'Flughafen Zürich (Standard)')}</div>
-   ${inp('preis','Preis','z. B. 165.00 (leer = nicht erwähnen)')}
-   <label class="chk"><input type="checkbox" data-bk="storno"${BK.storno?' checked':''}> Stornobedingungen erwähnen (bis 8 Std. vorher kostenlos)</label>`;
+  if(m==='transfer'){const an=BK.art==='Anreise',dis=BK.art==='Dispo',hb=!dis&&BK.tort==='hb',std=bkTrPreis(),TV=BKV.transfer||{};
+    const ORT=hb?'Zurich Main Station (Zurich HB)':'Zurich Airport (ZRH)';
+    if(an&&!hb)h+=inp('flug','Flug (Nummer und Herkunft)','z. B. LX 565 from Nice (NCE)');
+    if(an&&hb)h+=`<div class="row2">${inp('zug','Zug (Nummer und Herkunft)','z. B. TGV 9211 from Paris')}${inp('gleis','Gleis')}</div>`;
+    h+=`<div class="row2">${inp('abholung','Abholung',an?ORT:BK_HOTEL)}${dis?'<span></span>':inp('ziel','Ziel',an?BK_HOTEL:ORT)}</div>`;
+    if(dis)h+=`<label>Zwischenhalte / Programm<textarea data-bk="stops" placeholder="z. B. 9 Uhr Bahnhofstrasse 13, danach 11 Uhr Europaallee 21, zurück ins Hotel">${esc(BK.stops)}</textarea></label>`;
+    h+=`<div class="row2"><label>Fahrzeug<select data-bk="fz">${BK_FZN.map(([v,t])=>o(v,t,BK.fz)).join('')}</select></label>${inp('preis',dis?'Preis pro Stunde (CHF)':'Preis (CHF)',std!=null?'Standard: '+(dis?std+' pro Stunde':Number(std).toFixed(2)):'Betrag oder Text')}</div>`;
+    if(BK.fz==='Andere')h+=inp('fzfrei','Fahrzeug (Text im Brief)','z. B. 1 x Sprinter plus 2 x V-Klasse');
+    if(an)h+=`<label class="chk"><input type="checkbox" data-bk="rueck"${BK.rueck?' checked':''}> Mit Rückfahrt (zweiter Transfer ab Hotel)</label>`;
+    if(an&&BK.rueck)h+=`<div class="row3">${inp('datum2','Datum Rückfahrt','','date')}${inp('zeit2','Uhrzeit Rückfahrt','','time')}${inp('ziel2','Ziel Rückfahrt',hb?'Zurich Main Station (Zurich HB)':'Zurich Airport (ZRH)')}</div>`;
+    h+=`<label class="chk"><input type="checkbox" data-bk="comp"${BK.comp?' checked':''}> Complimentary (ohne Preis, Kosten- und Stornohinweis)</label>
+     ${inp('kontakt','Fahrer-Kontakt',TV.kontakt||'')}`;
+  }
   if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
    <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
-  else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
+  else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
   h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
    ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
    <p class="hint" style="margin:0"><a href="#" id="bkReset">Felder leeren</a></p>
@@ -1280,6 +1327,8 @@ function bindBaukasten(){
     const h=()=>{BK[k]=el.type==='checkbox'?el.checked:el.value;
       if(k==='sig'){try{localStorage.setItem('bkSig',BK.sig)}catch(e){}}
       if(k==='restaurant'){const r=bkRFind(BK.restaurant);if(r){Object.assign(BK,r);full();return}if(BK.rvorlage){BK.rvorlage=0;BK.rname=''}}
+      if(k==='stn'){const r=bkSFind(BK.stn);if(r){Object.assign(BK,r);full();return}if(BK.svorlage){BK.svorlage=0;BK.sname=''}}
+      if(k==='fz'||k==='rueck'||k==='slabel'){full();return}
       if(k==='anrede'||(BK.rart==='noshow'&&(k==='personen'||k==='schf'))){if(k==='anrede'){full();return}const t=f.querySelector('[data-l="Total"]');if(t){const n=parseInt(BK.personen,10)||0,g=parseFloat(BK.schf)||0;t.value=n&&g?'CHF '+bkChf(n*g)+' + 5 %':''}}
       $('#bkOut').innerHTML=bkPrev()};
     if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h});
@@ -1288,7 +1337,8 @@ function bindBaukasten(){
   main.querySelectorAll('[data-bkl]').forEach(b=>b.onclick=()=>{BK.sprache=b.dataset.bkl;full()});
   main.querySelectorAll('[data-bka]').forEach(b=>b.onclick=()=>{BK.art=b.dataset.bka;full()});
   main.querySelectorAll('[data-bkr]').forEach(b=>b.onclick=()=>{BK.rart=b.dataset.bkr;full()});
-  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','flug','abholung','ziel','dauer','preis','restaurant','rname','adresse','telefon','swort','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0});full()};
+  main.querySelectorAll('[data-bkt]').forEach(b=>b.onclick=()=>{BK.tort=b.dataset.bkt;full()});
+  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,comp:false});full()};
   $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
   $('#bkSub').onclick=async()=>{try{await navigator.clipboard.writeText(bkInhalt().betreff||'');toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
   $('#bkOl').onclick=()=>{const c=bkInhalt(),to=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BK.email.trim())?BK.email.trim():'';location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(c.betreff||'')+'&body='+encodeURIComponent(bkText())};
@@ -1395,11 +1445,15 @@ const I18N={
 'Anlass und Sprache wählen, Felder ausfüllen. Die Mail entsteht rechts und lässt sich in Outlook kopieren oder als PDF drucken.':'Choose the occasion and language, fill in the fields. The email appears on the right and can be copied into Outlook or printed as PDF.','Transferbestätigung':'Transfer confirmation','Restaurantbestätigung':'Restaurant confirmation','E-Mail':'Email','English':'English','Anrede':'Salutation','Ohne Anrede (Vor- und Nachname)':'No title (first and last name)','Nachname':'Last name','Vorname (freiwillig)':'First name (optional)','Zimmer (freiwillig)':'Room (optional)','Ankunftszeit':'Arrival time','Abholzeit':'Pick-up time','Beginn':'Start','Treffpunkt':'Meeting point','Abholung':'Pick-up','Mercedes S-Klasse':'Mercedes S-Class','Mercedes V-Klasse':'Mercedes V-Class','Stornobedingungen erwähnen (bis 8 Std. vorher kostenlos)':'Mention cancellation terms (free up to 8 hrs before)','Zusatz (freiwillig)':'Additional note (optional)','Signatur':'Signature','Concierge (allgemein)':'Concierge (general)','E-Mail des Gastes (für Outlook)':'Guest email (for Outlook)','Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.':'Create signatures under Templates → Signatures, then choose them here.','Felder leeren':'Clear fields','Vorschau':'Preview','Mail kopieren':'Copy email','Betreff kopieren':'Copy subject','In Outlook öffnen':'Open in Outlook','„Mail kopieren“ übernimmt die Formatierung. In Outlook einfach einfügen (Strg+V).':'“Copy email” keeps the formatting. Just paste into Outlook (Ctrl+V).','Anlass':'Occasion','Sprache der Mail':'Email language','z. B. Smith':'e.g. Smith','Flughafen Zürich (Standard)':'Zurich Airport (default)','Hotel (Standard)':'Hotel (default)','z. B. 165.00 (leer = nicht erwähnen)':'e.g. 165.00 (empty = not mentioned)','Erscheint vor dem Schluss, z. B. Kindersitz bestellt oder Tisch am Fenster':'Appears before the closing, e.g. child seat ordered or window table','4 Stunden':'4 hours','Name eintippen, Adresse kommt aus den Empfehlungen':'Type a name, the address comes from the recommendations','leer = Nachname':'empty = last name','Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.':'Your message. Salutation and closing are added automatically.','Textbaustein einfügen':'Insert text snippet','Mail kopiert':'Email copied','Mail kopiert (ohne Formatierung)':'Email copied (without formatting)','Betreff kopiert':'Subject copied','Kopieren nicht erlaubt: Text in der Vorschau markieren':'Copying not allowed: select the text in the preview','Art':'Type','Anreise':'Arrival','Abreise':'Departure','Ziel':'Destination','Dauer':'Duration',
 // Antwort-Baukasten nach Word-Vorlagen
 'Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.':'Choose the occasion and language, fill in the fields. The confirmation appears on the right like our Word template and can be printed as PDF or copied into Outlook.','No-Show-Gebühr':'No-show fee','Vorname':'First name','Name eintippen und auswählen':'Type a name and choose','Aus unserer Vorlage: Adresse, Telefon, Dresscode und Storno übernommen.':'From our template: address, phone, attire and cancellation filled in.','Nicht in den Vorlagen: Adresse aus den Empfehlungen, Storno 6 Std. / CHF 100 als Standard. Bitte prüfen.':'Not in our templates: address from the recommendations, cancellation 6 hrs / CHF 100 as default. Please check.','Unbekanntes Restaurant: Felder bitte selbst ausfüllen.':'Unknown restaurant: please fill in the fields yourself.','Dresscode (Attire)':'Dress code (attire)','Storno: Stunden vorher':'Cancellation: hours before','Gebühr CHF pro Person':'Fee CHF per person','Nur mit Vorauszahlung garantiert (Hinweis im Brief)':'Only guaranteed with prepayment (note in letter)','No-Show-Gebühr CHF pro Person':'No-show fee CHF per person','Total':'Total','Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':'Appears after the details, e.g. window table or birthday cake ordered','Erscheint nach den Details, z. B. Kindersitz bestellt':'Appears after the details, e.g. child seat ordered','„Drucken / PDF“ ergibt den Brief wie die Word-Vorlage (mit Briefkopf). „Mail kopieren“ übernimmt die Formatierung, in Outlook einfach einfügen (Strg+V).':'“Print / PDF” creates the letter like the Word template (with letterhead). “Copy email” keeps the formatting, just paste into Outlook (Ctrl+V).','Signaturen des Concierge-Teams für Briefe und Mails aus dem Antwort-Baukasten.':'Signatures of the concierge team for letters and emails from the reply builder.','Unsere drei Signaturen aus den Word-Vorlagen sind automatisch drin. Wer eine ändert und speichert, macht sie zur eigenen Version.':'Our three signatures from the Word templates are included automatically. Editing and saving one makes it your own version.','Zweite Zeile (z. B. Les Clefs d’Or)':'Second line (e.g. Les Clefs d’Or)','Grussformel (Englisch)':'Closing (English)','Les Clefs d’Or-Logo im Brief':'Les Clefs d’Or logo in letter','Nein':'No','Signatur frei (ersetzt Name, Funktion und zweite Zeile)':'Free signature (replaces name, position and second line)',
+// Baukasten Transfer + Stylist nach Word-Vorlagen
+'Stylist & Co.':'Stylist & co.','Anbieter':'Provider','Aus unserer Vorlage: Adresse, Telefon und Storno übernommen.':'From our template: address, phone and cancellation filled in.','Nicht in den Vorlagen: Felder bitte selbst ausfüllen.':'Not in our templates: please fill in the fields yourself.','Hinweis unter der Adresse (freiwillig)':'Note below the address (optional)','z. B. Bitte bei „Queen Nails“ klingeln':'e.g. Please ring the bell of “Queen Nails”','Uhrzeit':'Time','Flughafen':'Airport','Hauptbahnhof':'Main station','Zeile in der Tabelle':'Row in the table','Treatment (Behandlung)':'Treatment','Service (Leistung)':'Service','Keine (z. B. Arzttermin)':'None (e.g. doctor’s appointment)','Was genau':'What exactly','z. B. Blow-dry':'e.g. Blow-dry','Flug (Nummer und Herkunft)':'Flight (number and origin)','z. B. LX 565 from Nice (NCE)':'e.g. LX 565 from Nice (NCE)','Zug (Nummer und Herkunft)':'Train (number and origin)','z. B. TGV 9211 from Paris':'e.g. TGV 9211 from Paris','Zwischenhalte / Programm':'Stops / programme','z. B. 9 Uhr Bahnhofstrasse 13, danach 11 Uhr Europaallee 21, zurück ins Hotel':'e.g. 9 am Bahnhofstrasse 13, then 11 am Europaallee 21, back to the hotel','Mercedes Sprinter':'Mercedes Sprinter','Anderes Fahrzeug (frei)':'Other vehicle (free text)','Preis pro Stunde (CHF)':'Price per hour (CHF)','Preis (CHF)':'Price (CHF)','Betrag oder Text':'Amount or text','Fahrzeug (Text im Brief)':'Vehicle (text in letter)','z. B. 1 x Sprinter plus 2 x V-Klasse':'e.g. 1 x Sprinter plus 2 x V-Class','Mit Rückfahrt (zweiter Transfer ab Hotel)':'With return (second transfer from the hotel)','Datum Rückfahrt':'Return date','Uhrzeit Rückfahrt':'Return time','Ziel Rückfahrt':'Return destination','Complimentary (ohne Preis, Kosten- und Stornohinweis)':'Complimentary (no price, cost or cancellation note)','Fahrer-Kontakt':'Driver contact','Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Appears after the details, e.g. please arrive 10 minutes early',
 'Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
+ [/^(\d+) Anbieter aus unseren Vorlagen \(Coiffeur, Nails, Beauty …\)\. Name eintippen und auswählen\.$/,'$1 providers from our templates (hairdresser, nails, beauty …). Type a name and choose.'],
+ [/^Standard: (.+?)( pro Stunde)?$/,(m,a,b)=>'Default: '+a+(b?' per hour':'')],
  [/^(\d+) Restaurants aus unseren Vorlagen\. Name eintippen und auswählen\.$/,'$1 restaurants from our templates. Type a name and choose.'],
  [/^(\d+) von (\d+) Einträgen$/,'$1 of $2 entries'],
  [/^(.+): alle$/,(m,a)=>T(a)+': all'],

@@ -99,6 +99,24 @@ td.nw{white-space:nowrap}
 .kmw{background:none;border:0}
 .kmi{position:absolute;transform:translate(-50%,-50%);background:#a3242f;color:#fff;border:1.5px solid #fff;border-radius:999px;font-family:inherit;font-size:11px;font-weight:600;line-height:15px;padding:0 5px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer}
 .kmi.kbib{background:#b5651d}
+.kic{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer;box-sizing:border-box}
+.kic svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kic.kicb{width:26px;height:26px;border-radius:7px;border-width:2px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.kic.kicb svg{width:16px;height:16px;stroke-width:2}
+.kic.kicm{border:2.5px solid #a3242f}
+.kic.kicz{opacity:.6;border-style:dashed}
+.kic.kicl{position:relative;transform:none;flex:0 0 auto;cursor:inherit;box-shadow:none}
+.kli .kic.kicl{margin-top:1px}
+.btn .kic.kicl{width:18px;height:18px;margin-right:6px;vertical-align:middle;top:-1px;display:inline-flex;border-width:1px}
+.btn .kic.kicl.kicb{width:20px;height:20px;border-radius:5px}
+.btn .kic.kicl svg{width:11px;height:11px}.btn .kic.kicl.kicb svg{width:13px;height:13px}
+.kleg{gap:6px 16px}
+.kleg .kli2{display:inline-flex;align-items:center;gap:6px}
+.kleg .kli2 .ks{margin-left:0}
+.kleg .ksep{padding-left:14px;border-left:1px solid var(--line)}
+@media(max-width:600px){.kleg .ksep{padding-left:0;border-left:0}}
+.ktag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;color:#fff;border-radius:999px;padding:1px 9px 1px 6px;font-size:12px;font-weight:500;letter-spacing:.02em}
+.ktag svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .kleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px}
 .kleg .ks{position:static;transform:none;display:inline-block;box-shadow:none;margin-left:6px}
 .kleg .ks:first-child{margin-left:0}
@@ -427,7 +445,14 @@ function renderVerkehr(){
 // Karte: Restaurants & Bars (feeds/karte.json, Leaflet + OpenStreetMap)
 const KA={list:[],hotel:null,stand:'',err:'',busy:false,t:0,map:null,layer:null,mk:{},q:'',liste:'',kueche:'',stil:'',zu:false};
 const KSTIL=['Fine Dining','Elegant','Traditionell','Trendig','Casual'];
-const KCOL={Restaurant:'#8a6a3e','Französisch':'#2f4a6b',Bar:'#9c3b2e',Michelin:'#a3242f'};
+const KCOL={Restaurant:'#8a6a3e','Französisch':'#2f4a6b',Bar:'#6a3d9a',Michelin:'#a3242f'};
+// Symbole: Besteck = Restaurant, Cocktailglas = Bar (eigene Form: eckig, grösser, immer obenauf)
+const KSVG={rest:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3v5.5a2.5 2.5 0 0 0 5 0V3M9 11v10M17.5 21V3c-2.2 1.6-3 4.6-3 9h3"/></svg>',
+  bar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9zM12 13v7M8 20.5h8M15.5 4l2.5-2.5"/></svg>'};
+const kBar_=x=>x.liste==='Bar';
+const kCol=x=>x.status?'#9b948a':KCOL[x.liste]||KCOL.Restaurant;
+const kTypTxt=x=>x.liste==='Bar'?'Bar':x.liste==='Französisch'?'Restaurant (französisch)':x.liste==='Michelin'?'Restaurant (Guide Michelin)':'Restaurant';
+function kIco(x,cls){const b=kBar_(x);return `<span class="kic${b?' kicb':''}${x.status?' kicz':''}${x.michelin&&!x.status&&!b?' kicm':''}${cls?' '+cls:''}" style="background:${kCol(x)}">${b?KSVG.bar:KSVG.rest}</span>`}
 const kIn=(x,l)=>!l||(l==='Michelin'?!!x.michelin:x.liste===l);
 const kMLab=m=>({'3':'★★★','2':'★★','1':'★',B:'Bib'})[m]||'';
 let LEAF=null;
@@ -458,7 +483,7 @@ function kFilt(){const q=KA.q.trim().toLowerCase();
    .map(x=>({x,km:kDist(x)})).sort((a,b)=>(a.km??1e9)-(b.km??1e9))}
 const kTel=t=>String(t||'').replace(/[^+\d]/g,'').replace(/^0(?=\d)/,'+41');
 function kPopup(x){const km=kDist(x),amb=(x.ambiente||[]).join(', ');
-  return `<div class="kpop"><b>${esc(x.name)}</b><div>${esc([x.kueche,x.preis].filter(Boolean).join(' · '))}</div>`+
+  return `<div class="kpop"><span class="ktag" style="background:${kCol(x)}">${kBar_(x)?KSVG.bar:KSVG.rest}${esc(kTypTxt(x))}</span><b>${esc(x.name)}</b><div>${esc([kBar_(x)&&x.kueche==='Bar'?'':x.kueche,x.preis].filter(Boolean).join(' · '))}</div>`+
    ((x.stil||x.auszeichnung)?`<div class="kps">${x.stil?`<span class="pill">${esc(x.stil)}</span>`:''}${x.auszeichnung?` <span class="kaw">${esc(x.auszeichnung)}</span>`:''}</div>`:'')+
    (x.status?`<div><span class="pill r">${esc(x.status)}</span></div>`:'')+
    (x.beschreibung?`<div class="kd">${esc(x.beschreibung)}</div>`:'')+
@@ -474,7 +499,7 @@ function kOptions(){const c={};for(const x of KA.list){if(!kIn(x,KA.liste))conti
 function kStile(){const c={};for(const x of KA.list){if(!kIn(x,KA.liste))continue;if(!KA.zu&&x.status)continue;if(x.stil)c[x.stil]=(c[x.stil]||0)+1}
   return KSTIL.filter(s=>c[s]).map(s=>[s,c[s]])}
 function kBar(){const n=l=>KA.list.filter(x=>kIn(x,l)&&(KA.zu||!x.status)).length;
-  const b=(l,t)=>`<button class="btn${KA.liste===l?' pri':''}" type="button" data-kl="${l}" aria-pressed="${KA.liste===l}">${t} <span class="hint">${n(l)}</span></button>`;
+  const b=(l,t)=>`<button class="btn${KA.liste===l?' pri':''}" type="button" data-kl="${l}" aria-pressed="${KA.liste===l}">${l&&l!=='Michelin'?kIco({liste:l},'kicl'):''}${t} <span class="hint">${n(l)}</span></button>`;
   const opts=kOptions();if(KA.kueche&&!opts.some(o=>o[0]===KA.kueche))KA.kueche='';
   return `${b('','Alle')}${b('Restaurant','Restaurants')}${b('Französisch','Französisch')}${b('Bar','Bars')}${b('Michelin','Guide Michelin')}
    ${(()=>{const st=kStile();if(KA.stil&&!st.some(o=>o[0]===KA.stil))KA.stil='';return st.length?`<select id="kSt" aria-label="Stil"><option value="">Alle Stile</option>${st.map(([k,c])=>`<option value="${esc(k)}"${k===KA.stil?' selected':''}>${esc(k)} (${c})</option>`).join('')}</select>`:''})()}
@@ -485,14 +510,14 @@ function kListHtml(rows){
   if(KA.err)return `<p class="none">${esc(KA.err)}</p>`;
   if(!KA.t)return '<p class="none">Karte wird geladen …</p>';
   if(!rows.length)return '<p class="none">Nichts gefunden.</p>';
-  return `<p class="hint" style="margin:0 0 8px">${rows.length} Orte, nach Entfernung zum Hotel</p><ul class="kli">${rows.map(({x,km})=>`<li><button type="button" data-kid="${esc(x._id)}"><span class="kdot" style="background:${x.status?'#9b948a':KCOL[x.liste]||KCOL.Restaurant}"></span><span><b>${esc(x.name)}</b><span class="hint">${esc([x.stil,x.kueche,x.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>${x.auszeichnung?`<span class="kaw">${esc(x.auszeichnung)}</span>`:''}${x.tipp?`<span class="kt">Tipp: ${esc(x.tipp)}</span>`:''}${x.status?' <span class="pill r">'+esc(x.status)+'</span>':''}</span></button></li>`).join('')}</ul>`}
+  return `<p class="hint" style="margin:0 0 8px">${rows.length} Orte, nach Entfernung zum Hotel</p><ul class="kli">${rows.map(({x,km})=>`<li><button type="button" data-kid="${esc(x._id)}">${kIco(x,'kicl')}<span><b>${esc(x.name)}</b><span class="hint">${esc([kBar_(x)?'Bar':'',x.stil,x.kueche!=='Bar'||!kBar_(x)?x.kueche:'',x.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>${x.auszeichnung?`<span class="kaw">${esc(x.auszeichnung)}</span>`:''}${x.tipp?`<span class="kt">Tipp: ${esc(x.tipp)}</span>`:''}${x.status?' <span class="pill r">'+esc(x.status)+'</span>':''}</span></button></li>`).join('')}</ul>`}
 function renderKarte(){
   if(KA.map){try{KA.map.remove()}catch(e){}KA.map=null;KA.layer=null;KA.mk={}}
   if(!KA.t&&!KA.busy)setTimeout(()=>loadKarte(),0);
   const st=KA.stand?new Date(KA.stand):null;
   return `<div class="head"><div><h2>Karte</h2><p class="lead">Unsere Restaurants und Bars auf einen Blick. Punkt oder Namen anklicken für Küche, Stil, Ambiente, Telefon, Google Maps und Route ab Hotel.</p></div></div>
   <div class="bar" id="kBar">${kBar()}</div>
-  <p class="hint kleg"><span class="kmi ks">★</span> Michelin-Stern <span class="kmi ks kbib">Bib</span> Bib Gourmand <span class="kring"></span> im Guide Michelin empfohlen</p>
+  <p class="hint kleg"><span class="kli2">${kIco({liste:'Restaurant'},'kicl')}<span>Restaurant</span></span><span class="kli2">${kIco({liste:'Französisch'},'kicl')}<span>Französisch</span></span><span class="kli2">${kIco({liste:'Bar'},'kicl')}<span>Bar</span></span><span class="kli2 ksep"><span class="kmi ks">★</span><span>Michelin-Stern</span></span><span class="kli2"><span class="kmi ks kbib">Bib</span><span>Bib Gourmand</span></span><span class="kli2">${kIco({liste:'Restaurant',michelin:'E'},'kicl')}<span>im Guide Michelin empfohlen</span></span></p>
   <div class="kwrap"><div id="kMap" class="kmap" role="region" aria-label="Karte"></div><div class="box klist" id="kList">${kListHtml(kFilt())}</div></div>
   <p class="hint" style="margin-top:10px">${st&&!isNaN(st)?'Stand '+esc(st.toLocaleDateString('de-CH'))+' · ':''}Auszeichnungen laut Guide Michelin${KA.mstand?' (Stand '+esc(KA.mstand)+')':''} und GaultMillau 2026 · Stil und Ambiente als Orientierung · Kartendaten © OpenStreetMap-Mitwirkende</p>${statusLine()}`;
 }
@@ -517,11 +542,10 @@ function kMarkers(rows){
   if(!KA.map||!window.L)return;
   if(KA.layer)KA.layer.clearLayers();else KA.layer=L.layerGroup().addTo(KA.map);
   KA.mk={};
-  for(const {x} of rows){const c=x.status?'#9b948a':KCOL[x.liste]||KCOL.Restaurant;
-    const lab=x.status?'':kMLab(x.michelin);
-    const mk=(lab?L.marker([x.lat,x.lng],{icon:L.divIcon({className:'kmw',html:`<span class="kmi${x.michelin==='B'?' kbib':''}">${lab}</span>`,iconSize:[0,0]}),zIndexOffset:x.michelin==='B'?400:800})
-      :L.circleMarker([x.lat,x.lng],{radius:7,color:x.michelin&&!x.status?'#a3242f':'#fff',weight:x.michelin&&!x.status?2.5:1.5,fillColor:c,fillOpacity:.95,dashArray:x.status?'3 3':null}))
-      .bindPopup(kPopup(x),{maxWidth:280}).bindTooltip(x.name,{direction:'top',offset:[0,lab?-10:-6]});
+  for(const {x} of rows){const bar=kBar_(x);
+    const lab=x.status||bar?'':kMLab(x.michelin);
+    const mk=L.marker([x.lat,x.lng],{icon:L.divIcon({className:'kmw',html:lab?`<span class="kmi${x.michelin==='B'?' kbib':''}">${lab}</span>`:kIco(x),iconSize:[0,0]}),zIndexOffset:bar?1000:lab?(x.michelin==='B'?400:800):x.status?-200:0,title:''})
+      .bindPopup(kPopup(x),{maxWidth:280,offset:[0,bar?-8:-6]}).bindTooltip((bar?'Bar · ':'')+x.name,{direction:'top',offset:[0,bar?-13:-11]});
     KA.layer.addLayer(mk);KA.mk[x._id]=mk}
 }
 function karteInit(){
@@ -1512,6 +1536,10 @@ const I18N={
 'Hinweis / Alert (intern)':'Note / alert (internal)',
 'Word-Datei (mit Fotos)':'Word file (with photos)',
 'Text mit Formatierung und Links kopiert':'Text copied with formatting and links',
+'Bar':'Bar',
+'Restaurant (französisch)':'Restaurant (French)',
+'Restaurant (Guide Michelin)':'Restaurant (Michelin Guide)',
+'Bib Gourmand':'Bib Gourmand',
 'Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'

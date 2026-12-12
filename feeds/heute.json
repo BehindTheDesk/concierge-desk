@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-12",
+"_t": 1797051167175,
+"datum": "2026-12-12",
+"inhalt": "Wetter: Bedeckt und trocken, -2 bis 4 °C, Regen 0.0 mm, Wind 7 km/h.\n\nFür den Desk:\n• Grosser Samstag: Derby FCZ gegen GC im Letzigrund (18 Uhr), Schweiz gegen Tschechien in der Swiss Life Arena (18 Uhr, vorher 14 Uhr Finnland gegen Schweden, Türöffnung 12:45), Bonez MC & RAF Camora im Hallenstadion. Taxis früh vorbestellen.\n• Kultur am Abend: Rossini in der Tonhalle (18:30), Das Rheingold im Opernhaus (19 Uhr), Believe in Christmas im Neumünster (19 Uhr), Premiere Werther im Pfauen (20 Uhr, wenige Karten). Opernhaus-Führungen heute ausverkauft.\n• Morgen Fahrplanwechsel (Haltestelle Bahnhofquai/HB wieder offen) und Silvesterlauf mit Tramsperre am Limmatquai. Morgen kein Sonntagsverkauf, nächster am 20.12. (11 bis 18 Uhr).\n\nProgramm heute:\n11:00 Einfach Zürich: Zürcher Sportgeschichte (Führung auf Englisch), Landesmuseum Zürich\n14:30 Mummenschanz: Adieu!, Theater 11, Thurgauerstrasse 7\n18:00 FC Zürich gegen GC (Zürcher Derby), Stadion Letzigrund (Tipp)\n18:00 Schweiz gegen Tschechien (SWISS Ice Hockey Games), Swiss Life Arena, Vulkanstrasse 130\n18:30 Rossini: «La scala di seta», Tonhalle Zürich, Grosse Tonhalle\n19:00 Das Rheingold (Richard Wagner), Opernhaus Zürich, Hauptbühne (Tipp)\n19:00 Believe in Christmas, Kirche Neumünster, Neumünsterstrasse 10 (Tipp)\n19:00 Archives of Feelings (Gisèle Vienne), Schauspielhaus Zürich, Schiffbau Halle\n20:00 Premiere: Die Leiden des jungen Werther, Schauspielhaus Zürich, Pfauen\nabends Bonez MC & RAF Camora, Hallenstadion, Oerlikon (Uhrzeit beim Hallenstadion prüfen)",
+"titel": "Bedeckt, -2 bis 4 °C · Zürcher Derby, Hockey und Hallenstadion"
+},
+{
 "_id": "2026-12-11",
 "_t": 1796999434157,
 "datum": "2026-12-11",
@@ -8,5 +15,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-11T14:30:34Z"
+"stand": "2026-12-12T04:52:47Z"
 }

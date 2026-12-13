@@ -389,6 +389,32 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ibwarn{color:var(--red)}
 @media(max-width:900px){.ibside{position:static}}
 
+/* Unser Haus (Amenities) auf der Übersicht */
+.amb{padding:0;overflow:hidden;border-top:2px solid var(--blue)}
+.amb summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 22px;position:relative;padding-right:52px}
+.amb summary::-webkit-details-marker{display:none}
+.amb summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.amh{display:flex;flex-direction:column;line-height:1.15}
+.ams{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500;letter-spacing:.01em}
+.amk{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.amchips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 300px}
+.amc{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;background:var(--soft);white-space:nowrap}
+.amc.amo{color:var(--mute)}.amc.amo.on{color:var(--ok);border-color:currentColor;background:transparent}
+.amtg{position:absolute;right:22px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(45deg);transition:transform .3s var(--ease)}
+.amb details[open] .amtg{transform:rotate(225deg);margin-top:-2px}
+.amgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 28px;padding:4px 22px 6px;border-top:1px solid var(--line)}
+.amg ul{list-style:none;margin:0;padding:0}
+.box .amg li{display:block;padding:2px 0;border-top:1px solid var(--line)}.box .amg li:first-child{border-top:0}
+.amg .dh{margin-top:14px}
+.amr{all:unset;box-sizing:border-box;display:flex;flex-direction:column;padding:7px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:3px;cursor:pointer;transition:background .2s}
+.amr:hover{background:var(--soft)}.amr:focus-visible{outline:2px solid var(--blue)}
+.amn{font-weight:500}.amt{font-size:14px;color:var(--blue);font-variant-numeric:tabular-nums}
+.amx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.pill.amz{color:var(--mute)}
+.amf{padding:8px 22px 16px;margin:0}
+@media(max-width:640px){.amb summary{padding:14px 44px 14px 16px}.amgrid{padding:4px 16px 6px}.amf{padding:8px 16px 14px}.amtg{right:18px}}
+@media print{.amb{display:none}}
+
 @media(prefers-reduced-motion:reduce){.tkv{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tkg[aria-hidden]{display:none}}
 /* Anzeige-Schalter in der Seitenleiste */
 .lvset{display:flex;flex-wrap:wrap;gap:6px}
@@ -553,6 +579,10 @@ const S={
  signaturen:{t:'Signaturen',g:'Vorlagen',d:'Signaturen des Concierge-Teams für Briefe und Mails aus dem Antwort-Baukasten.',view:'cards',sort:'name',ovr:1,
   auto:'Unsere drei Signaturen aus den Word-Vorlagen sind automatisch drin. Wer eine ändert und speichert, macht sie zur eigenen Version.',
   f:[['name','Name'],['funktion','Funktion'],['zusatz','Zweite Zeile (z. B. Les Clefs d’Or)'],['gruss','Grussformel (Englisch)','select',['Kind regards','Best regards,','Kind regards,','Best regards','Warm regards,']],['clefs','Les Clefs d’Or-Logo im Brief','select',['Nein','Ja']],['telefon','Telefon'],['email','E-Mail'],['text','Signatur frei (ersetzt Name, Funktion und zweite Zeile)','textarea']]},
+ amenities:{t:'Unser Haus',g:'Info',d:'Amenities des Hotels: Check-in, Restaurants und Bars, Spa, Parking, Haustiere und mehr. Kurzfassung auf der Übersicht.',view:'cards',sort:'name',full:1,ovr:1,
+  tabs:['bereich',[['','Alle'],['Ankunft & Abreise','Ankunft'],['Essen & Trinken','Essen & Trinken'],['Wellness & Fitness','Wellness'],['Zimmer & Service','Zimmer & Service'],['Familie & Haustiere','Familie & Tiere'],['Kontakt & Buchung','Kontakt']]],
+  auto:'Vorschläge von der offiziellen Hotel-Website (Markierung „auto“). Was dort fehlt, steht als „intern prüfen“. Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen; „Zurücksetzen“ holt den Vorschlag zurück.',
+  f:[['name','Name'],['bereich','Bereich','select',['Ankunft & Abreise','Essen & Trinken','Wellness & Fitness','Zimmer & Service','Familie & Haustiere','Kontakt & Buchung','Andere']],['zeiten','Zeiten (z. B. Mo–Fr 10:30–24:00 · Sa, So 11:00–24:00)'],['kurz','Kurz auf der Übersicht (freiwillig)'],['info','Details','textarea'],['telefon','Telefon'],['email','E-Mail'],['link','Webseite','url']]},
  notizen:{t:'Notizen',g:'Team',d:'Kurze Notizen fürs Team. Wichtige erscheinen auf der Startseite.',view:'cards',sort:'_t',desc:1,
   f:[['titel','Titel'],['text','Notiz','textarea'],['wichtig','Wichtig','check']]}
 };
@@ -892,6 +922,7 @@ function renderStart(){
   <div class="dash">
    ${dienstBox()}
    ${trStartBox()}
+   ${amStartBox()}
    <section class="box"><h3>Limousinen heute <a href="#limousinen">Alle</a></h3>${dashList(on('limousinen'),x=>`<li><span class="t">${esc(x.zeit||'–')}</span><span>${esc(x.gast||'')}${x.zimmer?' · Zi. '+esc(x.zimmer):''}<br><span class="hint">${esc(x.abholung||'')} → ${esc(x.ziel||'')} ${x.status?'· '+esc(x.status):''}</span> ${x.flug?flightLink(x.flug):''}</span></li>`)}</section>
    ${cuStartBox()}
    ${ulStartBox()}
@@ -1075,12 +1106,12 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen','signaturen','touren','outlook','urlaub'],FEEDS_ADD={eventshaus:'events'};
+const FEEDS_PLAIN=['amenities','neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen','signaturen','touren','outlook','urlaub'],FEEDS_ADD={eventshaus:'events'};
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
 const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
-const NMF={restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name',signaturen:'name',touren:'name',outlook:'titel'};
+const NMF={amenities:'name',restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name',signaturen:'name',touren:'name',outlook:'titel'};
 function mergeD(k){const f=NMF[k],ids=new Set(FS[k].map(x=>x._id)),nm=new Set(f?FS[k].map(x=>nmKey(x[f])).filter(Boolean):[]);
   D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
@@ -1876,7 +1907,7 @@ const I18N={
 'Nichts gefunden. Anders schreiben oder weniger Wörter versuchen.':'Nothing found. Try other spelling or fewer words.',
 'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
-'Übersicht':'Overview','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+'Übersicht':'Overview','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
 'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
 // Flughafen & HB
@@ -2979,6 +3010,38 @@ function ibWin(){const h=ibSheet().replace('<html ','<html style="--k:'+IB.k+'" 
   const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const w=window.open(u,'_blank');
   if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
   setTimeout(()=>URL.revokeObjectURL(u),60000)}
+// ---- Unser Haus: Amenities auf der Übersicht (14.12.2026) ----
+// Feed feeds/amenities.json (Sektion „amenities“, ovr): Team kann jeden Eintrag überschreiben, „Zurücksetzen“ holt den Vorschlag zurück.
+const AM_GR=['Ankunft & Abreise','Essen & Trinken','Wellness & Fitness','Zimmer & Service','Familie & Haustiere','Kontakt & Buchung'];
+const AM_WD={mo:1,di:2,mi:3,do:4,fr:5,sa:6,so:0};
+// „Mo–Fr 10:30–24:00 · Sa, So 11:00–24:00“ → [{d:Set,a,b}] (Minuten, b>1440 = über Mitternacht). null wenn nicht lesbar.
+function amParse(z){const out=[];for(const part of String(z||'').split(/[·;\n]/)){const p=part.trim();if(!p)continue;
+    const m=p.match(/^((?:(?:mo|di|mi|do|fr|sa|so)\.?\s*(?:[-–]\s*(?:mo|di|mi|do|fr|sa|so)\.?)?\s*,?\s*)+)\s*(\d{1,2})[:.](\d\d)\s*[-–]\s*(\d{1,2})[:.](\d\d)/i);
+    if(!m)return null;const d=new Set();
+    for(const tok of m[1].split(',')){const r=tok.trim().toLowerCase().replace(/\./g,'').split(/\s*[-–]\s*/);if(!r[0])continue;
+      const a=AM_WD[r[0].slice(0,2)],b=r[1]?AM_WD[r[1].slice(0,2)]:a;if(a==null||b==null)return null;
+      for(let i=0,k=a;i<7;i++,k=(k+1)%7){d.add(k);if(k===b)break}}
+    const a=+m[2]*60+ +m[3];let b=+m[4]*60+ +m[5];if(b<=a)b+=1440;out.push({d,a,b})}
+  return out.length?out:null}
+function amOpen(z,now){const s=amParse(z);if(!s)return null;now=now||new Date();const wd=now.getDay(),pw=(wd+6)%7,mn=now.getHours()*60+now.getMinutes();
+  return s.some(x=>(x.d.has(wd)&&mn>=x.a&&mn<x.b)||(x.d.has(pw)&&x.b>1440&&mn+1440<x.b))}
+function amList(){const g=x=>{const i=AM_GR.indexOf(x.bereich);return i<0?AM_GR.length:i};
+  return [...(D.amenities||[])].filter(x=>x&&x.name).sort((a,b)=>g(a)-g(b)||(+a.nr||999)-(+b.nr||999)||String(a.name).localeCompare(String(b.name)))}
+function amStand(){let s='';for(const x of FEED.amenities||[])if(x.stand&&x.stand>s)s=x.stand;return s?s.split('-').reverse().join('.'):''}
+function amPill(x){if(!x.zeiten)return '';const o=amOpen(x.zeiten);return o==null?'':o?' <span class="pill g">offen</span>':' <span class="pill amz">zu</span>'}
+function amStartBox(){
+  const L=amList();if(!L.length)return '';
+  const open=localStorage.getItem('amOpen')==='1',chips=L.filter(x=>x.kurz).map(x=>`<span class="amc">${esc(x.kurz)}</span>`).join('');
+  const out=L.filter(x=>x.bereich==='Essen & Trinken'&&amParse(x.zeiten)).map(x=>`<span class="amc amo${amOpen(x.zeiten)?' on':''}">${esc(x.name.replace(/ \(.*\)$/,''))} · ${amOpen(x.zeiten)?'offen':'zu'}</span>`).join('');
+  const grp=AM_GR.concat(['Andere']).map(gn=>{const xs=L.filter(x=>(AM_GR.includes(x.bereich)?x.bereich:'Andere')===gn);if(!xs.length)return '';
+    return `<div class="amg"><h4 class="dh">${esc(gn)}</h4><ul>${xs.map(x=>`<li><button type="button" class="amr" data-am="${esc(x._id)}"><span class="amn">${esc(x.name)}${amPill(x)}${x._feed?'':' <span class="pill b">eigene</span>'}</span>${x.zeiten?`<span class="amt">${esc(x.zeiten)}</span>`:''}${x.info?`<span class="hint amx">${esc(String(x.info).split('\n')[0])}</span>`:''}</button></li>`).join('')}</ul></div>`}).join('');
+  const st=amStand();
+  return `<section class="box amb" id="amBox" style="grid-column:1/-1"><details id="amDet"${open?' open':''}><summary><span class="amh"><span class="ams">Unser Haus</span><span class="amk">Amenities auf einen Blick</span></span><span class="amchips">${chips}${out}</span><span class="amtg" aria-hidden="true"></span></summary>
+   <div class="amgrid">${grp}</div>
+   <p class="hint amf">Antippen für Details, Telefon und Link. Ändern und speichern macht den Eintrag zu eurem eigenen. ${st?'Quelle hyatt.com, Stand '+esc(st)+'.':''} <a href="#amenities">Alle bearbeiten</a></p></details></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-am]');if(!b)return;const x=(D.amenities||[]).find(y=>y._id===b.dataset.am);if(x)edit('amenities',x)});
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='amDet')localStorage.setItem('amOpen',e.target.open?'1':'0')},true);
+setInterval(()=>{const b=document.getElementById('amBox');if(b&&!document.hidden){const o=b.querySelector('details');if(o)localStorage.setItem('amOpen',o.open?'1':'0');b.outerHTML=amStartBox()}},300000);
 function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

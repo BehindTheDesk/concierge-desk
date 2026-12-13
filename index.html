@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Concierge Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f1d1a">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Concierge">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,6 +71,8 @@ td.nw{white-space:nowrap}
 .card{border:1px solid var(--line);border-radius:4px;padding:20px;background:light-dark(#fff,#1a1816);display:flex;flex-direction:column;gap:8px;cursor:pointer}
 .card:hover{border-color:var(--blue)}
 .card .meta{color:var(--mute);font-size:14px}
+.appinst{margin:6px 18px 0;background:none;border:1px solid rgba(201,166,107,.5);color:#f3ede3;border-radius:2px;padding:6px 10px;min-height:34px;font:inherit;font-size:13px;align-self:flex-start;cursor:pointer}
+@media(max-width:900px){.appinst{margin:6px 4px 2px}}
 .who{margin-top:auto;padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#b9b2a6;display:flex;flex-direction:column;gap:8px}
 .who button{background:none;border:1px solid rgba(201,166,107,.5);color:#f3ede3;border-radius:2px;padding:6px 10px;min-height:34px;cursor:pointer;align-self:flex-start;font:inherit}
 .login{max-width:420px;margin:8vh auto;display:flex;flex-direction:column;gap:12px}
@@ -235,6 +245,7 @@ li.cu.cu-done .cut b{text-decoration:line-through;color:var(--mute)}
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="who" id="who"></div>
+  <button type="button" class="appinst" id="appInst" hidden>App installieren</button>
 </aside>
 <main id="main"><p class="lead">Lädt …</p></main>
 </div>
@@ -1633,6 +1644,7 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
+'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
 'Übersicht':'Overview','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
@@ -2032,6 +2044,19 @@ setInterval(()=>{if(document.hidden||!user)return;loadWX();
   if(route()==='verkehr'&&curTab()==='hb'&&!$('#dlg').open&&!(document.activeElement&&document.activeElement.id==='vkAus')){if(Date.now()-HB.t>120000)loadHB();else render()}},60000);
 setInterval(()=>{if(!document.hidden&&user)loadFeeds()},15*60e3);
 }
+</script>
+<script>
+(function(){
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){
+   r.update();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update()})}).catch(function(){})})
+ }
+ var ip=null,b=document.getElementById('appInst');
+ var inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ window.addEventListener('beforeinstallprompt',function(e){if(inApp)return;e.preventDefault();ip=e;if(b){if(typeof T==='function')b.textContent=T('App installieren');b.hidden=false}});
+ if(b)b.addEventListener('click',function(){if(!ip)return;ip.prompt();ip.userChoice.then(function(){ip=null;b.hidden=true})});
+ window.addEventListener('appinstalled',function(){if(b)b.hidden=true});
+})();
 </script>
 </body>
 </html>

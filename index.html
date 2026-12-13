@@ -356,6 +356,39 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .tkx{flex:none;width:38px;background:none;border:0;border-left:1px solid rgba(201,166,107,.2);color:#a39a8d;font-size:20px;cursor:pointer}.tkx:hover{color:#f3ede3}
 .side{top:var(--tk,0px);height:calc(100vh - var(--tk,0px))}
 @media(max-width:900px){.side{top:var(--tk,0px);height:auto}.tkl{padding:0 10px;font-size:10px}.tick{font-size:13px}}
+/* Notfall-Seite */
+.nav a.ntnav{display:flex;align-items:center;justify-content:flex-start;gap:9px}
+.ntx{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:3px;background:#b8453a;color:#fff;font:600 14px/1 Jost,system-ui,sans-serif;flex:none}
+.ntk-w{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.ntk{display:flex;flex-direction:column;gap:2px;padding:14px 16px 12px;border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:4px;background:light-dark(#fff,#1a1816);color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .3s var(--ease),transform .3s var(--ease)}
+.ntk:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:var(--sh)}
+.ntk b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:40px;line-height:1;color:var(--red);font-variant-numeric:lining-nums}
+.ntk span{font-weight:500}.ntk small{font-size:13px;color:var(--mute);line-height:1.35}
+.ntj{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.ntj a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none}.ntj a:hover{border-color:var(--blue);color:var(--blue)}
+.ntg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start;margin-bottom:16px}
+.nts{scroll-margin-top:16px}.ntd{margin:-4px 0 10px;font-size:14px}
+.ntl{list-style:none;margin:0;padding:0}
+.box li.ntr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.box li.ntr:first-child{border-top:0}
+.ntr.imp .ntn b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+.ntn{display:flex;flex-direction:column;gap:2px}.ntn b{font-weight:500}.ntn .hint{font-size:13px}
+.nta{color:var(--mute);text-decoration:none}.nta:hover{color:var(--blue);text-decoration:underline}
+.ntc{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}.ntc .hint{font-size:12px}
+.ntt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500;color:var(--blue);text-decoration:none}.ntt:hover{text-decoration:underline}
+.ntb td{vertical-align:top}.ntb tr[hidden]{display:none}
+@media(max-width:600px){.box li.ntr{grid-template-columns:1fr}.ntc{align-items:flex-start;text-align:left}.ntk-w{grid-template-columns:repeat(2,minmax(0,1fr))}.ntk b{font-size:34px}}
+/* Gäste-Infoblatt */
+.ibwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ibside{position:sticky;top:16px}
+.ibpv{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:3px;box-shadow:var(--sh);background:#fff}
+.ibpv iframe{position:absolute;left:0;top:0;width:794px;height:1123px;border:0;transform-origin:0 0;background:#fff}
+.ibev{display:flex;flex-direction:column;gap:2px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.ibev .chk{align-items:flex-start!important;padding:5px 0;font-size:14px}.ibev .chk input{margin-top:4px}
+.ibev .t{display:inline-block;min-width:42px;color:var(--blue);font-variant-numeric:tabular-nums}.ibev b{font-weight:500}
+.ibwarn{color:var(--red)}
+@media(max-width:900px){.ibside{position:static}}
+
 @media(prefers-reduced-motion:reduce){.tkv{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tkg[aria-hidden]{display:none}}
 /* Anzeige-Schalter in der Seitenleiste */
 .lvset{display:flex;flex-wrap:wrap;gap:6px}
@@ -574,11 +607,11 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
-  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a><div class="grp">Live</div><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#tram" class="${cur==='tram'?'on':''}">Tram & Bus</a><a href="#flug" class="${cur==='flug'?'on':''}">Flugstatus</a><a href="#ski" class="${cur==='ski'?'on':''}">Ski & Bergbahnen</a><a href="#webcams" class="${cur==='webcams'?'on':''}">Webcams</a>`;
+  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a><a href="#notfall" class="ntnav ${cur==='notfall'?'on':''}"><span class="ntx" aria-hidden="true">+</span>Notfall</a><div class="grp">Live</div><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#tram" class="${cur==='tram'?'on':''}">Tram & Bus</a><a href="#flug" class="${cur==='flug'?'on':''}">Flugstatus</a><a href="#ski" class="${cur==='ski'?'on':''}">Ski & Bergbahnen</a><a href="#webcams" class="${cur==='webcams'?'on':''}">Webcams</a>`;
   for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`+(NAVX[g]||[]).map(([r,t])=>`<a href="#${r}" class="${cur===r?'on':''}">${esc(t)}</a>`).join('')}
     h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:k==='urlaub'?ulAbs(D[k]).length:k==='anfragen'?agOpen().length:D[k].length)||''}</span></a>`}
   if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
@@ -935,14 +968,18 @@ function render(){
   if(k==='karte'&&m.dataset.view==='karte'&&$('#kMap'))return;
   if(LVR.includes(k)&&k!=='flug'&&m.dataset.view===k&&$('#lvRoot'))return;
   if(k==='paket'&&m.dataset.view==='paket'&&$('#pkF'))return;
+  if(k==='notfall'&&m.dataset.view==='notfall'&&$('#ntRoot'))return;
+  if(k==='infoblatt'&&m.dataset.view==='infoblatt'&&$('#ibF')&&m.dataset.ibn===ibN())return;
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='notfall'?ntRender():k==='infoblatt'?ibRender():renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
   if(LVR.includes(k)){lvBind(m,k);return}
+  if(k==='notfall'){ntBind(m);return}
+  if(k==='infoblatt'){ibBind(m);return}
   if(k==='daten'){bindDaten();return}
   if(k==='karte'){bindKarte();return}
   if(k==='paket'){bindPaket();return}
@@ -1839,7 +1876,7 @@ const I18N={
 'Nichts gefunden. Anders schreiben oder weniger Wörter versuchen.':'Nothing found. Try other spelling or fewer words.',
 'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
-'Übersicht':'Overview','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+'Übersicht':'Overview','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
 'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
 // Flughafen & HB
@@ -2241,7 +2278,7 @@ function gsMark(s,terms){const n=gsN(s);if(n.length!==s.length)return esc(s);con
   for(const t of terms){let i=0;while(t&&(i=n.indexOf(t,i))>-1){R.push([i,i+t.length]);i+=t.length}}
   if(!R.length)return esc(s);R.sort((a,b)=>a[0]-b[0]);let o='',p=0;for(const[a,b]of R){if(a<p)continue;o+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b}return o+esc(s.slice(p))}
 function gsFind(q){const terms=gsN(q).split(/\s+/).filter(Boolean);if(!terms.length)return {terms,groups:[],n:0};const groups=[];let n=0;
-  const pg=GS_PAGES.concat(KEYS.map(k=>[k,S[k].t,S[k].g+' '+S[k].d])).map(([r,t,w])=>({r,t,sc:terms.every(x=>gsN(t+' '+w).includes(x))?(gsN(t).includes(terms[0])?80:20):0})).filter(p=>p.sc);
+  const pg=GS_PAGES.concat([['infoblatt','Gäste-Infoblatt','Infoblatt Gäste Druck drucken A4 Lobby Zimmer Wetter Events Tipps Guest sheet print']],ntGs(),KEYS.map(k=>[k,S[k].t,S[k].g+' '+S[k].d])).map(([r,t,w])=>({r,t,sc:terms.every(x=>gsN(t+' '+w).includes(x))?(gsN(t).includes(terms[0])?80:20):0})).filter(p=>p.sc);
   if(pg.length)groups.push({k:'_pages',t:'Bereiche',sc:Math.max(...pg.map(p=>p.sc)),items:pg});
   for(const k of KEYS){const it=[];for(const x of D[k]||[]){const sc=gsScore(k,x,terms);if(sc)it.push({x,sc})}
     if(!it.length)continue;it.sort((a,b)=>b.sc-a.sc);n+=it.length;groups.push({k,t:S[k].t,sc:it[0].sc+Math.min(it.length,10),items:it})}
@@ -2673,6 +2710,275 @@ function xmApply(){
 document.addEventListener('click',e=>{if(e.target.closest('[data-xmset]')){e.preventDefault();lvLS('xmas',xmOn()?'off':'on');xmApply();const r=route();nav(S[r]||XR.includes(r)?r:'start');if(r==='start')render()}});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>xmApply());
 setTimeout(xmApply,0);
+// ---- Notfall-Seite: Notrufe, Ärzte, Zahnarzt, Apotheken, Spitäler, Botschaften (14.12.2026) ----
+// Nummern geprüft im Dezember 2026 (Kanton Zürich zh.ch, Zürich Tourismus, Spitäler, EDA-Liste des diplomatischen Korps Stand 26.10.2026).
+const NT_STAND='Dezember 2026';
+const NT_RUF=[['144','Sanität / Ambulanz','Lebensgefahr, Unfall, Bewusstlosigkeit'],['117','Polizei','Diebstahl mit Gefahr, Gewalt, Verkehrsunfall'],['118','Feuerwehr','Brand, Rauch, Gas'],['112','Europäischer Notruf','Funktioniert von jedem Handy, auch ausländische SIM'],['1414','Rega','Luftrettung, Unfall in den Bergen'],['145','Tox Info Suisse','Vergiftung, Medikamente verwechselt']];
+// [Name, Beschreibung, Adresse, Telefon, Zeiten, Wichtig(1)]
+const NT_SEK=[
+ {id:'arzt',t:'Arzt & Zahnarzt',d:'Wenn es nicht lebensbedrohlich ist, zuerst Ärztefon anrufen: Die Fachleute sagen, wohin der Gast gehen soll, und vermitteln auch Zahnärzte und Hausbesuche.',L:[
+  ['Ärztefon (Kanton Zürich)','Ärztliche Beratung und Vermittlung von Notfallärzten, kostenlos','', '0800 33 66 55','24 Stunden',1],
+  ['Zahnärztlicher Notfalldienst','Gleiche Nummer wie Ärztefon, vermittelt den diensthabenden Zahnarzt','','0800 33 66 55','24 Stunden',1],
+  ['Permanence Hauptbahnhof (Medbase)','Notfallpraxis ohne Termin, im HB','Bahnhofplatz 15, 8001 Zürich','044 215 44 44','Täglich 7–21 Uhr, auch an Feiertagen'],
+  ['Zahnmedizin Universität Zürich (ZZM)','Zahn-Notfall ohne Termin für Erwachsene (Unfall, Blutung, Schwellung)','Plattenstrasse 11, 8032 Zürich','','Mo–Fr 8–16 Uhr, sonst Ärztefon'],
+  ['Augenklinik Universitätsspital','Augen-Notfall','Frauenklinikstrasse 24, 8091 Zürich','044 255 15 11','Nachts über USZ-Notfall'],
+  ['Psychiatrischer Notfall (USZ)','Psychische Krise, Suizidgefahr','Rämistrasse 100, 8091 Zürich','044 255 11 11','24 Stunden'],
+ ]},
+ {id:'apo',t:'Apotheken',d:'Rund um die Uhr offen ist die Bellevue Apotheke. Die Apotheke im HB hat lange, aber nicht durchgehend offen.',L:[
+  ['Bellevue Apotheke','Notfallapotheke am Bellevue, Tram 2/4/5/8/9/11/15','Theaterstrasse 14, 8001 Zürich','044 266 62 22','24 Stunden, 365 Tage',1],
+  ['Amavita Bahnhof Apotheke','Im Hauptbahnhof (Shopville)','Bahnhofplatz 15, 8001 Zürich','058 878 30 40','Täglich 7–23 Uhr'],
+  ['Apotheken-Notdienst Zürich','Beratung und diensthabende Apotheke in der Region (CHF 1.50/Min.)','','0900 55 35 55','24 Stunden'],
+ ]},
+ {id:'spital',t:'Spitäler & Notfallstationen',d:'Am nächsten beim Hotel ist die Klinik Im Park (Seestrasse). Für Kinder immer ins Kinderspital. Privatkliniken verlangen bei ausländischen Gästen oft eine Kreditkarte oder Anzahlung.',L:[
+  ['Klinik Im Park (Hirslanden)','Privatklinik, Notfall ab 16 Jahren, am nächsten beim Hotel','Seestrasse 220, 8002 Zürich','044 209 21 11','24 Stunden',1],
+  ['Universitätsspital Zürich (USZ)','Grösste Notfallstation, Eingang Notfall Schmelzbergstrasse 8','Rämistrasse 100, 8091 Zürich','044 255 11 11','24 Stunden',1],
+  ['Universitäts-Kinderspital Zürich','Notfall für Kinder und Jugendliche (seit 2024 im Neubau Lengg)','Lenggstrasse 30, 8008 Zürich','044 249 49 49','24 Stunden',1],
+  ['Klinik Hirslanden','Privatklinik mit Notfallzentrum','Witellikerstrasse 40, 8008 Zürich','044 387 21 11','24 Stunden'],
+  ['Stadtspital Zürich Triemli','Notfallzentrum','Birmensdorferstrasse 497, 8063 Zürich','044 416 11 11','24 Stunden'],
+  ['Stadtspital Zürich Waid','Notfallzentrum','Tièchestrasse 99, 8037 Zürich','044 417 11 11','24 Stunden'],
+ ]},
+ {id:'krise',t:'Krise & Hilfe',d:'',L:[
+  ['Die Dargebotene Hand','Gespräch in Krisen, anonym','','143','24 Stunden'],
+  ['Pro Juventute','Für Kinder und Jugendliche','','147','24 Stunden'],
+  ['Kriseninterventionszentrum (KIZ)','Psychiatrische Universitätsklinik','','044 296 73 10','24 Stunden'],
+  ['Tox Info Suisse (Beratung)','Nicht dringende Fragen zu Giften','','044 251 66 66',''],
+  ['Fundbüro Stadt Zürich','Verlorene Gegenstände','','044 412 25 50',''],
+ ]},
+];
+// [Land, EN, Ort, Adresse, Telefon]  (Bern = Botschaft, Zürich = Generalkonsulat)
+const NT_BOT=[
+ ['USA','United States','Bern','Sulgeneckstrasse 19, 3007 Bern','031 357 70 11'],
+ ['Grossbritannien','United Kingdom','Bern','Thunstrasse 50, 3005 Bern','031 359 77 00'],
+ ['Deutschland','Germany','Bern','Willadingweg 83, 3006 Bern','031 359 41 11'],
+ ['Frankreich','France','Bern','Schosshaldenstrasse 46, 3006 Bern','031 359 21 11'],
+ ['Italien','Italy','Bern','Elfenstrasse 14, 3006 Bern','031 350 07 77'],
+ ['Italien','Italy','Zürich','Tödistrasse 65, 8002 Zürich','044 286 61 11'],
+ ['Österreich','Austria','Bern','Kirchenfeldstrasse 77/79, 3005 Bern','031 356 52 52'],
+ ['Spanien','Spain','Bern','Kalcheggweg 24, 3006 Bern','031 350 52 52'],
+ ['Niederlande','Netherlands','Bern','Seftigenstrasse 7, 3007 Bern','031 350 87 00'],
+ ['Russland','Russia','Bern','Brunnadernrain 37, 3006 Bern (Konsularabteilung Brunnadernstrasse 53)','031 352 05 66'],
+ ['Türkei','Türkiye','Bern','Lombachweg 33, 3006 Bern','031 359 70 70'],
+ ['Türkei','Türkiye','Zürich','Weinbergstrasse 65, 8006 Zürich','044 368 29 00'],
+ ['Israel','Israel','Bern','Alpenstrasse 32, 3006 Bern','031 356 35 00'],
+ ['Saudi-Arabien','Saudi Arabia','Bern','Kirchenfeldstrasse 64, 3005 Bern','031 352 15 55'],
+ ['Vereinigte Arabische Emirate','United Arab Emirates','Bern','Schwarztorstrasse 31, 3007 Bern','031 312 17 10'],
+ ['Katar','Qatar','Bern','Thunstrasse 67, 3006 Bern','031 326 06 62'],
+ ['Kuwait','Kuwait','Bern','Brunnadernrain 19, 3006 Bern','031 356 70 00'],
+ ['China','China','Bern','Kalcheggweg 10, 3006 Bern','031 351 63 37'],
+ ['China','China','Zürich','Bellariastrasse 20, 8002 Zürich (Pass/Visa: Mythenquai 100)','044 201 10 05'],
+ ['Japan','Japan','Bern','Engestrasse 53, 3012 Bern','031 300 22 22'],
+ ['Südkorea','Korea (Rep.)','Bern','Kalcheggweg 38, 3006 Bern','031 356 24 44'],
+ ['Indien','India','Bern','Kirchenfeldstrasse 28, 3005 Bern','031 350 11 30'],
+ ['Kanada','Canada','Bern','Kirchenfeldstrasse 88, 3005 Bern','031 357 32 00'],
+ ['Australien','Australia','Bern','Weltpoststrasse 5, 3015 Bern','031 310 17 80'],
+ ['Brasilien','Brazil','Bern','Monbijoustrasse 68, 3007 Bern','031 371 85 15'],
+ ['Brasilien','Brazil','Zürich','Stampfenbachstrasse 138, 8006 Zürich','044 206 90 20'],
+];
+const ntTel=t=>{t=String(t||'').replace(/\s+/g,'');return /^0\d{8,}$/.test(t)?'+41'+t.slice(1):t};
+const ntMap=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
+function ntTelA(t,big){return t?`<a class="ntt${big?' big':''}" href="tel:${esc(ntTel(t))}" data-notr>${esc(t)}</a>`:''}
+function ntRow(x){const[n,d,a,t,h,imp]=x;
+  return `<li class="ntr${imp?' imp':''}"><div class="ntn"><b data-notr>${esc(n)}</b><span class="hint">${esc(d)}</span>${a?`<a class="hint nta" href="${esc(ntMap(a))}" target="_blank" rel="noopener" data-notr>${esc(a)} ↗</a>`:''}</div><div class="ntc">${ntTelA(t)}${h?`<span class="hint">${esc(h)}</span>`:''}</div></li>`}
+function ntRender(){
+  const ruf=NT_RUF.map(([n,t,d])=>`<a class="ntk" href="tel:${n}"><b data-notr>${n}</b><span>${esc(t)}</span><small>${esc(d)}</small></a>`).join('');
+  const sek=NT_SEK.map(s=>`<section class="box nts" id="nt-${s.id}"><h3>${esc(s.t)}</h3>${s.d?`<p class="hint ntd">${esc(s.d)}</p>`:''}<ul class="ntl">${s.L.map(ntRow).join('')}</ul></section>`).join('');
+  const bot=`<section class="box nts ntbw" id="nt-bot"><h3>Botschaften & Konsulate</h3><p class="hint ntd">Botschaften sind in Bern, einige Länder haben zusätzlich ein Generalkonsulat in Zürich. Bei verlorenem Pass zuerst die Polizei (Verlustanzeige), dann die Vertretung anrufen. Die Hauptnummern verweisen ausserhalb der Bürozeiten meist auf den Notdienst des Landes.</p>
+   <div class="bar" style="margin:0 0 10px"><input id="ntq" type="search" placeholder="Land suchen …" aria-label="Land suchen" autocomplete="off"></div>
+   <div class="scroll"><table class="ntb"><thead><tr><th>Land</th><th>Ort</th><th>Adresse</th><th>Telefon</th></tr></thead><tbody>${NT_BOT.map(([l,e,o,a,t])=>`<tr data-nt="${esc((l+' '+e+' '+o).toLowerCase())}"><td><b data-notr>${esc(l)}</b>${e!==l?` <span class="hint" data-notr>${esc(e)}</span>`:''}</td><td>${o==='Zürich'?'<span class="pill evh">Zürich</span>':'<span class="pill">Bern</span>'}</td><td><a class="nta" href="${esc(ntMap(a))}" target="_blank" rel="noopener" data-notr>${esc(a)}</a></td><td class="nw">${ntTelA(t)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  return `<div class="head" id="ntRoot"><div><h2>Notfall</h2><p class="lead">Notrufnummern, Ärzte, Apotheken, Spitäler und Botschaften auf einen Blick. Auf dem Handy direkt antippen zum Anrufen.</p></div></div>
+  <div class="ntk-w">${ruf}</div>
+  <nav class="ntj" aria-label="Springen zu">${NT_SEK.map(s=>`<a href="#nt-${s.id}" data-ntj>${esc(s.t)}</a>`).join('')}<a href="#nt-bot" data-ntj>Botschaften & Konsulate</a></nav>
+  <div class="ntg">${sek}</div>${bot}
+  <p class="hint" style="margin:14px 0 0">Stand der Nummern: ${NT_STAND}. Quellen: Kanton Zürich, Zürich Tourismus, Spitäler, EDA (Liste des diplomatischen Korps). Vor einer Fahrt zur Vertretung die Öffnungszeiten telefonisch prüfen.</p>`;
+}
+function ntBind(m){
+  m.querySelectorAll('[data-ntj]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+  const q=$('#ntq');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();m.querySelectorAll('tr[data-nt]').forEach(r=>r.hidden=!!v&&!r.dataset.nt.includes(v))};
+}
+// Für die Suche: jeder Eintrag als eigener Treffer
+function ntGs(){const o=[['notfall','Notfall','Notruf Notfall Ambulanz Sanität Polizei Feuerwehr Rega Tox Arzt Zahnarzt Apotheke Spital Krankenhaus Klinik Botschaft Konsulat Emergency Hospital Pharmacy Doctor Dentist Embassy']];
+  NT_RUF.forEach(([n,t,d])=>o.push(['notfall','Notruf '+n+' · '+t,d+' Notfall Notruf Emergency']));
+  NT_SEK.forEach(s=>s.L.forEach(([n,d,a,t,h])=>o.push(['notfall',n+(t?' · '+t:''),[s.t,d,a,h,'Notfall'].join(' ')])));
+  NT_BOT.forEach(([l,e,o2,a,t])=>o.push(['notfall',(o2==='Zürich'?'Generalkonsulat ':'Botschaft ')+l+' · '+t,[e,a,'Botschaft Konsulat Embassy Consulate Notfall'].join(' ')]));
+  return o}
+// ---- Gäste-Infoblatt zum Ausdrucken (A4, Englisch oder Deutsch) (14.12.2026) ----
+// Wetter live von Open-Meteo, Events aus dem Events-Bereich (ohne Events im Haus), Tipps nach Wetter und Jahreszeit (änderbar).
+const IB={lang:'en',day:0,logo:true,sel:{},tips:{},note:'',ext:'',wx:{},wxT:0,wxBusy:false,k:1,timer:0};
+try{IB.ext=localStorage.getItem('ib:ext')||'';IB.lang=localStorage.getItem('ib:lang')||'en'}catch(e){}
+const IB_WX={en:{0:'Sunny',1:'Mostly sunny',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms with hail',99:'Thunderstorms with hail'},
+ de:{0:'Sonnig',1:'Überwiegend sonnig',2:'Teils bewölkt',3:'Bedeckt',45:'Nebel',48:'Nebel mit Reif',51:'Leichter Nieselregen',53:'Nieselregen',55:'Nieselregen',56:'Gefrierender Niesel',57:'Gefrierender Niesel',61:'Leichter Regen',63:'Regen',65:'Starker Regen',66:'Gefrierender Regen',67:'Gefrierender Regen',71:'Leichter Schneefall',73:'Schneefall',75:'Starker Schneefall',77:'Schneegriesel',80:'Regenschauer',81:'Regenschauer',82:'Heftige Schauer',85:'Schneeschauer',86:'Schneeschauer',95:'Gewitter',96:'Gewitter mit Hagel',99:'Gewitter mit Hagel'}};
+const IB_KAT={en:{Advent:'Christmas','Show & Bühne':'Show','Klassik & Oper':'Classical & opera',Konzert:'Concert',Kulinarik:'Food & drink',Kultur:'Culture',Sport:'Sport',Familie:'Family'},de:{}};
+const IB_T={
+ en:{kick:'Concierge Daily',today:'Today in Zurich',tomorrow:'Tomorrow in Zurich',wx:'Weather',hl:'Today’s highlights',hlT:'Tomorrow’s highlights',on:'Also on',tips:'Concierge recommends',know:'Good to know',note:'A note from your Concierge',to:'to',sunset:'Sunset',sunrise:'Sunrise',rain:'Chance of rain',pick:'Concierge pick',none:'Ask us about today’s programme, we are happy to help.',until:'until',daily:'daily',
+  tram:'Trams 7 and 13 stop at Stockerstrasse, two minutes from the hotel: Paradeplatz and Bahnhofstrasse are only a few stops away.',
+  sos:'Emergency 144 · Police 117 · 24-hour pharmacy: Bellevue Apotheke, Theaterstrasse 14.',
+  sun:'Sunday: most shops are closed. Shopville at the main station and the airport stay open.',
+  ext:x=>'Your Concierge team: dial '+x+' from your room.',extNo:'Your Concierge team is at your service around the clock.',
+  umb:'Rain is likely: we are happy to lend you an umbrella.',cold:'It will be cold, so dress warmly.',snow:'Snow is expected: sturdy shoes recommended.',
+  foot:'We are delighted to arrange tables, tickets, transfers and excursions for you.'},
+ de:{kick:'Concierge Daily',today:'Heute in Zürich',tomorrow:'Morgen in Zürich',wx:'Wetter',hl:'Highlights heute',hlT:'Highlights morgen',on:'Ausserdem',tips:'Unsere Empfehlungen',know:'Gut zu wissen',note:'Eine Notiz von Ihrem Concierge',to:'bis',sunset:'Sonnenuntergang',sunrise:'Sonnenaufgang',rain:'Regenwahrscheinlichkeit',pick:'Unser Tipp',none:'Fragen Sie uns nach dem heutigen Programm, wir helfen gerne.',until:'bis',daily:'täglich',
+  tram:'Tram 7 und 13 halten an der Stockerstrasse, zwei Minuten vom Hotel: Paradeplatz und Bahnhofstrasse sind nur wenige Stationen entfernt.',
+  sos:'Notruf 144 · Polizei 117 · Apotheke rund um die Uhr: Bellevue Apotheke, Theaterstrasse 14.',
+  sun:'Sonntag: Die meisten Geschäfte sind geschlossen. Shopville im Hauptbahnhof und der Flughafen haben offen.',
+  ext:x=>'Ihr Concierge-Team: Wählen Sie '+x+' von Ihrem Zimmer aus.',extNo:'Ihr Concierge-Team ist rund um die Uhr für Sie da.',
+  umb:'Es wird wohl regnen: Gerne leihen wir Ihnen einen Schirm.',cold:'Es wird kalt, bitte warm anziehen.',snow:'Schnee ist angesagt: Festes Schuhwerk empfohlen.',
+  foot:'Gerne reservieren wir Tische, Tickets, Transfers und Ausflüge für Sie.'}};
+// Tipps: c = Bedingungen (regen, kalt, sonne, schnee, advent, sonntag, immer)
+const IB_TIPS=[
+ {c:['advent'],en:['Christmas markets','Zurich glows in December: the Christkindlimarkt in the main station, the Wienachtsdorf at Sechseläutenplatz by the opera and the Singing Christmas Tree on Werdmühleplatz.'],de:['Weihnachtsmärkte','Zürich leuchtet im Dezember: Christkindlimarkt im Hauptbahnhof, Wienachtsdorf auf dem Sechseläutenplatz beim Opernhaus und der Singende Weihnachtsbaum auf dem Werdmühleplatz.']},
+ {c:['regen'],en:['Museums for a grey day','The Kunsthaus Zürich at Heimplatz and the Swiss National Museum next to the main station are perfect when it rains.'],de:['Museen für graue Tage','Das Kunsthaus Zürich am Heimplatz und das Landesmuseum beim Hauptbahnhof sind ideal, wenn es regnet.']},
+ {c:['regen','kalt'],en:['Lindt Home of Chocolate','The world of Swiss chocolate in Kilchberg, about 15 minutes by taxi. We are happy to book your tickets.'],de:['Lindt Home of Chocolate','Die Welt der Schweizer Schokolade in Kilchberg, rund 15 Minuten mit dem Taxi. Gerne buchen wir Ihre Tickets.']},
+ {c:['kalt'],en:['Fondue time','Cheese fondue is Zurich’s winter classic. Let us reserve a table for you.'],de:['Fondue-Zeit','Käsefondue ist der Winterklassiker in Zürich. Gerne reservieren wir einen Tisch für Sie.']},
+ {c:['regen','immer'],en:['FIFA Museum','Just a short walk from the hotel: the history of football, interactive and fun for all ages.'],de:['FIFA Museum','Nur wenige Gehminuten vom Hotel: Fussballgeschichte zum Mitmachen, für alle Altersgruppen.']},
+ {c:['sonne'],en:['Uetliberg','Zurich’s own mountain: about 25 minutes by train (S10) from the main station, with views over the city, the lake and the Alps.'],de:['Uetliberg','Der Hausberg Zürichs: rund 25 Minuten mit der S10 ab Hauptbahnhof, mit Blick über Stadt, See und Alpen.']},
+ {c:['sonne','immer'],en:['Along the lake','Walk the lakeside promenade from Bürkliplatz to the Zürichhorn park, or enjoy a round trip on a lake boat.'],de:['Am See entlang','Spazieren Sie vom Bürkliplatz der Seepromenade entlang zum Zürichhorn, oder geniessen Sie eine Rundfahrt mit dem Schiff.']},
+ {c:['schnee','sonne'],en:['A day in the snow','The Flumserberg ski area is about an hour from Zurich. Ask us for snow reports, train times and ski rental.'],de:['Ein Tag im Schnee','Das Skigebiet Flumserberg liegt rund eine Stunde von Zürich. Fragen Sie uns nach Schneebericht, Zugzeiten und Skimiete.']},
+ {c:['immer'],en:['The Old Town','Stroll through the Niederdorf, up to the Lindenhof and to the Fraumünster with its Chagall windows.'],de:['Die Altstadt','Bummeln Sie durchs Niederdorf, hinauf zum Lindenhof und zum Fraumünster mit den Chagall-Fenstern.']},
+ {c:['immer'],en:['Opera and concerts','The Opernhaus and the Tonhalle are a short tram ride away. We are happy to check availability for tonight.'],de:['Oper und Konzerte','Opernhaus und Tonhalle sind nur wenige Tramstationen entfernt. Gerne prüfen wir die Verfügbarkeit für heute Abend.']},
+];
+const ibDate=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+async function ibLoadWx(){
+  if(IB.wxBusy||(IB.wxT&&Date.now()-IB.wxT<30*60e3))return;IB.wxBusy=true;
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.3646&longitude=8.5326&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FZurich&forecast_days=3');
+    if(r.ok){const d=(await r.json()).daily;IB.wx={};d.time.forEach((t,i)=>IB.wx[t]={code:+d.weather_code[i],max:Math.round(d.temperature_2m_max[i]),min:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max?+d.precipitation_probability_max[i]:null,rise:String(d.sunrise[i]).slice(11,16),set:String(d.sunset[i]).slice(11,16)});IB.wxT=Date.now()}}catch(e){}
+  IB.wxBusy=false;if(route()==='infoblatt'){if(!IB.tips[ibKey()]||!IB.tips[ibKey()].ed)delete IB.tips[ibKey()];ibFormTips();ibPaint()}
+}
+const ibKey=()=>IB.lang+ibDate(IB.day);
+function ibConds(d){const w=IB.wx[d],c=new Set(['immer']),md=d.slice(5);
+  if(md>='12-01'&&md<='12-24')c.add('advent');
+  if(new Date(d+'T12:00').getDay()===0)c.add('sonntag');
+  if(w){const co=w.code;if((co>=51&&co<=67)||(co>=80&&co<=82)||co>=95||(w.pp!=null&&w.pp>=60))c.add('regen');if((co>=71&&co<=77)||co===85||co===86)c.add('schnee');if(w.max<=6)c.add('kalt');if(co<=2&&!c.has('regen'))c.add('sonne')}
+  else if(['11','12','01','02'].includes(d.slice(5,7)))c.add('kalt');
+  return c}
+function ibAutoTips(){const d=ibDate(IB.day),c=ibConds(d),ord=['advent','schnee','regen','sonne','kalt','immer'];
+  const sc=t=>Math.max(...t.c.map(x=>c.has(x)?10-ord.indexOf(x):-1));
+  return IB_TIPS.map((t,i)=>({t,i,s:sc(t)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,3).map(x=>x.t[IB.lang].join('\n')).join('\n\n')}
+function ibTipsText(){const k=ibKey();if(!IB.tips[k])IB.tips[k]={v:ibAutoTips(),ed:false};return IB.tips[k].v}
+function ibEvents(d){
+  const tip=new Set();const h=(D.heute||[]).find(x=>x.datum===d);
+  const tl=h?String(h.inhalt||'').split('\n').filter(l=>/\(Tipp\)/.test(l)).join('\n').toLowerCase():'';
+  const all=(D.events||[]).filter(x=>x.datum&&x.titel&&!EVH(x));
+  const day=all.filter(x=>x.datum===d&&!(x.bis&&x.bis>x.datum)).map(x=>({...x,_tip:!!tl&&tl.includes(String(x.titel).toLowerCase().slice(0,24))}));
+  const seen=new Set(day.map(x=>String(x.titel).toLowerCase()));
+  const on=all.filter(x=>(x.datum<d||(x.datum===d&&x.bis&&x.bis>x.datum))&&x.bis&&x.bis>=d).filter(x=>{const t=String(x.titel).toLowerCase();if(seen.has(t))return false;seen.add(t);return true});
+  day.sort((a,b)=>String(a.zeit||'99').localeCompare(String(b.zeit||'99')));
+  on.sort((a,b)=>(a.kategorie==='Advent'?0:1)-(b.kategorie==='Advent'?0:1)||String(a.zeit||'99').localeCompare(String(b.zeit||'99')));
+  return{day,on}}
+function ibSel(d){if(!IB.sel[d]){const{day,on}=ibEvents(d),s=new Set();
+  const pref=[...day.filter(x=>x._tip),...day.filter(x=>!x._tip)].slice(0,8);pref.forEach(x=>s.add(x._id));on.slice(0,4).forEach(x=>s.add(x._id));IB.sel[d]=s}
+  return IB.sel[d]}
+function ibN(){return [(D.events||[]).length,(D.heute||[]).length,BKV&&BKV.logo?1:0,IB.day,IB.lang].join(',')}
+function ibSheet(){
+  const L=IB_T[IB.lang],d=ibDate(IB.day),w=IB.wx[d],en=IB.lang==='en',dt=new Date(d+'T12:00');
+  const dLab=dt.toLocaleDateString(en?'en-GB':'de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const{day,on}=ibEvents(d),s=ibSel(d),evD=day.filter(x=>s.has(x._id)),evO=on.filter(x=>s.has(x._id));
+  const kat=x=>(IB_KAT[IB.lang][x.kategorie]||x.kategorie||'');
+  const bisL=x=>{const b=new Date(x.bis+'T12:00');return L.until+' '+b.toLocaleDateString(en?'en-GB':'de-CH',{day:'numeric',month:'long'})};
+  const logo=IB.logo&&BKV&&BKV.logo?`<img class="lg" src="${BKV.logo}" alt="${esc(BK_HOTEL)}">`:`<div class="lt">${esc(BK_HOTEL.toUpperCase())}</div>`;
+  const wxH=w?`<div class="wx"><div class="tmp">${w.min}° <span>/</span> ${w.max}°</div><div><b>${esc(IB_WX[IB.lang][w.code]||'')}</b><div class="sm">${w.pp!=null?esc(L.rain)+' '+w.pp+'% · ':''}${esc(L.sunrise)} ${esc(w.rise)} · ${esc(L.sunset)} ${esc(w.set)}</div>${(()=>{const c=ibConds(d),a=[];if(c.has('regen'))a.push(L.umb);if(c.has('schnee'))a.push(L.snow);else if(w.max<=3)a.push(L.cold);return a.length?`<div class="sm em">${esc(a.join(' '))}</div>`:''})()}</div></div>`:'';
+  const evRow=x=>`<li><span class="t">${esc(x.zeit&&/^\d/.test(x.zeit)?x.zeit:'')}</span><span><b>${esc(x.titel)}</b>${x._tip?` <i class="pk">◆ ${esc(L.pick)}</i>`:''}<br><span class="sm">${esc([x.ort,kat(x)].filter(Boolean).join(' · '))}</span></span></li>`;
+  const onRow=x=>`<li><b>${esc(x.titel)}</b><br><span class="sm">${esc([x.ort,x.zeit&&/^\d/.test(x.zeit)?L.daily+' '+x.zeit:'',bisL(x)].filter(Boolean).join(' · '))}</span></li>`;
+  const tips=ibTipsText().split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{const[a,...r]=p.split('\n');return `<div class="tip"><h4>${esc(a)}</h4>${r.length?`<p>${esc(r.join(' '))}</p>`:''}</div>`}).join('');
+  const know=[L.tram,dt.getDay()===0?L.sun:'',L.sos].filter(Boolean);
+  return `<!DOCTYPE html><html lang="${IB.lang}"><head><meta charset="utf-8"><title>${esc(en?L.today:L.today)} · ${esc(dLab)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{font-size:calc(var(--k,1) * 14.5px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#fff;color:#22201c;font:300 1rem/1.45 Jost,system-ui,sans-serif}
+.pg{width:210mm;height:297mm;padding:13mm 16mm 11mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pg::before{content:"";position:absolute;inset:6mm;border:.4mm solid #c9a66b;pointer-events:none}
+.pg::after{content:"";position:absolute;inset:7.2mm;border:.15mm solid #c9a66b;pointer-events:none}
+header{text-align:center;margin-bottom:1.1rem}
+.lg{max-height:20mm;max-width:70mm}
+.lt{font:500 1rem/1 Jost,sans-serif;letter-spacing:.32em;color:#8a6a3e;padding-top:2mm}
+.kick{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#8a6a3e;margin:.9rem 0 .2rem}
+h1{font:400 2.7rem/1.05 'Cormorant Garamond',Georgia,serif;margin:0}
+.dt{font:italic 400 1.25rem 'Cormorant Garamond',Georgia,serif;color:#6b655c;margin-top:.15rem}
+.rule{width:44px;height:1px;background:#c9a66b;margin:.8rem auto 0}
+h2{font:500 1.35rem/1.1 'Cormorant Garamond',Georgia,serif;color:#8a6a3e;margin:0 0 .45rem;padding-bottom:.25rem;border-bottom:1px solid #e8e0d2}
+h4{font:500 1.12rem/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 .1rem}
+.sm{font-size:.82rem;color:#6b655c}.em{color:#8a6a3e;margin-top:.15rem}
+.wx{display:flex;gap:1.1rem;align-items:center;margin-bottom:1rem}
+.tmp{font:400 2.3rem/1 'Cormorant Garamond',Georgia,serif;white-space:nowrap}.tmp span{color:#c9a66b}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4rem;flex:1;min-height:0}.cols>div{min-height:0;overflow:hidden}
+ul{list-style:none;margin:0 0 .9rem;padding:0}
+.ev li{display:grid;grid-template-columns:3rem 1fr;gap:.5rem;padding:.32rem 0;border-bottom:1px dotted #e4ddd0;break-inside:avoid}
+.ev .t{font-variant-numeric:tabular-nums;color:#8a6a3e;font-weight:400}
+.ev b,.on b{font-weight:500}
+.pk{font-style:normal;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#8a6a3e;white-space:nowrap}
+.on li{padding:.25rem 0}
+.tip{margin-bottom:.7rem}.tip p{margin:0;font-size:.9rem}
+.note{font:italic 400 1.12rem/1.35 'Cormorant Garamond',Georgia,serif;border-left:2px solid #c9a66b;padding:.1rem 0 .1rem .8rem;margin:0 0 .9rem}
+.know li{font-size:.84rem;padding:.2rem 0 .2rem 1rem;position:relative}.know li::before{content:"◆";position:absolute;left:0;top:.28rem;font-size:.55rem;color:#c9a66b}
+.none{color:#6b655c;font-style:italic}
+footer{text-align:center;margin-top:.6rem;padding-top:.6rem;border-top:1px solid #e8e0d2}
+footer p{margin:0}.ft1{font:italic 400 1.1rem 'Cormorant Garamond',Georgia,serif}.ft2{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6a3e;margin-top:.25rem!important}
+</style></head><body><div class="pg">
+<header>${logo}<div class="kick">${esc(L.kick)}</div><h1>${esc(IB.day?L.tomorrow:L.today)}</h1><div class="dt">${esc(dLab)}</div><div class="rule"></div></header>
+<div class="cols"><div>
+${w?`<h2>${esc(L.wx)}</h2>${wxH}`:''}
+<h2>${esc(IB.day?L.hlT:L.hl)}</h2>${evD.length?`<ul class="ev">${evD.map(evRow).join('')}</ul>`:`<p class="none">${esc(L.none)}</p>`}
+${evO.length?`<h2>${esc(L.on)}</h2><ul class="on">${evO.map(onRow).join('')}</ul>`:''}
+</div><div>
+${IB.note.trim()?`<h2>${esc(L.note)}</h2><p class="note">${esc(IB.note.trim())}</p>`:''}
+${tips?`<h2>${esc(L.tips)}</h2>${tips}`:''}
+<h2>${esc(L.know)}</h2><ul class="know">${know.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+</div></div>
+<footer><p class="ft1">${esc(IB.ext.trim()?L.ext(IB.ext.trim()):L.extNo)} ${esc(L.foot)}</p><p class="ft2">${esc(BK_HOTEL)} · Beethovenstrasse 21 · 8002 ${IB.lang==='en'?'Zurich':'Zürich'}</p></footer>
+</div></body></html>`;
+}
+function ibFit(fr){try{const doc=fr.contentDocument,pg=doc&&doc.querySelector('.pg');if(!pg)return;let k=1;doc.documentElement.style.setProperty('--k',k);
+  const cols=pg.querySelector('.cols'),over=()=>pg.scrollHeight>pg.clientHeight+1||(cols&&[...cols.children].some(c=>c.scrollHeight>c.clientHeight+1));
+  while(over()&&k>.7){k=Math.round((k-.03)*100)/100;doc.documentElement.style.setProperty('--k',k)}
+  IB.k=k;const w=$('#ibFit');if(w)w.textContent=k<1?'Schrift für eine Seite verkleinert ('+Math.round(k*100)+' %). Weniger Events wählen für grössere Schrift.':'Passt auf eine A4-Seite.';
+  if(w)w.className='hint'+(k<=.73?' ibwarn':'')}catch(e){}}
+function ibScale(){const w=$('#ibPv'),fr=$('#ibFr');if(!w||!fr)return;const s=w.clientWidth/794;fr.style.transform='scale('+s+')';w.style.height=(1123*s)+'px'}
+function ibPaint(){const fr=$('#ibFr');if(!fr)return;
+  fr.onload=()=>{const doc=fr.contentDocument;ibFit(fr);if(doc&&doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(()=>ibFit(fr))};
+  fr.srcdoc=ibSheet();ibScale()}
+function ibPaintSoon(){clearTimeout(IB.timer);IB.timer=setTimeout(ibPaint,250)}
+function ibFormTips(){const t=$('#ibTips');if(t&&document.activeElement!==t)t.value=ibTipsText()}
+function ibEvList(list,s,on){if(!list.length)return `<p class="none">${on?'Keine laufenden Veranstaltungen.':'Für diesen Tag sind keine Events eingetragen.'}</p>`;
+  return `<div class="ibev">${list.map(x=>`<label class="chk"><input type="checkbox" data-ibev="${esc(x._id)}"${s.has(x._id)?' checked':''}><span><span class="t">${esc(x.zeit||'')}</span> <b data-notr>${esc(x.titel)}</b>${x._tip?' <span class="pill auto">Tipp</span>':''}<br><span class="hint" data-notr>${esc([x.ort,x.kategorie].filter(Boolean).join(' · '))}${on&&x.bis?' · bis '+esc(fmtD(x.bis)):''}</span></span></label>`).join('')}</div>`}
+function ibRender(){
+  const d=ibDate(IB.day),{day,on}=ibEvents(d),s=ibSel(d);
+  return `<div class="head" id="ibRoot"><div><h2>Gäste-Infoblatt</h2><p class="lead">Ein schönes A4-Blatt für Lobby oder Zimmer: Wetter, Highlights des Tages und Tipps. Auswählen, Text anpassen, drucken. Events im Haus erscheinen nie auf dem Blatt.</p></div></div>
+  <div class="bkwrap ibwrap"><form class="bkf" id="ibF" onsubmit="return false">
+   <div class="row2"><label>Sprache auf dem Blatt<span class="seg"><button type="button" class="btn${IB.lang==='en'?' pri':''}" data-iblang="en" aria-pressed="${IB.lang==='en'}">English</button><button type="button" class="btn${IB.lang==='de'?' pri':''}" data-iblang="de" aria-pressed="${IB.lang==='de'}">Deutsch</button></span></label>
+   <label>Für<span class="seg"><button type="button" class="btn${IB.day===0?' pri':''}" data-ibday="0" aria-pressed="${IB.day===0}">Heute</button><button type="button" class="btn${IB.day===1?' pri':''}" data-ibday="1" aria-pressed="${IB.day===1}">Morgen</button></span></label></div>
+   ${BKV&&BKV.logo?`<label class="chk"><input type="checkbox" id="ibLogo"${IB.logo?' checked':''}> Logo aus dem Briefkopf der Vorlagen oben zeigen</label>`:''}
+   <fieldset class="pkd"><legend>Highlights (${day.length})</legend>${ibEvList(day,s)}</fieldset>
+   <fieldset class="pkd"><legend>Laufende Veranstaltungen (${on.length})</legend>${ibEvList(on,s,1)}</fieldset>
+   <label>Empfehlungen (je Absatz: erste Zeile Titel, darunter Text)<textarea id="ibTips" class="big" data-notr>${esc(ibTipsText())}</textarea></label>
+   <div><button type="button" class="lnk" id="ibTipsNew">Empfehlungen neu nach Wetter vorschlagen</button></div>
+   <label>Persönliche Notiz (freiwillig)<textarea id="ibNote" placeholder="${IB.lang==='en'?'e.g. Tonight the Christmas lights are switched on along Bahnhofstrasse.':'z. B. Heute Abend leuchten die Lichter an der Bahnhofstrasse.'}">${esc(IB.note)}</textarea></label>
+   <label>Concierge-Durchwahl auf dem Blatt (freiwillig, bleibt in diesem Browser gespeichert)<input id="ibExt" value="${esc(IB.ext)}" placeholder="z. B. 5"></label>
+   <div class="bka"><button type="button" class="btn pri" id="ibPrint">Drucken</button><button type="button" class="btn" id="ibWin">In neuem Fenster öffnen (PDF)</button></div>
+  </form>
+  <div class="ibside"><div class="ibpv" id="ibPv"><iframe id="ibFr" title="Vorschau Gäste-Infoblatt" tabindex="-1"></iframe></div><p class="hint" id="ibFit" aria-live="polite"></p>${IB.wx[d]?'':'<p class="hint">Wetter wird geladen (Open-Meteo) …</p>'}</div></div>`;
+}
+function ibBind(m){
+  m.dataset.ibn=ibN();ibLoadWx();
+  m.querySelectorAll('[data-iblang]').forEach(b=>b.onclick=()=>{IB.lang=b.dataset.iblang;try{localStorage.setItem('ib:lang',IB.lang)}catch(e){}render()});
+  m.querySelectorAll('[data-ibday]').forEach(b=>b.onclick=()=>{IB.day=+b.dataset.ibday;render()});
+  const lg=$('#ibLogo');if(lg)lg.onchange=()=>{IB.logo=lg.checked;ibPaint()};
+  m.querySelectorAll('[data-ibev]').forEach(c=>c.onchange=()=>{const s=ibSel(ibDate(IB.day));c.checked?s.add(c.dataset.ibev):s.delete(c.dataset.ibev);ibPaint()});
+  const t=$('#ibTips');t.oninput=()=>{IB.tips[ibKey()]={v:t.value,ed:true};ibPaintSoon()};
+  $('#ibTipsNew').onclick=()=>{IB.tips[ibKey()]={v:ibAutoTips(),ed:false};t.value=IB.tips[ibKey()].v;ibPaint()};
+  const n=$('#ibNote');n.oninput=()=>{IB.note=n.value;ibPaintSoon()};
+  const x=$('#ibExt');x.oninput=()=>{IB.ext=x.value;try{localStorage.setItem('ib:ext',IB.ext)}catch(e){}ibPaintSoon()};
+  $('#ibPrint').onclick=()=>{const fr=$('#ibFr');try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){ibWin()}};
+  $('#ibWin').onclick=ibWin;
+  if(!IB.ro&&window.ResizeObserver){IB.ro=new ResizeObserver(()=>ibScale())}
+  if(IB.ro){IB.ro.disconnect();IB.ro.observe($('#ibPv'))}
+  ibPaint();
+}
+function ibWin(){const h=ibSheet().replace('<html ','<html style="--k:'+IB.k+'" ').replace('</body>','<script>window.onload=function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){window.print()},200)})}<\/script></body>');
+  const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const w=window.open(u,'_blank');
+  if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(u),60000)}
 function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

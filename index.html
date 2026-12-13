@@ -172,6 +172,25 @@ dialog::backdrop{background:rgba(20,18,15,.5)}
 @media(max-width:900px){.pkwrap,.bkwrap{grid-template-columns:1fr}}
 @media(max-width:600px){.pkf .row2,.bkf .row2,.pkf .row3,.bkf .row3{grid-template-columns:1fr}}.dlg textarea.big{min-height:150px;tab-size:12;font-size:14px}.uimg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 4px}.uth{position:relative;display:inline-block}.uth img{height:72px;max-width:160px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.uth button{position:absolute;top:-8px;right:-8px;min-height:24px;min-width:24px;padding:0;border-radius:50%;line-height:1}.uadd{cursor:pointer}
 .cul{display:grid;gap:14px}
+.ulsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px}
+.ulp h3{display:flex;align-items:center;justify-content:flex-start;gap:8px}.ulp p{margin:8px 0}
+.uldot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:baseline;flex:0 0 auto}
+.ulz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}.ulz b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;line-height:1}
+.ulz span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}.ulneg b{color:var(--red)}
+.ulbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ulbar span{display:block;height:100%}
+.ulov{margin-bottom:14px}.ulov ul{margin:6px 0 0;padding-left:18px}.ulwarn{border-color:#c9877d}.ulwarn b{color:#9b2f25}
+.ulleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px}.ulleg span{display:inline-flex;align-items:center;gap:6px}
+.ulcal{border-collapse:collapse;font-size:12px;min-width:760px;width:100%}
+.ulcal th,.ulcal td{padding:0;text-align:center;border:0;height:22px;min-width:21px}
+.ulcal tr.ulm th{text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:500;padding:12px 0 2px;color:var(--bronze,#8a6a3e)}
+.ulcal tr.uld th{font-weight:400;color:var(--mute);font-size:11px;line-height:1.1;padding-bottom:2px}.ulcal tr.uld th span{display:block;font-size:9px;text-transform:uppercase}
+.ulcal .we{background:light-dark(#f1ece3,#25221e)}.ulcal .td{outline:2px solid var(--bronze,#8a6a3e);outline-offset:-2px}
+.ulcal th.ulpn{text-align:left;padding-right:8px;font-weight:500;white-space:nowrap;min-width:70px}
+.ulc{display:inline-flex;align-items:center;justify-content:center;width:17px;height:15px;border-radius:3px;font-style:normal;font-size:9px;font-weight:600;color:#fff;vertical-align:middle}
+.ulc.F{background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.ulc.FW{background:transparent;border:1.5px dashed var(--c);color:var(--c)}
+.ulc.ov{background:#a3242f;color:#fff;border-radius:50%;width:15px}
+.ulstr td{text-decoration:line-through;color:var(--mute)}.ulpast td{opacity:.6}
 .cug h3 .hint{font-family:Jost,system-ui,sans-serif;font-size:13px}
 .cug-ueber{border-color:#c9877d}.cug-ueber h3{color:#9b2f25}
 .cug ul{list-style:none;margin:0;padding:0}
@@ -254,6 +273,9 @@ const S={
  dienstplaene:{t:'Dienstpläne',g:'Tagesgeschäft',d:'Wer wann arbeitet, Concierge und Belldesk. Die Startseite zeigt daraus, wer heute im Dienst ist.',auto:'Die Pläne von Concierge und Belldesk werden automatisch übernommen (Markierung „auto“). Kurzfristige Änderung: + Neu für dieselbe Person und denselben Tag, dein Eintrag gilt dann vor dem Plan.',sort:'datum',
   f:[['datum','Datum','date'],['team','Team','select',['Concierge','Belldesk']],['name','Name'],['schicht','Schicht','select',['Früh','Tag','Spät','Nacht','Frei','Ferien','Kompensation','Feiertag','Kurs']],['zeit','Zeit (z. B. 07:30-16:30)'],['notiz','Notiz'],['datei','Plan als Datei','file']],
   cols:['datum','team','name','schicht','zeit','notiz','datei'],filt:['team','name','schicht']},
+ urlaub:{t:'Urlaubsplanung',g:'Tagesgeschäft',d:'Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.',view:'urlaub',sort:'von',ovr:1,lock:1,
+  auto:'Aus der Excel „Urlaubsplanung Team 2027“ (final) übernommen, Markierung „auto“. Neue Abwesenheit mit „+ Neu“, Änderung per Klick auf einen Eintrag. Gestrichene Ferien auf Art „Gestrichen“ setzen.',
+  f:[['person','Person','select',['Moritz','Nataliya','Jens']],['art','Art','select',['Ferien','Frei','Freiwunsch','Gestrichen','Anspruch']],['von','Von','date'],['bis','Bis','date'],['beschreibung','Beschreibung'],['tage','Tage (leer lassen = automatisch Mo–Fr)']],filt:['person','art']},
  anfragen:{t:'Gäste-Anfragen',g:'Gäste',d:'Alle Wünsche der Gäste mit Status und wer sie übernommen hat. Offene stehen oben.',sort:'datum',desc:1,
   f:[['datum','Eingang','date'],['gast','Gast'],['zimmer','Zimmer'],['kategorie','Art','select',['Restaurant','Limousine','Tickets','Spa','Ausflug','Shopping','Reise','Anderes']],['anfrage','Anfrage','textarea'],['status','Status','select',['Offen','Gebucht','Bestätigt','Erledigt','Storniert']],['bearbeiter','Übernommen von'],['frist','Bis wann','date'],['notiz','Notiz','textarea']],
   cols:['datum','gast','zimmer','kategorie','anfrage','status','bearbeiter','frist'],filt:['status','bearbeiter','kategorie']},
@@ -368,7 +390,7 @@ function nav(cur){
   let h='',g='';
   h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a>`;
   for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`+(NAVX[g]||[]).map(([r,t])=>`<a href="#${r}" class="${cur===r?'on':''}">${esc(t)}</a>`).join('')}
-    h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:D[k].length)||''}</span></a>`}
+    h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:k==='urlaub'?ulAbs(D[k]).length:D[k].length)||''}</span></a>`}
   if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
   $('#nav').innerHTML=user?h:'';
   $('#who').innerHTML=user?`<span>Angemeldet als<br>${esc(user.email||'')}</span><button id="logout" type="button">Abmelden</button>${langBtns()}`:'';
@@ -681,6 +703,7 @@ function renderSec(k){
     for(const[d,xs]of Object.entries(groups))h+=`<section class="box"><h3>${d?esc(wd(d)):'Ohne Datum'}</h3><ul>${xs.map(x=>`<li data-id="${esc(x._id)}" style="cursor:pointer"><span class="t">${esc(x[s.ag?s.ag.t:'von']||'–')}</span><span>${esc(s.ag?s.ag.ti(x):(x.titel||''))} ${!s.ag&&x.bis?'<span class="hint">bis '+esc(x.bis)+'</span>':''}${s.ag&&x.status?' '+cell(k,['status'],x.status):''}<br><span class="hint">${esc((s.ag?s.ag.sub(x).filter(v=>v&&v!==x.status):[x.ort,x.wer,x.notiz].filter(Boolean)).join(' · '))}</span></span></li>`).join('')}</ul></section>`;
     h+='</div>'}
   else if(s.view==='todo')h+=cuHtml(k,r);
+  else if(s.view==='urlaub')h+=ulHtml(k,r);
   else{const cols=s.cols.map(c=>s.f.find(x=>x[0]===c));
     h+=`<div class="scroll"><table class="stack"><thead><tr>${cols.map(c=>`<th data-s="${c[0]}" class="${st.sort===c[0]?'s'+(st.desc?' d':''):''}">${esc(c[1])}</th>`).join('')}${k==='neu'&&w?'<th></th>':''}</tr></thead><tbody>${r.map(x=>`<tr data-id="${esc(x._id)}"${k==='events'&&EVH(x)?' class="evh"':''}>${cols.map((c,ci)=>`<td class="${['date','time'].includes(c[2])||c[0]==='preis'?'nw':''}">${ci===0&&x._feed?'<span class="pill auto">auto</span> ':''}${k==='events'&&c[0]==='titel'?(EVH(x)?'<span class="pill evh">Im Haus</span> ':'<span class="pill evs">Zürich</span> '):''}${cell(k,c,x[c[0]])}</td>`).join('')}${k==='neu'&&w?`<td><button class="btn sm" data-take="${esc(x._id)}">Übernehmen</button></td>`:''}</tr>`).join('')}</tbody></table></div>`}
   h+=`<p class="status">${r.length} von ${D[k].length} Einträgen</p>`+statusLine();
@@ -812,7 +835,7 @@ function csvDlg(k){
 }
 const B64=s=>{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const FS={},FEED={};KEYS.forEach(k=>{FS[k]=[];FEED[k]=[]});
-const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen','signaturen','touren','outlook'],FEEDS_ADD={eventshaus:'events'};
+const FEEDS_PLAIN=['neu','heute','reiseziele','events','shopping','familie','gepaeck','tickets'],FEEDS_ENC=['limousinen','dienstplaene','restaurants','vorlagen','signaturen','touren','outlook','urlaub'],FEEDS_ADD={eventshaus:'events'};
 let FKEY='',FEED_STAND='',IMSG='';
 let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
@@ -1722,11 +1745,19 @@ const I18N={
 'Was ist offen?':'What is open?','Gast / Zimmer':'Guest / room','Fällig am':'Due on','Priorität':'Priority','Hoch':'High','Niedrig':'Low','In Arbeit':'In progress','Zuständig':'Responsible','Eingetragen von':'Added by',
 'Überfällig':'Overdue','Heute':'Today','Morgen':'Tomorrow','Später':'Later','Ohne Datum':'No date','Erledigte zeigen':'Show done','Erledigte ausblenden':'Hide done','+1 Tag':'+1 day','Verschieben':'Move to',
 'Alles erledigt, nichts mehr offen.':'All done, nothing open.','Für heute nichts offen.':'Nothing open for today.','überfällig':'overdue','Wieder öffnen':'Reopen','Als erledigt markieren':'Mark as done','Wieder offen':'Reopened','Neues Datum':'New date',
+'Urlaubsplanung':'Holiday planning','Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.':'Who is off when and how many holidays are left, with a year calendar and overlaps.',
+'Aus der Excel „Urlaubsplanung Team 2027“ (final) übernommen, Markierung „auto“. Neue Abwesenheit mit „+ Neu“, Änderung per Klick auf einen Eintrag. Gestrichene Ferien auf Art „Gestrichen“ setzen.':'Taken from the Excel file “Urlaubsplanung Team 2027” (final), marked “auto”. Add a new absence with “+ New”, click an entry to change it. Set cancelled holidays to type “Cancelled”.',
+'Anspruch':'Entitlement','geplant':'planned','Rest':'Left','Anspruch ändern':'Change entitlement','Ferientag':'Holiday','frei / OFF / Wochenende':'off / weekend','Freiwunsch':'Day-off request','Überschneidung':'Overlap',
+'Ferientage':'Holidays','Person':'Person','Gestrichen':'Cancelled',
+'Tage (leer lassen = automatisch Mo–Fr)':'Days (leave empty = Mon–Fri automatically)','Keine Abwesenheiten in diesem Jahr.':'No absences this year.','Jetzt weg':'Away now','Keine weiteren Abwesenheiten eingetragen':'No further absences planned',
+'Ferientage = Montag bis Freitag innerhalb der Ferien. Wochenenden, OFF-Tage und Freiwünsche zählen nicht.':'Holidays = Monday to Friday within a holiday. Weekends, days off and day-off requests do not count.',
 'Sprache / Language':'Language',
 // Taxi-Rechner
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
+[/^Kalender (\d{4})$/,'Calendar $1'],[/^Alle Einträge (\d{4})$/,'All entries $1'],[/^Nächste: (.+)$/,'Next: $1'],[/^bis (\d.+)$/,'until $1'],
+[/^Keine Überschneidungen (\d{4}): nie 2 Personen gleichzeitig weg$/,'No overlaps in $1: never 2 people away at the same time'],[/^Überschneidungen (\d{4}): (\d+) Tage?, an denen 2 oder mehr Personen weg sind$/,'Overlaps in $1: $2 day(s) with 2 or more people away'],
 [/^Verschoben auf (.+)$/,'Moved to $1'],[/^Priorität: (.+)$/,'Priority: $1'],[/^Zuständig: (.+)$/,'Responsible: $1'],[/^Alle \((\d+)\)$/,'All ($1)'],
 [/^★ Weihnachtsmarkt (\d+)$/,'★ Christmas market $1'],[/^Englisch: (.+)$/,'English: $1'],[/^Weihnachtsmarkt · (.+)$/,'Christmas market · $1'],
  [/^Automatisch aus „Limousinen“: (\d+) Fahrten?$/,(m,a)=>'Automatically from “Limousines”: '+a+(a==='1'?' ride':' rides')],
@@ -1849,6 +1880,58 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const dt=e.target.closest&&e.target.closest('[data-cudate]');if(dt){if(dt.value)cuSet(dt.dataset.cudate,{datum:dt.value},'Verschoben auf '+wd(dt.value));return}
   const pr=e.target.closest&&e.target.closest('[data-cuprio]');if(pr)cuSet(pr.dataset.cuprio,{prio:pr.value},'Priorität: '+pr.value)},true);
+// ---- Urlaubsplanung (Wunsch Moritz 13.12.2026): Jahreskalender, Ferientage pro Person, Überschneidungen ----
+// Daten: verschlüsselter Feed feeds/urlaub.enc (aus der Excel) + eigene Einträge des Teams in „urlaub“ (ovr).
+const UL_COL=['#2e75b6','#548235','#c55a11','#7b4fa0','#a3242f','#2f7a7a'];
+const UL_MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const UL_WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function ulDate(s){const d=new Date(String(s||'')+'T12:00:00');return isNaN(d)?null:d}
+function ulIso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function ulDays(x){const a=ulDate(x.von),b=ulDate(x.bis||x.von),out=[];if(!a||!b||b<a)return a?[ulIso(a)]:[];for(const d=new Date(a);d<=b&&out.length<400;d.setDate(d.getDate()+1))out.push(ulIso(d));return out}
+function ulTage(x){if(x.art!=='Ferien')return 0;if(String(x.tage||'').trim()!==''&&isFinite(+x.tage))return +x.tage;return ulDays(x).filter(d=>{const w=ulDate(d).getDay();return w>0&&w<6}).length}
+function ulAll(){return (D.urlaub||[]).filter(x=>x.person&&x.von)}
+function ulAbs(L){return L.filter(x=>['Ferien','Frei','Freiwunsch'].includes(x.art))}
+function ulPersons(){const seen=[];for(const x of ulAll())if(!seen.includes(x.person))seen.push(x.person);
+  const ord=((S.urlaub.f.find(f=>f[0]==='person')||[])[3]||[]);return seen.sort((a,b)=>((ord.indexOf(a)+1)||99)-((ord.indexOf(b)+1)||99)||a.localeCompare(b,'de'))}
+function ulCol(p){const i=ulPersons().indexOf(p);return UL_COL[(i<0?0:i)%UL_COL.length]}
+function ulYears(){const y=new Set(ulAll().map(x=>+String(x.von).slice(0,4)).filter(Boolean));return [...y].sort()}
+function ulYear(){const st=ST.urlaub,ys=ulYears(),now=new Date().getFullYear();if(st.jahr&&ys.includes(st.jahr))return st.jahr;
+  const t=todayStr(),nx=ulAbs(ulAll()).filter(x=>(x.bis||x.von)>=t).sort((a,b)=>String(a.von).localeCompare(String(b.von)))[0];
+  return ys.includes(now)&&ulAbs(ulAll()).some(x=>String(x.von).startsWith(now+'-')&&(x.bis||x.von)>=t)?now:nx?+String(nx.von).slice(0,4):(ys[ys.length-1]||now)}
+// Tag -> {Person: Code}  Code: U = Ferientag, F = frei (OFF / Wochenende in den Ferien), FW = Freiwunsch
+function ulMap(L){const M={};for(const x of ulAbs(L))for(const d of ulDays(x)){const w=ulDate(d).getDay(),c=x.art==='Freiwunsch'?'FW':x.art==='Ferien'&&w>0&&w<6?'U':'F';
+  const m=M[d]=M[d]||{};if(!m[x.person]||c==='U'||(c==='FW'&&m[x.person]==='F'))m[x.person]=c}return M}
+function ulFmt(a,b){const A=ulDate(a),B=ulDate(b||a);if(!A)return '';const f=d=>d.getDate()+'.'+(d.getMonth()+1)+'.';return !B||a===b||!b?f(A)+A.getFullYear():f(A)+'–'+f(B)+B.getFullYear()}
+function ulRanges(days){const out=[];for(const d of days.sort()){const l=out[out.length-1];if(l&&ulIso(new Date(ulDate(l[1]).getTime()+864e5))===d)l[1]=d;else out.push([d,d])}return out}
+function ulHtml(k,r){const y=ulYear(),ys=ulYears(),t=todayStr(),P=ulPersons(),A=ulAll(),Lr=r.filter(x=>x.art!=='Anspruch'),M=ulMap(r.filter(x=>String(x.von).slice(0,4)<=y&&String(x.bis||x.von).slice(0,4)>=y));
+  const inY=x=>String(x.von).startsWith(y+'-');
+  // Übersicht pro Person
+  const sum=P.map(p=>{const an=A.find(x=>x.person===p&&x.art==='Anspruch'&&inY(x)),ans=an?+an.tage||0:null,
+      geplant=ulAbs(A).filter(x=>x.person===p&&inY(x)).reduce((s,x)=>s+ulTage(x),0),rest=ans!=null?ans-geplant:null,
+      now=ulAbs(A).find(x=>x.person===p&&x.von<=t&&(x.bis||x.von)>=t),nx=ulAbs(A).filter(x=>x.person===p&&x.von>t&&x.art!=='Frei').sort((a,b)=>a.von.localeCompare(b.von))[0];
+    return `<div class="box ulp"><h3><span class="uldot" style="background:${ulCol(p)}"></span>${esc(p)}</h3>
+     <div class="ulz"><div><b>${ans!=null?ans:'–'}</b><span>Anspruch</span></div><div><b>${geplant}</b><span>geplant</span></div><div class="${rest!=null&&rest<0?'ulneg':''}"><b>${rest!=null?rest:'–'}</b><span>Rest</span></div></div>
+     ${ans?`<div class="ulbar" role="img" aria-label="${geplant} von ${ans} Ferientagen geplant"><span style="width:${Math.min(100,Math.round(geplant/ans*100))}%;background:${ulCol(p)}"></span></div>`:''}
+     <p class="hint">${now?`<b>Jetzt weg</b> bis ${esc(ulFmt(now.bis||now.von))}`:nx?`Nächste: ${esc(ulFmt(nx.von,nx.bis))} · ${esc(nx.art)}${nx.beschreibung?' ('+esc(nx.beschreibung)+')':''}`:'Keine weiteren Abwesenheiten eingetragen'}</p>
+     ${an&&canW&&db?`<button type="button" class="btn sm" data-ulans="${esc(an._id)}">Anspruch ändern</button>`:''}</div>`}).join('');
+  // Überschneidungen
+  const ov=Object.keys(M).filter(d=>d.startsWith(y+'-')&&Object.keys(M[d]).length>=2),ovR=ulRanges(ov);
+  const ovH=`<div class="box ulov${ov.length?' ulwarn':''}"><b>${ov.length?`Überschneidungen ${y}: ${ov.length} ${ov.length===1?'Tag':'Tage'}, an denen 2 oder mehr Personen weg sind`:`Keine Überschneidungen ${y}: nie 2 Personen gleichzeitig weg`}</b>${ov.length?`<ul>${ovR.map(([a,b])=>`<li>${esc(ulFmt(a,b))}: ${esc([...new Set(ulDays({von:a,bis:b}).flatMap(d=>Object.keys(M[d])))].join(', '))}</li>`).join('')}</ul>`:''}</div>`;
+  // Jahreskalender
+  const leg=`<p class="hint ulleg">${P.map(p=>`<span><i class="ulc U" style="background:${ulCol(p)}"></i>${esc(p)}</span>`).join('')}<span><i class="ulc U" style="background:#777"></i>Ferientag</span><span><i class="ulc F" style="--c:#777"></i>frei / OFF / Wochenende</span><span><i class="ulc FW" style="--c:#777"></i>Freiwunsch</span><span><i class="ulc ov">!</i>Überschneidung</span></p>`;
+  let cal='';for(let m=0;m<12;m++){const n=new Date(y,m+1,0).getDate(),ds=[...Array(n)].map((_,i)=>y+'-'+pad(m+1)+'-'+pad(i+1));
+    if(!ds.some(d=>M[d])&&!(t.slice(0,7)===ds[0].slice(0,7)))continue;
+    cal+=`<tr class="ulm"><th colspan="${n+1}">${UL_MON[m]} ${y}</th></tr><tr class="uld"><th></th>${ds.map(d=>{const w=ulDate(d).getDay();return `<th class="${w===0||w===6?'we':''}${d===t?' td':''}"><span>${UL_WD[w]}</span>${+d.slice(8)}</th>`}).join('')}</tr>`+
+      P.map(p=>`<tr><th class="ulpn">${esc(p)}</th>${ds.map(d=>{const c=(M[d]||{})[p],w=ulDate(d).getDay();return `<td class="${w===0||w===6?'we':''}${d===t?' td':''}">${c?`<i class="ulc ${c}" style="${c==='U'?'background:'+ulCol(p):'--c:'+ulCol(p)}" title="${esc(p+' · '+(c==='U'?'Ferientag':c==='FW'?'Freiwunsch':'frei')+' · '+ulFmt(d))}">${c==='FW'?'W':''}</i>`:''}</td>`}).join('')}</tr>`).join('')+
+      (ds.some(d=>M[d]&&Object.keys(M[d]).length>=2)?`<tr><th class="ulpn">!</th>${ds.map(d=>`<td>${M[d]&&Object.keys(M[d]).length>=2?'<i class="ulc ov">!</i>':''}</td>`).join('')}</tr>`:'')}
+  const calH=`<div class="box"><h3>Kalender ${y}</h3>${leg}<div class="scroll"><table class="ulcal">${cal||'<tr><td class="none">Keine Abwesenheiten in diesem Jahr.</td></tr>'}</table></div></div>`;
+  // Liste
+  const list=Lr.filter(x=>inY(x)||String(x.bis||'').startsWith(y+'-')).sort((a,b)=>String(a.von).localeCompare(String(b.von))||String(a.person).localeCompare(String(b.person)));
+  const listH=`<div class="box"><h3>Alle Einträge ${y} <span class="hint">${list.length}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Art</th><th>Von</th><th>Bis</th><th>Ferientage</th><th>Beschreibung</th></tr></thead><tbody>${list.map(x=>`<tr data-id="${esc(x._id)}" class="${x.art==='Gestrichen'?'ulstr':''}${(x.bis||x.von)<t?' ulpast':''}"><td>${x._feed?'<span class="pill auto">auto</span> ':''}<span class="uldot" style="background:${ulCol(x.person)}"></span>${esc(x.person)}</td><td>${esc(x.art||'')}</td><td class="nw">${esc(fmtD(x.von))}</td><td class="nw">${esc(fmtD(x.bis||x.von))}</td><td>${x.art==='Ferien'?ulTage(x):''}</td><td>${esc(x.beschreibung||'')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const yb=ys.length>1?`<div class="bar">${ys.map(v=>`<button type="button" class="btn${v===y?' pri':''}" data-ujahr="${v}" aria-pressed="${v===y}">${v}</button>`).join('')}</div>`:'';
+  return `${yb}<div class="ulsum">${sum}</div>${ovH}${calH}${listH}<p class="hint">Ferientage = Montag bis Freitag innerhalb der Ferien. Wochenenden, OFF-Tage und Freiwünsche zählen nicht.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ujahr]');if(b){e.preventDefault();ST.urlaub.jahr=+b.dataset.ujahr;render();return}
+  const a=e.target.closest('[data-ulans]');if(a){e.preventDefault();e.stopPropagation();const x=(D.urlaub||[]).find(y=>y._id===a.dataset.ulans);if(x)edit('urlaub',x)}},true);
 function setupHtml(){return `<div class="gate"><h2>Concierge Desk</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Concierge Desk</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

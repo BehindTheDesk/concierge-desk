@@ -338,6 +338,68 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .scroll{overflow-x:auto}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;height:auto;z-index:5;padding:10px 12px}.brand{margin:0 4px 8px}.nav{flex-direction:row;overflow-x:auto;gap:4px}.nav a{flex:none;white-space:nowrap}.nav .grp,.nav .n{display:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.dlg .row2{grid-template-columns:1fr}}
+/* Laufband ÖV */
+.tick{position:sticky;top:0;z-index:7;height:36px;display:flex;align-items:stretch;background:#1f1d1a;color:#ece6dc;border-bottom:1px solid rgba(201,166,107,.35);font-size:14px;font-weight:300}
+.tick[hidden]{display:none}
+.tkl{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 0 18px;color:#c9a66b;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-right:1px solid rgba(201,166,107,.3)}
+.tkl::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a66b;box-shadow:0 0 0 0 rgba(201,166,107,.6);animation:tkDot 2.4s ease-out infinite}
+@keyframes tkDot{0%{box-shadow:0 0 0 0 rgba(201,166,107,.55)}70%,100%{box-shadow:0 0 0 7px rgba(201,166,107,0)}}
+.tkv{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.tkt{display:inline-flex;white-space:nowrap;will-change:transform;animation:tkRun var(--tkd,40s) linear infinite}
+.tick:hover .tkt,.tick:focus-within .tkt{animation-play-state:paused}
+@keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--tkw,1000px)))}}
+.tkt>*,.tkg>*{flex:none}
+.tkg{flex:none;display:inline-flex;align-items:center;padding-left:24px;white-space:nowrap}
+.tki b{color:#c9a66b;font-weight:500;margin-right:6px}.tki time{color:#a39a8d;margin-right:8px;font-variant-numeric:tabular-nums}
+.tki a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}.tki a:hover,.tki a:focus-visible{border-bottom-color:#c9a66b;outline:0}
+.tkg>i{font-style:normal;color:#8a6a3e;font-size:9px;margin:0 22px}
+.tkx{flex:none;width:38px;background:none;border:0;border-left:1px solid rgba(201,166,107,.2);color:#a39a8d;font-size:20px;cursor:pointer}.tkx:hover{color:#f3ede3}
+.side{top:var(--tk,0px);height:calc(100vh - var(--tk,0px))}
+@media(max-width:900px){.side{top:var(--tk,0px);height:auto}.tkl{padding:0 10px;font-size:10px}.tick{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tkv{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tkg[aria-hidden]{display:none}}
+/* Anzeige-Schalter in der Seitenleiste */
+.lvset{display:flex;flex-wrap:wrap;gap:6px}
+.who .lvset button{min-height:28px;padding:3px 9px;font-size:12px;border-color:rgba(201,166,107,.35)}
+.who .lvset button[aria-pressed=false]{color:#a39a8d}
+/* Tram & Bus */
+.trl{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 6px;border-radius:3px;background:#1f1d1a;color:#f3ede3;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;vertical-align:middle}
+.trl.bus{border-radius:12px;background:var(--blue);color:#fff}
+.trdirs{list-style:none;margin:6px 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.trdirs li.trd{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#1a1816)}
+.trdirs li.trd b{font-weight:500}
+.trlate{font-style:normal;color:var(--red);font-size:12px;font-weight:500}
+/* Flug, Ski, Webcams */
+#flQ::placeholder{text-transform:none}
+.fll{line-height:1.7;min-height:52px}
+.skn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
+.skn b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:34px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.skn span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.skt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.skt div{display:flex;flex-direction:column}.skt b{font-weight:500}.skt span{color:var(--mute)}
+.camf{width:100%;height:min(68vh,640px);border:1px solid var(--line);border-radius:4px;display:block;background:#111}
+/* Winterzauber */
+.xml{display:inline-flex;align-items:center;gap:7px;margin-top:6px;color:var(--blue);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px}
+.xml svg{width:14px;height:14px;fill:currentColor;animation:xmStar 4s ease-in-out infinite}
+@keyframes xmStar{0%,100%{transform:rotate(0) scale(1);opacity:.85}50%{transform:rotate(36deg) scale(1.15);opacity:1}}
+#xmS{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:6}
+#xmS[hidden]{display:none}
+.xmhat{all:unset;position:absolute;left:-9px;top:-15px;width:30px;height:26px;cursor:pointer;transform:rotate(-16deg);transform-origin:70% 90%;transition:transform .35s var(--ease,ease)}
+.xmhat svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.xmhat:hover{transform:rotate(-4deg) scale(1.1)}.xmhat:focus-visible{outline:2px solid #c9a66b;outline-offset:2px;border-radius:4px}
+.xmg{position:relative;height:16px;margin:-6px 8px 12px}
+.xmg svg{position:absolute;inset:0;width:100%;height:100%}
+.xmg i{position:absolute;top:6px;left:calc(2% + var(--i) * 9.3%);width:5px;height:7px;border-radius:50% 50% 45% 45%;background:#c9a66b;box-shadow:0 0 6px 1px rgba(201,166,107,.6);animation:xmTw 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s)}
+.xmg i:nth-child(4n+2){background:#c0504a;box-shadow:0 0 6px 1px rgba(192,80,74,.55)}
+.xmg i:nth-child(4n+3){background:#f3ede3;box-shadow:0 0 6px 1px rgba(243,237,227,.55)}
+.xmg i:nth-child(4n+4){background:#7f9e78;box-shadow:0 0 6px 1px rgba(127,158,120,.55)}
+.xmg i:nth-child(odd){top:8px}.xmg i:nth-child(even){top:5px}
+@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.35}}
+.xmsl{position:fixed;top:calc(var(--tk,0px) + 14px);left:0;width:230px;z-index:8;pointer-events:none;animation:xmFly 11s linear forwards}
+.xmsl svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 4px rgba(201,166,107,.45))}
+@keyframes xmFly{0%{transform:translate(-260px,22px)}25%{transform:translate(25vw,4px)}50%{transform:translate(50vw,16px)}75%{transform:translate(75vw,0)}100%{transform:translate(calc(100vw + 40px),14px)}}
+@media(max-width:900px){.xmg{display:none}.xmhat{width:24px;height:21px;left:-6px;top:-11px}}
+@media print{.tick,#xmS,.xmsl,.xmg,.xmhat{display:none!important}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .sgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 20px;border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:16px;background:light-dark(#fff,#1a1816)}.sgs .comp{display:flex;gap:14px;align-items:center}.sgs .big{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1;color:var(--blue)}.sgs .rules{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}.sgs .rules b{font-weight:600}.sgs details{grid-column:1/-1}.sgs summary{cursor:pointer;color:var(--blue);min-height:32px}.sgs td,.sgs th{cursor:default}.sgs td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:700px){.sgs{grid-template-columns:1fr}}
 .toast{transition:none}}
@@ -345,6 +407,7 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="tick" id="tick" hidden role="region" aria-label="ÖV-Meldungen"></div>
 <div class="app">
 <aside class="side">
   <div class="brand">
@@ -512,16 +575,16 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
-  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a>`;
+  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a><div class="grp">Live</div><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#tram" class="${cur==='tram'?'on':''}">Tram & Bus</a><a href="#flug" class="${cur==='flug'?'on':''}">Flugstatus</a><a href="#ski" class="${cur==='ski'?'on':''}">Ski & Bergbahnen</a><a href="#webcams" class="${cur==='webcams'?'on':''}">Webcams</a>`;
   for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`+(NAVX[g]||[]).map(([r,t])=>`<a href="#${r}" class="${cur===r?'on':''}">${esc(t)}</a>`).join('')}
     h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:k==='urlaub'?ulAbs(D[k]).length:k==='anfragen'?agOpen().length:D[k].length)||''}</span></a>`}
   if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
   $('#nav').innerHTML=user?h:'';nfUi();
-  $('#who').innerHTML=user?`<span>Angemeldet als<br>${esc(user.email||'')}</span><button id="logout" type="button">Abmelden</button>${langBtns()}`:'';
+  $('#who').innerHTML=user?`<span>Angemeldet als<br>${esc(user.email||'')}</span><button id="logout" type="button">Abmelden</button>${langBtns()}${lvSettings()}`:'';tkStart();
   const lo=$('#logout');if(lo)lo.onclick=()=>auth.signOut();
 }
 function statusLine(){
@@ -792,10 +855,11 @@ function renderStart(){
   const ue=D.uebergabe.filter(x=>!x.erledigt).sort((a,b)=>String(b.datum||'').localeCompare(String(a.datum||''))).slice(0,4);
   const vip=D.vips.filter(x=>x.anreise&&x.anreise<=t&&(!x.abreise||x.abreise>=t));
   const imp=D.notizen.filter(x=>x.wichtig);
-  return `<div class="head"><div><h2>${fxGreet()}</h2><div class="today">${esc(wd(t))}</div></div></div>
+  return `<div class="head"><div><h2>${fxGreet()}</h2><div class="today">${esc(wd(t))}</div>${xmLine()}</div></div>
   ${fxStats()}
   <div class="dash">
    ${dienstBox()}
+   ${trStartBox()}
    <section class="box"><h3>Limousinen heute <a href="#limousinen">Alle</a></h3>${dashList(on('limousinen'),x=>`<li><span class="t">${esc(x.zeit||'–')}</span><span>${esc(x.gast||'')}${x.zimmer?' · Zi. '+esc(x.zimmer):''}<br><span class="hint">${esc(x.abholung||'')} → ${esc(x.ziel||'')} ${x.status?'· '+esc(x.status):''}</span> ${x.flug?flightLink(x.flug):''}</span></li>`)}</section>
    ${cuStartBox()}
    ${ulStartBox()}
@@ -870,14 +934,16 @@ function render(){
   if(!user){if(m.dataset.view!=='login'||!$('#lgForm')){m.dataset.view='login';m.innerHTML=loginHtml()}bindLogin();return}
   if(k==='verkehr'&&m.dataset.view==='verkehr'&&m.dataset.tab===curTab()&&curTab()!=='hb'&&$('#vkRest')){$('#vkRest').innerHTML=vkRest();bindLid(m);return}
   if(k==='karte'&&m.dataset.view==='karte'&&$('#kMap'))return;
+  if(LVR.includes(k)&&k!=='flug'&&m.dataset.view===k&&$('#lvRoot'))return;
   if(k==='paket'&&m.dataset.view==='paket'&&$('#pkF'))return;
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
+  if(LVR.includes(k)){lvBind(m,k);return}
   if(k==='daten'){bindDaten();return}
   if(k==='karte'){bindKarte();return}
   if(k==='paket'){bindPaket();return}
@@ -1774,7 +1840,7 @@ const I18N={
 'Nichts gefunden. Anders schreiben oder weniger Wörter versuchen.':'Nothing found. Try other spelling or fewer words.',
 'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
-'Übersicht':'Overview','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+'Übersicht':'Overview','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
 'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
 // Flughafen & HB
@@ -1902,6 +1968,7 @@ const I18N={
 'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
+[/^Noch (\d+) Tage bis Heiligabend$/,'$1 days until Christmas Eve'],[/^Noch (\d+) Tage bis Silvester$/,'$1 days until New Year’s Eve'],[/^(\d+) Min$/,'$1 min'],[/^Live · Stand (.+)$/,'Live · as of $1'],[/^Geprüft (.+)$/,'Checked $1'],[/^(.+) ab Zürich$/,'$1 from Zürich'],
 [/^Auf der Seite geändert: (.+)\. In der Liste mit „geändert“ markiert, „Zurücksetzen“ im Eintrag holt die Excel-Werte zurück\.$/,'Changed on the site: $1. Marked “changed” in the list; “Reset” in the entry restores the Excel values.'],
 [/^In den nächsten 60 Tagen ist niemand weg\.(?: Nächste: (.+)\.)?$/,(m,a)=>'Nobody is away in the next 60 days.'+(a?' Next: '+a+'.':'')],
 [/^Kalender (\d{4})$/,'Calendar $1'],[/^Alle Einträge (\d{4})$/,'All entries $1'],[/^Nächste: (.+)$/,'Next: $1'],[/^bis (\d.+)$/,'until $1'],
@@ -2150,7 +2217,7 @@ document.addEventListener('change',e=>{
 // Ein Feld oben in der Seitenleiste durchsucht alle Bereiche gleichzeitig, auch die im Browser entschlüsselten Feeds.
 const GS={q:'',back:'start'};
 const gsN=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
-const GS_PAGES=[['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
+const GS_PAGES=[['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
 function gsTitle(k,x){
   if(k==='limousinen')return [x.gast||'Fahrt',x.service].filter(Boolean).join(' · ');
   if(k==='uebergabe')return 'Übergabe '+[fmtD(x.datum),x.schicht].filter(Boolean).join(' · ');
@@ -2328,6 +2395,285 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-cudone]');
   const b=e.target.closest('.btn,.cuck,.fxt');if(b&&!fxCalm()&&!b.disabled){const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='fxr';
     const z=Math.max(r.width,r.height);s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;
     if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(s);setTimeout(()=>s.remove(),600)}},true);
+// ---- Live-Bereiche: Tram & Bus Stockerstrasse, Flugstatus, Ski & Bergbahnen, Webcams, ÖV-Laufband (13.12.2026) ----
+const LVR=['tram','flug','ski','webcams'];
+const lvOn=k=>route()===k&&!($('#dlg')&&$('#dlg').open);
+const lvHM=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const lvLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const lvT=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
+
+// ===== 1. Tram & Bus ab Stockerstrasse =====
+const TR={id:'8591384',name:'Zürich, Stockerstrasse',list:[],stand:'',err:'',busy:false,t:0,timer:0};
+async function trLoad(force){
+  if(TR.busy||(!force&&TR.t&&Date.now()-TR.t<50000))return;
+  TR.busy=true;
+  const f=['stationboard/category','stationboard/number','stationboard/to','stationboard/stop/departure','stationboard/stop/delay','stationboard/stop/prognosis/departure','stationboard/stop/platform'];
+  const q=new URLSearchParams([['id',TR.id],['limit','40'],...f.map(x=>['fields[]',x])]);
+  try{const r=await lvT('https://transport.opendata.ch/v1/stationboard?'+q);if(!r.ok)throw 0;const j=await r.json();
+    TR.list=(j.stationboard||[]).map(x=>{const s=x.stop||{},plan=pDate(s.departure).getTime(),pr=s.prognosis&&s.prognosis.departure?pDate(s.prognosis.departure).getTime():NaN;
+      const dl=!isNaN(pr)?Math.round((pr-plan)/60e3):(+s.delay||0);
+      return{plan,ab:plan+Math.max(dl,0)*60e3,dl,live:!isNaN(pr)||s.delay!=null,linie:String(x.number||'').replace(/^0+/,'')||'?',art:x.category==='T'?'Tram':x.category==='B'?'Bus':(x.category||''),nach:String(x.to||'').replace(/^Zürich,\s*/,'')}})
+      .filter(x=>!isNaN(x.plan)).sort((a,b)=>a.ab-b.ab);
+    TR.err='';TR.stand=nowHM();TR.t=Date.now();
+  }catch(e){TR.err='Der ZVV-Fahrplan ist gerade nicht erreichbar.'}
+  TR.busy=false;trPaint();tkSoon();
+}
+function trMin(x){const m=Math.round((x.ab-Date.now())/60e3);return m<=0?'jetzt':m+' Min'}
+function trBadge(x){return `<span class="trl${x.art==='Bus'?' bus':''}" data-notr title="${esc(x.art)} ${esc(x.linie)}">${esc(x.linie)}</span>`}
+function trStat(x){return x.dl>=3?`<span class="pill r">+${x.dl} Min</span>`:x.dl>=1?`<span class="pill y">+${x.dl} Min</span>`:x.live?'<span class="pill g">pünktlich</span>':'<span class="hint">planmässig</span>'}
+function trRows(n){const now=Date.now()-30e3;return TR.list.filter(x=>x.ab>=now).slice(0,n)}
+function trTable(){
+  const L=trRows(18);
+  if(!L.length)return `<p class="none">${TR.busy||!TR.t?'Lädt die Abfahrten …':TR.err||'Gerade keine Abfahrten (Betriebsschluss).'}</p>`;
+  const dirs=[...new Map(L.map(x=>[x.linie+'|'+x.nach,x])).values()].sort((a,b)=>a.linie.localeCompare(b.linie,'de',{numeric:true})||a.nach.localeCompare(b.nach,'de'));
+  const next=dirs.map(d=>{const xs=L.filter(x=>x.linie===d.linie&&x.nach===d.nach).slice(0,3);
+    return `<li class="trd">${trBadge(d)}<span><b data-notr>${esc(d.nach)}</b><br><span class="hint">${xs.map(x=>`<span class="nw">${esc(trMin(x))}${x.dl>=1?` <em class="trlate">+${x.dl}</em>`:''}</span>`).join(' · ')}</span></span></li>`}).join('');
+  return `<ul class="trdirs">${next}</ul>
+  <div class="scroll"><table class="stack"><thead><tr><th>Abfahrt</th><th>In</th><th>Linie</th><th>Richtung</th><th>Status</th></tr></thead><tbody>${L.map(x=>`<tr style="cursor:default"><td class="nw"><b>${esc(lvHM(x.plan))}</b></td><td class="nw">${esc(trMin(x))}</td><td>${trBadge(x)}</td><td data-notr>${esc(x.nach)}</td><td>${trStat(x)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderTram(){
+  return `<div class="head" id="lvRoot"><div><h2>Tram & Bus</h2><p class="lead">Live-Abfahrten ab der Haltestelle Stockerstrasse, gleich vor dem Haus. Wartezeit, Linie und Verspätung auf einen Blick, alle 60 Sekunden neu.</p></div></div>
+  <div class="dash"><section class="box" style="grid-column:1/-1"><h3>Ab Zürich, Stockerstrasse <span class="hint"><span id="trStand">${TR.stand?'Live · Stand '+esc(TR.stand):''}</span> <button class="btn sm" id="trReload" type="button">Neu laden</button></span></h3>
+   <div id="trBody">${trTable()}</div>
+   <p class="hint" style="margin:10px 0 0">Echtzeit, sofern die VBZ sie melden; sonst Fahrplanzeit. Quelle: ZVV/SBB-Fahrplan über transport.opendata.ch. Störungen stehen im Laufband oben.</p></section>
+  <section class="box"><h3>Weiter planen</h3><div class="bar" style="margin:6px 0 0">${lvLink('ZVV Fahrplan','https://www.zvv.ch')}${lvLink('Abfahrtstafel (search.ch)','https://search.ch/timetable/Z%C3%BCrich,Stockerstrasse')}${lvLink('Taxi-Rechner','#taxi',1)}</div><p class="hint">Gäste mit Zürich Card fahren mit Tram und Bus gratis.</p></section></div>${statusLine()}`;
+}
+function trMini(){
+  const L=trRows(5);
+  return L.length?'<ul>'+L.map(x=>`<li><span class="t">${esc(trMin(x))}</span><span>${trBadge(x)} <span data-notr>${esc(x.nach)}</span>${x.dl>=1?` <em class="trlate">+${x.dl} Min</em>`:''}</span></li>`).join('')+'</ul>'
+    :`<p class="none">${TR.busy||!TR.t?'Lädt …':TR.err||'Gerade keine Abfahrten.'}</p>`;
+}
+function trStartBox(){if(!TR.t&&!TR.busy)setTimeout(()=>trLoad(),0);return `<section class="box"><h3>Tram & Bus Stockerstrasse <a href="#tram">Alle</a></h3><div id="trMini">${trMini()}</div></section>`}
+function trPaint(){
+  const b=$('#trBody');if(b&&route()==='tram'){b.innerHTML=trTable();const s=$('#trStand');if(s)s.textContent=TR.stand?'Live · Stand '+TR.stand:''}
+  const mi=$('#trMini');if(mi)mi.innerHTML=trMini();
+}
+setInterval(()=>{if(document.hidden||!user)return;const r=route();if(r==='tram'||r==='start'){if(Date.now()-TR.t>60000)trLoad();else trPaint()}},20000);
+
+function lvLink(t,u,own){return `<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(u)}"${own?'':' target="_blank" rel="noopener"'}>${esc(t)}${own?'':' ↗'}</a>`}
+
+// ===== 2. Flugstatus =====
+const ICAO={LX:'SWR',LH:'DLH',OS:'AUA',SN:'BEL',WK:'EDW','2L':'OAW',EW:'EWG',U2:'EZY',DS:'EZS',FR:'RYR',W6:'WZZ',BA:'BAW',AF:'AFR',KL:'KLM',IB:'IBE',VY:'VLG',AZ:'ITY',TP:'TAP',SK:'SAS',AY:'FIN',LO:'LOT',A3:'AEE',OA:'OAL',EI:'EIN',TK:'THY',PC:'PGT',LY:'ELY',EK:'UAE',QR:'QTR',EY:'ETD',SV:'SVA',GF:'GFA',MS:'MSR',ET:'ETH',UA:'UAL',AA:'AAL',DL:'DAL',AC:'ACA',SQ:'SIA',CX:'CPA',TG:'THA',NH:'ANA',JL:'JAL',KE:'KAL',CA:'CCA',MU:'CES',AI:'AIC',DE:'CFG',XQ:'SXS',GM:'SWU',HV:'TRA',BT:'BTI',JU:'ASL',OU:'CTN',RO:'ROT',LG:'LGL',WY:'OMA',KU:'KAC',RJ:'RJA',ME:'MEA',UL:'ALK',PK:'PIA',BR:'EVA',CI:'CAL',VS:'VIR',AT:'RAM',TU:'TAR'};
+const FL={w:(()=>{try{return JSON.parse(localStorage.getItem('flw')||'[]')}catch(e){return []}})(),d:{},q:''};
+const ZRH=[47.4581,8.5555];
+function flNorm(v){const c=String(v||'').toUpperCase().replace(/[\s-]/g,'');const m=c.match(/^([A-Z0-9]{2})(\d{1,4})([A-Z]?)$/);return m&&/[A-Z]/.test(m[1])?{iata:m[1]+m[2]+m[3],al:m[1],nr:m[2]+m[3]}:null}
+function flSave(){lvLS('flw',JSON.stringify(FL.w.slice(0,12)))}
+function flKm(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+async function flCheck(code){
+  const f=flNorm(code);if(!f)return;const icao=ICAO[f.al],cs=icao?icao+f.nr:'';
+  const st=FL.d[f.iata]={busy:true,t:Date.now(),cs};flPaint();
+  if(!cs){st.busy=false;st.msg='Für diese Airline gibt es keine Live-Position. Bitte die Links nutzen.';flPaint();return}
+  try{const r=await lvT('https://api.adsbdb.com/v0/callsign/'+cs,9000);if(r.ok){const j=await r.json(),fr=j&&j.response&&j.response.flightroute;
+    if(fr){st.von=fr.origin&&{c:fr.origin.iata_code,n:fr.origin.municipality||fr.origin.name};st.nach=fr.destination&&{c:fr.destination.iata_code,n:fr.destination.municipality||fr.destination.name};st.al=fr.airline&&fr.airline.name}}}catch(e){}
+  try{const r=await lvT('https://api.adsb.lol/v2/callsign/'+cs,9000);if(r.ok){const j=await r.json(),a=(j.ac||[]).find(x=>x.lat!=null);st.ok=true;
+    if(a){st.air=a.alt_baro!=='ground'&&(+a.alt_baro||0)>200;st.alt=Math.round((+a.alt_baro||0)*0.3048);st.gs=Math.round((+a.gs||0)*1.852);st.km=Math.round(flKm(a.lat,a.lon,ZRH[0],ZRH[1]));}
+    else st.air=null}}catch(e){st.fail=true}
+  st.busy=false;st.t=Date.now();flPaint();
+}
+function flLinks(f){const icao=ICAO[f.al];return `<div class="bar" style="margin:8px 0 0">
+  ${lvLink('Status & Gate','https://www.avionio.com/de/flight/'+f.al.toLowerCase()+'-'+f.nr.toLowerCase())}
+  ${lvLink('FlightAware','https://www.flightaware.com/live/flight/'+(icao?icao+f.nr:f.iata))}
+  ${lvLink('Flightradar24','https://www.flightradar24.com/data/flights/'+f.iata.toLowerCase())}</div>`}
+function flLive(st){
+  if(!st)return '<span class="hint">Noch nicht geprüft.</span>';
+  if(st.busy)return '<span class="hint">Prüft …</span>';
+  if(st.msg)return `<span class="hint">${esc(st.msg)}</span>`;
+  const route=st.von||st.nach?`<span data-notr>${esc(st.von?st.von.n||st.von.c:'?')} → ${esc(st.nach?st.nach.n||st.nach.c:'?')}</span>`:'';
+  let live;
+  if(st.fail&&!st.ok)live='<span class="hint">Live-Position gerade nicht abrufbar. Bitte „Status & Gate“ öffnen.</span>';
+  else if(st.air){const toZ=st.nach&&st.nach.c==='ZRH',eta=toZ&&st.gs>150?Math.round(st.km/st.gs*60+(st.km<60?4:12)):0;
+    live=`<span class="pill g">In der Luft</span> <span class="nw">${st.km.toLocaleString('de-CH')} km von Zürich</span> · <span class="nw">${st.alt.toLocaleString('de-CH')} m</span>${eta?` · <b class="nw">Landung ca. ${esc(lvHM(Date.now()+eta*60e3))}</b> <span class="hint">(grob geschätzt)</span>`:''}`}
+  else if(st.air===false)live=`<span class="pill y">Am Boden</span> <span class="hint">${st.km!=null?esc(st.km<15?'in Zürich':st.km.toLocaleString('de-CH')+' km von Zürich'):''}</span>`;
+  else live='<span class="hint">Gerade nicht in der Luft (noch nicht gestartet oder schon gelandet).</span>';
+  return `${route?route+'<br>':''}${live}<br><span class="hint">Geprüft ${esc(lvHM(st.t))}</span>`;
+}
+function flCard(code,src){
+  const f=flNorm(code);if(!f)return '';const st=FL.d[f.iata],mine=FL.w.includes(f.iata);
+  return `<section class="box flc" data-fl="${esc(f.iata)}"><h3><span data-notr>✈ ${esc(f.iata)}</span><span class="hint">${src?esc(src)+' ':''}<button class="btn sm" type="button" data-flc="${esc(f.iata)}">Live prüfen</button> ${mine?`<button class="btn sm" type="button" data-fld="${esc(f.iata)}" aria-label="Entfernen">Entfernen</button>`:''}</span></h3>
+   <div class="fll" id="fll-${esc(f.iata)}">${flLive(st)}</div>${flLinks(f)}</section>`;
+}
+function flLimos(){const t=todayStr(),m=new Date(Date.now()+864e5),tm=m.getFullYear()+'-'+pad(m.getMonth()+1)+'-'+pad(m.getDate());
+  const seen=new Set();return (D.limousinen||[]).filter(x=>x.flug&&(x.datum===t||x.datum===tm)&&x.status!=='Storniert').sort((a,b)=>(a.datum+(a.zeit||'')).localeCompare(b.datum+(b.zeit||''))).map(x=>({f:flNorm(x.flug),x})).filter(o=>o.f&&!seen.has(o.f.iata)&&seen.add(o.f.iata))}
+function renderFlug(){
+  const lim=flLimos().filter(o=>!FL.w.includes(o.f.iata));
+  return `<div class="head" id="lvRoot"><div><h2>Flugstatus</h2><p class="lead">Flugnummer eingeben, z. B. LX 318. Du siehst, ob der Flug in der Luft ist, wie weit er von Zürich entfernt ist und eine grobe Landezeit. Verspätung und Gate kommen mit einem Klick von der Flughafen-Tafel.</p></div></div>
+  <form class="bar" id="flF" autocomplete="off"><input id="flQ" placeholder="Flugnummer, z. B. LX 318" aria-label="Flugnummer" style="max-width:260px;text-transform:uppercase" value="${esc(FL.q)}"><button class="btn pri" type="submit">Hinzufügen</button></form>
+  <div class="dash" id="flW">${FL.w.length?FL.w.map(c=>flCard(c)).join(''):'<p class="none" style="grid-column:1/-1">Noch keine Flüge gemerkt. Die Liste bleibt in diesem Browser gespeichert.</p>'}</div>
+  ${lim.length?`<h3 style="margin:26px 0 10px">Flüge unserer Limousinen-Gäste (heute und morgen)</h3><div class="dash">${lim.map(o=>flCard(o.f.iata,(o.x.datum===todayStr()?'heute ':'morgen ')+(o.x.zeit||''))).join('')}</div>`:''}
+  <p class="hint" style="margin-top:18px">Live-Position: adsb.lol und adsbdb (frei, ohne Gewähr). Gate, Terminal und offizielle Verspätung gibt es kostenlos nur auf den Tafeln (avionio, Flughafen Zürich). Die Landezeit ist eine Schätzung aus Entfernung und Geschwindigkeit.</p>${statusLine()}`;
+}
+function flPaint(){if(route()!=='flug')return;for(const c of Object.keys(FL.d)){const el=document.getElementById('fll-'+c);if(el)el.innerHTML=flLive(FL.d[c])}}
+function flBind(m){
+  const F=$('#flF');if(F)F.onsubmit=e=>{e.preventDefault();const v=$('#flQ').value,f=flNorm(v);if(!f){toast('Bitte eine Flugnummer wie LX 318 eingeben');return}
+    FL.w=[f.iata,...FL.w.filter(x=>x!==f.iata)];flSave();FL.q='';render();flCheck(f.iata)};
+  m.querySelectorAll('[data-flc]').forEach(b=>b.onclick=()=>flCheck(b.dataset.flc));
+  m.querySelectorAll('[data-fld]').forEach(b=>b.onclick=()=>{FL.w=FL.w.filter(x=>x!==b.dataset.fld);flSave();render()});
+  for(const c of FL.w)if(!FL.d[c]||Date.now()-FL.d[c].t>120000)flCheck(c);
+}
+setInterval(()=>{if(document.hidden||route()!=='flug')return;for(const c of FL.w)if(FL.d[c]&&!FL.d[c].busy&&Date.now()-FL.d[c].t>120000)flCheck(c)},30000);
+
+// ===== 3. Ski & Bergbahnen =====
+const SKI=[
+ {n:'Flumserberg',fz:'1 Std. (Auto/Bahn)',la:47.075,lo:9.285,el:1900,s:'flumserberg',bf:'flumserberg',w:'https://www.flumserberg.ch'},
+ {n:'Hoch-Ybrig',fz:'1 Std.',la:47.03,lo:8.80,el:1700,s:'oberiberg-ybrig',bf:'ybrig',w:'https://www.hoch-ybrig.ch'},
+ {n:'Stoos',fz:'1 Std.',la:46.975,lo:8.665,el:1700,s:'stoos',bf:'stoos',w:'https://www.stoos.ch'},
+ {n:'Engelberg-Titlis',fz:'1¼ Std.',la:46.79,lo:8.41,el:1900,s:'engelberg-titlis',bf:'engelberg',w:'https://www.titlis.ch'},
+ {n:'Laax',fz:'1¾ Std.',la:46.84,lo:9.22,el:2200,s:'laax-flims-laax-falera',bf:'laax',w:'https://www.flimslaax.com'},
+ {n:'Arosa Lenzerheide',fz:'2 Std.',la:46.78,lo:9.66,el:2200,s:'arosa-lenzerheide',bf:'arosa-lenzerheide',w:'https://arosalenzerheide.swiss'},
+ {n:'Davos Klosters',fz:'2 Std.',la:46.83,lo:9.80,el:2300,s:'davos',bf:'',w:'https://www.davos.ch'}];
+const SK={d:null,t:0,busy:false,err:''};
+async function skLoad(force){
+  if(SK.busy||(!force&&SK.d&&Date.now()-SK.t<30*60e3))return;SK.busy=true;
+  const q=new URLSearchParams({latitude:SKI.map(x=>x.la).join(','),longitude:SKI.map(x=>x.lo).join(','),elevation:SKI.map(x=>x.el).join(','),
+    hourly:'snow_depth,snowfall',daily:'snowfall_sum,sunshine_duration,temperature_2m_max,temperature_2m_min,weather_code',current:'temperature_2m,weather_code',past_days:'1',forecast_days:'4',timezone:'Europe/Zurich'});
+  try{const r=await lvT('https://api.open-meteo.com/v1/forecast?'+q,15000);if(!r.ok)throw 0;let j=await r.json();if(!Array.isArray(j))j=[j];
+    const now=Date.now();
+    SK.d=j.map(o=>{const h=o.hourly||{},ts=(h.time||[]).map(t=>new Date(t).getTime());let i=ts.findIndex(t=>t>now)-1;if(i<0)i=ts.length-1;
+      let neu=0;for(let k=Math.max(0,i-23);k<=i;k++)neu+=+h.snowfall[k]||0;
+      const d=o.daily||{},td=d.time?d.time.indexOf(todayStr()):1;
+      return{sd:Math.round((+h.snow_depth[i]||0)*100),neu:Math.round(neu),temp:o.current?Math.round(o.current.temperature_2m):null,code:o.current?+o.current.weather_code:null,
+        tage:(d.time||[]).slice(td<0?1:td,(td<0?1:td)+3).map((t,k)=>{const x=(td<0?1:td)+k;return{t,sn:Math.round(+d.snowfall_sum[x]||0),sun:Math.round((+d.sunshine_duration[x]||0)/3600),mx:Math.round(d.temperature_2m_max[x]),code:+d.weather_code[x]}})}});
+    SK.err='';SK.t=Date.now();
+  }catch(e){SK.err='Die Schneedaten sind gerade nicht erreichbar.'}
+  SK.busy=false;if(route()==='ski'){const b=$('#skBody');if(b)b.innerHTML=skCards()}
+}
+const skWd=t=>['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t+'T12:00').getDay()];
+function skCards(){
+  return SKI.map((x,i)=>{const d=SK.d&&SK.d[i];
+    const tage=d?`<div class="skt">${d.tage.map(g=>`<div><b>${esc(skWd(g.t))}</b><span>${esc(String(g.mx))}°</span><span>${g.sn?'❄ '+g.sn+' cm':g.sun+' h ☀'}</span></div>`).join('')}</div>`:'';
+    return `<section class="box skc"><h3><span data-notr>${esc(x.n)}</span> <span class="hint">${esc(x.fz)} ab Zürich</span></h3>
+    ${d?`<div class="skn"><div><b>${d.sd}</b><span>cm Schnee</span></div><div><b>${d.neu}</b><span>cm neu (24 h)</span></div><div><b>${d.temp!=null?d.temp+'°':'–'}</b><span>${esc(WXT[d.code]||'jetzt')}</span></div></div>${tage}`
+      :`<p class="none">${SK.busy||!SK.t?'Lädt …':esc(SK.err)}</p>`}
+    <div class="bar" style="margin:10px 0 0">${lvLink('Offene Anlagen','https://search.ch/meteo/snow/'+x.s)}${x.bf?lvLink('Webcams','https://www.bergfex.com/'+x.bf+'/webcams/'):''}${lvLink('Website',x.w)}</div></section>`}).join('');
+}
+function renderSki(){
+  if(!SK.d&&!SK.busy)setTimeout(()=>skLoad(),0);
+  return `<div class="head" id="lvRoot"><div><h2>Ski & Bergbahnen</h2><p class="lead">Schnee, Neuschnee und Wetter auf rund 2000 m in den Skigebieten rund um Zürich, mit den nächsten drei Tagen. Offene Anlagen und Webcams mit einem Klick.</p></div></div>
+  <div class="dash" id="skBody">${skCards()}</div>
+  <p class="hint" style="margin-top:14px">Schneehöhe und Prognose: Wettermodell von Open-Meteo für die Höhe der Pisten (kein offizieller Pistenbericht). Offene Anlagen und Pisten melden die Bergbahnen selbst, die Links führen direkt dorthin (search.ch / MySwitzerland). Bahn-Tipp: Snow'n'Rail-Angebote der SBB.</p>${statusLine()}`;
+}
+
+// ===== 4. Webcams Zürich =====
+const CAMS=[
+ {n:'Uetliberg',d:'Blick über Stadt, See und Alpen',u:'https://uetliberg.roundshot.com/'},
+ {n:'Sechseläutenplatz',d:'Opernhaus, Bellevue und See',u:'https://nzz.roundshot.com/'},
+ {n:'Stadthaus',d:'Limmat, Fraumünster, Grossmünster',u:'https://zuerichtourismus.roundshot.com/stadthaus'},
+ {n:'Zürich West',d:'Prime Tower und Kreis 5',u:'https://zuerichtourismus.roundshot.com/zuerichwest'}];
+let camOn=+(lvLS('cam')||0)||0;
+function renderWebcams(){
+  const c=CAMS[camOn]||CAMS[0];
+  return `<div class="head" id="lvRoot"><div><h2>Webcams</h2><p class="lead">Wie sieht es gerade aus? Praktisch für Gäste, die wissen wollen, ob der Uetliberg über dem Nebel liegt oder ob man die Alpen sieht.</p></div></div>
+  <div class="bar" role="tablist">${CAMS.map((x,i)=>`<button class="btn${i===camOn?' pri':''}" data-cam="${i}" aria-pressed="${i===camOn}" role="tab"><span data-notr>${esc(x.n)}</span></button>`).join('')}</div>
+  <section class="box" style="margin-top:6px"><h3><span data-notr>${esc(c.n)}</span> <span class="hint">${esc(c.d)} · ${lvLink('Gross öffnen',c.u)}</span></h3>
+   <iframe class="camf" src="${esc(c.u)}" title="Webcam ${esc(c.n)}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+   <p class="hint" style="margin:8px 0 0">360°-Livebilder von Roundshot (Zürich Tourismus, NZZ). Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Webcams der Skigebiete: Bereich „Ski & Bergbahnen“.</p></section>${statusLine()}`;
+}
+
+// ===== 6. Laufband ÖV-Störungen =====
+const TK={items:[],t:0,busy:false,off:lvLS('tick')==='off',sig:''};
+async function tkLoad(){
+  if(TK.busy||!user)return;TK.busy=true;
+  const base='https://data.sbb.ch/api/explore/v2.1/catalog/datasets/rail-traffic-information/records?limit=40';
+  let rs=null;for(const u of [base+'&order_by=published%20desc',base]){try{const r=await lvT(u,12000);if(r.ok){rs=(await r.json()).results||[];break}}catch(e){}}
+  if(rs){const now=Date.now(),strip=v=>String(v||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+    const L=rs.map(r=>{const str=Object.values(r).filter(v=>typeof v==='string');
+        const t=strip(r.title||r.titel||r.headline||str.find(v=>v.length>12&&v.length<160&&!/^https?:/.test(v))||'');
+        const d=strip(r.description||r.beschreibung||r.text||'');
+        const pub=Date.parse(r.published||r.pubdate||r.validitybegin||r.date||'');const end=Date.parse(r.validityend||r.validity_end||'');
+        return{t,d,pub,end,href:/^https?:/.test(r.link||'')?r.link:''}})
+      .filter(x=>x.t&&!(x.end&&x.end<now)&&!(x.pub&&now-x.pub>36*3600e3));
+    const zh=/z(ü|u)rich|winterthur|uster|thalwil|meilen|baden|zug\b|wädenswil|horgen|bülach|kloten|flughafen|effretikon|dietikon|s-bahn|rapperswil|pfäffikon/i;
+    const seen=new Set(),pick=[...L.filter(x=>zh.test(x.t+' '+x.d)),...L.filter(x=>!zh.test(x.t+' '+x.d)).slice(0,3)].filter(x=>!seen.has(x.t)&&seen.add(x.t)).slice(0,8);
+    TK.sbb=pick.map(x=>({src:zh.test(x.t+' '+x.d)?'Zürich':'Schweiz',t:x.t+(x.d&&x.d.length<140&&!x.d.startsWith(x.t)?' · '+x.d:''),href:x.href||'https://www.sbb.ch/de',zeit:x.pub?lvHM(x.pub):''}));TK.err=false}
+  else TK.err=true;
+  TK.t=Date.now();TK.busy=false;tkPaint();
+}
+function tkSoon(){if(TK.t)tkPaint()}
+function tkList(){
+  const out=[...(TK.sbb||[])];
+  const late=TR.list.filter(x=>x.dl>=4&&x.ab>Date.now()-60e3&&x.ab<Date.now()+40*60e3);
+  const seen=new Set();for(const x of late){const k=x.linie+x.nach;if(seen.has(k))continue;seen.add(k);out.unshift({src:'Stockerstrasse',t:`${x.art} ${x.linie} Richtung ${x.nach}: ${x.dl} Min Verspätung`,href:'#tram'})}
+  return out;
+}
+function tkPaint(){
+  const el=$('#tick');if(!el)return;
+  const show=!!user&&!TK.off&&TK.t;el.hidden=!show;document.documentElement.style.setProperty('--tk',show?'36px':'0px');if(!show)return;
+  let L=tkList();
+  if(!L.length)L=[{src:'ÖV Zürich',t:TK.err?'Störungsmeldungen gerade nicht abrufbar. ZVV und SBB direkt prüfen.':'Keine grösseren Störungen gemeldet. Gute Fahrt!',href:TK.err?'https://www.zvv.ch':''}];
+  const sig=JSON.stringify(L);if(sig===TK.sig)return;TK.sig=sig;
+  const one=L.map(x=>`<span class="tki">${x.zeit?`<time>${esc(x.zeit)}</time>`:''}<b>${esc(x.src)}</b> ${x.href?`<a href="${esc(x.href)}"${x.href[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(x.t)}</a>`:esc(x.t)}</span>`).join('<i aria-hidden="true">◆</i>');
+  el.innerHTML=`<span class="tkl">ÖV live</span><div class="tkv"><div class="tkt"><span class="tkg">${one}<i aria-hidden="true">◆</i></span><span class="tkg" aria-hidden="true">${one}<i aria-hidden="true">◆</i></span></div></div><button type="button" class="tkx" id="tkx" aria-label="Laufband ausblenden" title="Laufband ausblenden">×</button>`;
+  const t=el.querySelector('.tkt'),g=el.querySelector('.tkg');requestAnimationFrame(()=>{const w=g.scrollWidth;t.style.setProperty('--tkd',Math.max(20,w/55)+'s');t.style.setProperty('--tkw',w+'px')});
+  $('#tkx').onclick=()=>tkSet(false);
+}
+function tkSet(on){TK.off=!on;lvLS('tick',on?'on':'off');TK.sig='';tkPaint();if(on&&!TK.t)tkLoad();const r=route();nav(S[r]||XR.includes(r)?r:'start')}
+setInterval(()=>{if(!document.hidden&&user&&!TK.off&&Date.now()-TK.t>5*60e3)tkLoad()},30000);
+setInterval(()=>{if(!document.hidden&&user&&!TK.off&&Date.now()-TR.t>3*60e3)trLoad()},60000);
+function tkStart(){if(user&&!TK.off&&!TK.t&&!TK.busy){tkLoad();if(!TR.t&&!TR.busy)trLoad()}else tkPaint()}
+
+// ===== Einbindung =====
+function lvBind(m,k){if(k==='tram'){const b=$('#trReload');if(b)b.onclick=()=>trLoad(true);if(!TR.t||Date.now()-TR.t>50000)trLoad();}
+  if(k==='flug')flBind(m);
+  if(k==='webcams')m.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{camOn=+b.dataset.cam;lvLS('cam',String(camOn));m.dataset.view='';render()});}
+function lvRender(k){return k==='tram'?renderTram():k==='flug'?renderFlug():k==='ski'?renderSki():renderWebcams()}
+function lvSettings(){return `<div class="lvset" role="group" aria-label="Anzeige"><button type="button" data-tkset aria-pressed="${!TK.off}">Laufband ${TK.off?'aus':'an'}</button>${xmSeason()?`<button type="button" data-xmset aria-pressed="${xmOn()}">Winterzauber ${xmOn()?'an':'aus'}</button>`:''}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tkset]')){e.preventDefault();tkSet(TK.off)}});
+// ---- Winterzauber: Schnee, Mütze, Lichterkette, Schlitten (nur 1.12. bis 6.1., abschaltbar) ----
+function xmSeason(d){d=d||new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)}
+function xmOn(){return xmSeason()&&lvLS('xmas')!=='off'}
+const xmCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function xmLine(){
+  if(!xmOn())return '';const d=new Date(),m=d.getMonth(),t=d.getDate();let s;
+  if(m===0)s='Ein gutes neues Jahr!';
+  else if(t<24){const n=24-t;s=n===1?'Morgen ist Heiligabend':`Noch ${n} Tage bis Heiligabend`}
+  else if(t===24)s='Heute ist Heiligabend';
+  else if(t<=26)s='Frohe Weihnachten!';
+  else if(t<31){const n=31-t;s=n===1?'Morgen ist Silvester':`Noch ${n} Tage bis Silvester`}
+  else s='Heute ist Silvester. Guten Rutsch!';
+  return `<div class="xml"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.8 1.5 5.9L10 14l-5.1 3.2 1.5-5.9L1.8 7.5l6-.4z"/></svg>${esc(s)}</div>`;
+}
+const XM={c:null,x:null,f:[],raf:0,last:0,w:0,h:0,dark:false,side:0};
+function xmDark(){const a=document.documentElement.dataset.theme;return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function xmFlake(top){return{x:Math.random()*XM.w,y:top?Math.random()*XM.h:-6,r:.8+Math.random()*2.2,v:.25+Math.random()*.55,a:Math.random()*6.28,s:.004+Math.random()*.01,o:.35+Math.random()*.5,st:Math.random()<.08}}
+function xmSize(){if(!XM.c)return;const dpr=Math.min(2,window.devicePixelRatio||1);XM.w=innerWidth;XM.h=innerHeight;XM.c.width=XM.w*dpr;XM.c.height=XM.h*dpr;XM.x.setTransform(dpr,0,0,dpr,0,0);
+  const sd=$('.side');XM.side=sd&&innerWidth>900?sd.getBoundingClientRect().right:0;XM.dark=xmDark();
+  const n=Math.round(Math.min(90,Math.max(28,XM.w*XM.h/22000)));while(XM.f.length<n)XM.f.push(xmFlake(true));XM.f.length=n}
+function xmDraw(t){
+  XM.raf=requestAnimationFrame(xmDraw);if(t-XM.last<33)return;const dt=Math.min(3,(t-XM.last)/33||1);XM.last=t;
+  const g=XM.x;g.clearRect(0,0,XM.w,XM.h);
+  for(const p of XM.f){p.a+=p.s*dt;p.y+=p.v*dt;p.x+=Math.sin(p.a)*.35*dt;if(p.y>XM.h+6){Object.assign(p,xmFlake(false))}if(p.x<-6)p.x=XM.w+5;else if(p.x>XM.w+6)p.x=-5;
+    const onSide=p.x<XM.side,col=onSide||XM.dark?`rgba(255,255,255,${p.o})`:`rgba(138,150,168,${p.o*.6})`;
+    if(p.st){g.strokeStyle=col;g.lineWidth=.9;g.beginPath();const R=p.r*2.2;for(let k=0;k<3;k++){const an=p.a*.4+k*Math.PI/3;g.moveTo(p.x-Math.cos(an)*R,p.y-Math.sin(an)*R);g.lineTo(p.x+Math.cos(an)*R,p.y+Math.sin(an)*R)}g.stroke()}
+    else{g.fillStyle=col;g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill()}}
+}
+function xmSnow(on){
+  if(on&&!xmCalm()){if(!XM.c){XM.c=document.createElement('canvas');XM.c.id='xmS';XM.c.setAttribute('aria-hidden','true');document.body.appendChild(XM.c);XM.x=XM.c.getContext('2d');addEventListener('resize',xmSize)}
+    XM.c.hidden=false;xmSize();if(!XM.raf)XM.raf=requestAnimationFrame(xmDraw)}
+  else{if(XM.raf)cancelAnimationFrame(XM.raf);XM.raf=0;if(XM.c){XM.c.hidden=true;XM.x.clearRect(0,0,XM.w,XM.h)}}
+}
+document.addEventListener('visibilitychange',()=>{if(!XM.c)return;if(document.hidden){if(XM.raf)cancelAnimationFrame(XM.raf);XM.raf=0}else if(xmOn()&&!xmCalm()&&!XM.raf)XM.raf=requestAnimationFrame(xmDraw)});
+const XM_HAT='<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M5 27C8 15 15 6 26 5c5-.4 8 3 9 9-3-3-6-3.5-8-2-3 2-4 8-4 15z" fill="#8f2d2a"/><path d="M26 5c5-.4 8 3 9 9-3-3-6-3.5-8-2" fill="#a8403b"/><rect x="2" y="25" width="24" height="7" rx="3.5" fill="#f3ede3"/><circle cx="35" cy="15" r="4" fill="#f3ede3"/></svg>';
+const XM_SLEIGH='<svg viewBox="0 0 260 60" aria-hidden="true"><g fill="none" stroke="#c9a66b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+ +'<path d="M8 30q30 6 70 2"/><path d="M78 32q22 0 26-2"/>'
+ +[0,1].map(i=>{const x=118+i*58;return `<path d="M${x} 32c6-7 22-8 30-3 3 2 6 1 8-2l4-7"/><path d="M${x+38} 20l-3-8m3 8 6-6m-6 6 9 0" /><path d="M${x+2} 32l-6 12m10-12 2 13m18-13 8 11m4-12-3 12"/><circle cx="${x+40}" cy="18" r="1" fill="#c9a66b"/>`}).join('')
+ +'<path d="M14 44q-6 0-6-6h4q0 2 3 2h66q8 0 10-6l3-12H42q-6 0-7 7l-2 9"/><path d="M28 44h58"/><circle cx="64" cy="14" r="6"/><path d="M58 13l7-10 4 8"/><circle cx="69" cy="2.5" r="1.6" fill="#c9a66b"/><path d="M50 30q2-11 14-12 9 1 12 10"/>'
+ +'</g><g fill="#f3ede3"><circle cx="2" cy="28" r="1.2"/><circle cx="-8" cy="24" r=".9"/><circle cx="-18" cy="30" r=".7"/></g></svg>';
+function xmSleigh(){
+  if(xmCalm()||!xmOn()||document.querySelector('.xmsl'))return;
+  const el=document.createElement('div');el.className='xmsl';el.innerHTML=XM_SLEIGH;document.body.appendChild(el);
+  el.addEventListener('animationend',()=>el.remove());
+}
+function xmApply(){
+  const on=xmOn(),root=document.documentElement;root.classList.toggle('xm',on);
+  const br=$('.brand');
+  if(br){let h=br.querySelector('.xmhat');if(on&&!h){h=document.createElement('button');h.type='button';h.className='xmhat';h.title='Ho ho ho';h.setAttribute('aria-label','Weihnachtsmütze');h.innerHTML=XM_HAT;h.onclick=e=>{e.stopPropagation();xmSleigh()};br.appendChild(h)}else if(!on&&h)h.remove()}
+  let gl=$('.xmg');if(on&&!gl&&br){gl=document.createElement('div');gl.className='xmg';gl.setAttribute('aria-hidden','true');gl.innerHTML='<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 3Q25 13 50 4T100 4T150 4T200 3" fill="none" stroke="#6d6253" stroke-width="1"/></svg>'+Array.from({length:11},(_,i)=>`<i style="--i:${i}"></i>`).join('');br.after(gl)}else if(!on&&gl)gl.remove();
+  xmSnow(on);
+  if(on&&!xmCalm()){const k='xmsl:'+todayStr();if(lvLS(k)!=='1'){lvLS(k,'1');setTimeout(xmSleigh,3500)}}
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-xmset]')){e.preventDefault();lvLS('xmas',xmOn()?'off':'on');xmApply();const r=route();nav(S[r]||XR.includes(r)?r:'start');if(r==='start')render()}});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>xmApply());
+setTimeout(xmApply,0);
 function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

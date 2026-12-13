@@ -389,6 +389,38 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ibwarn{color:var(--red)}
 @media(max-width:900px){.ibside{position:static}}
 
+/* Ausgebucht – Alternativen */
+.abbtn{margin-top:8px;align-self:flex-start}
+.kpop .abbtn{font:500 13px/1.2 Jost,system-ui,sans-serif;min-height:30px;padding:5px 10px;border-radius:99px;background:#22201c;color:#f4efe6;border:0;cursor:pointer}
+.kpop .abbtn:hover{background:#8a6a3e}
+.gsr li:has(.abgs){display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.gsr li:has(.abgs)>.gsi{flex:1 1 220px}
+.abgs{margin:0;font-size:13px;min-height:30px;padding:3px 10px}
+dialog.abd{width:min(760px,96vw)}
+.abf h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:500;margin:6px 0 8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.abf h4 .hint{font-family:Jost,system-ui,sans-serif;font-size:13px;font-weight:400}
+.abf section{border-top:1px solid var(--line);padding-top:10px}
+.abh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.abh h3{font-size:28px;line-height:1.1;margin:0}
+.abh>div>.hint:first-child{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:600}
+.abl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.abl li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:light-dark(#fff,#1a1816);transition:border-color .2s,background .2s}
+.abl li.on{border-color:var(--blue);background:light-dark(#fbf7f0,#221e18)}
+.abck{display:flex;align-items:center;padding-top:3px}.abck input{width:18px;height:18px;accent-color:var(--blue)}
+.abl .kic{flex:none;margin-top:2px}
+.abm{display:flex;flex-direction:column;gap:3px;flex:1}
+.abm b{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:500;line-height:1.15}
+.abw{display:flex;flex-wrap:wrap;gap:4px}.abw .pill{font-size:12px}
+.abk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:2px}
+.abk .abon{font-weight:600}
+.lnk{background:none;border:0;padding:0;color:var(--blue);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.abk .lnk{color:var(--mute);font-size:13px}
+.abn{margin:8px 0 0;font-size:13px}
+.abbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0 8px}
+.abt{white-space:pre-wrap;font:15px/1.55 "Times New Roman",Times,serif;background:light-dark(#fff,#1a1816);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:0 0 10px;max-height:300px;overflow:auto}
+.abf .acts{display:flex;flex-wrap:wrap;gap:8px}
+.abwl .row3{align-items:end}.abwb{display:flex;align-items:flex-end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){.abf .row3{grid-template-columns:1fr 1fr}.abk{gap:4px 10px}}
+
 /* Unser Haus (Amenities) auf der Übersicht */
 .amb{padding:0;overflow:hidden;border-top:2px solid var(--blue)}
 .amb summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 22px;position:relative;padding-right:52px}
@@ -538,7 +570,7 @@ const S={
   cols:['datum','zeit','haus','titel','status','kontingent','geprueft','link'],filt:['haus','status']},
  restaurants:{t:'Restaurants',g:'Empfehlungen',d:'Unsere Empfehlungen, sortierbar nach Kategorie, Küche, Stil, Kreis und Preis.',sort:'name',ovr:1,
   auto:'Alle Orte der Karte und unser Gäste-Guide sind automatisch drin (Markierung „auto“). Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen.',
-  f:[['name','Name'],['kategorie','Kategorie','select',['Park Hyatt Zurich','Alpine Cuisine','Modern Fine Dining','Italian','Surf and Turf','The Far East','Vegetarian and Vegan','Bars','Weitere']],['kueche','Cuisine'],['stil','Stil','select',['Fine Dining','Elegant','Traditionell','Trendig','Casual']],['ambiente','Ambiente','select',['Elegant','Romantisch','Trendy','Gemütlich','Business','Familie','Terrasse / See','Bar']],['kreis','Kreis / Ort'],['preis','Preis','select',['CHF','CHF CHF','CHF CHF CHF','CHF CHF CHF CHF']],['bewertung','Unsere Bewertung','select',['★','★★','★★★','★★★★','★★★★★']],['auszeichnung','Auszeichnung'],['adresse','Adresse'],['telefon','Telefon'],['link','Webseite','url'],['buchung','Tisch online prüfen','url'],['expert','Expert Knowledge','textarea']],
+  f:[['name','Name'],['kategorie','Kategorie','select',['Park Hyatt Zurich','Alpine Cuisine','Modern Fine Dining','Italian','Surf and Turf','The Far East','Vegetarian and Vegan','Bars','Weitere']],['kueche','Cuisine'],['stil','Stil','select',['Fine Dining','Elegant','Traditionell','Trendig','Casual']],['ambiente','Ambiente','select',['Elegant','Romantisch','Trendy','Gemütlich','Business','Familie','Terrasse / See','Bar']],['kreis','Kreis / Ort'],['preis','Preis','select',['CHF','CHF CHF','CHF CHF CHF','CHF CHF CHF CHF']],['bewertung','Unsere Bewertung','select',['★','★★','★★★','★★★★','★★★★★']],['auszeichnung','Auszeichnung'],['adresse','Adresse'],['telefon','Telefon'],['link','Webseite','url'],['buchung','Tisch online prüfen','url'],['ruhetag','Ruhetage'],['expert','Expert Knowledge','textarea']],
   cols:['name','kategorie','kueche','stil','kreis','preis','bewertung','buchung','expert'],filt:['kategorie','kueche','stil','ambiente','kreis','preis']},
  neu:{t:'Neue Restaurants',g:'Empfehlungen',d:'Neueröffnungen in Zürich. Mit einem Klick in die Empfehlungen übernehmen.',auto:'Neueröffnungen werden regelmässig automatisch ergänzt. Mit „Übernehmen“ kommen sie in die Empfehlungen.',sort:'eroeffnet',desc:1,
   f:[['name','Name'],['kueche','Cuisine'],['adresse','Adresse'],['eroeffnet','Eröffnet','date'],['bis','Pop-up bis','date'],['beschreibung','Beschreibung','textarea'],['quelle','Quelle','url']],
@@ -815,7 +847,7 @@ function kPopup(x){const km=kDist(x),amb=(x.ambiente||[]).join(', ');
    (x.tipp?`<div class="kt">Tipp: ${esc(x.tipp)}</div>`:'')+
    (x.adresse?`<div class="hint">${esc(x.adresse)}</div>`:'')+
    (km!=null?`<div class="hint">${esc(kWeg(km))} ab Hotel</div>`:'')+
-   `<div class="kl">${x.telefon?`<a href="tel:${esc(kTel(x.telefon))}">${esc(x.telefon)}</a>`:''}${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener">Website ↗</a>`:''}${x.michelin_url?`<a href="${esc(x.michelin_url)}" target="_blank" rel="noopener">Guide Michelin ↗</a>`:''}<a href="${esc(x.link)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(kRoute(x))}" target="_blank" rel="noopener">Route ab Hotel ↗</a></div></div>`}
+   `<div class="kl">${x.telefon?`<a href="tel:${esc(kTel(x.telefon))}">${esc(x.telefon)}</a>`:''}${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener">Website ↗</a>`:''}${x.michelin_url?`<a href="${esc(x.michelin_url)}" target="_blank" rel="noopener">Guide Michelin ↗</a>`:''}<a href="${esc(x.link)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(kRoute(x))}" target="_blank" rel="noopener">Route ab Hotel ↗</a></div>${!x.status&&typeof abBtn==='function'?abBtn(x._id,'abpop'):''}</div>`}
 function kOptions(){const c={};for(const x of KA.list){if(!kIn(x,KA.liste))continue;if(KA.stil&&x.stil!==KA.stil)continue;if(!KA.zu&&x.status)continue;c[x.kueche]=(c[x.kueche]||0)+1}
   return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de'))}
 function kStile(){const c={};for(const x of KA.list){if(!kIn(x,KA.liste))continue;if(!KA.zu&&x.status)continue;if(x.stil)c[x.stil]=(c[x.stil]||0)+1}
@@ -1053,7 +1085,7 @@ function edit(k,x){
     if(b&&['date','time'].includes(a[2])&&['date','time'].includes(b[2])){inner+=`<div class="row2">${fieldHtml(a,x?x[a[0]]:k==='cuebergabe'?cuDef(a[0]):k==='urlaub'?ulDef(a[0]):k==='anfragen'?agDef(a[0]):undefined)}${fieldHtml(b,x?x[b[0]]:k==='cuebergabe'?cuDef(b[0]):k==='urlaub'?ulDef(b[0]):k==='anfragen'?agDef(b[0]):undefined)}</div>`;i++}
     else inner+=fieldHtml(a,x?x[a[0]]:(a[2]==='date'&&['datum','anreise'].includes(a[0])?todayStr():k==='uebergabe'&&a[0]==='schicht'?curSchicht():k==='cuebergabe'?cuDef(a[0]):k==='urlaub'?ulDef(a[0]):k==='anfragen'?agDef(a[0]):''))}
   dlg.innerHTML=`<form class="dlg" id="frm"><h3 style="font-size:20px">${!w?'Eintrag':x?'Eintrag bearbeiten':'Neuer Eintrag'} · ${esc(s.t)}</h3>${x&&x._feed?`<p class="hint" style="margin:0">${s.ovr?'Automatisch übernommen. Wenn du speicherst, gilt ab dann eure Version.':'Automatisch übernommen, darum nur lesen.'}</p>`:''}${x&&!x._feed&&String(x._id).startsWith('feed-')?'<p class="hint" style="margin:0">Eure Version eines automatischen Eintrags. „Zurücksetzen“ holt die automatische Version zurück.</p>':''}${inner}
-   <div class="foot">${k==='urlaub'&&x&&w&&String(x._id).startsWith('feed-')&&x.art!=='Gestrichen'?'<button type="button" class="btn del" id="ulrm">Löschen</button>':''}${x&&w&&!x._feed?`<button type="button" class="btn del" id="rm">${String(x._id).startsWith('feed-')?'Zurücksetzen':'Löschen'}</button>`:''}<span class="sp"></span>${k==='uebergabe'?'<button type="button" class="btn" id="ued">Drucken / PDF</button>':''}<button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
+   <div class="foot">${k==='urlaub'&&x&&w&&String(x._id).startsWith('feed-')&&x.art!=='Gestrichen'?'<button type="button" class="btn del" id="ulrm">Löschen</button>':''}${x&&w&&!x._feed?`<button type="button" class="btn del" id="rm">${String(x._id).startsWith('feed-')?'Zurücksetzen':'Löschen'}</button>`:''}<span class="sp"></span>${k==='restaurants'&&x&&typeof abBtn==='function'?abBtn(x._id):''}${k==='uebergabe'?'<button type="button" class="btn" id="ued">Drucken / PDF</button>':''}<button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
   if(!w)dlg.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);
   dlg.showModal();
   $('#cx').onclick=()=>dlg.close();
@@ -2323,7 +2355,7 @@ function renderSuche(){const q=GS.q.trim(),R=gsFind(q);
     if(g.k==='_pages'){h+=`<section class="box gsg"><h3>Bereiche</h3><ul>${g.items.map(p=>`<li><a class="gsi" href="#${esc(p.r)}"><b>${gsMark(p.t,R.terms)}</b></a></li>`).join('')}</ul></section>`;continue}
     const more=g.items.length-6;
     h+=`<section class="box gsg"><h3>${esc(g.t)} <span class="hint">${g.items.length}</span></h3><ul>${g.items.slice(0,6).map(({x})=>{const sn=gsSnip(g.k,x,R.terms),sub=gsSub(g.k,x);
-      return `<li><button type="button" class="gsi" data-gs="${esc(g.k)}" data-gsid="${esc(x._id)}"><b>${gsMark(gsTitle(g.k,x),R.terms)}</b>${x._feed?' <span class="pill auto">auto</span>':''}${sub?`<span class="hint">${gsMark(sub,R.terms)}</span>`:''}${sn?`<span class="gss">${gsMark(sn,R.terms)}</span>`:''}</button></li>`}).join('')}</ul>${more>0?`<p class="hint" style="margin:6px 0 0"><button type="button" class="lnk" data-gsall="${esc(g.k)}">Alle ${g.items.length} in ${esc(g.t)} zeigen</button></p>`:''}</section>`}
+      return `<li><button type="button" class="gsi" data-gs="${esc(g.k)}" data-gsid="${esc(x._id)}"><b>${gsMark(gsTitle(g.k,x),R.terms)}</b>${x._feed?' <span class="pill auto">auto</span>':''}${sub?`<span class="hint">${gsMark(sub,R.terms)}</span>`:''}${sn?`<span class="gss">${gsMark(sn,R.terms)}</span>`:''}</button>${g.k==='restaurants'&&typeof abBtn==='function'?abBtn(x._id,'abgs'):''}</li>`}).join('')}</ul>${more>0?`<p class="hint" style="margin:6px 0 0"><button type="button" class="lnk" data-gsall="${esc(g.k)}">Alle ${g.items.length} in ${esc(g.t)} zeigen</button></p>`:''}</section>`}
   return h+'</div>'+statusLine()}
 function gsGo(k,id){location.hash='#'+k;setTimeout(()=>{const x=(D[k]||[]).find(y=>y._id===id);if(x)edit(k,x)},40)}
 function gsInit(){const i=$('#gsq');if(!i||i.dataset.ok)return;i.dataset.ok='1';
@@ -3010,6 +3042,180 @@ function ibWin(){const h=ibSheet().replace('<html ','<html style="--k:'+IB.k+'" 
   const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const w=window.open(u,'_blank');
   if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
   setTimeout(()=>URL.revokeObjectURL(u),60000)}
+// ---- Ausgebucht – Alternativen (Wunsch Moritz 14.12.2026) ----
+// Knopf bei jedem Restaurant (Karte, Suche, Empfehlungen): 3 passende Alternativen aus unseren eigenen Orten
+// (Küche, Stil, Preisklasse, Weg ab Hotel, Ruhetag), fertige Gästeantwort EN/DE, Übergabe an den Antwort-Baukasten,
+// „Auf Warteliste setzen“ legt eine Aufgabe in den Gäste-Anfragen an. Alles im Browser, ohne Server.
+const AB={id:'',src:null,datum:'',zeit:'19:30',pers:'2',anrede:'mr',name:'',zimmer:'',sprache:'en',form:'brief',wl:true,skip:[],aus:null,mehr:false,wfrist:'',wzeit:''};
+const AB_FAM=[
+  ['it',['Italienisch','Pizza','Mediterran']],
+  ['ch',['Schweizerisch','Regional','Traditionell','Fondue','Klassisch','Saisonal','Bratwurst und Grill','Brasserie']],
+  ['fine',['Gehobene Küche','Moderne Küche','Kreativ','Moderne europäische Küche','Modern europäisch','Europäisch','Französische Haute Cuisine','Modern französisch','Saisonal','Moderne britische Küche','International','Restaurant mit Fusionsküche','Klassisch']],
+  ['fr',['Französisch','Brasserie','Modern französisch','Französische Haute Cuisine','Crêperie']],
+  ['jp',['Japanisch','Sushi','Ramen','Modern japanisch','Peruanisch-japanisch','Nudeln']],
+  ['asia',['Asiatisch','Thailändisch','Vietnamesisch','Chinesisch','Koreanisch','Asiatische Fusionsküche','Modern asiatisch','Peruanisch-asiatisch','Peruanisch-japanisch','Japanisch','Indisch','Ramen','Nudeln']],
+  ['fleisch',['Steak','Grillrestaurant','Hamburger','Bratwurst und Grill','Surf and Turf']],
+  ['fisch',['Fisch und Meeresfrüchte','Mediterran','Sushi']],
+  ['latino',['Spanisch','Tapas','Mexikanisch','Peruanisch-asiatisch','Peruanisch-japanisch']],
+  ['orient',['Libanesisch','Arabisch','Persisch','Syrisch','Türkisch','Ägyptisch','Afghanisch','Georgisch']],
+  ['veg',['Vegan','Vegetarisch']],
+  ['bar',['Bar','Cocktailbar','Weinbar','Hotelbar','Rooftop-Bar','Tapas-Bar','Café-Bar','Bierbar','Sportsbar','Pub','Gastrokneipe']]];
+const AB_NOPE=/^(Café|Café-Bar|Bäckerei|Patisserie|Sandwich|Brunch|Dinner-Theater)$/;
+const AB_KEN={'Schweizerisch':'Swiss','Italienisch':'Italian','Japanisch':'Japanese','Pizza':'pizza','Gehobene Küche':'fine dining','Mediterran':'Mediterranean','Französisch':'French','Europäisch':'European','Thailändisch':'Thai','Restaurant mit Fusionsküche':'fusion','Steak':'steakhouse','Moderne Küche':'modern','Asiatisch':'Asian','Ramen':'ramen','Vietnamesisch':'Vietnamese','Vegan':'vegan','Sushi':'sushi','Brasserie':'brasserie','Regional':'regional','Fisch und Meeresfrüchte':'seafood','Kreativ':'creative','Tapas':'tapas','Hamburger':'burger','Spanisch':'Spanish','Koreanisch':'Korean','Indisch':'Indian','Moderne europäische Küche':'modern European','Klassisch':'classic','Grillrestaurant':'grill','Mexikanisch':'Mexican','Französische Haute Cuisine':'French haute cuisine','Vegetarisch':'vegetarian','Asiatische Fusionsküche':'Asian fusion','Modern französisch':'modern French','Chinesisch':'Chinese','Afghanisch':'Afghan','Crêperie':'crêperie','Peruanisch-asiatisch':'Peruvian-Asian','Fondue':'fondue','Modern asiatisch':'modern Asian','Georgisch':'Georgian','Türkisch':'Turkish','Modern europäisch':'modern European','Arabisch':'Arabic','Peruanisch-japanisch':'Nikkei','Moderne britische Küche':'modern British','Persisch':'Persian','Saisonal':'seasonal','Modern japanisch':'modern Japanese','Libanesisch':'Lebanese','Australisch':'Australian','Ägyptisch':'Egyptian','Syrisch':'Syrian','International':'international','Traditionell':'traditional','Nudeln':'noodle','Rumänisch':'Romanian','Bratwurst und Grill':'grill','Bar':'bar','Cocktailbar':'cocktail bar','Weinbar':'wine bar','Hotelbar':'hotel bar','Rooftop-Bar':'rooftop bar','Tapas-Bar':'tapas bar','Pub':'pub','Bierbar':'beer bar','Sportsbar':'sports bar','Gastrokneipe':'gastropub'};
+const AB_SEN={'Fine Dining':'refined','Elegant':'elegant','Traditionell':'traditional','Trendig':'contemporary','Casual':'relaxed'};
+const AB_SDE={'Fine Dining':'gehobenes','Elegant':'elegantes','Traditionell':'traditionsreiches','Trendig':'trendiges','Casual':'ungezwungenes'};
+const abFam=k=>AB_FAM.filter(([,l])=>l.includes(k)).map(([f])=>f);
+const abIsBar=x=>x&&(x.liste==='Bar'||abFam(x.kueche).includes('bar'));
+function abLvl(x){if(!x)return 2;const m=String(x.michelin||'');if(/^[123]$/.test(m))return 4;if(x.mpreis)return Math.min(4,String(x.mpreis).length);
+  const p=String(x.preis||'').match(/(\d+)\s*[–-]\s*(\d+)/);if(p){const b=+p[2];return b<=30?1:b<=60?2:b<=100?3:4}
+  if(/^CHF( CHF)*$/.test(String(x.preis||'').trim()))return String(x.preis).trim().split(' ').length;
+  if(m==='B')return 2;return ({'Fine Dining':4,'Elegant':3,'Traditionell':2.5,'Trendig':2,'Casual':2})[x.stil]||2}
+function abKm(a,b){if(!a||!b||!isFinite(a.lat)||!isFinite(b.lat))return null;const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;
+  const q=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(q))}
+// Ruhetage: Feld „Ruhetage“ in den Empfehlungen (z. B. „So, Mo“, „Mo–Mi“, „Sonntag“)
+const AB_WD=['so','mo','di','mi','do','fr','sa'],AB_WE={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+function abWdNr(t){t=String(t||'').toLowerCase().trim().replace(/\.$/,'');if(!t)return -1;const i=AB_WD.indexOf(t.slice(0,2));if(i>-1&&!/^(sun|sat)/.test(t))return i;const e=AB_WE[t.slice(0,3)];return e==null?-1:e}
+function abRuhe(txt){const out=new Set();for(const part of String(txt||'').split(/[,;/+&]|\bund\b|\band\b/i)){const r=part.split(/[–—-]|\bbis\b|\bto\b/i).map(abWdNr);
+  if(r.length===2&&r[0]>-1&&r[1]>-1){let i=r[0];for(let n=0;n<7;n++){out.add(i);if(i===r[1])break;i=(i+1)%7}}else if(r[0]>-1)out.add(r[0])}return out}
+function abRest(x){if(!x)return null;const R=D.restaurants||[];return R.find(y=>y._id==='feed-'+x._id)||R.find(y=>bkN_(y.name)===bkN_(x.name))||null}
+const bkN_=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function abZu(x,d){const r=abRest(x);if(!r||!r.ruhetag||!d)return false;const t=new Date(d+'T12:00:00');return !isNaN(t)&&abRuhe(r.ruhetag).has(t.getDay())}
+function abBuch(x){const r=abRest(x);return r&&typeof safeUrl==='function'?safeUrl(r.buchung)||'':''}
+// Quelle: Kartenort (Feed karte.json) oder Eintrag aus den Empfehlungen
+function abSrc(id){const L=KA.list||[];id=String(id||'');
+  let x=L.find(y=>y._id===id)||L.find(y=>'feed-'+y._id===id);if(x)return x;
+  const r=(D.restaurants||[]).find(y=>y._id===id);if(!r)return null;
+  x=L.find(y=>bkN_(y.name)===bkN_(r.name));if(x)return x;
+  return {_id:'r:'+r._id,name:r.name,kueche:r.kueche||'',stil:r.stil||'',preis:r.preis||'',liste:r.kategorie==='Bars'?'Bar':'Restaurant',adresse:r.adresse||'',telefon:r.telefon||'',website:r.link||''}}
+function abScore(s,c){const why=[];let sc=0;
+  if(s.kueche&&c.kueche===s.kueche&&s.kueche!=='Restaurant'){sc+=40;why.push('gleiche Küche')}
+  else{const f=abFam(s.kueche).filter(x=>abFam(c.kueche).includes(x));if(f.length){sc+=22;why.push('ähnliche Küche')}}
+  const si=KSTIL.indexOf(s.stil),ci=KSTIL.indexOf(c.stil);
+  if(si>-1&&ci>-1){const d=Math.abs(si-ci);if(!d){sc+=22;why.push('gleicher Stil')}else if(d===1)sc+=10;else if(d>=3)sc-=15}
+  const dl=Math.abs(abLvl(s)-abLvl(c));if(dl<=.5){sc+=18;why.push('ähnliche Preisklasse')}else if(dl<=1)sc+=8;else if(dl>=2)sc-=14;
+  const sm=/^[123]$/.test(String(s.michelin||'')),cm=/^[123]$/.test(String(c.michelin||''));if(sm&&cm){sc+=12;why.push('ebenfalls mit Stern')}else if(sm&&c.auszeichnung)sc+=6;
+  if(!sm&&s.auszeichnung&&c.auszeichnung)sc+=4;
+  const kh=kDist(c);if(kh!=null){sc-=Math.min(kh,6)*3+(kh>6?20:0);if(kh<0.9)why.push('nah beim Hotel')}
+  const ks=abKm(s,c);if(ks!=null)sc-=Math.min(ks,5);
+  const r=abRest(c);if(r&&r.kategorie&&r.kategorie!=='Weitere'&&!/^Bars?$/.test(r.kategorie))sc+=6;
+  if(abBuch(c)){sc+=4;why.push('online buchbar')}
+  if(c.tipp)sc+=3;
+  return {sc,why}}
+function abKand(){const s=AB.src;if(!s)return [];const bar=abIsBar(s);
+  return (KA.list||[]).filter(c=>c._id!==s._id&&bkN_(c.name)!==bkN_(s.name)&&!c.status&&(bar?abIsBar(c):!abIsBar(c)&&!AB_NOPE.test(c.kueche))&&(kDist(c)??0)<15)
+    .map(c=>({c,...abScore(s,c),zu:abZu(c,AB.datum)})).filter(o=>!o.zu&&!AB.skip.includes(o.c._id)).sort((a,b)=>b.sc-a.sc)}
+// Gästetext
+function abWann(en){const t=todayStr(),d=AB.datum||t,z=AB.zeit,mitt=z&&z<'16:00';
+  const zt=z?(en?(()=>{const[h,m]=z.split(':').map(Number);return (h%12||12)+(m?':'+pad(m):'')+(h<12?' am':' pm')})():z+' Uhr'):'';
+  let w;if(d===t)w=en?(mitt?'for lunch today':'tonight'):(mitt?'heute Mittag':'heute Abend');
+  else if(d===cuAdd(t,1))w=en?(mitt?'for lunch tomorrow':'tomorrow evening'):(mitt?'morgen Mittag':'morgen Abend');
+  else{const dt=new Date(d+'T12:00:00');w=isNaN(dt)?'':(en?'on '+dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'am '+dt.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'}))}
+  return [w,zt?(en?'at ':'um ')+zt:''].filter(Boolean).join(' ')}
+function abWeg(c,en){const km=kDist(c);if(km==null)return '';if(km<2.5){const m=Math.max(1,Math.round(km*1.3/4.8*60));return en?`${/^(8|11|18)$/.test(String(m))||/^8\d$/.test(String(m))?'an':'a'} ${m}-minute walk from the hotel`:`${m} Minuten zu Fuss vom Hotel`}
+  const k=km<10?km.toFixed(1):String(Math.round(km));return en?`about ${k} km from the hotel`:`rund ${k.replace('.',',')} km vom Hotel`}
+function abAus(c,en){const m=String(c.michelin||'');if(/^[123]$/.test(m))return en?`${m} MICHELIN Star${m>1?'s':''}`:`${m} Michelin-Stern${m>1?'e':''}`;if(m==='B')return 'Bib Gourmand';return ''}
+function abZeile(c,en,kurz){const k=c.kueche&&c.kueche!=='Restaurant'?c.kueche:'';
+  if(en){const ke=k?(AB_KEN[k]||k):'',st=AB_SEN[c.stil]||'';
+    const art=abIsBar(c)?(ke&&/bar|pub/i.test(ke)?ke:'bar'):[st,ke&&!/^(fine dining)$/.test(ke)?ke:'',ke==='fine dining'?'fine dining':'restaurant'].filter(Boolean).join(' ').replace(/^refined fine dining$/,'fine dining restaurant').replace(/ fine dining$/,' fine dining restaurant');
+    const a=abAus(c,true),w=abWeg(c,true);
+    return kurz?`${c.name} (${art}${w?', '+w.replace(' from the hotel',''):''})`:`${c.name} – ${/^[aeiou]/i.test(art)?'an':'a'} ${art}${a?' ('+a+')':''}${w?', '+w:''}`}
+  const st=AB_SDE[c.stil]||'',a=abAus(c,false),w=abWeg(c,false);
+  const art=abIsBar(c)?(k&&/bar|pub|kneipe/i.test(k)?k:'Bar'):[st,'Restaurant'].filter(Boolean).join(' ')+(k?` (${k.replace(/ und /,' & ')})`:'');
+  return kurz?`${c.name} (${k||'Restaurant'}${w?', '+w.replace(' vom Hotel',''):''})`:`${c.name} – ${art}${a?', '+a:''}${w?', '+w:''}`}
+function abGruss(en){const n=AB.name.trim(),A={mr:['Mr.','Herr'],mrs:['Mrs.','Frau'],ms:['Ms.','Frau'],drm:['Dr.','Herr Dr.'],drf:['Dr.','Frau Dr.'],prof:['Prof.','Prof.'],mrmrs:['Mr. & Mrs.','Herr und Frau'],fam:['Family','Familie']}[AB.anrede];
+  if(en)return n&&A?`Dear ${A[0]} ${n},`:'Dear Guest,';
+  if(!n||!A)return 'Sehr geehrte Damen und Herren,';
+  return AB.anrede==='mrmrs'?`Sehr geehrte Frau ${n}, sehr geehrter Herr ${n},`:AB.anrede==='fam'?`Liebe Familie ${n},`:/^(mrs|ms|drf)$/.test(AB.anrede)?`Sehr geehrte ${A[1]} ${n},`:`Sehr geehrte${AB.anrede==='prof'?'r Herr':'r'} ${A[1]} ${n},`}
+function abSel(){const K=abKand();return AB.aus?AB.aus.map(id=>K.find(o=>o.c._id===id)).filter(Boolean):K.slice(0,3)}
+function abBody(en,kurz){const s=AB.src,R=s?s.name:'',L=abSel().map(o=>o.c),P=parseInt(AB.pers,10)||0,w=abWann(en);
+  const pers=P?(en?` for ${P} ${P===1?'guest':'guests'}`:` für ${P} ${P===1?'Person':'Personen'}`):'';
+  if(kurz){
+    if(en)return `Unfortunately ${R} is fully booked ${w}${pers}. May I suggest ${abUnd(L.map(c=>abZeile(c,true,true)),'or')}? I would be happy to reserve a table for you.${AB.wl?' We can also put you on the waiting list at '+R+'.':''}`;
+    return `Leider ist ${R} ${w}${pers} ausgebucht. Darf ich Ihnen ${abUnd(L.map(c=>abZeile(c,false,true)),'oder')} vorschlagen? Gerne reserviere ich Ihnen dort einen Tisch.${AB.wl?' Auf Wunsch setzen wir Sie auch auf die Warteliste von '+R+'.':''}`}
+  const P1=en?`Thank you very much for your reservation request. Unfortunately, ${R} is fully committed ${w}${pers}.`:`Vielen Dank für Ihre Reservierungsanfrage. Leider ist ${R} ${w}${pers} bereits ausgebucht.`;
+  const P2=(en?'May I suggest the following alternatives, which offer a similar experience:':'Gerne schlage ich Ihnen folgende Alternativen mit ähnlichem Erlebnis vor:')+'\n'+L.map(c=>'• '+abZeile(c,en,false)).join('\n');
+  const P3=en?'I would be delighted to check availability and secure a table for you at any of these restaurants.':'Sehr gerne prüfe ich die Verfügbarkeit und reserviere Ihnen in einem dieser Restaurants einen Tisch.';
+  const P4=AB.wl?(en?`Should you prefer to keep your original choice, we would be happy to place you on the waiting list at ${R} and will contact you as soon as a table becomes available.`:`Möchten Sie lieber bei ${R} bleiben, setzen wir Sie gerne auf die Warteliste und melden uns, sobald ein Tisch frei wird.`):'';
+  return [P1,P2,P3,P4].filter(Boolean).join('\n\n')}
+const abUnd=(a,w)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+w+' '+a[a.length-1];
+function abBetreff(en){const R=AB.src?AB.src.name:'';return en?`Your reservation request – alternatives to ${R}`:`Ihre Reservierungsanfrage – Alternativen zu ${R}`}
+function abText(){const en=AB.sprache==='en',kurz=AB.form==='kurz';
+  if(kurz)return abBody(en,true);
+  const sig=typeof bkSigText==='function'?bkSigText():'',so=typeof bkSig==='function'?bkSig():null,gf=en?((so&&so.gruss)||'Kind regards'):'Freundliche Grüsse';
+  return [abGruss(en),'',abBody(en,false),'',gf,sig?'\n'+sig:''].join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+// Dialog
+function abDlg(){let d=$('#abDlg');if(!d){d=document.createElement('dialog');d.id='abDlg';d.className='abd';d.setAttribute('aria-label','Ausgebucht – Alternativen');document.body.appendChild(d);
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{AB.id=''})}return d}
+function abWZeit(){const t=new Date(Date.now()+60*60000),m=Math.ceil(t.getMinutes()/15)*15;t.setMinutes(m,0,0);
+  const f=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());let z=pad(t.getHours())+':'+pad(t.getMinutes());
+  if(f!==todayStr()&&t.getHours()<9)z='09:00';if(AB.datum===f&&AB.zeit&&z>AB.zeit)z=AB.zeit;return [f,z]}
+function abOpen(id){if(!KA.t){if(!KA.busy)loadKarte();const d=abDlg();d.innerHTML='<div class="dlg"><p class="none">Restaurants werden geladen …</p></div>';if(!d.open)d.showModal();
+    let n=0;const w=setInterval(()=>{if(KA.t||KA.err||++n>40){clearInterval(w);if(KA.t)abOpen(id);else d.innerHTML='<div class="dlg"><p class="none">Die Restaurants konnten nicht geladen werden.</p><div class="foot"><span class="sp"></span><button class="btn" type="button" onclick="this.closest(\'dialog\').close()">Schliessen</button></div></div>'}},150);return}
+  const s=abSrc(id);if(!s){toast('Restaurant nicht gefunden');return}
+  if(AB.id!==s._id){Object.assign(AB,{id:s._id,src:s,skip:[],aus:null,mehr:false});if(!AB.datum||AB.datum<todayStr())AB.datum=todayStr()}
+  [AB.wfrist,AB.wzeit]=abWZeit();
+  const d=abDlg();d.innerHTML=abHtml();abBind();if(!d.open)d.showModal()}
+function abHtml(){const s=AB.src,K=abKand(),selIds=abSel().map(o=>o.c._id),show=K.slice(0,AB.mehr?8:Math.max(3,selIds.length)),en=AB.sprache==='en';
+  const o=(v,t,c)=>`<option value="${esc(v)}"${v===c?' selected':''}>${esc(t)}</option>`;
+  const nzu=(KA.list||[]).filter(c=>abZu(c,AB.datum)).length;
+  return `<form class="dlg abf" onsubmit="return false">
+  <div class="abh"><div><span class="hint">Ausgebucht</span><h3>${esc(s.name)}</h3><div class="hint">${esc([s.kueche!=='Restaurant'?s.kueche:'',s.stil,s.preis].filter(Boolean).join(' · '))}</div></div><button type="button" class="btn sm" data-abx aria-label="Schliessen">✕</button></div>
+  <div class="row3"><label>Datum<input type="date" data-abf="datum" value="${esc(AB.datum)}"></label><label>Zeit<input type="time" data-abf="zeit" value="${esc(AB.zeit)}"></label><label>Personen<input data-abf="pers" inputmode="numeric" value="${esc(AB.pers)}"></label></div>
+  <section><h4>Alternativen ${K.length?'<span class="hint">beste Treffer zuerst, Haken = kommt in die Antwort</span>':''}</h4>
+  ${show.length?`<ul class="abl">${show.map(({c,why})=>{const on=selIds.includes(c._id),b=abBuch(c),km=kDist(c);
+    return `<li class="${on?'on':''}"><label class="abck"><input type="checkbox" data-absel="${esc(c._id)}"${on?' checked':''}><span class="sr">In die Antwort</span></label>${kIco(c,'kicl')}
+    <div class="abm"><b>${esc(c.name)}</b>${c.auszeichnung?`<span class="kaw">${esc(c.auszeichnung)}</span>`:''}<span class="hint">${esc([c.kueche!=='Restaurant'?c.kueche:'',c.stil,c.preis].filter(Boolean).join(' · '))}${km!=null?' · '+esc(kWeg(km)):''}</span>
+     <span class="abw">${why.map(w=>`<span class="pill">${esc(w)}</span>`).join('')}</span>
+     <span class="abk">${c.telefon?`<a href="tel:${esc(kTel(c.telefon))}">${esc(c.telefon)}</a>`:''}${b?`<a href="${esc(b)}" target="_blank" rel="noopener" class="abon">Tisch online prüfen ↗</a>`:''}${c.website?`<a href="${esc(c.website)}" target="_blank" rel="noopener">Website ↗</a>`:''}<a href="#" data-abmap="${esc(c._id)}">Auf der Karte</a><button type="button" class="lnk" data-abskip="${esc(c._id)}" title="Heute geschlossen oder auch voll: durch den nächsten ersetzen">Auch voll / zu – ersetzen</button></span></div></li>`}).join('')}</ul>`:'<p class="none">Keine passende Alternative gefunden.</p>'}
+  <p class="hint abn">${K.length>show.length&&!AB.mehr?'<button type="button" class="lnk" data-abmehr>Weitere Vorschläge zeigen</button> · ':''}${AB.skip.length?`<button type="button" class="lnk" data-abreset>Ersetzte wieder zeigen (${AB.skip.length})</button> · `:''}Bitte Öffnungszeiten kurz prüfen.${nzu?` ${nzu===1?'1 Ort mit Ruhetag an diesem Tag ist':nzu+' Orte mit Ruhetag an diesem Tag sind'} schon weggelassen.`:' Ruhetage lassen sich bei den Empfehlungen im Feld „Ruhetage“ eintragen, dann fallen sie hier automatisch weg.'}</p></section>
+  <section><h4>Antwort an den Gast</h4>
+  <div class="row3"><label>Anrede<select data-abf="anrede">${[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['prof','Prof. Dr.'],['mrmrs','Mr. & Mrs.'],['fam','Family / Familie'],['none','Ohne Namen']].map(([v,t])=>o(v,t,AB.anrede)).join('')}</select></label><label>Nachname<input data-abf="name" value="${esc(AB.name)}" placeholder="z. B. Smith"></label><label>Zimmer<input data-abf="zimmer" value="${esc(AB.zimmer)}" placeholder="freiwillig"></label></div>
+  <div class="bar abbar"><div class="seg" role="group" aria-label="Sprache">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${AB.sprache===v?' pri':''}" type="button" data-abl="${v}" aria-pressed="${AB.sprache===v}">${t}</button>`).join('')}</div>
+   <div class="seg" role="group" aria-label="Form">${[['brief','E-Mail'],['kurz','Kurz (SMS, WhatsApp)']].map(([v,t])=>`<button class="btn sm${AB.form===v?' pri':''}" type="button" data-abform="${v}" aria-pressed="${AB.form===v}">${t}</button>`).join('')}</div>
+   <label class="chk"><input type="checkbox" data-abf="wl"${AB.wl?' checked':''}> Warteliste anbieten</label></div>
+  <pre class="abt" id="abTxt" data-notr>${esc(abText())}</pre>
+  <div class="acts"><button type="button" class="btn pri" data-abcopy>Text kopieren</button>${AB.form==='brief'?'<button type="button" class="btn" data-absub>Betreff kopieren</button><button type="button" class="btn" data-abbk>Im Antwort-Baukasten öffnen</button>':''}</div></section>
+  <section class="abwl"><h4>Auf Warteliste setzen?</h4><p class="hint" style="margin:0 0 8px">Legt eine Aufgabe in den Gäste-Anfragen an, damit jemand bei ${esc(s.name)} nochmals anruft.</p>
+  <div class="row3"><label>Nochmals anrufen am<input type="date" data-abf="wfrist" value="${esc(AB.wfrist)}"></label><label>um<input type="time" data-abf="wzeit" value="${esc(AB.wzeit)}"></label><span class="abwb"><button type="button" class="btn" data-abwl${canW&&db?'':' disabled title="Nur mit Anmeldung und Schreibrecht"'}>Aufgabe anlegen</button></span></div></section>
+  </form>`}
+function abRe(){const d=$('#abDlg');if(!d||!d.open)return;const a=document.activeElement,k=a&&a.dataset?a.dataset.abf:null,sc=d.scrollTop;d.innerHTML=abHtml();abBind();d.scrollTop=sc;if(k){const e=d.querySelector(`[data-abf="${k}"]`);if(e){e.focus();try{if(e.type==='text'||!e.type)e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}}
+function abTxtUp(){const t=$('#abTxt');if(t)t.textContent=abText()}
+function abBind(){const d=$('#abDlg');if(!d)return;
+  d.querySelectorAll('[data-abf]').forEach(el=>{const k=el.dataset.abf,h=()=>{AB[k]=el.type==='checkbox'?el.checked:el.value;
+    if(k==='datum'){if(AB.aus)AB.aus=AB.aus.filter(id=>!abZu((KA.list||[]).find(c=>c._id===id),AB.datum));abRe();return}
+    if(k==='anrede'||k==='wl'){abRe();return}abTxtUp()};
+    if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h});
+  d.querySelectorAll('[data-absel]').forEach(el=>el.onchange=()=>{const cur=abSel().map(o=>o.c._id);const n=cur.filter(id=>id!==el.dataset.absel);if(el.checked)n.push(el.dataset.absel);AB.aus=n;abRe()});
+  d.querySelectorAll('[data-abskip]').forEach(el=>el.onclick=()=>{const id=el.dataset.abskip,cur=abSel().map(o=>o.c._id);AB.skip.push(id);
+    if(AB.aus){AB.aus=AB.aus.filter(x=>x!==id);const nx=abKand().find(o=>!AB.aus.includes(o.c._id));if(nx&&cur.includes(id))AB.aus.push(nx.c._id)}abRe()});
+  d.querySelectorAll('[data-abmap]').forEach(el=>el.onclick=e=>{e.preventDefault();const id=el.dataset.abmap;d.close();if(route()!=='karte'){KA.liste='';KA.kueche='';KA.stil='';KA.q='';location.hash='#karte'}
+    let n=0;const w=setInterval(()=>{if(KA.map&&KA.mk[id]||++n>40){clearInterval(w);kShow(id)}},120)});
+  d.querySelectorAll('[data-abl]').forEach(el=>el.onclick=()=>{AB.sprache=el.dataset.abl;abRe()});
+  d.querySelectorAll('[data-abform]').forEach(el=>el.onclick=()=>{AB.form=el.dataset.abform;abRe()});
+  const q=(s,f)=>{const e=d.querySelector(s);if(e)e.onclick=f};
+  q('[data-abx]',()=>d.close());
+  q('[data-abmehr]',()=>{AB.mehr=true;abRe()});
+  q('[data-abreset]',()=>{AB.skip=[];abRe()});
+  q('[data-abcopy]',async()=>{try{await navigator.clipboard.writeText(abText());toast('Text kopiert')}catch(e){toast('Kopieren nicht erlaubt')}});
+  q('[data-absub]',async()=>{try{await navigator.clipboard.writeText(abBetreff(AB.sprache==='en'));toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}});
+  q('[data-abbk]',()=>{if(typeof BK==='undefined')return;const en=AB.sprache==='en';
+    Object.assign(BK,{modus:'mail',sprache:AB.sprache,anrede:AB.anrede==='none'?'none':AB.anrede,name:AB.anrede==='none'?'':AB.name.trim(),vorname:'',betreff:abBetreff(en),text:abBody(en,false)});
+    d.close();location.hash='#baukasten';toast('Im Antwort-Baukasten geöffnet')});
+  q('[data-abwl]',abWarteliste)}
+async function abWarteliste(){if(!db||!canW){toast('Keine Berechtigung zum Speichern');return}const s=AB.src,P=parseInt(AB.pers,10)||0;
+  const dt=AB.datum?new Date(AB.datum+'T12:00:00'):null,dTxt=dt&&!isNaN(dt)?dt.toLocaleDateString('de-CH',{weekday:'short',day:'numeric',month:'numeric'}):'';
+  const alt=abSel().map(o=>o.c.name);
+  const o={anfrage:`Warteliste ${s.name}: ${[dTxt,AB.zeit&&AB.zeit+' Uhr',P&&P+' Pers.'].filter(Boolean).join(', ').replace(/\.$/,'')}. Nochmals anrufen, ob ein Tisch frei wird.`,
+    gast:AB.name.trim()?[{mr:'Mr.',mrs:'Mrs.',ms:'Ms.',drm:'Dr.',drf:'Dr.',prof:'Prof.',mrmrs:'Mr. & Mrs.',fam:'Family'}[AB.anrede]||'',AB.name.trim()].filter(Boolean).join(' '):'',
+    zimmer:AB.zimmer.trim(),kategorie:'Restaurant',frist:AB.wfrist||todayStr(),fzeit:AB.wzeit||'',prio:AB.datum===todayStr()?'Hoch':'Normal',status:'Offen',datum:todayStr(),
+    notiz:alt.length?'Alternativen angeboten: '+alt.join(', '):'',_ed:(user&&user.email)||''};
+  const b=$('#abDlg [data-abwl]');if(b)b.disabled=true;
+  try{await db.collection('anfragen').add(stamp(o,true));toast('Auf der Warteliste: Aufgabe angelegt');if(b){b.textContent='Aufgabe angelegt ✓'}}
+  catch(e){if(b)b.disabled=false;toast(e&&e.code==='permission-denied'?'Keine Berechtigung zum Speichern':'Speichern fehlgeschlagen')}}
+const abBtn=(id,cls)=>`<button type="button" class="btn sm abbtn${cls?' '+cls:''}" data-ab="${esc(id)}">Ausgebucht – Alternativen</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ab]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const g=$('#dlg');if(g&&g.open&&g.contains(b))g.close();abOpen(b.dataset.ab)},true);
+if(typeof I18N==='object')Object.assign(I18N,{'Ausgebucht – Alternativen':'Fully booked – alternatives','Ausgebucht':'Fully booked','Alternativen':'Alternatives','Antwort an den Gast':'Reply to the guest','Text kopieren':'Copy text','Betreff kopieren':'Copy subject','Im Antwort-Baukasten öffnen':'Open in reply builder','Auf Warteliste setzen?':'Put on the waiting list?','Aufgabe anlegen':'Create task','Nochmals anrufen am':'Call again on','um':'at','Warteliste anbieten':'Offer waiting list','Kurz (SMS, WhatsApp)':'Short (SMS, WhatsApp)','Weitere Vorschläge zeigen':'Show more suggestions','Auch voll / zu – ersetzen':'Also full / closed – replace','Auf der Karte':'On the map','Tisch online prüfen ↗':'Check table online ↗','Nachname':'Last name','Zimmer':'Room','Ruhetage':'Closing days','gleiche Küche':'same cuisine','ähnliche Küche':'similar cuisine','gleicher Stil':'same style','ähnliche Preisklasse':'similar price','nah beim Hotel':'close to the hotel','online buchbar':'bookable online','ebenfalls mit Stern':'also starred','Bitte Öffnungszeiten kurz prüfen.':'Please double-check opening hours.'});
 // ---- Unser Haus: Amenities auf der Übersicht (14.12.2026) ----
 // Feed feeds/amenities.json (Sektion „amenities“, ovr): Team kann jeden Eintrag überschreiben, „Zurücksetzen“ holt den Vorschlag zurück.
 const AM_GR=['Ankunft & Abreise','Essen & Trinken','Wellness & Fitness','Zimmer & Service','Familie & Haustiere','Kontakt & Buchung'];

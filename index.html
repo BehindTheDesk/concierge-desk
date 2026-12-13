@@ -190,7 +190,8 @@ dialog::backdrop{background:rgba(20,18,15,.5)}
 .ulc.F{background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
 .ulc.FW{background:transparent;border:1.5px dashed var(--c);color:var(--c)}
 .ulc.ov{background:#a3242f;color:#fff;border-radius:50%;width:15px}
-.ulstr td{text-decoration:line-through;color:var(--mute)}.ulpast td{opacity:.6}
+.ulstr td{text-decoration:line-through;color:var(--mute)}.ulstr td:last-child{text-decoration:none}
+.ulcal td.ulk{cursor:pointer}.ulcal td.ulk:hover{outline:2px solid var(--bronze,#8a6a3e);outline-offset:-2px}.ulhow{margin:-4px 0 6px}.ulpast td{opacity:.6}
 .cug h3 .hint{font-family:Jost,system-ui,sans-serif;font-size:13px}
 .cug-ueber{border-color:#c9877d}.cug-ueber h3{color:#9b2f25}
 .cug ul{list-style:none;margin:0;padding:0}
@@ -783,14 +784,16 @@ function edit(k,x){
   const s=S[k],w=canW&&db&&(!(x&&x._feed)||s.ovr),dlg=$('#dlg');
   const fs=s.f;let inner='';
   for(let i=0;i<fs.length;i++){const a=fs[i],b=fs[i+1];
-    if(b&&['date','time'].includes(a[2])&&['date','time'].includes(b[2])){inner+=`<div class="row2">${fieldHtml(a,x?x[a[0]]:k==='cuebergabe'?cuDef(a[0]):undefined)}${fieldHtml(b,x?x[b[0]]:k==='cuebergabe'?cuDef(b[0]):undefined)}</div>`;i++}
-    else inner+=fieldHtml(a,x?x[a[0]]:(a[2]==='date'&&['datum','anreise'].includes(a[0])?todayStr():k==='uebergabe'&&a[0]==='schicht'?curSchicht():k==='cuebergabe'?cuDef(a[0]):''))}
+    if(b&&['date','time'].includes(a[2])&&['date','time'].includes(b[2])){inner+=`<div class="row2">${fieldHtml(a,x?x[a[0]]:k==='cuebergabe'?cuDef(a[0]):k==='urlaub'?ulDef(a[0]):undefined)}${fieldHtml(b,x?x[b[0]]:k==='cuebergabe'?cuDef(b[0]):k==='urlaub'?ulDef(b[0]):undefined)}</div>`;i++}
+    else inner+=fieldHtml(a,x?x[a[0]]:(a[2]==='date'&&['datum','anreise'].includes(a[0])?todayStr():k==='uebergabe'&&a[0]==='schicht'?curSchicht():k==='cuebergabe'?cuDef(a[0]):k==='urlaub'?ulDef(a[0]):''))}
   dlg.innerHTML=`<form class="dlg" id="frm"><h3 style="font-size:20px">${!w?'Eintrag':x?'Eintrag bearbeiten':'Neuer Eintrag'} · ${esc(s.t)}</h3>${x&&x._feed?`<p class="hint" style="margin:0">${s.ovr?'Automatisch übernommen. Wenn du speicherst, gilt ab dann eure Version.':'Automatisch übernommen, darum nur lesen.'}</p>`:''}${x&&!x._feed&&String(x._id).startsWith('feed-')?'<p class="hint" style="margin:0">Eure Version eines automatischen Eintrags. „Zurücksetzen“ holt die automatische Version zurück.</p>':''}${inner}
-   <div class="foot">${x&&w&&!x._feed?`<button type="button" class="btn del" id="rm">${String(x._id).startsWith('feed-')?'Zurücksetzen':'Löschen'}</button>`:''}<span class="sp"></span>${k==='uebergabe'?'<button type="button" class="btn" id="ued">Drucken / PDF</button>':''}<button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
+   <div class="foot">${k==='urlaub'&&x&&w&&String(x._id).startsWith('feed-')&&x.art!=='Gestrichen'?'<button type="button" class="btn del" id="ulrm">Löschen</button>':''}${x&&w&&!x._feed?`<button type="button" class="btn del" id="rm">${String(x._id).startsWith('feed-')?'Zurücksetzen':'Löschen'}</button>`:''}<span class="sp"></span>${k==='uebergabe'?'<button type="button" class="btn" id="ued">Drucken / PDF</button>':''}<button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
   if(!w)dlg.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);
   dlg.showModal();
   $('#cx').onclick=()=>dlg.close();
   const ued=$('#ued');if(ued)ued.onclick=()=>{const fdata=new FormData($('#frm')),o={...(x||{})};for(const[key,,ty]of fs){if(ty!=='file')o[key]=ty==='check'?fdata.get(key)==='on':String(fdata.get(key)||'').trim()}druckUeb(o,UEB_IMG)};if(k==='uebergabe')uebImgInit(x);
+  const ulrm=$('#ulrm');if(ulrm)ulrm.onclick=async()=>{if(ulrm.dataset.sure!=='1'){ulrm.dataset.sure='1';ulrm.textContent='Wirklich löschen?';return}
+    try{const base={...x};delete base._id;delete base._feed;await db.collection(k).doc(x._id).set(stamp({...base,art:'Gestrichen'},!!x._feed));dlg.close();render();toast('Gelöscht')}catch(err){toast('Löschen fehlgeschlagen')}};
   const rm=$('#rm');if(rm)rm.onclick=async()=>{if(rm.dataset.sure!=='1'){rm.dataset.sure='1';rm.textContent='Wirklich löschen?';return}
     try{await db.collection(k).doc(x._id).delete();dlg.close();render();toast('Gelöscht')}catch{toast('Löschen fehlgeschlagen')}};
   $('#frm').onsubmit=async e=>{e.preventDefault();const sv=$('#sv');sv.disabled=true;sv.textContent='Speichert …';
@@ -1746,7 +1749,7 @@ const I18N={
 'Was ist offen?':'What is open?','Gast / Zimmer':'Guest / room','Fällig am':'Due on','Priorität':'Priority','Hoch':'High','Niedrig':'Low','In Arbeit':'In progress','Zuständig':'Responsible','Eingetragen von':'Added by',
 'Überfällig':'Overdue','Heute':'Today','Morgen':'Tomorrow','Später':'Later','Ohne Datum':'No date','Erledigte zeigen':'Show done','Erledigte ausblenden':'Hide done','+1 Tag':'+1 day','Verschieben':'Move to',
 'Alles erledigt, nichts mehr offen.':'All done, nothing open.','Für heute nichts offen.':'Nothing open for today.','überfällig':'overdue','Wieder öffnen':'Reopen','Als erledigt markieren':'Mark as done','Wieder offen':'Reopened','Neues Datum':'New date',
-'Urlaubsplanung':'Holiday planning','Urlaub':'Holidays','weg':'away','Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.':'Who is off when and how many holidays are left, with a year calendar and overlaps.',
+'Urlaubsplanung':'Holiday planning','Urlaub':'Holidays','Bearbeiten':'Edit','Zum Ändern auf einen farbigen Tag klicken. Ein Klick auf einen leeren Tag trägt dort etwas Neues ein.':'Click a coloured day to change it. Clicking an empty day adds a new entry there.','weg':'away','Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.':'Who is off when and how many holidays are left, with a year calendar and overlaps.',
 'Aus der Excel „Urlaubsplanung Team 2027“ (final) übernommen, Markierung „auto“. Neue Abwesenheit mit „+ Neu“, Änderung per Klick auf einen Eintrag. Gestrichene Ferien auf Art „Gestrichen“ setzen.':'Taken from the Excel file “Urlaubsplanung Team 2027” (final), marked “auto”. Add a new absence with “+ New”, click an entry to change it. Set cancelled holidays to type “Cancelled”.',
 'Anspruch':'Entitlement','geplant':'planned','Rest':'Left','Anspruch ändern':'Change entitlement','Ferientag':'Holiday','frei / OFF / Wochenende':'off / weekend','Freiwunsch':'Day-off request','Überschneidung':'Overlap',
 'Ferientage':'Holidays','Person':'Person','Gestrichen':'Cancelled',
@@ -1901,8 +1904,10 @@ function ulYear(){const st=ST.urlaub,ys=ulYears(),now=new Date().getFullYear();i
   const t=todayStr(),nx=ulAbs(ulAll()).filter(x=>(x.bis||x.von)>=t).sort((a,b)=>String(a.von).localeCompare(String(b.von)))[0];
   return ys.includes(now)&&ulAbs(ulAll()).some(x=>String(x.von).startsWith(now+'-')&&(x.bis||x.von)>=t)?now:nx?+String(nx.von).slice(0,4):(ys[ys.length-1]||now)}
 // Tag -> {Person: Code}  Code: U = Ferientag, F = frei (OFF / Wochenende in den Ferien), FW = Freiwunsch
-function ulMap(L){const M={};for(const x of ulAbs(L))for(const d of ulDays(x)){const w=ulDate(d).getDay(),c=x.art==='Freiwunsch'?'FW':x.art==='Ferien'&&w>0&&w<6?'U':'F';
-  const m=M[d]=M[d]||{};if(!m[x.person]||c==='U'||(c==='FW'&&m[x.person]==='F'))m[x.person]=c}return M}
+let UL_ID={},UL_PRE=null;
+function ulMap(L){const M={};UL_ID={};for(const x of ulAbs(L))for(const d of ulDays(x)){const w=ulDate(d).getDay(),c=x.art==='Freiwunsch'?'FW':x.art==='Ferien'&&w>0&&w<6?'U':'F';
+  const m=M[d]=M[d]||{};if(!m[x.person]||c==='U'||(c==='FW'&&m[x.person]==='F')){m[x.person]=c;UL_ID[d+'|'+x.person]=x._id}}return M}
+function ulDef(f){return ({art:'Ferien',...(UL_PRE||{})})[f]||''}
 function ulFmt(a,b){const A=ulDate(a),B=ulDate(b||a);if(!A)return '';const f=d=>d.getDate()+'.'+(d.getMonth()+1)+'.';return !B||a===b||!b?f(A)+A.getFullYear():f(A)+'–'+f(B)+B.getFullYear()}
 function ulRanges(days){const out=[];for(const d of days.sort()){const l=out[out.length-1];if(l&&ulIso(new Date(ulDate(l[1]).getTime()+864e5))===d)l[1]=d;else out.push([d,d])}return out}
 function ulHtml(k,r){const y=ulYear(),ys=ulYears(),t=todayStr(),P=ulPersons(),A=ulAll(),Lr=r.filter(x=>x.art!=='Anspruch'),M=ulMap(r.filter(x=>String(x.von).slice(0,4)<=y&&String(x.bis||x.von).slice(0,4)>=y));
@@ -1924,15 +1929,17 @@ function ulHtml(k,r){const y=ulYear(),ys=ulYears(),t=todayStr(),P=ulPersons(),A=
   let cal='';for(let m=0;m<12;m++){const n=new Date(y,m+1,0).getDate(),ds=[...Array(n)].map((_,i)=>y+'-'+pad(m+1)+'-'+pad(i+1));
     if(!ds.some(d=>M[d])&&!(t.slice(0,7)===ds[0].slice(0,7)))continue;
     cal+=`<tr class="ulm"><th colspan="${n+1}">${UL_MON[m]} ${y}</th></tr><tr class="uld"><th></th>${ds.map(d=>{const w=ulDate(d).getDay();return `<th class="${w===0||w===6?'we':''}${d===t?' td':''}"><span>${UL_WD[w]}</span>${+d.slice(8)}</th>`}).join('')}</tr>`+
-      P.map(p=>`<tr><th class="ulpn">${esc(p)}</th>${ds.map(d=>{const c=(M[d]||{})[p],w=ulDate(d).getDay();return `<td class="${w===0||w===6?'we':''}${d===t?' td':''}">${c?`<i class="ulc ${c}" style="${c==='U'?'background:'+ulCol(p):'--c:'+ulCol(p)}" title="${esc(p+' · '+(c==='U'?'Ferientag':c==='FW'?'Freiwunsch':'frei')+' · '+ulFmt(d))}">${c==='FW'?'W':''}</i>`:''}</td>`}).join('')}</tr>`).join('')+
+      P.map(p=>`<tr><th class="ulpn">${esc(p)}</th>${ds.map(d=>{const c=(M[d]||{})[p],w=ulDate(d).getDay();return `<td class="${w===0||w===6?'we':''}${d===t?' td':''}${c||canW?' ulk':''}"${c?` data-ulid="${esc(UL_ID[d+'|'+p]||'')}"`:canW?` data-ulnew="${esc(p)}|${d}"`:''}>${c?`<i class="ulc ${c}" style="${c==='U'?'background:'+ulCol(p):'--c:'+ulCol(p)}" title="${esc(p+' · '+(c==='U'?'Ferientag':c==='FW'?'Freiwunsch':'frei')+' · '+ulFmt(d))}">${c==='FW'?'W':''}</i>`:''}</td>`}).join('')}</tr>`).join('')+
       (ds.some(d=>M[d]&&Object.keys(M[d]).length>=2)?`<tr><th class="ulpn">!</th>${ds.map(d=>`<td>${M[d]&&Object.keys(M[d]).length>=2?'<i class="ulc ov">!</i>':''}</td>`).join('')}</tr>`:'')}
-  const calH=`<div class="box"><h3>Kalender ${y}</h3>${leg}<div class="scroll"><table class="ulcal">${cal||'<tr><td class="none">Keine Abwesenheiten in diesem Jahr.</td></tr>'}</table></div></div>`;
+  const calH=`<div class="box"><h3>Kalender ${y}</h3>${leg}<p class="hint ulhow">Zum Ändern auf einen farbigen Tag klicken. Ein Klick auf einen leeren Tag trägt dort etwas Neues ein.</p><div class="scroll"><table class="ulcal">${cal||'<tr><td class="none">Keine Abwesenheiten in diesem Jahr.</td></tr>'}</table></div></div>`;
   // Liste
   const list=Lr.filter(x=>inY(x)||String(x.bis||'').startsWith(y+'-')).sort((a,b)=>String(a.von).localeCompare(String(b.von))||String(a.person).localeCompare(String(b.person)));
-  const listH=`<div class="box"><h3>Alle Einträge ${y} <span class="hint">${list.length}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Art</th><th>Von</th><th>Bis</th><th>Ferientage</th><th>Beschreibung</th></tr></thead><tbody>${list.map(x=>`<tr data-id="${esc(x._id)}" class="${x.art==='Gestrichen'?'ulstr':''}${(x.bis||x.von)<t?' ulpast':''}"><td>${x._feed?'<span class="pill auto">auto</span> ':''}<span class="uldot" style="background:${ulCol(x.person)}"></span>${esc(x.person)}</td><td>${esc(x.art||'')}</td><td class="nw">${esc(fmtD(x.von))}</td><td class="nw">${esc(fmtD(x.bis||x.von))}</td><td>${x.art==='Ferien'?ulTage(x):''}</td><td>${esc(x.beschreibung||'')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const listH=`<div class="box"><h3>Alle Einträge ${y} <span class="hint">${list.length}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Art</th><th>Von</th><th>Bis</th><th>Ferientage</th><th>Beschreibung</th><th></th></tr></thead><tbody>${list.map(x=>`<tr data-id="${esc(x._id)}" class="${x.art==='Gestrichen'?'ulstr':''}${(x.bis||x.von)<t?' ulpast':''}"><td>${x._feed?'<span class="pill auto">auto</span> ':''}<span class="uldot" style="background:${ulCol(x.person)}"></span>${esc(x.person)}</td><td>${esc(x.art||'')}</td><td class="nw">${esc(fmtD(x.von))}</td><td class="nw">${esc(fmtD(x.bis||x.von))}</td><td>${x.art==='Ferien'?ulTage(x):''}</td><td>${esc(x.beschreibung||'')}</td><td class="nw"><button type="button" class="btn sm" data-ulid="${esc(x._id)}">Bearbeiten</button></td></tr>`).join('')}</tbody></table></div></div>`;
   const yb=ys.length>1?`<div class="bar">${ys.map(v=>`<button type="button" class="btn${v===y?' pri':''}" data-ujahr="${v}" aria-pressed="${v===y}">${v}</button>`).join('')}</div>`:'';
   return `${yb}<div class="ulsum">${sum}</div>${ovH}${calH}${listH}<p class="hint">Ferientage = Montag bis Freitag innerhalb der Ferien. Wochenenden, OFF-Tage und Freiwünsche zählen nicht.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ujahr]');if(b){e.preventDefault();ST.urlaub.jahr=+b.dataset.ujahr;render();return}
+  const u=e.target.closest('[data-ulid]');if(u&&u.dataset.ulid){e.preventDefault();e.stopPropagation();const x=(D.urlaub||[]).find(y=>y._id===u.dataset.ulid);if(x)edit('urlaub',x);return}
+  const nw=e.target.closest('[data-ulnew]');if(nw&&canW&&db){e.preventDefault();e.stopPropagation();const [p,d]=nw.dataset.ulnew.split('|');UL_PRE={person:p,von:d,bis:d,art:'Ferien'};try{edit('urlaub',null)}finally{UL_PRE=null}return}
   const a=e.target.closest('[data-ulans]');if(a){e.preventDefault();e.stopPropagation();const x=(D.urlaub||[]).find(y=>y._id===a.dataset.ulans);if(x)edit('urlaub',x)}},true);
 function ulStartBox(){const t=todayStr(),lim=cuAdd(t,60),A=ulAbs(ulAll()).filter(x=>x.art!=='Frei'||x.von<=t);
   const now=A.filter(x=>x.von<=t&&(x.bis||x.von)>=t),nx=A.filter(x=>x.von>t).sort((a,b)=>a.von.localeCompare(b.von)),soon=nx.filter(x=>x.von<=lim).slice(0,4);

@@ -1,6 +1,6 @@
-// Chez Moritz – Service Worker 2026-12-13d
+// Chez Moritz – Service Worker 2026-12-13e
 // Immer zuerst das Netz (neue Versionen kommen sofort an), Speicher nur als Notlösung ohne Verbindung.
-const C='cd-2026-12-13d';
+const C='cd-2026-12-13e';
 const SHELL=['./','index.html','firebase-config.js','manifest.webmanifest','icons/icon-192.png','lib/firebase-app-compat.js','lib/firebase-auth-compat.js','lib/firebase-firestore-compat.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})())});

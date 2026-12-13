@@ -181,14 +181,16 @@ dialog::backdrop{background:rgba(20,18,15,.5)}
 .ulov{margin-bottom:14px}.ulov ul{margin:6px 0 0;padding-left:18px}.ulwarn{border-color:#c9877d}.ulwarn b{color:#9b2f25}
 .ulleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px}.ulleg span{display:inline-flex;align-items:center;gap:6px}
 .ulcal{border-collapse:collapse;font-size:12px;min-width:760px;width:100%}
-.ulcal th,.ulcal td{padding:0;text-align:center;border:0;height:22px;min-width:21px}
+.ulcal th,.ulcal td{padding:0;text-align:center;border:0;height:24px;min-width:22px}
 .ulcal tr.ulm th{text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:500;padding:12px 0 2px;color:var(--bronze,#8a6a3e)}
 .ulcal tr.uld th{font-weight:400;color:var(--mute);font-size:11px;line-height:1.1;padding-bottom:2px}.ulcal tr.uld th span{display:block;font-size:9px;text-transform:uppercase}
 .ulcal .we{background:light-dark(#f1ece3,#25221e)}.ulcal .td{outline:2px solid var(--bronze,#8a6a3e);outline-offset:-2px}
 .ulcal th.ulpn{text-align:left;padding-right:8px;font-weight:500;white-space:nowrap;min-width:70px}
-.ulc{display:inline-flex;align-items:center;justify-content:center;width:17px;height:15px;border-radius:3px;font-style:normal;font-size:9px;font-weight:600;color:#fff;vertical-align:middle}
-.ulc.F{background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
-.ulc.FW{background:transparent;border:1.5px dashed var(--c);color:var(--c)}
+.ulc{display:inline-flex;align-items:center;justify-content:center;width:19px;height:18px;border-radius:3px;font-style:normal;font-size:10px;font-weight:700;line-height:1;color:#fff;vertical-align:middle;box-sizing:border-box;letter-spacing:-.02em}
+.ulc.U{border:1px solid var(--c)}
+.ulc.F{background:light-dark(#fff,#1c1a17);color:var(--c);border:1.5px solid var(--c);background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,transparent) 0 2px,transparent 2px 5px)}
+.ulc.FW{background:transparent;border:1.5px dashed var(--c);color:var(--c);font-size:8.5px}
+.ulleg2 b{font-weight:500;color:var(--ink)}.ulleg2 .ulc{width:22px;height:19px}
 .ulc.ov{background:#a3242f;color:#fff;border-radius:50%;width:15px}
 .ulstr td{text-decoration:line-through;color:var(--mute)}.ulstr td:last-child{text-decoration:none}
 .ulcal td.ulk{cursor:pointer}.ulcal td.ulk:hover{outline:2px solid var(--bronze,#8a6a3e);outline-offset:-2px}.ulhow{margin:-4px 0 6px}.ulpast td{opacity:.6}
@@ -1749,7 +1751,7 @@ const I18N={
 'Was ist offen?':'What is open?','Gast / Zimmer':'Guest / room','Fällig am':'Due on','Priorität':'Priority','Hoch':'High','Niedrig':'Low','In Arbeit':'In progress','Zuständig':'Responsible','Eingetragen von':'Added by',
 'Überfällig':'Overdue','Heute':'Today','Morgen':'Tomorrow','Später':'Later','Ohne Datum':'No date','Erledigte zeigen':'Show done','Erledigte ausblenden':'Hide done','+1 Tag':'+1 day','Verschieben':'Move to',
 'Alles erledigt, nichts mehr offen.':'All done, nothing open.','Für heute nichts offen.':'Nothing open for today.','überfällig':'overdue','Wieder öffnen':'Reopen','Als erledigt markieren':'Mark as done','Wieder offen':'Reopened','Neues Datum':'New date',
-'Urlaubsplanung':'Holiday planning','Urlaub':'Holidays','Bearbeiten':'Edit','Zum Ändern auf einen farbigen Tag klicken. Ein Klick auf einen leeren Tag trägt dort etwas Neues ein.':'Click a coloured day to change it. Clicking an empty day adds a new entry there.','weg':'away','Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.':'Who is off when and how many holidays are left, with a year calendar and overlaps.',
+'Urlaubsplanung':'Holiday planning','Urlaub':'Holidays','(zählt als Urlaubstag)':'(counts as a holiday)','(OFF oder Wochenende, zählt nicht)':'(day off or weekend, does not count)','(kein Urlaubstag)':'(not a holiday)','Bearbeiten':'Edit','Zum Ändern auf einen farbigen Tag klicken. Ein Klick auf einen leeren Tag trägt dort etwas Neues ein.':'Click a coloured day to change it. Clicking an empty day adds a new entry there.','weg':'away','Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.':'Who is off when and how many holidays are left, with a year calendar and overlaps.',
 'Aus der Excel „Urlaubsplanung Team 2027“ (final) übernommen, Markierung „auto“. Neue Abwesenheit mit „+ Neu“, Änderung per Klick auf einen Eintrag. Gestrichene Ferien auf Art „Gestrichen“ setzen.':'Taken from the Excel file “Urlaubsplanung Team 2027” (final), marked “auto”. Add a new absence with “+ New”, click an entry to change it. Set cancelled holidays to type “Cancelled”.',
 'Anspruch':'Entitlement','geplant':'planned','Rest':'Left','Anspruch ändern':'Change entitlement','Ferientag':'Holiday','frei / OFF / Wochenende':'off / weekend','Freiwunsch':'Day-off request','Überschneidung':'Overlap',
 'Ferientage':'Holidays','Person':'Person','Gestrichen':'Cancelled',
@@ -1887,7 +1889,8 @@ document.addEventListener('change',e=>{
   const pr=e.target.closest&&e.target.closest('[data-cuprio]');if(pr)cuSet(pr.dataset.cuprio,{prio:pr.value},'Priorität: '+pr.value)},true);
 // ---- Urlaubsplanung (Wunsch Moritz 13.12.2026): Jahreskalender, Ferientage pro Person, Überschneidungen ----
 // Daten: verschlüsselter Feed feeds/urlaub.enc (aus der Excel) + eigene Einträge des Teams in „urlaub“ (ovr).
-const UL_COL=['#2e75b6','#548235','#c55a11','#7b4fa0','#a3242f','#2f7a7a'];
+const UL_COL=['#2e75b6','#d63384','#c55a11','#548235','#7b4fa0','#2f7a7a'];
+const UL_PCOL={Moritz:'#2e75b6',Nataliya:'#d63384',Jens:'#c55a11'};
 const UL_MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const UL_WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 function ulDate(s){const d=new Date(String(s||'')+'T12:00:00');return isNaN(d)?null:d}
@@ -1898,7 +1901,7 @@ function ulAll(){return (D.urlaub||[]).filter(x=>x.person&&x.von)}
 function ulAbs(L){return L.filter(x=>['Ferien','Frei','Freiwunsch'].includes(x.art))}
 function ulPersons(){const seen=[];for(const x of ulAll())if(!seen.includes(x.person))seen.push(x.person);
   const ord=((S.urlaub.f.find(f=>f[0]==='person')||[])[3]||[]);return seen.sort((a,b)=>((ord.indexOf(a)+1)||99)-((ord.indexOf(b)+1)||99)||a.localeCompare(b,'de'))}
-function ulCol(p){const i=ulPersons().indexOf(p);return UL_COL[(i<0?0:i)%UL_COL.length]}
+function ulCol(p){if(UL_PCOL[p])return UL_PCOL[p];const i=ulPersons().indexOf(p);return UL_COL[(i<0?0:i)%UL_COL.length]}
 function ulYears(){const y=new Set(ulAll().map(x=>+String(x.von).slice(0,4)).filter(Boolean));return [...y].sort()}
 function ulYear(){const st=ST.urlaub,ys=ulYears(),now=new Date().getFullYear();if(st.jahr&&ys.includes(st.jahr))return st.jahr;
   const t=todayStr(),nx=ulAbs(ulAll()).filter(x=>(x.bis||x.von)>=t).sort((a,b)=>String(a.von).localeCompare(String(b.von)))[0];
@@ -1925,11 +1928,12 @@ function ulHtml(k,r){const y=ulYear(),ys=ulYears(),t=todayStr(),P=ulPersons(),A=
   const ov=Object.keys(M).filter(d=>d.startsWith(y+'-')&&Object.keys(M[d]).length>=2),ovR=ulRanges(ov);
   const ovH=`<div class="box ulov${ov.length?' ulwarn':''}"><b>${ov.length?`Überschneidungen ${y}: ${ov.length} ${ov.length===1?'Tag':'Tage'}, an denen 2 oder mehr Personen weg sind`:`Keine Überschneidungen ${y}: nie 2 Personen gleichzeitig weg`}</b>${ov.length?`<ul>${ovR.map(([a,b])=>`<li>${esc(ulFmt(a,b))}: ${esc([...new Set(ulDays({von:a,bis:b}).flatMap(d=>Object.keys(M[d])))].join(', '))}</li>`).join('')}</ul>`:''}</div>`;
   // Jahreskalender
-  const leg=`<p class="hint ulleg">${P.map(p=>`<span><i class="ulc U" style="background:${ulCol(p)}"></i>${esc(p)}</span>`).join('')}<span><i class="ulc U" style="background:#777"></i>Ferientag</span><span><i class="ulc F" style="--c:#777"></i>frei / OFF / Wochenende</span><span><i class="ulc FW" style="--c:#777"></i>Freiwunsch</span><span><i class="ulc ov">!</i>Überschneidung</span></p>`;
+  const leg=`<p class="hint ulleg">${P.map(p=>`<span><span class="uldot" style="background:${ulCol(p)}"></span>${esc(p)}</span>`).join('')}</p>
+   <p class="hint ulleg ulleg2"><span><i class="ulc U" style="--c:#6b655c;background:#6b655c">U</i><b>Ferientag</b> (zählt als Urlaubstag)</span><span><i class="ulc F" style="--c:#6b655c">F</i><b>Frei</b> (OFF oder Wochenende, zählt nicht)</span><span><i class="ulc FW" style="--c:#6b655c">FW</i><b>Freiwunsch</b> (kein Urlaubstag)</span><span><i class="ulc ov">!</i><b>Überschneidung</b></span></p>`;
   let cal='';for(let m=0;m<12;m++){const n=new Date(y,m+1,0).getDate(),ds=[...Array(n)].map((_,i)=>y+'-'+pad(m+1)+'-'+pad(i+1));
     if(!ds.some(d=>M[d])&&!(t.slice(0,7)===ds[0].slice(0,7)))continue;
     cal+=`<tr class="ulm"><th colspan="${n+1}">${UL_MON[m]} ${y}</th></tr><tr class="uld"><th></th>${ds.map(d=>{const w=ulDate(d).getDay();return `<th class="${w===0||w===6?'we':''}${d===t?' td':''}"><span>${UL_WD[w]}</span>${+d.slice(8)}</th>`}).join('')}</tr>`+
-      P.map(p=>`<tr><th class="ulpn">${esc(p)}</th>${ds.map(d=>{const c=(M[d]||{})[p],w=ulDate(d).getDay();return `<td class="${w===0||w===6?'we':''}${d===t?' td':''}${c||canW?' ulk':''}"${c?` data-ulid="${esc(UL_ID[d+'|'+p]||'')}"`:canW?` data-ulnew="${esc(p)}|${d}"`:''}>${c?`<i class="ulc ${c}" style="${c==='U'?'background:'+ulCol(p):'--c:'+ulCol(p)}" title="${esc(p+' · '+(c==='U'?'Ferientag':c==='FW'?'Freiwunsch':'frei')+' · '+ulFmt(d))}">${c==='FW'?'W':''}</i>`:''}</td>`}).join('')}</tr>`).join('')+
+      P.map(p=>`<tr><th class="ulpn">${esc(p)}</th>${ds.map(d=>{const c=(M[d]||{})[p],w=ulDate(d).getDay();return `<td class="${w===0||w===6?'we':''}${d===t?' td':''}${c||canW?' ulk':''}"${c?` data-ulid="${esc(UL_ID[d+'|'+p]||'')}"`:canW?` data-ulnew="${esc(p)}|${d}"`:''}>${c?`<i class="ulc ${c}" style="--c:${ulCol(p)}${c==='U'?';background:'+ulCol(p):''}" title="${esc(p+' · '+(c==='U'?'Ferientag':c==='FW'?'Freiwunsch':'frei (OFF / Wochenende)')+' · '+ulFmt(d))}">${c}</i>`:''}</td>`}).join('')}</tr>`).join('')+
       (ds.some(d=>M[d]&&Object.keys(M[d]).length>=2)?`<tr><th class="ulpn">!</th>${ds.map(d=>`<td>${M[d]&&Object.keys(M[d]).length>=2?'<i class="ulc ov">!</i>':''}</td>`).join('')}</tr>`:'')}
   const calH=`<div class="box"><h3>Kalender ${y}</h3>${leg}<p class="hint ulhow">Zum Ändern auf einen farbigen Tag klicken. Ein Klick auf einen leeren Tag trägt dort etwas Neues ein.</p><div class="scroll"><table class="ulcal">${cal||'<tr><td class="none">Keine Abwesenheiten in diesem Jahr.</td></tr>'}</table></div></div>`;
   // Liste

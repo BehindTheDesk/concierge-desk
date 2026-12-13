@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Concierge Desk</title>
+<title>Chez Moritz</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f1d1a">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Concierge">
+<meta name="apple-mobile-web-app-title" content="Chez Moritz">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -241,7 +241,7 @@ li.cu.cu-done .cut b{text-decoration:line-through;color:var(--mute)}
 <aside class="side">
   <div class="brand">
     <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" fill="none" stroke="#c9a66b" stroke-width="1"/><rect x="4" y="4" width="30" height="30" fill="none" stroke="#c9a66b" stroke-width=".5"/><text x="19" y="25" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" fill="#f3ede3">CD</text></svg>
-    <div><b>Concierge Desk</b><small>Zürich</small></div>
+    <div><b>Chez Moritz</b><small>Zürich</small></div>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="who" id="who"></div>
@@ -1119,7 +1119,7 @@ footer{margin-top:14px;border-top:1px solid var(--line);padding-top:4px;color:va
 <main><header><div><p class="ey">Belldesk · Übergabe</p><h1>${esc(dl)}</h1></div><div class="who">${who?`<b>${esc(who)}</b>`:''}Gedruckt ${esc(gedr)}</div></header>
 ${kpiH}
 ${body||'<p class="none">Noch nichts eingetragen.</p>'}
-<footer><span>Vertraulich · nur für den internen Gebrauch</span><span>Concierge Desk</span></footer></main>
+<footer><span>Vertraulich · nur für den internen Gebrauch</span><span>Chez Moritz</span></footer></main>
 <script>(async()=>{const im=[...document.images];await Promise.all(im.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));for(const i of im){try{const c=document.createElement('canvas');c.width=40;c.height=40;const g=c.getContext('2d');g.drawImage(i,0,0,40,40);const d=g.getImageData(0,0,40,40).data;let t=0;for(let k=0;k<d.length;k+=4)t+=d[k]*.299+d[k+1]*.587+d[k+2]*.114;if(t/(d.length/4)<80)i.classList.add('inv')}catch(e){}}try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}setTimeout(()=>window.print(),300)})()<\/script>
 </body></html>`;
 }
@@ -1966,8 +1966,8 @@ function ulStartBox(){const t=todayStr(),lim=cuAdd(t,60),A=ulAbs(ulAll()).filter
   const now=A.filter(x=>x.von<=t&&(x.bis||x.von)>=t),nx=A.filter(x=>x.von>t).sort((a,b)=>a.von.localeCompare(b.von)),soon=nx.filter(x=>x.von<=lim).slice(0,4);
   const li=x=>`<li><span class="t"><span class="uldot" style="background:${ulCol(x.person)}"></span></span><span><b>${esc(x.person)}</b> ${esc(ulFmt(x.von,x.bis))}<br><span class="hint">${esc(x.art)}${x.beschreibung?' · '+esc(x.beschreibung):''}</span></span></li>`;
   return `<section class="box"><h3>Urlaub <a href="#urlaub">Urlaubsplanung</a></h3>${now.length||soon.length?'<ul>'+now.map(x=>`<li><span class="t"><span class="pill r">weg</span></span><span><b>${esc(x.person)}</b> bis ${esc(ulFmt(x.bis||x.von))}<br><span class="hint">${esc(x.art)}</span></span></li>`).join('')+soon.map(li).join('')+'</ul>':`<p class="none">In den nächsten 60 Tagen ist niemand weg.${nx[0]?` Nächste: ${esc(nx[0].person)}, ${esc(ulFmt(nx[0].von,nx[0].bis))}.`:''}</p>`}</section>`}
-function setupHtml(){return `<div class="gate"><h2>Concierge Desk</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
-function loginHtml(){return `<form class="login" id="lgForm"><h2>Concierge Desk</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
+function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
+function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>
   <label for="lgP">Passwort<input id="lgP" type="password" autocomplete="current-password" required></label>
   <p class="err" id="lgE" role="alert"></p>

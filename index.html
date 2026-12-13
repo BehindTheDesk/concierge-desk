@@ -225,7 +225,7 @@ li.cu.cu-done .cut b{text-decoration:line-through;color:var(--mute)}
 .dlg .foot .sp{flex:1}
 .hint{font-size:13px;color:var(--mute);font-weight:400}
 .sgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 20px;border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:16px;background:light-dark(#fff,#1a1816)}.sgs .comp{display:flex;gap:14px;align-items:center}.sgs .big{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1;color:var(--blue)}.sgs .rules{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}.sgs .rules b{font-weight:600}.sgs details{grid-column:1/-1}.sgs summary{cursor:pointer;color:var(--blue);min-height:32px}.sgs td,.sgs th{cursor:default}.sgs td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:700px){.sgs{grid-template-columns:1fr}}
-.gsw{position:relative;margin:0 6px 16px;display:flex;align-items:center}
+.gsw{margin:0 6px 16px;display:flex;align-items:center;gap:8px}.gsin{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
 .gsw[hidden]{display:none}
 .gsw svg{position:absolute;left:11px;width:16px;height:16px;fill:none;stroke:#a8916a;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
 .gsw input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(201,166,107,.28);border-radius:2px;color:#f3ede3;padding:8px 30px 8px 34px;min-height:40px;font-size:15px;font-weight:300;transition:border-color .2s,background-color .2s,box-shadow .25s}
@@ -245,11 +245,11 @@ kbd{font-family:Jost,system-ui,sans-serif;border:1px solid var(--line);border-ra
 mark{background:color-mix(in srgb,var(--blue) 24%,transparent);color:inherit;border-radius:2px;padding:0 1px}
 .lnk{all:unset;cursor:pointer;color:var(--blue);font-size:14px}.lnk:hover{text-decoration:underline}.lnk:focus-visible{outline:2px solid var(--blue)}
 .brand{position:relative}
-.nfb{margin-left:auto;flex:none;position:relative;width:36px;height:36px;border-radius:50%;background:none;border:1px solid transparent;color:#d8d0c3;display:flex;align-items:center;justify-content:center;transition:background-color .2s,border-color .2s,color .2s}
+.nfb{flex:none;position:relative;width:40px;height:40px;border-radius:50%;background:none;border:1px solid rgba(201,166,107,.28);color:#d8d0c3;display:flex;align-items:center;justify-content:center;transition:background-color .2s,border-color .2s,color .2s}
 .nfb[hidden]{display:none}
 .nfb:hover{background:rgba(201,166,107,.12);color:#f3ede3}.nfb.has{color:#f3ede3;border-color:rgba(201,166,107,.4)}
 .nfb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.nfc{position:absolute;top:1px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c9a66b;color:#1f1d1a;font-size:11px;font-weight:600;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--blueBg)}
+.nfc{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c9a66b;color:#1f1d1a;font-size:11px;font-weight:600;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--blueBg)}
 .nfc[hidden]{display:none}
 .nfb.ring svg{animation:fxBell .9s var(--ease)}
 @keyframes fxBell{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}
@@ -413,9 +413,8 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   <div class="brand">
     <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" fill="none" stroke="#c9a66b" stroke-width="1"/><rect x="4" y="4" width="30" height="30" fill="none" stroke="#c9a66b" stroke-width=".5"/><text x="19" y="25" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" fill="#f3ede3">CM</text></svg>
     <div><b>Chez Moritz</b><small>Zürich</small></div>
-    <button type="button" class="nfb" id="nfb" hidden aria-label="Hinweise" aria-expanded="false" aria-controls="nfp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="nfc" id="nfc" hidden></span></button>
   </div>
-  <div class="gsw" id="gsw" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" id="gsq" placeholder="Alles durchsuchen …" aria-label="Alles durchsuchen" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+  <div class="gsw" id="gsw" hidden><span class="gsin"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" id="gsq" placeholder="Suchen …" aria-label="Alles durchsuchen" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></span><button type="button" class="nfb" id="nfb" hidden aria-label="Hinweise" aria-expanded="false" aria-controls="nfp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="nfc" id="nfc" hidden></span></button></div>
   <nav class="nav" id="nav"></nav>
   <div class="who" id="who"></div>
   <button type="button" class="appinst" id="appInst" hidden>App installieren</button>
@@ -1832,7 +1831,7 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
-'Alles durchsuchen …':'Search everything …','Suche':'Search','Bereiche':'Sections','Hinweise':'Notifications','Alle gelesen':'Mark all read','Schliessen':'Close',
+'Alles durchsuchen …':'Search everything …','Suchen …':'Search …','Suche':'Search','Bereiche':'Sections','Hinweise':'Notifications','Alle gelesen':'Mark all read','Schliessen':'Close',
 'Browser-Hinweise einschalten':'Turn on browser notifications','Ausschalten':'Turn off','Einschalten':'Turn on','Browser-Hinweise an':'Browser notifications on','Browser-Hinweise aus':'Browser notifications off',
 'Neue Limousinenfahrt':'New limousine ride','Übergabe Belldesk offen':'Open bell desk handover','Concierge-Punkt überfällig':'Concierge item overdue','Concierge-Punkt heute (Hoch)':'Concierge item today (high)','Anfrage überfällig':'Request overdue','Anfrage heute fällig':'Request due today','Neue Gäste-Anfrage':'New guest request','Dir zugeteilt':'Assigned to you','Wichtige Notiz':'Important note','Limousine jetzt':'Limousine now',
 'Ich übernehme':'I’ll take it','Nur meine':'Only mine','Heute fällig':'Due today','Ohne Frist':'No deadline','Noch niemand übernommen':'Nobody has taken it yet','Übernommen von':'Taken by','Wer übernimmt':'Who takes it','Was wünscht der Gast?':'What does the guest want?','Bis wann':'Due by','Uhrzeit':'Time','Priorität':'Priority','Eingang':'Received','Gäste-Anfragen offen':'Open guest requests','Keine offenen Anfragen.':'No open requests.','Dir ist gerade nichts zugeteilt.':'Nothing is assigned to you right now.','Du hast die Anfrage übernommen':'You took the request','In Arbeit':'In progress','Gebucht':'Booked','Bestätigt':'Confirmed','Storniert':'Cancelled',

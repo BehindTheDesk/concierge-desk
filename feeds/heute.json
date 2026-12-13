@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-13",
+"_t": 1797137571398,
+"datum": "2026-12-13",
+"inhalt": "Wetter: Leichter Schneefall, -1 bis 5 °C, rund 4,5 mm Niederschlag, Wind um 20 km/h.\n\nFür den Desk:\n• Zürcher Silvesterlauf (50. Ausgabe): Limmatquai für Trams gesperrt, Tram- und Buslinien umgeleitet. Haltestelle Bahnhofquai nach Fahrplanwechsel wieder in Betrieb. Verbindungen in der ZVV-App prüfen.\n• Schneefall bei -1 bis 5 °C und Wind: Schirm, warme Kleidung und feste Schuhe empfehlen. Kein Sonntagsverkauf in der Innenstadt (nächster am 20.12., 11 bis 18 Uhr).\n• Opernhaus ausverkauft (Romeo und Julia 14 Uhr, Elektra 20:30), Restkarten nur an der Abendkasse. Alternativen um 17 Uhr: Rossini in der Tonhalle (letzte Aufführung), Mozart im Fraumünster, Händel und Mozart im Grossmünster.\n\nProgramm heute:\nganztags Zürcher Silvesterlauf (50. Ausgabe), Limmatquai, Rennweg, Bahnhofstrasse und Altstadt\n13:30 Mummenschanz: Adieu! (letzte Vorstellung), Theater 11\n15:45 Schweiz gegen Finnland (SWISS Ice Hockey Games), Swiss Life Arena\n16:00 Archives of Feelings (Gisèle Vienne), Schauspielhaus Zürich, Schiffbau Halle\n17:00 Rossini: «La scala di seta» (letzte Aufführung), Tonhalle Zürich (Tipp)\n17:00 Adventskonzert: Mozart Sinfonie g-Moll und Grosse Messe c-Moll, Fraumünster (Tipp)\n17:30 Flamenco Dinner Show: LaDina Tanzcompagnie, Restaurant Commihalle\n18:00 Die Dreigroschenoper, Schauspielhaus Zürich, Pfauen\nabends Feliz Navidad: Weihnachten mit Semino Rossi, Kongresshaus Zürich\n20:30 Elektra (Richard Strauss), Opernhaus Zürich",
+"titel": "Leichter Schneefall, -1 bis 5 °C · Silvesterlauf: Limmatquai für Trams gesperrt"
+},
+{
 "_id": "2026-12-12",
 "_t": 1797051167175,
 "datum": "2026-12-12",
@@ -15,5 +22,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-12T04:52:47Z"
+"stand": "2026-12-13T04:52:51Z"
 }

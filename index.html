@@ -388,6 +388,7 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ibev .t{display:inline-block;min-width:42px;color:var(--blue);font-variant-numeric:tabular-nums}.ibev b{font-weight:500}
 .ibwarn{color:var(--red)}
 @media(max-width:900px){.ibside{position:static}}
+.ibday{flex-wrap:wrap;align-items:center}.ibday input[type=date]{width:auto;margin-left:6px;padding:6px 8px}.ibday input[type=date].on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 
 /* Ausgebucht – Alternativen */
 .abbtn{margin-top:8px;align-self:flex-start}
@@ -3389,26 +3390,29 @@ function ntGs(){const o=[['notfall','Notfall','Notruf Notfall Ambulanz Sanität 
   NT_SEK.forEach(s=>s.L.forEach(([n,d,a,t,h])=>o.push(['notfall',n+(t?' · '+t:''),[s.t,d,a,h,'Notfall'].join(' ')])));
   NT_BOT.forEach(([l,e,o2,a,t])=>o.push(['notfall',(o2==='Zürich'?'Generalkonsulat ':'Botschaft ')+l+' · '+t,[e,a,'Botschaft Konsulat Embassy Consulate Notfall'].join(' ')]));
   return o}
-// ---- Gäste-Infoblatt zum Ausdrucken (A4, Englisch oder Deutsch) (14.12.2026) ----
-// Wetter live von Open-Meteo, Events aus dem Events-Bereich (ohne Events im Haus), Tipps nach Wetter und Jahreszeit (änderbar).
-const IB={lang:'en',day:0,logo:true,sel:{},tips:{},note:'',ext:'',wx:{},wxT:0,wxBusy:false,k:1,timer:0};
-try{IB.ext=localStorage.getItem('ib:ext')||'';IB.lang=localStorage.getItem('ib:lang')||'en'}catch(e){}
+// ---- Gäste-Infoblatt zum Ausdrucken (A4, Englisch oder Deutsch) (14.12.2026, erweitert am 14.12.2026 nachmittags) ----
+// Tagesinfos live von „Zürich heute“ (data.json: Wetter, Hinweise, Programm, Laufendes, Weihnachtsmärkte), sonst Events-Bereich.
+// Beliebiger Tag wählbar. Concierge-Desk-Zeiten aus dem Dienstplan (nur Uhrzeiten, keine Namen). City Map (PDF) als Seite 2.
+const IB={lang:'en',date:'',logo:true,sel:{},hsel:{},tips:{},desk:{},note:'',ext:'',wx:{},wxT:0,wxBusy:false,k:1,timer:0,np:1,
+  cm:{},cmBusy:false,cmErr:false,cmOn:true,cmBack:false,zhAsk:false};
+try{IB.ext=localStorage.getItem('ib:ext')||'';IB.lang=localStorage.getItem('ib:lang')||'en';
+  const c=JSON.parse(localStorage.getItem('ib:cm')||'null');if(c){IB.cmOn=c.on!==false;IB.cmBack=!!c.back}}catch(e){}
 const IB_WX={en:{0:'Sunny',1:'Mostly sunny',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms with hail',99:'Thunderstorms with hail'},
  de:{0:'Sonnig',1:'Überwiegend sonnig',2:'Teils bewölkt',3:'Bedeckt',45:'Nebel',48:'Nebel mit Reif',51:'Leichter Nieselregen',53:'Nieselregen',55:'Nieselregen',56:'Gefrierender Niesel',57:'Gefrierender Niesel',61:'Leichter Regen',63:'Regen',65:'Starker Regen',66:'Gefrierender Regen',67:'Gefrierender Regen',71:'Leichter Schneefall',73:'Schneefall',75:'Starker Schneefall',77:'Schneegriesel',80:'Regenschauer',81:'Regenschauer',82:'Heftige Schauer',85:'Schneeschauer',86:'Schneeschauer',95:'Gewitter',96:'Gewitter mit Hagel',99:'Gewitter mit Hagel'}};
 const IB_KAT={en:{Advent:'Christmas','Show & Bühne':'Show','Klassik & Oper':'Classical & opera',Konzert:'Concert',Kulinarik:'Food & drink',Kultur:'Culture',Sport:'Sport',Familie:'Family'},de:{}};
 const IB_T={
- en:{kick:'Concierge Daily',today:'Today in Zurich',tomorrow:'Tomorrow in Zurich',wx:'Weather',hl:'Today’s highlights',hlT:'Tomorrow’s highlights',on:'Also on',tips:'Concierge recommends',know:'Good to know',note:'A note from your Concierge',to:'to',sunset:'Sunset',sunrise:'Sunrise',rain:'Chance of rain',pick:'Concierge pick',none:'Ask us about today’s programme, we are happy to help.',until:'until',daily:'daily',
+ en:{kick:'Concierge Daily',today:'Today in Zurich',dayIn:w=>w+' in Zurich',desk:r=>'Your Concierge desk '+(r===0?'today':r===1?'tomorrow':'on this day'),deskNo:'At other times our Front Desk is happy to help.',brief:'Today at a glance',briefO:'At a glance',tomorrow:'Tomorrow in Zurich',wx:'Weather',hl:'Today’s highlights',hlT:'Tomorrow’s highlights',hlO:'Highlights',on:'Also on',tips:'Concierge recommends',know:'Good to know',note:'A note from your Concierge',to:'to',sunset:'Sunset',sunrise:'Sunrise',rain:'Chance of rain',pick:'Concierge pick',none:'Ask us about today’s programme, we are happy to help.',until:'until',daily:'daily',
   tram:'Trams 7 and 13 stop at Stockerstrasse, two minutes from the hotel: Paradeplatz and Bahnhofstrasse are only a few stops away.',
   sos:'Emergency 144 · Police 117 · 24-hour pharmacy: Bellevue Apotheke, Theaterstrasse 14.',
   sun:'Sunday: most shops are closed. Shopville at the main station and the airport stay open.',
-  ext:x=>'Your Concierge team: dial '+x+' from your room.',extNo:'Your Concierge team is at your service around the clock.',
+  ext:x=>'Your Concierge team: dial '+x+' from your room.',extNo:'Your Concierge team is at your service around the clock.',extTeam:'Your Concierge team is happy to help.',
   umb:'Rain is likely: we are happy to lend you an umbrella.',cold:'It will be cold, so dress warmly.',snow:'Snow is expected: sturdy shoes recommended.',
   foot:'We are delighted to arrange tables, tickets, transfers and excursions for you.'},
- de:{kick:'Concierge Daily',today:'Heute in Zürich',tomorrow:'Morgen in Zürich',wx:'Wetter',hl:'Highlights heute',hlT:'Highlights morgen',on:'Ausserdem',tips:'Unsere Empfehlungen',know:'Gut zu wissen',note:'Eine Notiz von Ihrem Concierge',to:'bis',sunset:'Sonnenuntergang',sunrise:'Sonnenaufgang',rain:'Regenwahrscheinlichkeit',pick:'Unser Tipp',none:'Fragen Sie uns nach dem heutigen Programm, wir helfen gerne.',until:'bis',daily:'täglich',
+ de:{kick:'Concierge Daily',today:'Heute in Zürich',dayIn:w=>w+' in Zürich',desk:r=>'Ihr Concierge-Desk '+(r===0?'heute':r===1?'morgen':'an diesem Tag'),deskNo:'Ausserhalb dieser Zeiten hilft Ihnen gerne unsere Rezeption.',brief:'Heute aktuell',briefO:'Aktuell',tomorrow:'Morgen in Zürich',wx:'Wetter',hl:'Highlights heute',hlT:'Highlights morgen',hlO:'Highlights',on:'Ausserdem',tips:'Unsere Empfehlungen',know:'Gut zu wissen',note:'Eine Notiz von Ihrem Concierge',to:'bis',sunset:'Sonnenuntergang',sunrise:'Sonnenaufgang',rain:'Regenwahrscheinlichkeit',pick:'Unser Tipp',none:'Fragen Sie uns nach dem heutigen Programm, wir helfen gerne.',until:'bis',daily:'täglich',
   tram:'Tram 7 und 13 halten an der Stockerstrasse, zwei Minuten vom Hotel: Paradeplatz und Bahnhofstrasse sind nur wenige Stationen entfernt.',
   sos:'Notruf 144 · Polizei 117 · Apotheke rund um die Uhr: Bellevue Apotheke, Theaterstrasse 14.',
   sun:'Sonntag: Die meisten Geschäfte sind geschlossen. Shopville im Hauptbahnhof und der Flughafen haben offen.',
-  ext:x=>'Ihr Concierge-Team: Wählen Sie '+x+' von Ihrem Zimmer aus.',extNo:'Ihr Concierge-Team ist rund um die Uhr für Sie da.',
+  ext:x=>'Ihr Concierge-Team: Wählen Sie '+x+' von Ihrem Zimmer aus.',extNo:'Ihr Concierge-Team ist rund um die Uhr für Sie da.',extTeam:'Ihr Concierge-Team ist gerne für Sie da.',
   umb:'Es wird wohl regnen: Gerne leihen wir Ihnen einen Schirm.',cold:'Es wird kalt, bitte warm anziehen.',snow:'Schnee ist angesagt: Festes Schuhwerk empfohlen.',
   foot:'Gerne reservieren wir Tische, Tickets, Transfers und Ausflüge für Sie.'}};
 // Tipps: c = Bedingungen (regen, kalt, sonne, schnee, advent, sonntag, immer)
@@ -3424,25 +3428,51 @@ const IB_TIPS=[
  {c:['immer'],en:['The Old Town','Stroll through the Niederdorf, up to the Lindenhof and to the Fraumünster with its Chagall windows.'],de:['Die Altstadt','Bummeln Sie durchs Niederdorf, hinauf zum Lindenhof und zum Fraumünster mit den Chagall-Fenstern.']},
  {c:['immer'],en:['Opera and concerts','The Opernhaus and the Tonhalle are a short tram ride away. We are happy to check availability for tonight.'],de:['Oper und Konzerte','Opernhaus und Tonhalle sind nur wenige Tramstationen entfernt. Gerne prüfen wir die Verfügbarkeit für heute Abend.']},
 ];
-const ibDate=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const ibAdd=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const ibD=()=>/^\d{4}-\d{2}-\d{2}$/.test(IB.date||'')?IB.date:todayStr();
+const ibRel=()=>{const d=ibD(),t=todayStr();return d===t?0:d===ibAdd(t,1)?1:null};
+const ibF=(o,k)=>String((IB.lang==='en'?(o&&o[k+'_en'])||(o&&o[k]):o&&o[k])||'');
+// „Zürich heute“ (Moritz' Seite): gleiche Daten wie Übersicht/#heute (ZH aus zh_block.js)
+const ibZ=()=>(typeof ZH!=='undefined'&&ZH&&ZH.d&&Array.isArray(ZH.d.days))?ZH.d:null;
+const ibZDay=d=>{const z=ibZ();return z?z.days.find(x=>x.date===d)||null:null};
+const ibZHas=d=>{const z=ibZ();return !!z&&(!!ibZDay(d)||(z.preview||[]).some(p=>p.date===d))};
+function ibZLoad(){if(typeof zhLoad!=='function'||ibZ()||IB.zhAsk)return;IB.zhAsk=true;
+  Promise.resolve(zhLoad()).then(()=>{IB.zhAsk=false;if(route()==='infoblatt'&&ibZ())render()}).catch(()=>{IB.zhAsk=false})}
 async function ibLoadWx(){
   if(IB.wxBusy||(IB.wxT&&Date.now()-IB.wxT<30*60e3))return;IB.wxBusy=true;
-  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.3646&longitude=8.5326&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FZurich&forecast_days=3');
-    if(r.ok){const d=(await r.json()).daily;IB.wx={};d.time.forEach((t,i)=>IB.wx[t]={code:+d.weather_code[i],max:Math.round(d.temperature_2m_max[i]),min:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max?+d.precipitation_probability_max[i]:null,rise:String(d.sunrise[i]).slice(11,16),set:String(d.sunset[i]).slice(11,16)});IB.wxT=Date.now()}}catch(e){}
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.3646&longitude=8.5326&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FZurich&past_days=7&forecast_days=16');
+    if(r.ok){const d=(await r.json()).daily;IB.wx={};d.time.forEach((t,i)=>IB.wx[t]={code:+d.weather_code[i],max:Math.round(d.temperature_2m_max[i]),min:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max&&d.precipitation_probability_max[i]!=null?+d.precipitation_probability_max[i]:null,rise:String(d.sunrise[i]).slice(11,16),set:String(d.sunset[i]).slice(11,16)});IB.wxT=Date.now()}}catch(e){}
   IB.wxBusy=false;if(route()==='infoblatt'){if(!IB.tips[ibKey()]||!IB.tips[ibKey()].ed)delete IB.tips[ibKey()];ibFormTips();ibPaint()}
 }
-const ibKey=()=>IB.lang+ibDate(IB.day);
-function ibConds(d){const w=IB.wx[d],c=new Set(['immer']),md=d.slice(5);
+// Wetter: Text und Temperaturen von „Zürich heute“ (wenn vorhanden), Sonne/Regenwahrscheinlichkeit von Open-Meteo
+function ibWx(d){const o=IB.wx[d],z=ibZDay(d),zw=z&&z.weather;if(!o&&!zw)return null;
+  const n=v=>v!=null&&v!==''&&isFinite(+v)?Math.round(+v):null;
+  return{code:o?o.code:null,min:zw&&n(zw.min)!=null?n(zw.min):o?o.min:null,max:zw&&n(zw.max)!=null?n(zw.max):o?o.max:null,pp:o?o.pp:null,rise:o?o.rise:'',set:o?o.set:'',
+    sum:zw&&ibF(zw,'summary')?ibF(zw,'summary'):o?IB_WX[IB.lang][o.code]||'':''}}
+const ibKey=()=>IB.lang+ibD();
+function ibConds(d){const w=ibWx(d),c=new Set(['immer']),md=d.slice(5);
   if(md>='12-01'&&md<='12-24')c.add('advent');
   if(new Date(d+'T12:00').getDay()===0)c.add('sonntag');
-  if(w){const co=w.code;if((co>=51&&co<=67)||(co>=80&&co<=82)||co>=95||(w.pp!=null&&w.pp>=60))c.add('regen');if((co>=71&&co<=77)||co===85||co===86)c.add('schnee');if(w.max<=6)c.add('kalt');if(co<=2&&!c.has('regen'))c.add('sonne')}
+  if(w){const co=w.code,zs=(ibZDay(d)&&ibZDay(d).weather&&ibZDay(d).weather.summary)||'';
+    if(co!=null){if((co>=51&&co<=67)||(co>=80&&co<=82)||co>=95||(w.pp!=null&&w.pp>=60))c.add('regen');if((co>=71&&co<=77)||co===85||co===86)c.add('schnee');if(co<=2&&!c.has('regen'))c.add('sonne')}
+    if(/regen|niesel|schauer|gewitter/i.test(zs))c.add('regen');if(/schnee/i.test(zs))c.add('schnee');
+    if(w.max!=null&&w.max<=6)c.add('kalt')}
   else if(['11','12','01','02'].includes(d.slice(5,7)))c.add('kalt');
   return c}
-function ibAutoTips(){const d=ibDate(IB.day),c=ibConds(d),ord=['advent','schnee','regen','sonne','kalt','immer'];
+function ibAutoTips(){const d=ibD(),c=ibConds(d),ord=['advent','schnee','regen','sonne','kalt','immer'];
   const sc=t=>Math.max(...t.c.map(x=>c.has(x)?10-ord.indexOf(x):-1));
-  return IB_TIPS.map((t,i)=>({t,i,s:sc(t)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,3).map(x=>x.t[IB.lang].join('\n')).join('\n\n')}
+  return IB_TIPS.map((t,i)=>({t,i,s:sc(t)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,ibHints(d).length?2:3).map(x=>x.t[IB.lang].join('\n')).join('\n\n')}
 function ibTipsText(){const k=ibKey();if(!IB.tips[k])IB.tips[k]={v:ibAutoTips(),ed:false};return IB.tips[k].v}
+// Programm des Tages: zuerst „Zürich heute“, sonst Events-Bereich (ohne Events im Haus)
 function ibEvents(d){
+  if(ibZHas(d)){const z=ibZ(),zd=ibZDay(d),src=zd?zd.events||[]:(z.preview||[]).filter(p=>p.date===d);
+    const day=src.filter(e=>e&&e.title).map((e,i)=>({_id:'zh-'+i+'-'+String(e.title).slice(0,30),zeit:e.time||'',titel:ibF(e,'title'),ort:ibF(e,'venue'),kategorie:e.cat||'',_tip:!!e.pick}));
+    day.sort((a,b)=>String(a.zeit||'99').localeCompare(String(b.zeit||'99')));
+    const on=[],seen=new Set(day.map(x=>String(x.titel).toLowerCase()));
+    const add=(x,id,txt,kat)=>{const t=ibF(x,'title');if(!t||seen.has(t.toLowerCase()))return;seen.add(t.toLowerCase());on.push({_id:id+'-'+String(x.title).slice(0,30),titel:t,ort:ibF(x,'venue'),kategorie:kat||x.cat||'',_txt:txt})};
+    if(zd){((z.advent&&z.advent.markets)||[]).filter(m=>m&&m.title&&(!m.end||m.end>=d)).forEach(m=>add(m,'zhm',ibF(m,'hours')||ibF(m,'dates'),'Advent'));
+      (z.running||[]).filter(r=>r&&r.title&&(!r.end||r.end>=d)).forEach(r=>add(r,'zhr',ibF(r,'dates')))}
+    return{day,on,zh:true}}
   const tip=new Set();const h=(D.heute||[]).find(x=>x.datum===d);
   const tl=h?String(h.inhalt||'').split('\n').filter(l=>/\(Tipp\)/.test(l)).join('\n').toLowerCase():'';
   const all=(D.events||[]).filter(x=>x.datum&&x.titel&&!EVH(x));
@@ -3451,33 +3481,71 @@ function ibEvents(d){
   const on=all.filter(x=>(x.datum<d||(x.datum===d&&x.bis&&x.bis>x.datum))&&x.bis&&x.bis>=d).filter(x=>{const t=String(x.titel).toLowerCase();if(seen.has(t))return false;seen.add(t);return true});
   day.sort((a,b)=>String(a.zeit||'99').localeCompare(String(b.zeit||'99')));
   on.sort((a,b)=>(a.kategorie==='Advent'?0:1)-(b.kategorie==='Advent'?0:1)||String(a.zeit||'99').localeCompare(String(b.zeit||'99')));
-  return{day,on}}
-function ibSel(d){if(!IB.sel[d]){const{day,on}=ibEvents(d),s=new Set();
-  const pref=[...day.filter(x=>x._tip),...day.filter(x=>!x._tip)].slice(0,8);pref.forEach(x=>s.add(x._id));on.slice(0,4).forEach(x=>s.add(x._id));IB.sel[d]=s}
-  return IB.sel[d]}
-function ibN(){return [(D.events||[]).length,(D.heute||[]).length,BKV&&BKV.logo?1:0,IB.day,IB.lang].join(',')}
+  return{day,on,zh:false}}
+function ibSel(d){const k=d+(ibZHas(d)?'z':'f');if(!IB.sel[k]){const{day,on}=ibEvents(d),s=new Set();
+  const pref=[...day.filter(x=>x._tip),...day.filter(x=>!x._tip)].slice(0,8);pref.forEach(x=>s.add(x._id));on.slice(0,4).forEach(x=>s.add(x._id));IB.sel[k]=s}
+  return IB.sel[k]}
+// Hinweise des Tages von „Zürich heute“ (der Wetter-Hinweis ist doppelt zum Wetter und standardmässig aus)
+function ibHints(d){const zd=ibZDay(d);return zd?(zd.hints||[]).map((h,i)=>({i,txt:ibF(h,'text'),wx:/°C/.test(String(h.text||'')),warn:h.level==='warn'})).filter(h=>h.txt):[]}
+function ibHSel(d){if(IB.hsel[d])return IB.hsel[d];const s=new Set(ibHints(d).filter(h=>!h.wx).map(h=>h.i));if(ibZ())IB.hsel[d]=s;return s}
+// Concierge-Desk: von wann bis wann laut Dienstplan besetzt (nur Uhrzeiten, keine Namen)
+function ibDeskSegs(d){const list=(typeof D!=='undefined'&&D.dienstplaene)||[];if(typeof shiftSegs!=='function')return null;
+  const y=ibAdd(d,-1),best={};
+  for(const x of list){if(!x||!x.name||(x.datum!==d&&x.datum!==y)||(x.team||'Concierge')!=='Concierge')continue;
+    const k=String(x.name).trim().toLowerCase()+'|'+x.datum,o=best[k];if(!o||(o._feed&&!x._feed)||(!!o._feed===!!x._feed&&(x._t||0)>=(o._t||0)))best[k]=x}
+  const all=Object.values(best);if(!all.some(x=>x.datum===d))return null;
+  const off=typeof DP_OFF!=='undefined'?DP_OFF:['Frei','Ferien','Kompensation','Feiertag'],sg=[];
+  for(const x of all){if(off.includes(x.schicht))continue;const s=shiftSegs(x.zeit);
+    if(x.datum===d)sg.push(...s);else s.forEach(([a,b])=>{if(b>1440)sg.push([0,b-1440])})}
+  sg.sort((a,b)=>a[0]-b[0]);const m=[];for(const [a,b] of sg){const l=m[m.length-1];if(l&&a<=l[1])l[1]=Math.max(l[1],b);else m.push([a,b])}
+  return m}
+function ibDeskAuto(d){const m=ibDeskSegs(d);if(!m||!m.length)return '';const hm=x=>pad(Math.floor((x%1440)/60))+':'+pad(x%60);
+  return m.map(([a,b])=>hm(a)+' – '+hm(b)).join(' · ')}
+const ibDeskTxt=d=>(IB.desk[d]!=null?IB.desk[d]:ibDeskAuto(d)).trim();
+// City Map (PDF, verschlüsselt unter feeds/vorlagen/): Seiten im Browser zu Bildern machen
+async function ibCmLoad(){if(!IB.cmOn||IB.cmBusy||IB.cm[1]||IB.cmErr)return;if(typeof FKEY==='undefined'||!FKEY)return;IB.cmBusy=true;
+  try{const r=await fetch('feeds/vorlagen/citymap.enc?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    const buf=await decryptBytes(await r.json(),FKEY),lib=await uebPdfLib(),doc=await lib.getDocument({data:new Uint8Array(buf)}).promise;
+    for(let p=1;p<=Math.min(2,doc.numPages);p++){const pg=await doc.getPage(p),w1=pg.getViewport({scale:1}).width||595,v=pg.getViewport({scale:Math.min(4,2200/w1)});
+      const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:g,viewport:v}).promise;
+      const b=await new Promise(res=>c.toBlob(res,'image/jpeg',0.9));if(b)IB.cm[p]=URL.createObjectURL(b)}
+    try{doc.destroy()}catch(e){}}
+  catch(e){IB.cmErr=true}
+  IB.cmBusy=false;if(route()==='infoblatt'){const h=$('#ibCmSt');if(h)h.textContent=ibCmStatus();ibPaint()}}
+const ibCmStatus=()=>!IB.cmOn?'':IB.cm[1]?'City Map ist als Seite 2 dabei'+(IB.cmBack&&IB.cm[2]?', Rückseite (ZVV-Netz) als Seite 3.':'.'):IB.cmErr?'City Map konnte nicht geladen werden. Seite neu laden.':'City Map wird geladen …';
+function ibCmPages(){if(!IB.cmOn||!IB.cm[1])return [];const p=[IB.cm[1]];if(IB.cmBack&&IB.cm[2])p.push(IB.cm[2]);return p}
+function ibN(){return [(D.events||[]).length,(D.heute||[]).length,(D.dienstplaene||[]).length,BKV&&BKV.logo?1:0,ibD(),IB.lang,ibZ()?1:0].join(',')}
 function ibSheet(){
-  const L=IB_T[IB.lang],d=ibDate(IB.day),w=IB.wx[d],en=IB.lang==='en',dt=new Date(d+'T12:00');
+  const L=IB_T[IB.lang],d=ibD(),rel=ibRel(),w=ibWx(d),en=IB.lang==='en',dt=new Date(d+'T12:00');
   const dLab=dt.toLocaleDateString(en?'en-GB':'de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const wdName=dt.toLocaleDateString(en?'en-GB':'de-CH',{weekday:'long'});
+  const title=rel===0?L.today:rel===1?L.tomorrow:L.dayIn(wdName);
   const{day,on}=ibEvents(d),s=ibSel(d),evD=day.filter(x=>s.has(x._id)),evO=on.filter(x=>s.has(x._id));
+  const hs=ibHSel(d),hints=ibHints(d).filter(h=>hs.has(h.i));
+  const desk=ibDeskTxt(d);
   const kat=x=>(IB_KAT[IB.lang][x.kategorie]||x.kategorie||'');
   const bisL=x=>{const b=new Date(x.bis+'T12:00');return L.until+' '+b.toLocaleDateString(en?'en-GB':'de-CH',{day:'numeric',month:'long'})};
   const logo=IB.logo&&BKV&&BKV.logo?`<img class="lg" src="${BKV.logo}" alt="${esc(BK_HOTEL)}">`:`<div class="lt">${esc(BK_HOTEL.toUpperCase())}</div>`;
-  const wxH=w?`<div class="wx"><div class="tmp">${w.min}° <span>/</span> ${w.max}°</div><div><b>${esc(IB_WX[IB.lang][w.code]||'')}</b><div class="sm">${w.pp!=null?esc(L.rain)+' '+w.pp+'% · ':''}${esc(L.sunrise)} ${esc(w.rise)} · ${esc(L.sunset)} ${esc(w.set)}</div>${(()=>{const c=ibConds(d),a=[];if(c.has('regen'))a.push(L.umb);if(c.has('schnee'))a.push(L.snow);else if(w.max<=3)a.push(L.cold);return a.length?`<div class="sm em">${esc(a.join(' '))}</div>`:''})()}</div></div>`:'';
+  const wxH=w?`<div class="wx">${w.min!=null&&w.max!=null?`<div class="tmp">${w.min}° <span>/</span> ${w.max}°</div>`:''}<div><b>${esc(w.sum)}</b><div class="sm">${[w.pp!=null?esc(L.rain)+' '+w.pp+'%':'',w.rise?esc(L.sunrise)+' '+esc(w.rise):'',w.set?esc(L.sunset)+' '+esc(w.set):''].filter(Boolean).join(' · ')}</div>${(()=>{const c=ibConds(d),a=[];if(c.has('regen'))a.push(L.umb);if(c.has('schnee'))a.push(L.snow);else if(w.max!=null&&w.max<=3)a.push(L.cold);return a.length?`<div class="sm em">${esc(a.join(' '))}</div>`:''})()}</div></div>`:'';
   const evRow=x=>`<li><span class="t">${esc(x.zeit&&/^\d/.test(x.zeit)?x.zeit:'')}</span><span><b>${esc(x.titel)}</b>${x._tip?` <i class="pk">◆ ${esc(L.pick)}</i>`:''}<br><span class="sm">${esc([x.ort,kat(x)].filter(Boolean).join(' · '))}</span></span></li>`;
-  const onRow=x=>`<li><b>${esc(x.titel)}</b><br><span class="sm">${esc([x.ort,x.zeit&&/^\d/.test(x.zeit)?L.daily+' '+x.zeit:'',bisL(x)].filter(Boolean).join(' · '))}</span></li>`;
+  const onRow=x=>`<li><b>${esc(x.titel)}</b><br><span class="sm">${esc((x._txt!=null?[x.ort,x._txt]:[x.ort,x.zeit&&/^\d/.test(x.zeit)?L.daily+' '+x.zeit:'',x.bis?bisL(x):'']).filter(Boolean).join(' · '))}</span></li>`;
   const tips=ibTipsText().split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{const[a,...r]=p.split('\n');return `<div class="tip"><h4>${esc(a)}</h4>${r.length?`<p>${esc(r.join(' '))}</p>`:''}</div>`}).join('');
   const know=[L.tram,dt.getDay()===0?L.sun:'',L.sos].filter(Boolean);
-  return `<!DOCTYPE html><html lang="${IB.lang}"><head><meta charset="utf-8"><title>${esc(en?L.today:L.today)} · ${esc(dLab)}</title>
+  const cmp=ibCmPages();
+  return `<!DOCTYPE html><html lang="${IB.lang}"><head><meta charset="utf-8"><title>${esc(title)} · ${esc(dLab)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html{font-size:calc(var(--k,1) * 14.5px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#fff;color:#22201c;font:300 1rem/1.45 Jost,system-ui,sans-serif}
-.pg{width:210mm;height:297mm;padding:13mm 16mm 11mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
-.pg::before{content:"";position:absolute;inset:6mm;border:.4mm solid #c9a66b;pointer-events:none}
-.pg::after{content:"";position:absolute;inset:7.2mm;border:.15mm solid #c9a66b;pointer-events:none}
+@media screen{body{background:#e6e0d6}.pg+.pg{margin-top:12px}}
+@media print{.pg{break-after:page}.pg:last-child{break-after:auto}}
+.pg{width:210mm;height:297mm;padding:13mm 16mm 11mm;display:flex;flex-direction:column;overflow:hidden;position:relative;background:#fff}
+.pg.tx::before{content:"";position:absolute;inset:6mm;border:.4mm solid #c9a66b;pointer-events:none}
+.pg.tx::after{content:"";position:absolute;inset:7.2mm;border:.15mm solid #c9a66b;pointer-events:none}
+.pg.cm{padding:0}.pg.cm img{width:100%;height:100%;object-fit:contain;display:block}
 header{text-align:center;margin-bottom:1.1rem}
 .lg{max-height:20mm;max-width:70mm}
 .lt{font:500 1rem/1 Jost,sans-serif;letter-spacing:.32em;color:#8a6a3e;padding-top:2mm}
@@ -3485,6 +3553,8 @@ header{text-align:center;margin-bottom:1.1rem}
 h1{font:400 2.7rem/1.05 'Cormorant Garamond',Georgia,serif;margin:0}
 .dt{font:italic 400 1.25rem 'Cormorant Garamond',Georgia,serif;color:#6b655c;margin-top:.15rem}
 .rule{width:44px;height:1px;background:#c9a66b;margin:.8rem auto 0}
+.desk{display:inline-block;margin-top:.7rem;padding:.3rem 1rem;border:1px solid #c9a66b;font-size:.8rem;letter-spacing:.06em;color:#22201c}
+.desk b{font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums}.desk .sm{display:block;font-size:.7rem;letter-spacing:0;margin-top:.05rem}
 h2{font:500 1.35rem/1.1 'Cormorant Garamond',Georgia,serif;color:#8a6a3e;margin:0 0 .45rem;padding-bottom:.25rem;border-bottom:1px solid #e8e0d2}
 h4{font:500 1.12rem/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 .1rem}
 .sm{font-size:.82rem;color:#6b655c}.em{color:#8a6a3e;margin-top:.15rem}
@@ -3499,71 +3569,89 @@ ul{list-style:none;margin:0 0 .9rem;padding:0}
 .on li{padding:.25rem 0}
 .tip{margin-bottom:.7rem}.tip p{margin:0;font-size:.9rem}
 .note{font:italic 400 1.12rem/1.35 'Cormorant Garamond',Georgia,serif;border-left:2px solid #c9a66b;padding:.1rem 0 .1rem .8rem;margin:0 0 .9rem}
-.know li{font-size:.84rem;padding:.2rem 0 .2rem 1rem;position:relative}.know li::before{content:"◆";position:absolute;left:0;top:.28rem;font-size:.55rem;color:#c9a66b}
+.know li,.brief li{font-size:.84rem;padding:.2rem 0 .2rem 1rem;position:relative}.know li::before,.brief li::before{content:"◆";position:absolute;left:0;top:.28rem;font-size:.55rem;color:#c9a66b}
+.brief li.warn{color:#8a2f25}
 .none{color:#6b655c;font-style:italic}
 footer{text-align:center;margin-top:.6rem;padding-top:.6rem;border-top:1px solid #e8e0d2}
 footer p{margin:0}.ft1{font:italic 400 1.1rem 'Cormorant Garamond',Georgia,serif}.ft2{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6a3e;margin-top:.25rem!important}
-</style></head><body><div class="pg">
-<header>${logo}<div class="kick">${esc(L.kick)}</div><h1>${esc(IB.day?L.tomorrow:L.today)}</h1><div class="dt">${esc(dLab)}</div><div class="rule"></div></header>
+</style></head><body><div class="pg tx">
+<header>${logo}<div class="kick">${esc(L.kick)}</div><h1>${esc(title)}</h1><div class="dt">${esc(dLab)}</div>${desk?`<div class="desk">${esc(L.desk(rel))}: <b>${esc(desk)}</b><span class="sm">${esc(L.deskNo)}</span></div>`:'<div class="rule"></div>'}</header>
 <div class="cols"><div>
 ${w?`<h2>${esc(L.wx)}</h2>${wxH}`:''}
-<h2>${esc(IB.day?L.hlT:L.hl)}</h2>${evD.length?`<ul class="ev">${evD.map(evRow).join('')}</ul>`:`<p class="none">${esc(L.none)}</p>`}
+<h2>${esc(rel===0?L.hl:rel===1?L.hlT:L.hlO)}</h2>${evD.length?`<ul class="ev">${evD.map(evRow).join('')}</ul>`:`<p class="none">${esc(L.none)}</p>`}
 ${evO.length?`<h2>${esc(L.on)}</h2><ul class="on">${evO.map(onRow).join('')}</ul>`:''}
 </div><div>
 ${IB.note.trim()?`<h2>${esc(L.note)}</h2><p class="note">${esc(IB.note.trim())}</p>`:''}
+${hints.length?`<h2>${esc(rel===0?L.brief:L.briefO)}</h2><ul class="brief">${hints.map(h=>`<li${h.warn?' class="warn"':''}>${esc(h.txt)}</li>`).join('')}</ul>`:''}
 ${tips?`<h2>${esc(L.tips)}</h2>${tips}`:''}
 <h2>${esc(L.know)}</h2><ul class="know">${know.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 </div></div>
-<footer><p class="ft1">${esc(IB.ext.trim()?L.ext(IB.ext.trim()):L.extNo)} ${esc(L.foot)}</p><p class="ft2">${esc(BK_HOTEL)} · Beethovenstrasse 21 · 8002 ${IB.lang==='en'?'Zurich':'Zürich'}</p></footer>
-</div></body></html>`;
+<footer><p class="ft1">${esc(IB.ext.trim()?L.ext(IB.ext.trim()):desk?L.extTeam:L.extNo)} ${esc(L.foot)}</p><p class="ft2">${esc(BK_HOTEL)} · Beethovenstrasse 21 · 8002 ${IB.lang==='en'?'Zurich':'Zürich'}</p></footer>
+</div>${cmp.map(u=>`<div class="pg cm"><img src="${u}" alt="City Map"></div>`).join('')}</body></html>`;
 }
 function ibFit(fr){try{const doc=fr.contentDocument,pg=doc&&doc.querySelector('.pg');if(!pg)return;let k=1;doc.documentElement.style.setProperty('--k',k);
   const cols=pg.querySelector('.cols'),over=()=>pg.scrollHeight>pg.clientHeight+1||(cols&&[...cols.children].some(c=>c.scrollHeight>c.clientHeight+1));
   while(over()&&k>.7){k=Math.round((k-.03)*100)/100;doc.documentElement.style.setProperty('--k',k)}
-  IB.k=k;const w=$('#ibFit');if(w)w.textContent=k<1?'Schrift für eine Seite verkleinert ('+Math.round(k*100)+' %). Weniger Events wählen für grössere Schrift.':'Passt auf eine A4-Seite.';
+  IB.k=k;IB.np=doc.querySelectorAll('.pg').length||1;ibScale();
+  const w=$('#ibFit');if(w)w.textContent=(k<1?'Schrift für eine Seite verkleinert ('+Math.round(k*100)+' %). Weniger Events oder Hinweise wählen für grössere Schrift.':'Seite 1 passt auf eine A4-Seite.')+(IB.np>1?' Insgesamt '+IB.np+' Seiten (beidseitig drucken).':'');
   if(w)w.className='hint'+(k<=.73?' ibwarn':'')}catch(e){}}
-function ibScale(){const w=$('#ibPv'),fr=$('#ibFr');if(!w||!fr)return;const s=w.clientWidth/794;fr.style.transform='scale('+s+')';w.style.height=(1123*s)+'px'}
+function ibScale(){const w=$('#ibPv'),fr=$('#ibFr');if(!w||!fr)return;const s=w.clientWidth/794,h=IB.np*1123+(IB.np-1)*12;fr.style.height=h+'px';fr.style.transform='scale('+s+')';w.style.height=(h*s)+'px'}
 function ibPaint(){const fr=$('#ibFr');if(!fr)return;
   fr.onload=()=>{const doc=fr.contentDocument;ibFit(fr);if(doc&&doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(()=>ibFit(fr))};
   fr.srcdoc=ibSheet();ibScale()}
 function ibPaintSoon(){clearTimeout(IB.timer);IB.timer=setTimeout(ibPaint,250)}
 function ibFormTips(){const t=$('#ibTips');if(t&&document.activeElement!==t)t.value=ibTipsText()}
 function ibEvList(list,s,on){if(!list.length)return `<p class="none">${on?'Keine laufenden Veranstaltungen.':'Für diesen Tag sind keine Events eingetragen.'}</p>`;
-  return `<div class="ibev">${list.map(x=>`<label class="chk"><input type="checkbox" data-ibev="${esc(x._id)}"${s.has(x._id)?' checked':''}><span><span class="t">${esc(x.zeit||'')}</span> <b data-notr>${esc(x.titel)}</b>${x._tip?' <span class="pill auto">Tipp</span>':''}<br><span class="hint" data-notr>${esc([x.ort,x.kategorie].filter(Boolean).join(' · '))}${on&&x.bis?' · bis '+esc(fmtD(x.bis)):''}</span></span></label>`).join('')}</div>`}
+  return `<div class="ibev">${list.map(x=>`<label class="chk"><input type="checkbox" data-ibev="${esc(x._id)}"${s.has(x._id)?' checked':''}><span><span class="t">${esc(x.zeit||'')}</span> <b data-notr>${esc(x.titel)}</b>${x._tip?' <span class="pill auto">Tipp</span>':''}<br><span class="hint" data-notr>${esc((x._txt!=null?[x.ort,x._txt]:[x.ort,x.kategorie]).filter(Boolean).join(' · '))}${on&&x.bis?' · bis '+esc(fmtD(x.bis)):''}</span></span></label>`).join('')}</div>`}
 function ibRender(){
-  const d=ibDate(IB.day),{day,on}=ibEvents(d),s=ibSel(d);
-  return `<div class="head" id="ibRoot"><div><h2>Gäste-Infoblatt</h2><p class="lead">Ein schönes A4-Blatt für Lobby oder Zimmer: Wetter, Highlights des Tages und Tipps. Auswählen, Text anpassen, drucken. Events im Haus erscheinen nie auf dem Blatt.</p></div></div>
+  const d=ibD(),rel=ibRel(),{day,on,zh}=ibEvents(d),s=ibSel(d),hl=ibHints(d),hs=ibHSel(d),auto=ibDeskAuto(d),segs=ibDeskSegs(d);
+  if(!ibZ())ibZLoad();
+  return `<div class="head" id="ibRoot"><div><h2>Gäste-Infoblatt</h2><p class="lead">Ein schönes A4-Blatt für Lobby oder Zimmer: Wetter, aktuelle Hinweise und Programm von „Zürich heute“, Concierge-Zeiten aus dem Dienstplan, Tipps und die City Map. Auswählen, Text anpassen, drucken. Events im Haus erscheinen nie auf dem Blatt.</p></div></div>
   <div class="bkwrap ibwrap"><form class="bkf" id="ibF" onsubmit="return false">
    <div class="row2"><label>Sprache auf dem Blatt<span class="seg"><button type="button" class="btn${IB.lang==='en'?' pri':''}" data-iblang="en" aria-pressed="${IB.lang==='en'}">English</button><button type="button" class="btn${IB.lang==='de'?' pri':''}" data-iblang="de" aria-pressed="${IB.lang==='de'}">Deutsch</button></span></label>
-   <label>Für<span class="seg"><button type="button" class="btn${IB.day===0?' pri':''}" data-ibday="0" aria-pressed="${IB.day===0}">Heute</button><button type="button" class="btn${IB.day===1?' pri':''}" data-ibday="1" aria-pressed="${IB.day===1}">Morgen</button></span></label></div>
+   <label>Für<span class="seg ibday"><button type="button" class="btn${rel===0?' pri':''}" data-ibday="0" aria-pressed="${rel===0}">Heute</button><button type="button" class="btn${rel===1?' pri':''}" data-ibday="1" aria-pressed="${rel===1}">Morgen</button><input type="date" id="ibDate" value="${esc(d)}" aria-label="Anderer Tag"${rel===null?' class="on"':''}></span></label></div>
+   <p class="hint" id="ibSrc">${zh?'Programm und Hinweise live von „Zürich heute“'+(ZH.d&&ZH.d.updated?' (Stand '+esc(zhStand())+')':'')+'.':ibZ()?'Für diesen Tag hat „Zürich heute“ noch kein Programm (plant etwa eine Woche voraus). Events kommen aus dem Bereich Events.':'„Zürich heute“ wird geladen … bis dahin Events aus dem Bereich Events.'}${IB.wxT&&!IB.wx[d]&&!ibWx(d)?' Wetter gibt es nur bis 16 Tage im Voraus.':''}</p>
    ${BKV&&BKV.logo?`<label class="chk"><input type="checkbox" id="ibLogo"${IB.logo?' checked':''}> Logo aus dem Briefkopf der Vorlagen oben zeigen</label>`:''}
-   <fieldset class="pkd"><legend>Highlights (${day.length})</legend>${ibEvList(day,s)}</fieldset>
+   <label>Concierge-Desk besetzt (aus dem Dienstplan, änderbar; leer = nicht aufs Blatt)<input id="ibDesk" value="${esc(IB.desk[d]!=null?IB.desk[d]:auto)}" placeholder="z. B. 07:30 – 22:00"></label>
+   <p class="hint" id="ibDeskH">${segs==null?'Für diesen Tag ist kein Concierge-Dienstplan eingetragen.':!segs.length?'Laut Dienstplan ist an diesem Tag kein Concierge im Dienst.':'Laut Dienstplan: '+esc(auto)+'. Auf dem Blatt stehen nur die Zeiten, keine Namen.'}${IB.desk[d]!=null?' <button type="button" class="lnk" id="ibDeskR">Wieder aus dem Dienstplan</button>':''}</p>
+   ${hl.length?`<fieldset class="pkd"><legend>Aktuelle Hinweise (${hl.length})</legend><div class="ibev">${hl.map(h=>`<label class="chk"><input type="checkbox" data-ibh="${h.i}"${hs.has(h.i)?' checked':''}><span data-notr>${esc(h.txt)}${h.wx?' <span class="hint">(steht schon beim Wetter)</span>':''}</span></label>`).join('')}</div></fieldset>`:''}
+   <fieldset class="pkd"><legend>Programm (${day.length})</legend>${ibEvList(day,s)}</fieldset>
    <fieldset class="pkd"><legend>Laufende Veranstaltungen (${on.length})</legend>${ibEvList(on,s,1)}</fieldset>
    <label>Empfehlungen (je Absatz: erste Zeile Titel, darunter Text)<textarea id="ibTips" class="big" data-notr>${esc(ibTipsText())}</textarea></label>
    <div><button type="button" class="lnk" id="ibTipsNew">Empfehlungen neu nach Wetter vorschlagen</button></div>
    <label>Persönliche Notiz (freiwillig)<textarea id="ibNote" placeholder="${IB.lang==='en'?'e.g. Tonight the Christmas lights are switched on along Bahnhofstrasse.':'z. B. Heute Abend leuchten die Lichter an der Bahnhofstrasse.'}">${esc(IB.note)}</textarea></label>
    <label>Concierge-Durchwahl auf dem Blatt (freiwillig, bleibt in diesem Browser gespeichert)<input id="ibExt" value="${esc(IB.ext)}" placeholder="z. B. 5"></label>
+   <fieldset class="pkd"><legend>Karte</legend><label class="chk"><input type="checkbox" id="ibCm"${IB.cmOn?' checked':''}> Park Hyatt City Map als Seite 2 (Sehenswürdigkeiten)</label>
+    <label class="chk"><input type="checkbox" id="ibCmB"${IB.cmBack?' checked':''}${IB.cmOn?'':' disabled'}> Rückseite mit ZVV-Netz als Seite 3</label><p class="hint" id="ibCmSt">${esc(ibCmStatus())}</p></fieldset>
    <div class="bka"><button type="button" class="btn pri" id="ibPrint">Drucken</button><button type="button" class="btn" id="ibWin">In neuem Fenster öffnen (PDF)</button></div>
   </form>
-  <div class="ibside"><div class="ibpv" id="ibPv"><iframe id="ibFr" title="Vorschau Gäste-Infoblatt" tabindex="-1"></iframe></div><p class="hint" id="ibFit" aria-live="polite"></p>${IB.wx[d]?'':'<p class="hint">Wetter wird geladen (Open-Meteo) …</p>'}</div></div>`;
+  <div class="ibside"><div class="ibpv" id="ibPv"><iframe id="ibFr" title="Vorschau Gäste-Infoblatt" tabindex="-1"></iframe></div><p class="hint" id="ibFit" aria-live="polite"></p>${ibWx(d)||IB.wxT?'':'<p class="hint">Wetter wird geladen (Open-Meteo) …</p>'}</div></div>`;
 }
+function ibCmSave(){try{localStorage.setItem('ib:cm',JSON.stringify({on:IB.cmOn,back:IB.cmBack}))}catch(e){}}
 function ibBind(m){
-  m.dataset.ibn=ibN();ibLoadWx();
+  m.dataset.ibn=ibN();ibLoadWx();ibCmLoad();
   m.querySelectorAll('[data-iblang]').forEach(b=>b.onclick=()=>{IB.lang=b.dataset.iblang;try{localStorage.setItem('ib:lang',IB.lang)}catch(e){}render()});
-  m.querySelectorAll('[data-ibday]').forEach(b=>b.onclick=()=>{IB.day=+b.dataset.ibday;render()});
+  m.querySelectorAll('[data-ibday]').forEach(b=>b.onclick=()=>{IB.date=ibAdd(todayStr(),+b.dataset.ibday);render()});
+  const dd=$('#ibDate');if(dd)dd.onchange=()=>{if(/^\d{4}-\d{2}-\d{2}$/.test(dd.value)){IB.date=dd.value;render()}};
   const lg=$('#ibLogo');if(lg)lg.onchange=()=>{IB.logo=lg.checked;ibPaint()};
-  m.querySelectorAll('[data-ibev]').forEach(c=>c.onchange=()=>{const s=ibSel(ibDate(IB.day));c.checked?s.add(c.dataset.ibev):s.delete(c.dataset.ibev);ibPaint()});
+  m.querySelectorAll('[data-ibev]').forEach(c=>c.onchange=()=>{const s=ibSel(ibD());c.checked?s.add(c.dataset.ibev):s.delete(c.dataset.ibev);ibPaint()});
+  m.querySelectorAll('[data-ibh]').forEach(c=>c.onchange=()=>{const s=ibHSel(ibD()),i=+c.dataset.ibh;c.checked?s.add(i):s.delete(i);IB.hsel[ibD()]=s;ibPaint()});
+  const dk=$('#ibDesk');dk.oninput=()=>{IB.desk[ibD()]=dk.value;ibPaintSoon()};
+  const dr=$('#ibDeskR');if(dr)dr.onclick=()=>{delete IB.desk[ibD()];render()};
   const t=$('#ibTips');t.oninput=()=>{IB.tips[ibKey()]={v:t.value,ed:true};ibPaintSoon()};
   $('#ibTipsNew').onclick=()=>{IB.tips[ibKey()]={v:ibAutoTips(),ed:false};t.value=IB.tips[ibKey()].v;ibPaint()};
   const n=$('#ibNote');n.oninput=()=>{IB.note=n.value;ibPaintSoon()};
   const x=$('#ibExt');x.oninput=()=>{IB.ext=x.value;try{localStorage.setItem('ib:ext',IB.ext)}catch(e){}ibPaintSoon()};
+  const cm=$('#ibCm'),cb=$('#ibCmB');
+  cm.onchange=()=>{IB.cmOn=cm.checked;cb.disabled=!cm.checked;ibCmSave();$('#ibCmSt').textContent=ibCmStatus();ibCmLoad();ibPaint()};
+  cb.onchange=()=>{IB.cmBack=cb.checked;ibCmSave();$('#ibCmSt').textContent=ibCmStatus();ibPaint()};
   $('#ibPrint').onclick=()=>{const fr=$('#ibFr');try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){ibWin()}};
   $('#ibWin').onclick=ibWin;
   if(!IB.ro&&window.ResizeObserver){IB.ro=new ResizeObserver(()=>ibScale())}
   if(IB.ro){IB.ro.disconnect();IB.ro.observe($('#ibPv'))}
   ibPaint();
 }
-function ibWin(){const h=ibSheet().replace('<html ','<html style="--k:'+IB.k+'" ').replace('</body>','<script>window.onload=function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){window.print()},200)})}<\/script></body>');
+function ibWin(){const h=ibSheet().replace('<html ','<html style="--k:'+IB.k+'" ').replace('</body>','<script>window.onload=function(){var im=[].slice.call(document.images).map(function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r})});Promise.all(im.concat([document.fonts?document.fonts.ready:0])).then(function(){setTimeout(function(){window.print()},200)})}<\/script></body>');
   const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const w=window.open(u,'_blank');
   if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
   setTimeout(()=>URL.revokeObjectURL(u),60000)}

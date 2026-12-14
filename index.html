@@ -602,6 +602,18 @@ dialog.abd{width:min(760px,96vw)}
  .wxdb .wxd{grid-template-columns:3.6em 30px 2.6em minmax(50px,1fr) 2.6em 3.8em;gap:8px}.wxdb .wxdx{display:none}}
 @media print{.wxh .wxst,.wxpv,.wxrad,.wxradph{display:none}}
 
+.zhb .zhwx{margin:0 0 6px;font-weight:600}
+.zhb .zhh{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:4px}
+.zhb .zhh li{display:block;font-size:14.5px;padding:4px 0 4px 10px;border-left:2px solid var(--line)}
+.zhb .zhh li.warn{border-left-color:var(--red)}
+.zhb .zhtip{font-size:11.5px;padding:0 7px;color:var(--blue);border-color:currentColor}
+.zhb .zhft{margin:6px 0 0}
+.zhfr{padding:0;overflow:hidden}
+.zhbar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.zhbar .sp{flex:1}
+.zhif{display:block;width:100%;height:calc(100vh - 150px);min-height:620px;border:0;background:#edf1f5}
+.zhown{margin:22px 0 8px}
+
 @media(prefers-reduced-motion:reduce){.tkv{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tkg[aria-hidden]{display:none}}
 /* Anzeige-Schalter in der Seitenleiste */
 .lvset{display:flex;flex-wrap:wrap;gap:6px}
@@ -681,7 +693,7 @@ const S={
  limousinen:{t:'Limousinen',g:'Tagesgeschäft',d:'Alle Fahrten mit SGS: Abholzeit, Gast, Flug und Status.',auto:'Fahrten aus dem SGS-Portal werden regelmässig automatisch übernommen (Markierung „auto“, nur lesen). Eigene Fahrten mit + Neu eintragen.',sort:'datum',
   f:[['service','Service','select',['Arrival','Departure','Transfer','Dispo']],['datum','Datum','date'],['zeit','Zeit','time'],['gast','Gast'],['zimmer','Zimmer'],['flug','Flugnummer'],['abholung','Abholort'],['ziel','Ziel'],['fahrzeug','Fahrzeug','select',['S-Klasse','V-Klasse','Maybach','GLS','Sprinter','Reisebus']],['buchung','Buchungsnr. SGS'],['preis','Preis CHF'],['status','Status','select',['Anfrage','Bestätigt','Unterwegs','Erledigt','Storniert']],['comp','Complimentary-Fahrt','check'],['notiz','Bemerkung (Gepäck, Kindersitz, Namensschild)','textarea']],
   cols:['datum','zeit','service','gast','zimmer','flug','ziel','fahrzeug','status','comp'],filt:['status','service','fahrzeug']},
- heute:{t:'Zürich Heute',g:'Tagesgeschäft',d:'Die tägliche Info-Seite: Wetter, Hinweise für den Desk und das Programm des Tages.',view:'cards',sort:'datum',desc:1,auto:'Kommt jeden Morgen automatisch (Wetter, Hinweise, Programm). Eigene Ergänzungen mit + Neu.',
+ heute:{t:'Zürich Heute',g:'Tagesgeschäft',d:'Die tägliche Info-Seite: Wetter, Hinweise für den Desk und das Programm des Tages.',view:'cards',sort:'datum',desc:1,auto:'Oben die Seite „Zürich heute“ live (Wetter, Hinweise, Programm, Museen, Kinos, Kirchen), sie aktualisiert sich laufend selbst. Darunter eigene Ergänzungen des Teams mit + Neu.',
   f:[['datum','Datum','date'],['titel','Titel'],['inhalt','Inhalt','textarea'],['datei','Datei (PDF/Bild)','file']]},
  kalender:{t:'Kalender',g:'Tagesgeschäft',d:'Termine des Teams in Tagesansicht.',view:'agenda',sort:'datum',
   f:[['datum','Datum','date'],['von','Von','time'],['bis','Bis','time'],['titel','Titel'],['ort','Ort'],['wer','Wer'],['notiz','Notiz','textarea']]},
@@ -808,6 +820,7 @@ function rows(k){
   const s=S[k],st=ST[k],q=st.q.toLowerCase();
   const td=todayStr(),past=(s.view==='agenda'||s.hidePast)&&!st.past;
   let r=D[k].filter(x=>{
+    if(k==='heute'&&x._feed)return false;
     if(past&&x.datum&&(x.bis&&x.bis>x.datum?x.bis:x.datum)<td)return false;
     for(const[f,v]of Object.entries(st.fl))if(v&&String(fv(x,f)??'')!==v)return false;
     if(!q)return true;
@@ -1462,7 +1475,7 @@ function renderStart(){
    ${cuStartBox()}
    ${ulStartBox()}
    <section class="box"><h3>Übergabe Belldesk offen <a href="#uebergabe">Alle</a></h3>${ue.length?'<ul>'+ue.map(x=>`<li><span class="t">${esc(x.schicht||'')}</span><span><span class="hint">${fmtD(x.datum)} · ${esc(x.von||'')}</span><br>${esc(x.offen||x.info||'')}</span></li>`).join('')+'</ul>':'<p class="none">Keine offenen Punkte.</p>'}</section>
-   <section class="box"><h3>Zürich Heute <a href="#heute">Alle</a></h3>${zh?`<p style="margin:0"><b>${esc(zh.titel||'')}</b> <span class="hint">${fmtD(zh.datum)}</span></p><p style="white-space:pre-wrap;margin:6px 0 0;font-size:15px">${esc(String(zh.inhalt||'').slice(0,600))}</p>${zh.datei?'<p style="margin:6px 0 0">'+fileLink(zh.datei)+'</p>':''}`:'<p class="none">Noch keine Ausgabe eingetragen.</p>'}</section>
+   ${zhStartBox()}
    <section class="box"><h3>Kalender heute <a href="#kalender">Alle</a></h3>${dashList(on('kalender'),x=>`<li><span class="t">${esc(x.von||'–')}</span><span>${esc(x.titel||'')}<br><span class="hint">${esc([x.ort,x.wer].filter(Boolean).join(' · '))}</span></span></li>`)}</section>
    <section class="box"><h3>Events heute <a href="#events">Alle</a></h3>${(()=>{const ev=D.events.filter(x=>x.datum&&x.datum<=t&&(x.bis&&x.bis>x.datum?x.bis:x.datum)>=t).sort((a,b)=>String(a.zeit||'99').localeCompare(String(b.zeit||'99'))),li=x=>`<li><span class="t">${esc(x.zeit||'–')}</span><span>${esc(x.titel||'')}<br><span class="hint">${esc(x.ort||'')}</span></span></li>`,h=ev.filter(EVH),z=ev.filter(x=>!EVH(x));
      return `<h4 class="dh evhh">Im Haus</h4>${h.length?'<ul>'+h.map(li).join('')+'</ul>':'<p class="none">Keine Events im Haus.</p>'}<h4 class="dh">Zürich</h4>${z.length?'<ul>'+z.slice(0,6).map(li).join('')+'</ul>'+(z.length>6?`<p class="hint" style="margin:4px 0 0"><a href="#events">+ ${z.length-6} weitere</a></p>`:''):'<p class="none">Nichts für heute eingetragen.</p>'}`})()}</section>
@@ -1477,6 +1490,7 @@ function renderSec(k){
   const w=canW&&db;
   let h=`<div class="head"><div><h2>${esc(s.t)}</h2><p class="lead">${esc(s.d)}</p></div></div>`;
   if(k==='limousinen')h+=sgsPanel();
+  if(k==='heute')h+=zhFrame();
   if(s.auto)h+=`<div class="auto ${s.lock?'lock':''}"><i>${s.lock?'Vertraulich':'Automatisierung'}</i><span>${esc(s.auto)}${s.link?` <a href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>`:''}</span></div>`;
   if(s.tabs){const[tf,tv]=s.tabs;h+=`<div class="bar">${tv.map(([v,t])=>`<button class="btn${(st.fl[tf]||'')===v?' pri':''}" type="button" data-rtab="${esc(v)}" aria-pressed="${(st.fl[tf]||'')===v}">${esc(t)} <span class="hint">${D[k].filter(x=>(!v||fv(x,tf)===v)&&!((s.view==='agenda'||s.hidePast)&&!st.past&&x.datum&&(x.bis&&x.bis>x.datum?x.bis:x.datum)<todayStr())).length}</span></button>`).join('')}</div>`}
   h+=`<div class="bar"><input type="search" id="q" placeholder="Suchen …" value="${esc(st.q)}" aria-label="Suchen">`;
@@ -1488,7 +1502,7 @@ function renderSec(k){
   if(s.view==='agenda'||s.hidePast)h+=`<button class="btn" id="past">${st.past?'Nur ab heute':'Vergangene zeigen'}</button>`;
   if(w)h+=`<button class="btn" id="csv">CSV einfügen</button><button class="btn pri" id="add">+ Neu</button>`;
   h+='</div>';
-  if(!r.length)h+=`<div class="empty">${D[k].length?((k==='cuebergabe'||k==='anfragen')&&!st.q&&!Object.values(st.fl).some(Boolean)&&!st.mine?'Alles erledigt, nichts mehr offen.':k==='anfragen'&&st.mine?'Dir ist gerade nichts zugeteilt.':'Keine Treffer für diese Suche.'):(loaded.has(k)?'Noch keine Einträge. '+(w?'Mit „+ Neu“ den ersten anlegen.':''):'Lädt …')}</div>`;
+  if(!r.length)h+=`<div class="empty">${k==='heute'?'Noch keine eigenen Ergänzungen. '+(w?'Mit „+ Neu“ etwas für heute ergänzen.':''):D[k].length?((k==='cuebergabe'||k==='anfragen')&&!st.q&&!Object.values(st.fl).some(Boolean)&&!st.mine?'Alles erledigt, nichts mehr offen.':k==='anfragen'&&st.mine?'Dir ist gerade nichts zugeteilt.':'Keine Treffer für diese Suche.'):(loaded.has(k)?'Noch keine Einträge. '+(w?'Mit „+ Neu“ den ersten anlegen.':''):'Lädt …')}</div>`;
   else if(s.view==='cards')h+='<div class="cards">'+r.map(x=>card(k,x)).join('')+'</div>';
   else if(s.view==='agenda'){let last='';h+='<div class="dash" style="grid-template-columns:1fr">';
     const groups={};r.forEach(x=>(groups[x.datum||'']??=[]).push(x));
@@ -2450,7 +2464,7 @@ const I18N={
 'Nichts gefunden. Anders schreiben oder weniger Wörter versuchen.':'Nothing found. Try other spelling or fewer words.',
 'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
-'Übersicht':'Overview','Wetter live':'Live weather','Standards & Training':'Standards & training','Basis (alle)':'Basics (all)','Selbst-Audit':'Self-audit','Selbst-Audit starten':'Start self-audit','Abschliessen und speichern':'Finish and save','Ergänzend':'Additional','Original (PDF)':'Original (PDF)','Basis-Standards für alle':'Basic standards for everyone','So prüft Forbes':'How Forbes inspects','Original-Audits':'Original audits','Geprüfte Forbes-Punkte':'Forbes points checked','Inhalte werden geladen':'Loading content','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+'Übersicht':'Overview','Eigene Ergänzungen des Teams':'Team additions','Noch keine eigenen Ergänzungen. ':'No team additions yet. ','Mit „+ Neu“ etwas für heute ergänzen.':'Add something for today with “+ New”.','Oben die Seite „Zürich heute“ live (Wetter, Hinweise, Programm, Museen, Kinos, Kirchen), sie aktualisiert sich laufend selbst. Darunter eigene Ergänzungen des Teams mit + Neu.':'Above, the “Zürich heute” page live (weather, notes, programme, museums, cinemas, churches); it updates itself. Below, the team’s own additions with + New.','Wetter live':'Live weather','Standards & Training':'Standards & training','Basis (alle)':'Basics (all)','Selbst-Audit':'Self-audit','Selbst-Audit starten':'Start self-audit','Abschliessen und speichern':'Finish and save','Ergänzend':'Additional','Original (PDF)':'Original (PDF)','Basis-Standards für alle':'Basic standards for everyone','So prüft Forbes':'How Forbes inspects','Original-Audits':'Original audits','Geprüfte Forbes-Punkte':'Forbes points checked','Inhalte werden geladen':'Loading content','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
 'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
 // Flughafen & HB
@@ -3861,6 +3875,52 @@ function trnGs(){const o=[['standards','Standards & Training','Forbes Travel Gui
   TRN_D.rs.forEach(x=>o.push(['standards','Rollenspiel · '+x[1],x[3]+' Training']));
   TRN_D.cl.forEach(x=>o.push(['standards','Checkliste · '+x[1],x[2].map(p=>p[0]).join(' ')]));
   return o}
+// ---- Zürich heute: Moritz' eigene Seite direkt eingebunden (14.12.2026) ----
+// Quelle: https://behindthedesk.github.io/zuerich-heute/ (gleiche Domain, aktualisiert sich selbst laufend).
+// #heute zeigt die Seite im Rahmen, die Übersicht liest data.json live. Feed heute.json bleibt nur Ersatz (Wetter-Tipps, Infoblatt).
+const ZH_URL='https://behindthedesk.github.io/zuerich-heute/';
+const ZH={d:null,t:0,busy:false,err:false};
+const zhL=(de,en)=>{try{return LANG==='en'?en:de}catch(e){return de}};
+const zhF=(o,k)=>zhL(o&&o[k],(o&&o[k+'_en'])||(o&&o[k]))||'';
+function zhLang(){try{localStorage.setItem('zuerich-heute-lang',LANG==='en'?'en':'de')}catch(e){}}
+async function zhLoad(force){
+  if(ZH.busy||(!force&&ZH.d&&Date.now()-ZH.t<10*60*1000))return;
+  ZH.busy=true;
+  try{const r=await fetch(ZH_URL+'data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d||!Array.isArray(d.days))throw 0;ZH.d=d;ZH.err=false}
+  catch(e){ZH.err=true}
+  ZH.t=Date.now();ZH.busy=false;
+  if(route()==='start'){const b=document.getElementById('zhBox');if(b&&!($('#dlg')&&$('#dlg').open))b.outerHTML=zhStartBox()}}
+function zhDay(){return ZH.d?(ZH.d.days.find(x=>x.date===todayStr())||null):null}
+function zhStand(){const u=ZH.d&&ZH.d.updated;if(!u)return '';const d=new Date(u);if(isNaN(d))return '';
+  return d.toLocaleString(zhL('de-CH','en-GB'),{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}
+function zhWx(w){if(!w)return '';const p=[zhF(w,'summary')];
+  if(w.min!=null&&w.max!=null)p.push(w.min+zhL(' bis ',' to ')+w.max+' °C');
+  if(w.rain_mm)p.push(zhL('Regen ','Rain ')+String(w.rain_mm).replace('.',zhL(',','.'))+' mm');
+  if(w.wind_kmh)p.push(zhL('Wind ','Wind ')+w.wind_kmh+' km/h');
+  return p.filter(Boolean).join(' · ')}
+// Kasten auf der Übersicht
+function zhStartBox(){
+  if(!ZH.d&&!ZH.err)zhLoad();
+  const day=zhDay(),head=`<h3>${zhL('Zürich Heute','Zurich Today')} <a href="#heute">${zhL('Ganze Seite','Full page')}</a></h3>`;
+  if(!day){
+    const zh=[...(D.heute||[])].sort((a,b)=>String(b.datum||'').localeCompare(String(a.datum||'')))[0];
+    const body=zh?`<p style="margin:0"><b>${esc(zh.titel||'')}</b> <span class="hint">${fmtD(zh.datum)}</span></p><p style="white-space:pre-wrap;margin:6px 0 0;font-size:15px">${esc(String(zh.inhalt||'').slice(0,600))}</p>`
+      :`<p class="none">${ZH.err?zhL('Seite gerade nicht erreichbar.','Page not reachable right now.'):zhL('Lädt …','Loading …')}</p>`;
+    return `<section class="box zhb" id="zhBox" data-notr>${head}${body}</section>`}
+  const ev=day.events||[],max=7,hints=day.hints||[];
+  return `<section class="box zhb" id="zhBox" data-notr>${head}
+   ${day.weather?`<p class="zhwx">${esc(zhWx(day.weather))}</p>`:''}
+   ${hints.length?`<ul class="zhh">${hints.map(h=>`<li class="${h.level==='warn'?'warn':''}">${esc(zhF(h,'text'))}</li>`).join('')}</ul>`:''}
+   ${ev.length?`<h4 class="dh">${zhL('Programm','Programme')} <span class="hint">${ev.length}</span></h4><ul>${ev.slice(0,max).map(e=>`<li><span class="t">${esc(e.time||'')}</span><span>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(zhF(e,'title'))}</a>`:esc(zhF(e,'title'))}${e.pick?` <span class="pill zhtip">${zhL('Tipp','Tip')}</span>`:''}<br><span class="hint">${esc(zhF(e,'venue'))}</span></span></li>`).join('')}</ul>${ev.length>max?`<p class="hint" style="margin:6px 0 0"><a href="#heute">${zhL('+ '+(ev.length-max)+' weitere','+ '+(ev.length-max)+' more')}</a></p>`:''}`:''}
+   <p class="hint zhft">${zhStand()?zhL('Stand ','As of ')+esc(zhStand()):''}</p></section>`}
+// Rahmen oben auf #heute
+function zhFrame(){zhLang();
+  return `<section class="box zhfr" data-notr><div class="zhbar"><span class="hint">${zhL('Live von der Seite „Zürich heute“, aktualisiert sich selbst.','Live from the “Zürich heute” page, updates itself.')}</span>
+   <span class="sp"></span><button class="btn sm" type="button" id="zhRel">${zhL('Neu laden','Reload')}</button><a class="btn sm" href="${ZH_URL}" target="_blank" rel="noopener">${zhL('In neuem Tab öffnen ↗','Open in new tab ↗')}</a></div>
+   <iframe id="zhIf" class="zhif" src="${ZH_URL}" title="${zhL('Zürich heute','Zurich today')}" loading="eager"></iframe></section>
+   <h3 class="zhown">${zhL('Eigene Ergänzungen des Teams','Team additions')}</h3>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#zhRel');if(!b)return;zhLang();const f=$('#zhIf');if(f)f.src=ZH_URL+'?t='+Date.now()});
+setInterval(()=>{if(document.visibilityState==='visible'&&route()==='start')zhLoad()},10*60*1000);
 function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

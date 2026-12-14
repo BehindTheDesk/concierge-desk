@@ -659,6 +659,38 @@ dialog.abd{width:min(760px,96vw)}
 @media(max-width:900px){.xmg{display:none}.xmhat{width:24px;height:21px;left:-6px;top:-11px}}
 @media print{.tick,#xmS,.xmsl,.xmg,.xmhat{display:none!important}}
 
+/* Eingang (nur Admin) */
+.egup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
+.egdrop{border:1.5px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.egdrop:hover,.egdrop:focus-visible,.egdrop.on{border-color:var(--blue);background:var(--soft);outline:none}
+.egdrop p{margin:4px 0}.egdi{font-size:28px;line-height:1;color:var(--blue)}
+.egsel{grid-column:1}.egsel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.egsel li{display:flex;align-items:center;gap:8px;font-size:14px}
+.egnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.egform{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;gap:10px}
+.egform label{display:flex;flex-direction:column;gap:4px}
+.egtx summary{cursor:pointer;font-size:14px;margin-bottom:6px}
+.egact{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.egbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.egbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.egbad{color:var(--red);font-size:12px}
+.egtabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 10px}
+.egt{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
+.egt.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.egt b{font-weight:600;margin-left:2px}
+.egerr{color:var(--red)}
+.eglist{display:flex;flex-direction:column;gap:8px}
+.egrow{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.egic{flex:none;min-width:34px;height:34px;padding:0 4px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:.03em;background:var(--soft);color:var(--blue)}
+.egsel .egic{min-width:28px;height:24px;font-size:10px}
+.egb{flex:1;min-width:0}.egh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.egh b{overflow-wrap:anywhere}
+.egst{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.st-neu .egst{background:var(--soft);color:var(--ink)}.st-arbeit .egst{background:var(--soft);color:var(--blue)}
+.st-frage .egst{background:var(--red);color:var(--bg)}.st-frage{border-color:var(--red)}
+.st-erledigt .egst{background:var(--ok);color:var(--bg)}.st-erledigt{opacity:.85}
+.egno,.egan{margin:6px 0 0;font-size:14px;white-space:pre-wrap}.egan span{font-weight:600}
+.egrep{display:flex;gap:8px;margin-top:8px;align-items:flex-end}.egrep textarea{flex:1}
+.egx{flex:none}
+@media(max-width:760px){.egup{grid-template-columns:1fr}.egform,.egsel{grid-column:1;grid-row:auto}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .sgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 20px;border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:16px;background:light-dark(#fff,#1a1816)}.sgs .comp{display:flex;gap:14px;align-items:center}.sgs .big{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1;color:var(--blue)}.sgs .rules{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}.sgs .rules b{font-weight:600}.sgs details{grid-column:1/-1}.sgs summary{cursor:pointer;color:var(--blue);min-height:32px}.sgs td,.sgs th{cursor:default}.sgs td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:700px){.sgs{grid-template-columns:1fr}}
 .toast{transition:none}}
@@ -838,14 +870,14 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive','eingang'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
   h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a><a href="#notfall" class="ntnav ${cur==='notfall'?'on':''}"><span class="ntx" aria-hidden="true">+</span>Notfall</a><div class="grp">Live</div><a href="#wetterlive" class="${cur==='wetterlive'?'on':''}">Wetter live</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#tram" class="${cur==='tram'?'on':''}">Tram & Bus</a><a href="#flug" class="${cur==='flug'?'on':''}">Flugstatus</a><a href="#ski" class="${cur==='ski'?'on':''}">Ski & Bergbahnen</a><a href="#webcams" class="${cur==='webcams'?'on':''}">Webcams</a>`;
   for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`+(NAVX[g]||[]).map(([r,t])=>`<a href="#${r}" class="${cur===r?'on':''}">${esc(t)}</a>`).join('')}
     h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:k==='urlaub'?ulAbs(D[k]).length:k==='anfragen'?agOpen().length:D[k].length)||''}</span></a>`}
-  if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
+  if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#eingang" class="${cur==='eingang'?'on':''}">Eingang<span class="n">${egOpenN()||''}</span></a><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
   $('#nav').innerHTML=user?h:'';nfUi();
   $('#who').innerHTML=user?`<span>Angemeldet als<br>${esc(user.email||'')}</span><button id="logout" type="button">Abmelden</button>${langBtns()}${lvSettings()}`:'';tkStart();
   const lo=$('#logout');if(lo)lo.onclick=()=>auth.signOut();
@@ -1555,7 +1587,7 @@ function render(){
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
@@ -1565,6 +1597,7 @@ function render(){
   if(k==='standards'){trnBind(m);return}
   if(k==='infoblatt'){ibBind(m);return}
   if(k==='daten'){bindDaten();return}
+  if(k==='eingang'){bindEingang(m);return}
   if(k==='karte'){bindKarte();return}
   if(k==='paket'){bindPaket();return}
   if(k==='taxi'){bindTaxi();return}
@@ -2465,7 +2498,7 @@ const I18N={
 'Nichts gefunden. Anders schreiben oder weniger Wörter versuchen.':'Nothing found. Try other spelling or fewer words.',
 'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
-'Übersicht':'Overview','Eigene Ergänzungen des Teams':'Team additions','Noch keine eigenen Ergänzungen. ':'No team additions yet. ','Mit „+ Neu“ etwas für heute ergänzen.':'Add something for today with “+ New”.','Oben die Seite „Zürich heute“ live (Wetter, Hinweise, Programm, Museen, Kinos, Kirchen), sie aktualisiert sich laufend selbst. Darunter eigene Ergänzungen des Teams mit + Neu.':'Above, the “Zürich heute” page live (weather, notes, programme, museums, cinemas, churches); it updates itself. Below, the team’s own additions with + New.','Wetter live':'Live weather','Standards & Training':'Standards & training','Basis (alle)':'Basics (all)','Selbst-Audit':'Self-audit','Selbst-Audit starten':'Start self-audit','Abschliessen und speichern':'Finish and save','Ergänzend':'Additional','Original (PDF)':'Original (PDF)','Basis-Standards für alle':'Basic standards for everyone','So prüft Forbes':'How Forbes inspects','Original-Audits':'Original audits','Geprüfte Forbes-Punkte':'Forbes points checked','Inhalte werden geladen':'Loading content','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+'Übersicht':'Overview','Eigene Ergänzungen des Teams':'Team additions','Noch keine eigenen Ergänzungen. ':'No team additions yet. ','Mit „+ Neu“ etwas für heute ergänzen.':'Add something for today with “+ New”.','Oben die Seite „Zürich heute“ live (Wetter, Hinweise, Programm, Museen, Kinos, Kirchen), sie aktualisiert sich laufend selbst. Darunter eigene Ergänzungen des Teams mit + Neu.':'Above, the “Zürich heute” page live (weather, notes, programme, museums, cinemas, churches); it updates itself. Below, the team’s own additions with + New.','Wetter live':'Live weather','Standards & Training':'Standards & training','Basis (alle)':'Basics (all)','Selbst-Audit':'Self-audit','Selbst-Audit starten':'Start self-audit','Abschliessen und speichern':'Finish and save','Ergänzend':'Additional','Original (PDF)':'Original (PDF)','Basis-Standards für alle':'Basic standards for everyone','So prüft Forbes':'How Forbes inspects','Original-Audits':'Original audits','Geprüfte Forbes-Punkte':'Forbes points checked','Inhalte werden geladen':'Loading content','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Eingang':'Inbox','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
 'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
 // Flughafen & HB
@@ -4009,6 +4042,110 @@ function zhFrame(){zhLang();
    <h3 class="zhown">${zhL('Eigene Ergänzungen des Teams','Team additions')}</h3>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#zhRel');if(!b)return;zhLang();const f=$('#zhIf');if(f)f.src=ZH_URL+'?t='+Date.now()});
 setInterval(()=>{if(document.visibilityState==='visible'&&route()==='start')zhLoad()},10*60*1000);
+// ---- Eingang (nur Admin): Vorlagen hochladen, sie werden regelmässig abgeholt, bearbeitet und auf die Seite gestellt (14.12.2026) ----
+// Dateien gehen gestückelt (je < 1 MB) nach Firestore „eingang_teile“, der Eintrag selbst nach „eingang“ (zuletzt geschrieben,
+// damit nur vollständige Uploads abgeholt werden). Status: neu → arbeit → erledigt | frage (Rückfrage, Antwort hier → wieder neu).
+const EG={list:[],sub:null,busy:false,msg:'',flt:'offen',files:[]};
+const EG_CH=700000,EG_MAX=25*1024*1024;
+const EG_ZIEL=[['','Bitte einordnen (ich entscheide)'],['outlook','Outlook-Template'],['baukasten','Antwort-Baukasten (Bestätigung, Brief)'],['restaurant','Restaurant (Vorlage, Infos)'],['pdf','PDF-Vorlage / Broschüre'],['infoblatt','Gäste-Infoblatt / Map'],['touren','Touren'],['standards','Standards & Training'],['sonst','Sonstiges']];
+const EG_ST={neu:['Neu','Wartet auf Abholung'],arbeit:['In Arbeit','Abgeholt, wird bearbeitet'],frage:['Rückfrage','Bitte unten antworten'],erledigt:['Erledigt','Ist auf der Seite']};
+function egStart(){if(EG.sub||!db||!isAdmin())return;
+  EG.sub=db.collection('eingang').orderBy('_t','desc').limit(300).onSnapshot(s=>{EG.list=s.docs.map(d=>({...d.data(),_id:d.id}));
+    if(route()==='eingang'&&!EG.busy&&!egTyping())render();else nav(route())},e=>{EG.err=e&&e.code||'fehler';if(route()==='eingang')render()});
+  unsubs.push(()=>{try{EG.sub()}catch(e){}EG.sub=null})}
+function egTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('#egRoot')&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&a.value)}
+function egOpenN(){return EG.list.filter(x=>x.status==='frage').length}
+function egSize(n){n=+n||0;return n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' MB':n>=1024?Math.round(n/1024)+' KB':n+' B'}
+function egWhen(t){if(!t)return '';const d=new Date(t);return d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}
+function egIcon(x){const n=String(x.name||'').toLowerCase();if(x.art==='text')return 'T';if(/\.pdf$/.test(n))return 'PDF';if(/\.(docx?|rtf|odt)$/.test(n))return 'W';if(/\.(xlsx?|csv)$/.test(n))return 'X';if(/\.(msg|oft|eml)$/.test(n))return '@';if(/^image\//.test(x.typ||'')||/\.(jpe?g|png|heic|webp|gif)$/.test(n))return 'IMG';return '·'}
+function renderEingang(){
+  if(!isAdmin())return `<div class="head"><div><h2>Eingang</h2><p class="lead">Dieser Bereich ist nur für die verantwortliche Person.</p></div></div>`;
+  egStart();
+  const L=EG.list,cnt=s=>L.filter(x=>x.status===s).length,flt=EG.flt;
+  const rows=L.filter(x=>flt==='alle'||(flt==='offen'?x.status!=='erledigt':x.status===flt));
+  const tab=(k,t,n)=>`<button type="button" class="egt ${flt===k?'on':''}" data-egf="${k}">${esc(t)}${n?` <b>${n}</b>`:''}</button>`;
+  return `<div id="egRoot"><div class="head"><div><h2>Eingang</h2><p class="lead">Vorlagen, Word-Dateien, PDFs, Fotos oder Text hier hineinlegen. Sie werden regelmässig abgeholt, aufbereitet (Gästenamen werden durch Platzhalter ersetzt) und auf die Seite gestellt. Den Stand siehst du unten. Nur für dich sichtbar.</p></div></div>
+  <section class="box egup">
+   <div class="egdrop" id="egDrop" tabindex="0" role="button" aria-label="Dateien auswählen">
+    <input type="file" id="egF" multiple hidden>
+    <div class="egdi" aria-hidden="true">⇪</div>
+    <p><b>Dateien hierher ziehen</b> oder <u>auswählen</u></p>
+    <p class="hint">Mehrere auf einmal möglich, bis ${egSize(EG_MAX)} pro Datei. Auch Strg+V für Bilder.</p>
+   </div>
+   <div id="egList" class="egsel">${egSelHtml()}</div>
+   <div class="egform">
+    <label for="egZ">Wohin gehört es?<select id="egZ">${EG_ZIEL.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('')}</select></label>
+    <label for="egN">Notiz (freiwillig)<textarea id="egN" rows="2" placeholder="z. B. „Neue Bestätigung für Kronenhalle, alte ersetzen“"></textarea></label>
+    <details class="egtx"><summary>Stattdessen Text einfügen</summary><label for="egT">Text der Vorlage<textarea id="egT" rows="6" placeholder="Vorlage hier einfügen"></textarea></label><label for="egTN">Titel<input id="egTN" placeholder="z. B. Spa-Bestätigung"></label></details>
+    <div class="egact"><button class="btn pri" id="egGo" type="button" ${EG.busy?'disabled':''}>Abschicken</button><span class="hint" id="egMsg" aria-live="polite">${esc(EG.msg)}</span></div>
+    <div class="egbar" id="egBar" hidden><i></i></div>
+   </div>
+  </section>
+  <div class="egtabs">${tab('offen','Offen',L.filter(x=>x.status!=='erledigt').length)}${tab('frage','Rückfragen',cnt('frage'))}${tab('erledigt','Erledigt',0)}${tab('alle','Alle',0)}</div>
+  ${EG.err?`<p class="hint egerr">Der Eingang ist noch nicht freigeschaltet (Datenbank-Regeln). ${EG.err==='permission-denied'?'Die neuen Regeln müssen einmal in Firebase eingefügt werden.':''}</p>`:''}
+  <div class="eglist">${rows.length?rows.map(egRow).join(''):`<p class="none">${flt==='erledigt'?'Noch nichts erledigt.':flt==='frage'?'Keine Rückfragen.':'Der Eingang ist leer.'}</p>`}</div></div>`;
+}
+function egSelHtml(){if(!EG.files.length)return '';
+  return `<ul>${EG.files.map((f,i)=>`<li><span class="egic">${egIcon({name:f.name,typ:f.type})}</span><span class="egnm">${esc(f.name)}</span><span class="hint">${egSize(f.size)}</span>${f.size>EG_MAX?'<span class="egbad">zu gross</span>':''}<button type="button" class="btn sm" data-egrm="${i}" aria-label="Entfernen">×</button></li>`).join('')}</ul>`}
+function egRow(x){const st=EG_ST[x.status]||[x.status||'?',''],z=(EG_ZIEL.find(a=>a[0]===x.ziel)||[,''])[1];
+  return `<article class="egrow st-${esc(x.status||'')}" data-egid="${esc(x._id)}">
+   <span class="egic">${egIcon(x)}</span>
+   <div class="egb"><div class="egh"><b>${esc(x.name||'Text')}</b><span class="egst">${esc(st[0])}</span></div>
+    <div class="hint">${egWhen(x._t)}${x.groesse?' · '+egSize(x.groesse):''}${z&&x.ziel?' · '+esc(z):''}</div>
+    ${x.notiz?`<p class="egno">${esc(x.notiz)}</p>`:''}
+    ${x.antwort?`<p class="egan"><span>${x.status==='frage'||(x.replik&&x.status!=='erledigt')?'Rückfrage':'Rückmeldung'}:</span> ${esc(x.antwort)}</p>`:''}
+    ${x.replik&&x.status!=='frage'?`<p class="egno"><span class="hint">Deine Antwort:</span> ${esc(x.replik)}</p>`:''}
+    ${x.status==='frage'?`<div class="egrep"><textarea rows="2" data-egrt="${esc(x._id)}" placeholder="Antwort"></textarea><button class="btn sm pri" type="button" data-egrp="${esc(x._id)}">Antworten</button></div>`:''}
+   </div>
+   <div class="egx">${x.status!=='arbeit'?`<button class="btn sm" type="button" data-egdel="${esc(x._id)}">${x.status==='erledigt'?'Ausblenden':'Löschen'}</button>`:''}</div>
+  </article>`}
+function egAddFiles(fl){for(const f of fl)if(f&&!EG.files.some(g=>g.name===f.name&&g.size===f.size&&g.lastModified===f.lastModified))EG.files.push(f);const l=$('#egList');if(l){l.innerHTML=egSelHtml();egBindSel()}}
+function egBindSel(){document.querySelectorAll('[data-egrm]').forEach(b=>b.onclick=()=>{EG.files.splice(+b.dataset.egrm,1);$('#egList').innerHTML=egSelHtml();egBindSel()})}
+function egSetMsg(t){EG.msg=t;const m=$('#egMsg');if(m)m.textContent=t}
+function egBar(p){const b=$('#egBar');if(!b)return;b.hidden=p==null;if(p!=null)b.firstChild.style.width=Math.round(p*100)+'%'}
+function egB64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+async function egSend(){if(EG.busy)return;
+  const ziel=$('#egZ').value,notiz=$('#egN').value.trim(),tx=($('#egT')||{}).value||'',tn=(($('#egTN')||{}).value||'').trim();
+  const files=EG.files.filter(f=>f.size<=EG_MAX&&f.size>0);
+  if(!files.length&&!tx.trim()){egSetMsg(EG.files.length?'Die Dateien sind zu gross oder leer.':'Bitte zuerst Dateien wählen oder Text einfügen.');return}
+  EG.busy=true;$('#egGo').disabled=true;fxBusy&&fxBusy(1);
+  const base={ziel,notiz,status:'neu',von:user.email||'',_by:user.email||''};
+  let ok=0,fail=0;const total=files.reduce((a,f)=>a+f.size,0)||1;let done=0;
+  try{
+    if(tx.trim()){egSetMsg('Text wird geschickt …');
+      await db.collection('eingang').add({...base,art:'text',name:tn||'Text-Vorlage',text:tx.slice(0,800000),groesse:new Blob([tx]).size,teile:0,_t:Date.now()});ok++}
+    for(const f of files){egSetMsg(`Lädt ${f.name} …`);
+      const ref=db.collection('eingang').doc(),b64=egB64(await f.arrayBuffer()),n=Math.ceil(b64.length/EG_CH);
+      try{for(let i=0;i<n;i++){await db.collection('eingang_teile').doc(ref.id+'_'+i).set({eid:ref.id,i,data:b64.slice(i*EG_CH,(i+1)*EG_CH),_by:user.email||''});
+          egBar((done+f.size*(i+1)/n)/total)}
+        await ref.set({...base,art:'datei',name:f.name,typ:f.type||'',groesse:f.size,teile:n,_t:Date.now()});ok++}
+      catch(e){fail++;for(let i=0;i<n;i++){try{await db.collection('eingang_teile').doc(ref.id+'_'+i).delete()}catch(_){}}if(e&&e.code==='permission-denied'){EG.err='permission-denied';break}}
+      done+=f.size;egBar(done/total)}
+  }catch(e){fail++;if(e&&e.code==='permission-denied')EG.err='permission-denied'}
+  EG.busy=false;fxBusy&&fxBusy(-1);egBar(null);
+  if(ok){EG.files=[];const t=$('#egT');if(t)t.value='';const n=$('#egN');if(n)n.value=''}
+  egSetMsg(fail?`${ok} geschickt, ${fail} fehlgeschlagen${EG.err==='permission-denied'?' (keine Berechtigung)':''}.`:`${ok} ${ok===1?'Eintrag':'Einträge'} im Eingang. Wird beim nächsten Abholen bearbeitet.`);
+  toast(fail?'Hochladen fehlgeschlagen':'Im Eingang');render()}
+async function egDel(id,b){const x=EG.list.find(y=>y._id===id);if(!x)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich?';return}
+  try{for(let i=0;i<(+x.teile||0);i++){try{await db.collection('eingang_teile').doc(id+'_'+i).delete()}catch(e){}}
+    await db.collection('eingang').doc(id).delete();toast('Entfernt')}catch(e){toast('Entfernen fehlgeschlagen')}}
+async function egReply(id){const t=document.querySelector(`[data-egrt="${CSS.escape(id)}"]`),v=t&&t.value.trim();if(!v)return;
+  try{await db.collection('eingang').doc(id).update({replik:v,status:'neu',_t2:Date.now()});toast('Antwort geschickt')}catch(e){toast('Speichern fehlgeschlagen')}}
+function bindEingang(m){if(!isAdmin())return;
+  const d=$('#egDrop'),fi=$('#egF');
+  if(d){d.onclick=()=>fi.click();d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+    d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');
+    d.ondrop=e=>{e.preventDefault();d.classList.remove('on');egAddFiles(e.dataTransfer.files)}}
+  if(fi)fi.onchange=()=>{egAddFiles(fi.files);fi.value=''};
+  m.onpaste=e=>{if(route()!=='eingang')return;const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(!fs.length)return;e.preventDefault();
+    egAddFiles(fs.map((f,i)=>f.name&&f.name!=='image.png'?f:new File([f],'Bild-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+(i?'-'+i:'')+'.'+((f.type.split('/')[1])||'png'),{type:f.type})))};
+  egBindSel();
+  const g=$('#egGo');if(g)g.onclick=egSend;
+  m.querySelectorAll('[data-egf]').forEach(b=>b.onclick=()=>{EG.flt=b.dataset.egf;render()});
+  m.querySelectorAll('[data-egdel]').forEach(b=>b.onclick=()=>egDel(b.dataset.egdel,b));
+  m.querySelectorAll('[data-egrp]').forEach(b=>b.onclick=()=>egReply(b.dataset.egrp));
+}
 function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>
@@ -4071,13 +4208,14 @@ if(CFG&&window.firebase){
   auth.onAuthStateChanged(async u=>{
     ADM=u?await checkAdmin(u):false;
     user=u;authReady=true;uid=u?u.uid:null;unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];loaded.clear();denied=false;failed=false;
-    KEYS.forEach(k=>{FS[k]=[];FEED[k]=[];D[k]=[]});TEAM=[];FKEY='';
+    KEYS.forEach(k=>{FS[k]=[];FEED[k]=[];D[k]=[]});TEAM=[];FKEY='';EG.list=[];EG.err='';
     if(u){canW=true;
       const t0=setTimeout(()=>{if(!loaded.size){failed=true;render()}},10000);
       for(const k of KEYS)unsubs.push(db.collection(k).onSnapshot(snap=>{
         FS[k]=snap.docs.map(d=>({...d.data(),_id:d.id}));mergeD(k);loaded.add(k);nfSoon();failed=false;denied=false;clearTimeout(t0);
         if(!$('#dlg').open)render()},err=>{loaded.add(k);if(err&&err.code==='permission-denied')denied=true;else failed=true;clearTimeout(t0);render()}));
       if(isAdmin())unsubs.push(db.collection('team').onSnapshot(s=>{TEAM=s.docs.map(d=>({...d.data(),_id:d.id}));if(route()==='daten')render()},()=>{}));
+      if(isAdmin())egStart();
       loadFeedKey();loadWX();
     }else canW=false;
     render();

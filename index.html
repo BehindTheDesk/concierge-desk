@@ -891,7 +891,9 @@ function wxMinus(t,min){const d=new Date(String(t).slice(0,16));if(isNaN(d))retu
 // Niederschlag in den nächsten 3 Stunden (15-Minuten-Werte)
 function wxNowcast(d){
   const ms=d.mins||[];if(!ms.length)return '';
-  const kk=wxKind(d.cur.code),snow=kk==='schnee'||(!['regen','niesel','gewitter'].includes(kk)&&d.cur.temp!=null&&d.cur.temp<=0.5);
+  // Schnee oder Regen: zuerst nach dem aktuellen Wettercode, sonst nach den nächsten Stunden, zuletzt nach der Temperatur
+  const nass=['schnee','regen','niesel','gewitter'],k0=wxKind(d.cur.code),hn=(d.hours||[]).slice(0,4).find(x=>nass.includes(wxKind(x.code)));
+  const kk=nass.includes(k0)?k0:hn?wxKind(hn.code):'',snow=kk==='schnee'||(!kk&&d.cur.temp!=null&&d.cur.temp<=0.5);
   const w=snow?wxL('Schnee','Snow'):wxL('Regen','Rain');
   const wet=d.cur.mm>=0.1||ms[0].mm>=0.1;
   const dot=`<i class="wxdot${wet?' wet':''}"></i>`;
@@ -966,7 +968,7 @@ function wxLandBuild(s){
   g.beginPath();g.moveTo(0,H-15*k);g.bezierCurveTo(w*.2,H-32*k,w*.36,H-9*k,w*.56,H-17*k);g.bezierCurveTo(w*.75,H-28*k,w*.9,H-11*k,w,H-19*k);g.lineTo(w,H);g.lineTo(0,H);g.fill();
   const col=N?'#0b0d12':fog?'rgba(58,58,60,.3)':'rgba(44,42,40,.62)';
   const wins=[],roofs=[];
-  const pos=w<640?[.55,.67,.8]:[.47,.56,.68];
+  const pos=w<640?[.5,.66,.82]:[.47,.56,.68];
   const ch=[pos[0]*w,pos[1]*w,pos[2]*w];
   g.fillStyle=col;g.beginPath();
   let x=-4;
@@ -979,15 +981,23 @@ function wxLandBuild(s){
   // St. Peter: Turm mit Spitzhelm und grossem Zifferblatt
   let cx=ch[0];g.rect(cx-6.5*k,H-72*k,13*k,72*k);g.moveTo(cx-7.5*k,H-72*k);g.lineTo(cx,H-100*k);g.lineTo(cx+7.5*k,H-72*k);
   g.rect(cx-26*k,H-24*k,20*k,24*k);
-  // Fraumünster: schlanker Turm, spitzer Helm, Schiff
-  cx=ch[1];g.rect(cx-4.5*k,H-80*k,9*k,80*k);g.moveTo(cx-5*k,H-80*k);g.lineTo(cx,H-118*k);g.lineTo(cx+5*k,H-80*k);
-  g.rect(cx-40*k,H-28*k,36*k,28*k);g.moveTo(cx-41*k,H-28*k);g.lineTo(cx-22*k,H-40*k);g.lineTo(cx-3*k,H-28*k);
+  // Fraumünster: Langhaus mit steilem Dach, Chor, kräftiger Turm mit Gesims, Uhr, Spitzhelm und Kreuz
+  cx=ch[1];
+  g.rect(cx-50*k,H-34*k,44*k,34*k);g.moveTo(cx-51*k,H-34*k);g.lineTo(cx-28*k,H-56*k);g.lineTo(cx-5*k,H-34*k);
+  g.rect(cx+6*k,H-30*k,18*k,30*k);g.moveTo(cx+5*k,H-30*k);g.lineTo(cx+15*k,H-45*k);g.lineTo(cx+25*k,H-30*k);
+  g.rect(cx-7*k,H-84*k,14*k,84*k);g.rect(cx-8.2*k,H-86.4*k,16.4*k,2.6*k);
+  g.moveTo(cx-8.2*k,H-86.4*k);g.lineTo(cx,H-124*k);g.lineTo(cx+8.2*k,H-86.4*k);
+  g.rect(cx-.75*k,H-134*k,1.5*k,11*k);g.rect(cx-3.4*k,H-130.5*k,6.8*k,1.5*k);
   // Grossmünster: zwei Türme mit Kuppelhauben
   cx=ch[2];g.rect(cx-2*k,H-38*k,44*k,38*k);
   for(const tx of[cx,cx+22*k]){g.rect(tx,H-76*k,12*k,76*k);g.moveTo(tx-.5*k,H-76*k);g.bezierCurveTo(tx,H-88*k,tx+12*k,H-88*k,tx+12.5*k,H-76*k);g.rect(tx+5.3*k,H-92*k,1.4*k,8*k)}
   g.fill();
-  // Zifferblatt St. Peter
-  g.fillStyle=N?'rgba(240,206,140,.85)':'rgba(255,255,255,.35)';g.beginPath();g.arc(ch[0],H-62*k,4.4*k,0,6.283);g.fill();
+  // Zifferblätter St. Peter und Fraumünster
+  g.fillStyle=N?'rgba(240,206,140,.85)':'rgba(255,255,255,.35)';g.beginPath();g.arc(ch[0],H-62*k,4.4*k,0,6.283);g.moveTo(ch[1]+3.4*k,H-72*k);g.arc(ch[1],H-72*k,3.4*k,0,6.283);g.fill();
+  // Spitzbogenfenster im Langhaus (nachts warm erleuchtet)
+  g.fillStyle=N?'rgba(236,196,120,.55)':'rgba(255,255,255,.16)';g.beginPath();
+  for(let i=0;i<3;i++){const wx=ch[1]-44*k+i*13*k;g.rect(wx,H-25*k,3.2*k,11*k);g.moveTo(wx,H-25*k);g.lineTo(wx+1.6*k,H-28.5*k);g.lineTo(wx+3.2*k,H-25*k)}
+  g.fill();
   if(N){g.fillStyle='rgba(236,196,120,.75)';for(const[a,b]of wins)g.fillRect(a,b,1.8*k,2.4*k);
     g.fillStyle='rgba(236,196,120,.5)';for(const tx of[ch[2]+5*k,ch[2]+27*k])g.fillRect(tx,H-60*k,2*k,4*k)}
   if(snow){g.strokeStyle=N?'rgba(230,236,245,.55)':'rgba(255,255,255,.85)';g.lineWidth=1.6*k;g.beginPath();for(const[a,b,bw]of roofs){g.moveTo(a,b+.6);g.lineTo(a+bw,b+.6)}g.stroke()}

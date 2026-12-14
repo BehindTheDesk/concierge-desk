@@ -3183,7 +3183,10 @@ const CAMS=[
  {n:'Uetliberg',d:'Blick über Stadt, See und Alpen',u:'https://uetliberg.roundshot.com/'},
  {n:'Sechseläutenplatz',d:'Opernhaus, Bellevue und See',u:'https://nzz.roundshot.com/'},
  {n:'Stadthaus',d:'Limmat, Fraumünster, Grossmünster',u:'https://zuerichtourismus.roundshot.com/stadthaus'},
- {n:'Zürich West',d:'Prime Tower und Kreis 5',u:'https://zuerichtourismus.roundshot.com/zuerichwest'}];
+ {n:'Zürich West',d:'Prime Tower und Kreis 5',u:'https://zuerichtourismus.roundshot.com/zuerichwest'},
+ {n:'Rigi',d:'Rigi Kulm, 1797 m, Blick über Vierwaldstättersee und Alpen',u:'https://rigi.roundshot.com/'},
+ {n:'Pilatus',d:'Pilatus Kulm, 2132 m, über Luzern',u:'https://pilatus.roundshot.com/'},
+ {n:'Rheinfall',d:'Neuhausen, Schloss Laufen',u:'https://camstreamer.com/embed/Q6KBemQ3cV5MQRqzvphYbok84wJ7NM3vWkeZ7X3C'}];
 let camOn=+(lvLS('cam')||0)||0;
 function renderWebcams(){
   const c=CAMS[camOn]||CAMS[0];
@@ -3191,7 +3194,7 @@ function renderWebcams(){
   <div class="bar" role="tablist">${CAMS.map((x,i)=>`<button class="btn${i===camOn?' pri':''}" data-cam="${i}" aria-pressed="${i===camOn}" role="tab"><span data-notr>${esc(x.n)}</span></button>`).join('')}</div>
   <section class="box" style="margin-top:6px"><h3><span data-notr>${esc(c.n)}</span> <span class="hint">${esc(c.d)} · ${lvLink('Gross öffnen',c.u)}</span></h3>
    <iframe class="camf" src="${esc(c.u)}" title="Webcam ${esc(c.n)}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
-   <p class="hint" style="margin:8px 0 0">360°-Livebilder von Roundshot (Zürich Tourismus, NZZ). Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Webcams der Skigebiete: Bereich „Ski & Bergbahnen“.</p></section>${statusLine()}`;
+   <p class="hint" style="margin:8px 0 0">360°-Livebilder von Roundshot (Zürich Tourismus, NZZ, Rigi, Pilatus), Rheinfall von rheinfall.ch. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Webcams der Skigebiete: Bereich „Ski & Bergbahnen“.</p></section>${statusLine()}`;
 }
 
 // ===== 6. Laufband ÖV-Störungen =====

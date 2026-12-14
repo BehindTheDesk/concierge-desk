@@ -500,6 +500,108 @@ dialog.abd{width:min(760px,96vw)}
 .tqau li.v-x{opacity:.7}
 .tqcm{margin-top:8px;width:100%}
 
+/* Wetter live (14.12.2026) */
+.wxh{padding:0;overflow:hidden;border-top:2px solid var(--blue)}
+.wxst{position:relative;height:236px;overflow:hidden;color:#22201c;background:#b8c7d2}
+.wxst.wxdk{color:#f6f1e7;background:#2a2e36}
+.wxst.wxlg{height:min(340px,48vh)}
+.wxsc,.wxcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wxveil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(250,248,244,.66),rgba(250,248,244,.3) 34%,rgba(250,248,244,0) 58%)}
+.wxdk .wxveil{background:linear-gradient(90deg,rgba(16,15,13,.55),rgba(16,15,13,.22) 34%,rgba(16,15,13,0) 58%)}
+.wxnow{position:relative;padding:18px 24px 0;display:flex;flex-direction:column;gap:2px;max-width:min(62%,460px)}
+.wxk{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.wxk b{font-weight:600;color:var(--blue)}.wxdk .wxk b{color:#e2c48f}
+.wxbig{display:flex;align-items:center;gap:12px;min-height:76px}
+.wxdeg{font-family:"Cormorant Garamond",Georgia,serif;font-size:78px;line-height:.92;font-weight:500;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.wxbig .wi{width:60px;height:60px;flex:none}
+.wxtx{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1.15}
+.wxsub{font-size:14px;opacity:.88}
+.wxnc{position:absolute;left:24px;bottom:14px;display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.62);color:#22201c;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.wxdk .wxnc{background:rgba(14,13,12,.45);color:#f6f1e7}
+.wxdot{width:8px;height:8px;border-radius:50%;background:#7fa36f;flex:none;font-style:normal}
+.wxdot.wet{background:#5f87ad;animation:wxPulse 1.8s ease-in-out infinite}
+@keyframes wxPulse{50%{transform:scale(1.45);opacity:.55}}
+.wxfs{display:flex;flex-wrap:wrap;gap:10px 30px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.wxf{display:flex;flex-direction:column;min-width:96px}
+.wxf>span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wxf b{font-weight:500;font-size:17px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.wxf>i{font-style:normal;font-size:13px;color:var(--mute)}
+.wxar{width:15px;height:15px;fill:var(--blue);flex:none;transition:transform .6s var(--ease)}
+.wxbd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px 28px;padding:6px 24px 4px}
+.wxcol{min-width:0}
+.wxhs{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 8px;scrollbar-width:thin}
+.wxhs:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wxhr{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:4px;scroll-snap-align:start;font-variant-numeric:tabular-nums}
+.wxhr.on{background:var(--soft)}
+.wxht{font-size:12px;color:var(--mute)}.wxhr.on .wxht{color:var(--blue);font-weight:600}
+.wxhr .wi{width:32px;height:32px}
+.wxhr b{font-weight:500;font-size:15px}
+.wxpp{font-size:11px;color:#5f87ad;min-height:1.2em}.wxpp.hi{font-weight:600}
+.wxds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.wxd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border-radius:4px;font-variant-numeric:tabular-nums;text-align:center}
+.wxd.on{background:var(--soft)}
+.wxdn{font-size:12px;color:var(--mute);white-space:nowrap}.wxd.on .wxdn{color:var(--blue);font-weight:600}
+.wxd .wi{width:32px;height:32px}
+.wxd>.wxdlo,.wxd>.wxsep{display:none}
+.wxds:not(.wxdb) .wxd{display:grid;grid-template-columns:auto auto;justify-items:center;column-gap:4px}
+.wxds:not(.wxdb) .wxdn,.wxds:not(.wxdb) .wi,.wxds:not(.wxdb) .wxdr{grid-column:1/-1}
+.wxds:not(.wxdb) .wxdhi{font-weight:500;font-size:15px;justify-self:end}
+.wxds:not(.wxdb) .wxdlo{display:block;color:var(--mute);font-size:14px;justify-self:start;order:4}
+.wxds:not(.wxdb) .wxdhi{order:3}
+.wxdr{font-size:11px;color:#5f87ad;min-height:1.2em;order:5}
+.wxdb{grid-template-columns:1fr}
+.wxdb .wxd{display:grid;grid-template-columns:4.4em 34px minmax(0,1fr) 3em minmax(70px,1.2fr) 3em 4.6em;align-items:center;gap:10px;text-align:left;padding:6px 8px;border-top:1px solid var(--line);border-radius:0}
+.wxdb .wxd:first-child{border-top:0}
+.wxdb .wxd>.wxdlo{display:block;color:var(--mute);text-align:right}
+.wxdb .wxdhi{font-weight:500}
+.wxdb .wxdx{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wxbar{position:relative;height:6px;border-radius:3px;background:var(--soft)}
+.wxbar i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#7c9cbc,#c9a66b)}
+.wxtp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 24px 4px}
+.wxtpk{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.wxtip{font-size:13px;padding:3px 11px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:inherit;text-decoration:none;transition:border-color .2s}
+.wxtip:hover{border-color:var(--blue)}.wxtip b{font-weight:600;color:var(--blue);margin-right:6px}
+.wxft{padding:8px 24px 14px;margin:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.wxpv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.wxpv .hint{margin-right:4px}
+.wxpb{font:inherit;font-size:13px;padding:4px 12px;min-height:32px;border:1px solid var(--line);border-radius:99px;background:transparent;color:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.wxpb:hover{border-color:var(--blue)}.wxpb.on{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#1f1d1a)}
+.wxpb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wxpg{padding:6px 24px 4px}
+.wxrad{width:100%;height:min(520px,70vh);border:1px solid var(--line);border-radius:4px;display:block;background:var(--soft)}
+.wxradph{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;min-height:120px;padding:18px;border:1px dashed var(--line);border-radius:4px;background:var(--soft)}
+.wxradph .hint{flex:1 1 260px}
+/* Symbole */
+.wi{overflow:visible}
+.wi .s{fill:#e0ad4c}.wi .wr line{stroke:#e0ad4c;stroke-width:3;stroke-linecap:round}
+.wi .wr{transform-box:fill-box;transform-origin:center;animation:wiSpin 26s linear infinite}
+.wi .m{fill:light-dark(#c1b391,#e6dfcd)}.wi .wst{fill:light-dark(#c9a66b,#e6dfcd);transform-box:fill-box;transform-origin:center;animation:wiTw 3s ease-in-out infinite}
+.wi .c{fill:light-dark(#d5d0c7,#6e6a63)}.wi .c.dk{fill:light-dark(#aaa59d,#57534d)}.wi .c.dk2{fill:light-dark(#77746f,#4a4743)}
+.wi .wcl>path{animation:wiDrift 7s ease-in-out infinite alternate}
+.wi .wdr line{stroke:#5f87ad;stroke-width:2.6;stroke-linecap:round;animation:wiDrop 1s linear infinite}
+.wi .wdz line{stroke-width:2;animation-duration:1.4s}
+.wi .wsn circle{fill:light-dark(#8fa5bb,#e8eef4);animation:wiFlake 2.2s linear infinite}
+.wi .wfg line{stroke:light-dark(#a9a49b,#8f8a82);stroke-width:3;stroke-linecap:round;animation:wiFog 4s ease-in-out infinite alternate}
+.wi .wfg line+line{animation-delay:-2s}
+.wi .wbt{fill:#e7b53d;animation:wiBolt 3.2s steps(1) infinite}
+.wxdk .wi .c{fill:#ebe6dd}.wxdk .wi .c.dk{fill:#c9c4bb}.wxdk .wi .c.dk2{fill:#a7a39c}.wxdk .wi .m{fill:#efe8d6}.wxdk .wi .wsn circle{fill:#fff}.wxdk .wi .wdr line{stroke:#a9c7e6}
+@keyframes wiSpin{to{transform:rotate(360deg)}}
+@keyframes wiTw{50%{opacity:.25;transform:scale(.6)}}
+@keyframes wiDrift{to{transform:translateX(2.5px)}}
+@keyframes wiDrop{0%{transform:translateY(-3px);opacity:0}20%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wiFlake{0%{transform:translate(0,-3px);opacity:0}25%{opacity:1}100%{transform:translate(2px,7px);opacity:0}}
+@keyframes wiFog{to{transform:translateX(4px)}}
+@keyframes wiBolt{0%,62%,70%,100%{opacity:1}60%,66%{opacity:.25}}
+@media(max-width:900px){.wxbd{grid-template-columns:1fr}}
+@media(max-width:640px){.wxst{height:218px}.wxst.wxlg{height:260px}.wxnow{padding:14px 16px 0;max-width:100%}.wxdeg{font-size:64px}.wxbig{min-height:64px}.wxbig .wi{width:50px;height:50px}.wxtx{font-size:22px}
+ .wxveil{background:linear-gradient(180deg,rgba(250,248,244,.55),rgba(250,248,244,.15) 55%,rgba(250,248,244,0) 70%)}
+ .wxdk .wxveil{background:linear-gradient(180deg,rgba(16,15,13,.45),rgba(16,15,13,.12) 55%,rgba(16,15,13,0) 70%)}
+ .wxnc{left:16px;right:16px;bottom:10px;justify-content:flex-start}
+ .wxfs{padding:12px 16px;gap:10px 22px}.wxbd,.wxpg{padding:4px 16px}.wxtp,.wxpv{padding-left:16px;padding-right:16px}.wxft{padding:8px 16px 12px}
+ .wxds{grid-template-columns:repeat(5,minmax(52px,1fr));overflow-x:auto}
+ .wxdb .wxd{grid-template-columns:3.6em 30px 2.6em minmax(50px,1fr) 2.6em 3.8em;gap:8px}.wxdb .wxdx{display:none}}
+@media print{.wxh .wxst,.wxpv,.wxrad,.wxradph{display:none}}
+
 @media(prefers-reduced-motion:reduce){.tkv{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tkg[aria-hidden]{display:none}}
 /* Anzeige-Schalter in der Seitenleiste */
 .lvset{display:flex;flex-wrap:wrap;gap:6px}
@@ -722,11 +824,11 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt','standards'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
-  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a><a href="#notfall" class="ntnav ${cur==='notfall'?'on':''}"><span class="ntx" aria-hidden="true">+</span>Notfall</a><div class="grp">Live</div><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#tram" class="${cur==='tram'?'on':''}">Tram & Bus</a><a href="#flug" class="${cur==='flug'?'on':''}">Flugstatus</a><a href="#ski" class="${cur==='ski'?'on':''}">Ski & Bergbahnen</a><a href="#webcams" class="${cur==='webcams'?'on':''}">Webcams</a>`;
+  h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a><a href="#notfall" class="ntnav ${cur==='notfall'?'on':''}"><span class="ntx" aria-hidden="true">+</span>Notfall</a><div class="grp">Live</div><a href="#wetterlive" class="${cur==='wetterlive'?'on':''}">Wetter live</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#tram" class="${cur==='tram'?'on':''}">Tram & Bus</a><a href="#flug" class="${cur==='flug'?'on':''}">Flugstatus</a><a href="#ski" class="${cur==='ski'?'on':''}">Ski & Bergbahnen</a><a href="#webcams" class="${cur==='webcams'?'on':''}">Webcams</a>`;
   for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`+(NAVX[g]||[]).map(([r,t])=>`<a href="#${r}" class="${cur===r?'on':''}">${esc(t)}</a>`).join('')}
     h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:k==='urlaub'?ulAbs(D[k]).length:k==='anfragen'?agOpen().length:D[k].length)||''}</span></a>`}
   if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
@@ -740,30 +842,367 @@ function statusLine(){
   if(!loaded.size)return '<p class="status">Daten werden geladen …</p>';
   return '';
 }
-const WX={d:null,t:0};
+// ---- Wetter live: bewegte Szene über Zürich, aktuelle Werte, Stunden- und Tagesprognose, Regenradar (14.12.2026) ----
+// Daten: Open-Meteo (frei, ohne Schlüssel). Szene: Canvas, läuft nur sichtbar, bei „Bewegung reduzieren“ ein stilles Bild.
+const WX={d:null,t:0,busy:false,err:''};
 const WXT={0:'sonnig',1:'überwiegend sonnig',2:'teils bewölkt',3:'bedeckt',45:'Nebel',48:'Nebel mit Reif',51:'leichter Nieselregen',53:'Nieselregen',55:'starker Nieselregen',56:'gefrierender Niesel',57:'gefrierender Niesel',61:'leichter Regen',63:'Regen',65:'starker Regen',66:'gefrierender Regen',67:'gefrierender Regen',71:'leichter Schneefall',73:'Schneefall',75:'starker Schneefall',77:'Schneegriesel',80:'Regenschauer',81:'Regenschauer',82:'heftige Regenschauer',85:'Schneeschauer',86:'Schneeschauer',95:'Gewitter',96:'Gewitter mit Hagel',99:'Gewitter mit Hagel'};
-async function loadWX(){
-  if(WX.d&&Date.now()-WX.t<30*60e3)return;
-  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.3769&longitude=8.5417&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,sunset&timezone=Europe%2FZurich&forecast_days=1');
-    if(!r.ok)return;const d=(await r.json()).daily;
-    WX.d={code:+d.weather_code[0],max:Math.round(d.temperature_2m_max[0]),min:Math.round(d.temperature_2m_min[0]),rain:+d.precipitation_sum[0]||0,wind:Math.round(d.wind_speed_10m_max[0]),sunset:String(d.sunset[0]).slice(11,16)};WX.t=Date.now();
-    if(route()==='start'&&!$('#dlg').open)render()}catch(e){}
+const WXT_EN={0:'sunny',1:'mostly sunny',2:'partly cloudy',3:'overcast',45:'fog',48:'freezing fog',51:'light drizzle',53:'drizzle',55:'heavy drizzle',56:'freezing drizzle',57:'freezing drizzle',61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'freezing rain',71:'light snowfall',73:'snowfall',75:'heavy snowfall',77:'snow grains',80:'rain showers',81:'rain showers',82:'heavy rain showers',85:'snow showers',86:'snow showers',95:'thunderstorm',96:'thunderstorm with hail',99:'thunderstorm with hail'};
+const wxEn=()=>{try{return LANG==='en'}catch(e){return false}};
+const wxL=(de,en)=>wxEn()?en:de;
+function wxTxt(code,day){let s=(wxEn()?WXT_EN:WXT)[code];if(!s)return wxL('Wetter','Weather');
+  if(day===false&&(code===0||code===1))s=code===0?wxL('klar','clear'):wxL('überwiegend klar','mostly clear');
+  return s.charAt(0).toUpperCase()+s.slice(1)}
+const wxDeg=v=>v==null||isNaN(v)?'–':String(Math.round(v)).replace('-','−')+'°';
+const wxNum=v=>String(Math.round(v*10)/10).replace('.',wxEn()?'.':',');
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=47.3667&longitude=8.5361'
+ +'&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m'
+ +'&minutely_15=precipitation&forecast_minutely_15=12'
+ +'&hourly=temperature_2m,weather_code,precipitation_probability,precipitation,is_day'
+ +'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max'
+ +'&timezone=Europe%2FZurich&forecast_days=7';
+async function loadWX(force){
+  if(WX.busy||(!force&&WX.d&&Date.now()-WX.t<10*60e3))return;
+  WX.busy=true;
+  try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);
+    const r=await fetch(WX_URL,{signal:c.signal}).finally(()=>clearTimeout(tm));if(!r.ok)throw 0;
+    WX.d=wxParse(await r.json());WX.t=Date.now();WX.err=''}
+  catch(e){WX.err=wxL('Das Wetter ist gerade nicht erreichbar.','Weather data is unavailable right now.')}
+  WX.busy=false;wxPaint()}
+function wxParse(j){
+  const c=j.current||{},dl=j.daily||{},h=j.hourly||{},m=j.minutely_15||{};
+  const A=(o,k,i)=>o[k]&&o[k][i]!=null?+o[k][i]:null,C=k=>c[k]!=null?+c[k]:null;
+  const now=String(c.time||'').slice(0,16);
+  const days=(dl.time||[]).map((d,i)=>({datum:d,code:A(dl,'weather_code',i)??0,max:A(dl,'temperature_2m_max',i),min:A(dl,'temperature_2m_min',i),
+    rain:A(dl,'precipitation_sum',i)||0,pp:A(dl,'precipitation_probability_max',i),wind:Math.round(A(dl,'wind_speed_10m_max',i)||0),
+    auf:String((dl.sunrise||[])[i]||'').slice(11,16),unter:String((dl.sunset||[])[i]||'').slice(11,16),uv:A(dl,'uv_index_max',i)}));
+  const ht=h.time||[];let i0=ht.findIndex(t=>String(t).slice(0,13)>=now.slice(0,13));if(i0<0)i0=0;
+  const hours=ht.slice(i0,i0+25).map((t,k)=>{const i=i0+k;return{t:String(t),code:A(h,'weather_code',i)??0,temp:A(h,'temperature_2m',i),pp:A(h,'precipitation_probability',i),mm:A(h,'precipitation',i)||0,day:A(h,'is_day',i)!==0}});
+  const mins=(m.time||[]).map((t,i)=>({t:String(t).slice(0,16),mm:A(m,'precipitation',i)||0})).filter(x=>x.t>now);
+  const d0=days.find(x=>x.datum===now.slice(0,10))||days[0]||{};
+  const h0=hours[0]||{};
+  const cur={time:now,temp:C('temperature_2m')??h0.temp,feel:C('apparent_temperature'),hum:C('relative_humidity_2m'),day:C('is_day')!=null?C('is_day')!==0:h0.day!==false,
+    mm:C('precipitation')||0,code:C('weather_code')??h0.code??d0.code??0,cloud:C('cloud_cover'),wind:Math.round(C('wind_speed_10m')||0),dir:C('wind_direction_10m'),gust:Math.round(C('wind_gusts_10m')||0)};
+  // alte Felder (Tipps, Ersatz-Zeile) bleiben erhalten
+  return{code:d0.code,max:Math.round(d0.max),min:Math.round(d0.min),rain:d0.rain||0,wind:d0.wind||0,sunset:d0.unter||'',cur,days,hours,mins,now}}
+function wxKind(c){c=+c;if(c>=95)return'gewitter';if((c>=71&&c<=77)||c===85||c===86)return'schnee';if((c>=61&&c<=67)||(c>=80&&c<=82))return'regen';
+  if(c>=51&&c<=57)return'niesel';if(c===45||c===48)return'nebel';if(c===3)return'bedeckt';if(c===2)return'wolkig';if(c===1)return'heiter';return'klar'}
+function wxHM(t){return String(t||'').slice(11,16)}
+function wxMinus(t,min){const d=new Date(String(t).slice(0,16));if(isNaN(d))return wxHM(t);d.setMinutes(d.getMinutes()-min);return pad(d.getHours())+':'+pad(d.getMinutes())}
+// Niederschlag in den nächsten 3 Stunden (15-Minuten-Werte)
+function wxNowcast(d){
+  const ms=d.mins||[];if(!ms.length)return '';
+  const kk=wxKind(d.cur.code),snow=kk==='schnee'||(!['regen','niesel','gewitter'].includes(kk)&&d.cur.temp!=null&&d.cur.temp<=0.5);
+  const w=snow?wxL('Schnee','Snow'):wxL('Regen','Rain');
+  const wet=d.cur.mm>=0.1||ms[0].mm>=0.1;
+  const dot=`<i class="wxdot${wet?' wet':''}"></i>`;
+  if(wet){const st=ms.findIndex(x=>x.mm<0.1);
+    return dot+(st<0?wxL(`${w} hält die nächsten 3 Stunden an`,`${w} continues for the next 3 hours`):wxL(`${w} lässt ab ca. ${wxMinus(ms[st].t,15)} nach`,`${w} eases from about ${wxMinus(ms[st].t,15)}`))}
+  const f=ms.find(x=>x.mm>=0.1);
+  return dot+(f?wxL(`${w} ab ca. ${wxMinus(f.t,15)}`,`${w} from about ${wxMinus(f.t,15)}`):wxL('Trocken in den nächsten 3 Stunden','Dry for the next 3 hours'))}
+const WX_DIRS=[['N','N'],['NO','NE'],['O','E'],['SO','SE'],['S','S'],['SW','SW'],['W','W'],['NW','NW']];
+function wxDir(g){if(g==null)return '';const d=WX_DIRS[Math.round(((g%360)+360)%360/45)%8];return wxEn()?d[1]:d[0]}
+function wxWd(ds){const p=String(ds).split('-');const d=new Date(+p[0],+p[1]-1,+p[2]);if(isNaN(d))return ds;
+  return (wxEn()?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['So','Mo','Di','Mi','Do','Fr','Sa'])[d.getDay()]+' '+d.getDate()+'.'}
+
+// ===== Kleine bewegte Symbole (SVG, Bewegung über CSS) =====
+const WX_RAYS=[0,45,90,135,180,225,270,315].map(a=>{const r=Math.PI*a/180,c=Math.cos(r),s=Math.sin(r);return `<line x1="${(32+c*16).toFixed(1)}" y1="${(32+s*16).toFixed(1)}" x2="${(32+c*21.5).toFixed(1)}" y2="${(32+s*21.5).toFixed(1)}"/>`}).join('');
+function wxIco(code,day){
+  const k=wxKind(code),sun=tf=>`<g class="wis"${tf?` transform="${tf}"`:''}><circle class="s" cx="32" cy="32" r="10.5"/><g class="wr">${WX_RAYS}</g></g>`;
+  const moon=tf=>`<g${tf?` transform="${tf}"`:''}><path class="m" d="M38 11a21 21 0 1 0 15 33A17 17 0 0 1 38 11z"/><path class="wst" d="M51 13l1.2 2.8 2.8 1.2-2.8 1.2L51 21l-1.2-2.8-2.8-1.2 2.8-1.2z"/></g>`;
+  const sky=tf=>day===false?moon(tf):sun(tf);
+  const cl=(cls,tf)=>`<g class="wcl"${tf?` transform="${tf}"`:''}><path class="c${cls?' '+cls:''}" d="M19 49a10.5 10.5 0 0 1-1.4-20.9A14 14 0 0 1 44.6 25.6 11.7 11.7 0 0 1 45 49z"/></g>`;
+  const drops=(n,cls)=>`<g class="${cls}">${[22,31,40].slice(0,n).map((x,i)=>cls==='wsn'?`<circle cx="${x+(i%2?2:0)}" cy="${50+(i%2)*4}" r="2.3" style="animation-delay:${i*-0.6}s"/>`:`<line x1="${x}" y1="${48+(i%2)*3}" x2="${x-2}" y2="${54+(i%2)*3}" style="animation-delay:${i*-0.33}s"/>`).join('')}</g>`;
+  let b='';
+  if(k==='klar')b=sky();
+  else if(k==='heiter')b=sky('translate(-3 -3)')+cl('','translate(19 20) scale(.6)');
+  else if(k==='wolkig')b=sky('translate(-1 -5) scale(.78)')+cl('','translate(3 5) scale(.92)');
+  else if(k==='bedeckt')b=cl('dk','translate(-6 -10) scale(.82)')+cl('','translate(4 4) scale(.9)');
+  else if(k==='nebel')b=cl('','translate(0 -10)')+'<g class="wfg"><line x1="12" y1="47" x2="46" y2="47"/><line x1="20" y1="54" x2="54" y2="54"/></g>';
+  else if(k==='niesel')b=cl('','translate(0 -9)')+drops(3,'wdr wdz');
+  else if(k==='regen')b=cl('dk','translate(0 -9)')+drops(3,'wdr');
+  else if(k==='schnee')b=cl('','translate(0 -9)')+drops(3,'wsn');
+  else b=cl('dk2','translate(0 -10)')+'<path class="wbt" d="M33 38l-8 12h6l-3 10 11-14h-6l4-8z"/>';
+  return `<svg class="wi wi-${k}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${b}</svg>`}
+
+// ===== Bewegte Szene (Canvas) =====
+const WS={cv:null,g:null,w:0,h:0,H:0,dpr:1,k:1,raf:0,last:0,chk:0,vis:true,io:null,key:'',sc:null,pal:null,demo:null,radar:false,
+  t:0,P:[],F:[],C:[],ST:[],SH:[],RP:[],FG:[],flash:0,fl2:false,bolt:null,nb:4,land:null,skyG:null,spr:[],fogS:null,deck:''};
+const wxCalm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function wxMin(hm){const m=/^(\d\d):(\d\d)/.exec(hm||'');return m?+m[1]*60+ +m[2]:null}
+function wxScene(){
+  const d=WX.d,dm=WS.demo,now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const c=d?d.cur:{code:2,day:true,cloud:45,wind:8,mm:0};
+  const t0=d&&d.days[0]?d.days[0]:{};
+  const auf=wxMin(t0.auf)??470,unter=wxMin(t0.unter)??995;
+  const code=dm?dm.code:c.code;
+  const night=dm?!!dm.night:(d?!c.day:(nm<auf||nm>unter));
+  const kind=wxKind(code);
+  const dusk=!dm&&['klar','heiter','wolkig'].includes(kind)&&Math.min(Math.abs(nm-auf),Math.abs(nm-unter))<=40;
+  const sunP=dm?.62:Math.max(0,Math.min(1,(nm-auf)/Math.max(1,unter-auf)));
+  const def={klar:8,heiter:30,wolkig:55,bedeckt:95,nebel:90,niesel:90,regen:95,schnee:95,gewitter:90}[kind];
+  const cover=dm?def:(c.cloud!=null?c.cloud:def);
+  const wind=dm?14:(c.wind||0);
+  let inten=1;
+  if([51,56,61,66,71,77,80,85].includes(+code))inten=.6;else if([55,57,65,67,75,82,86,96,99].includes(+code))inten=1.6;
+  if(!dm&&c.mm>=2.5)inten=Math.max(inten,1.6);
+  return{kind,night,dusk,sunP,cover,wind,inten,code:+code}}
+function wxPal(s){
+  if(s.dusk)return s.night?{top:'#1d2645',mid:'#4d4b6c',bot:'#b9846a',dk:1,lake:'#3a3650'}:{top:'#4a5a80',mid:'#b0909c',bot:'#eab27c',dk:1,lake:'#8b7a86'};
+  const P={klar:['#6d9bc0','#a7c2d6','#efe7d8',0],heiter:['#78a1c2','#afc5d6','#eee6d7',0],wolkig:['#89a5ba','#b8c7d2','#e9e3d7',0],bedeckt:['#949ba2','#b7bbbe','#dedad2',0],
+    niesel:['#808990','#a3a8ab','#d0cec7',0],regen:['#5d6873','#848b91','#b4b4ae',1],gewitter:['#353c47','#555b63','#8a8a84',1],schnee:['#8a96a3','#b0b8c1','#e1e1de',0],nebel:['#b4b7b8','#cccdca','#e6e3dc',0]};
+  const Q={klar:['#0a1121','#1a2540','#34405a',1],heiter:['#0e1527','#1e2941','#394358',1],wolkig:['#151b29','#252c3c','#40444e',1],bedeckt:['#1b1f28','#2a2e36','#43454a',1],
+    niesel:['#171b22','#262a31','#3d3f44',1],regen:['#13171d','#21252b','#38393e',1],gewitter:['#0e1115','#1c1f25','#323439',1],schnee:['#1e2532','#313947','#565b65',1],nebel:['#26292f','#393b3f','#545559',1]};
+  const a=(s.night?Q:P)[s.kind]||P.wolkig;return{top:a[0],mid:a[1],bot:a[2],dk:a[3],lake:s.night?'#1b1f27':a[1]}}
+function wxRnd(seed){let x=seed>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}}
+function wxCanvas(w,h){const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*WS.dpr));cv.height=Math.max(1,Math.round(h*WS.dpr));const g=cv.getContext('2d');g.scale(WS.dpr,WS.dpr);return[cv,g]}
+// Zürich-Silhouette: Hügel, Häuser, St. Peter, Fraumünster, Grossmünster, See
+function wxLandBuild(s){
+  const w=WS.w,h=WS.h,k=WS.k,H=WS.H,[cv,g]=wxCanvas(w,h),N=s.night,fog=s.kind==='nebel',snow=s.kind==='schnee',r=wxRnd(7);
+  const lake=g.createLinearGradient(0,H,0,h);lake.addColorStop(0,WS.pal.lake);lake.addColorStop(1,N?'#0d1016':'#5f6870');
+  g.fillStyle=lake;g.globalAlpha=N?1:.55;g.fillRect(0,H,w,h-H);g.globalAlpha=1;
+  g.fillStyle=N?'rgba(6,8,14,.5)':fog?'rgba(90,96,104,.12)':'rgba(64,72,84,.2)';
+  g.beginPath();g.moveTo(0,H-36*k);g.bezierCurveTo(w*.14,H-74*k,w*.3,H-70*k,w*.46,H-42*k);g.bezierCurveTo(w*.6,H-24*k,w*.76,H-56*k,w,H-40*k);g.lineTo(w,H);g.lineTo(0,H);g.fill();
+  g.fillStyle=N?'rgba(5,7,11,.6)':fog?'rgba(80,84,90,.16)':'rgba(56,60,66,.24)';
+  g.beginPath();g.moveTo(0,H-15*k);g.bezierCurveTo(w*.2,H-32*k,w*.36,H-9*k,w*.56,H-17*k);g.bezierCurveTo(w*.75,H-28*k,w*.9,H-11*k,w,H-19*k);g.lineTo(w,H);g.lineTo(0,H);g.fill();
+  const col=N?'#0b0d12':fog?'rgba(58,58,60,.3)':'rgba(44,42,40,.62)';
+  const wins=[],roofs=[];
+  const pos=w<640?[.55,.67,.8]:[.47,.56,.68];
+  const ch=[pos[0]*w,pos[1]*w,pos[2]*w];
+  g.fillStyle=col;g.beginPath();
+  let x=-4;
+  while(x<w){const bw=(10+r()*16)*k,bh=(8+r()*22)*k*(x>w*.35?1:.8);
+    const near=ch.some(c=>Math.abs(x+bw/2-c)<30*k);const hh=near?bh*.7:bh;
+    g.rect(x,H-hh,bw+.6,hh);roofs.push([x,H-hh,bw]);
+    if(r()<.4){g.moveTo(x,H-hh);g.lineTo(x+bw/2,H-hh-6*k);g.lineTo(x+bw,H-hh);}
+    for(let wy=H-hh+4*k;wy<H-3*k;wy+=6*k)for(let wx=x+3*k;wx<x+bw-3*k;wx+=5*k)if(r()<.22)wins.push([wx,wy]);
+    x+=bw+(r()<.3?2*k:0)}
+  // St. Peter: Turm mit Spitzhelm und grossem Zifferblatt
+  let cx=ch[0];g.rect(cx-6.5*k,H-72*k,13*k,72*k);g.moveTo(cx-7.5*k,H-72*k);g.lineTo(cx,H-100*k);g.lineTo(cx+7.5*k,H-72*k);
+  g.rect(cx-26*k,H-24*k,20*k,24*k);
+  // Fraumünster: schlanker Turm, spitzer Helm, Schiff
+  cx=ch[1];g.rect(cx-4.5*k,H-80*k,9*k,80*k);g.moveTo(cx-5*k,H-80*k);g.lineTo(cx,H-118*k);g.lineTo(cx+5*k,H-80*k);
+  g.rect(cx-40*k,H-28*k,36*k,28*k);g.moveTo(cx-41*k,H-28*k);g.lineTo(cx-22*k,H-40*k);g.lineTo(cx-3*k,H-28*k);
+  // Grossmünster: zwei Türme mit Kuppelhauben
+  cx=ch[2];g.rect(cx-2*k,H-38*k,44*k,38*k);
+  for(const tx of[cx,cx+22*k]){g.rect(tx,H-76*k,12*k,76*k);g.moveTo(tx-.5*k,H-76*k);g.bezierCurveTo(tx,H-88*k,tx+12*k,H-88*k,tx+12.5*k,H-76*k);g.rect(tx+5.3*k,H-92*k,1.4*k,8*k)}
+  g.fill();
+  // Zifferblatt St. Peter
+  g.fillStyle=N?'rgba(240,206,140,.85)':'rgba(255,255,255,.35)';g.beginPath();g.arc(ch[0],H-62*k,4.4*k,0,6.283);g.fill();
+  if(N){g.fillStyle='rgba(236,196,120,.75)';for(const[a,b]of wins)g.fillRect(a,b,1.8*k,2.4*k);
+    g.fillStyle='rgba(236,196,120,.5)';for(const tx of[ch[2]+5*k,ch[2]+27*k])g.fillRect(tx,H-60*k,2*k,4*k)}
+  if(snow){g.strokeStyle=N?'rgba(230,236,245,.55)':'rgba(255,255,255,.85)';g.lineWidth=1.6*k;g.beginPath();for(const[a,b,bw]of roofs){g.moveTo(a,b+.6);g.lineTo(a+bw,b+.6)}g.stroke()}
+  g.fillStyle=N?'rgba(0,0,0,.35)':'rgba(40,40,40,.18)';g.fillRect(0,H,w,1.4*k);
+  return cv}
+function wxCloudSpr(rgb,sh,seed){
+  const k=WS.k,W=Math.round(250*k),H=Math.round(112*k),[cv,g]=wxCanvas(W,H),r=wxRnd(seed),n=6+Math.floor(r()*4);
+  for(let i=0;i<n;i++){const t=i/(n-1),bump=Math.sin(Math.PI*t),x=W*(.17+.66*t)+(r()-.5)*12*k,rad=(22+bump*25+r()*10)*k,y=H*.7-bump*18*k-r()*7*k;
+    const gr=g.createRadialGradient(x,y-rad*.25,rad*.1,x,y,rad);gr.addColorStop(0,`rgba(${rgb},1)`);gr.addColorStop(.6,`rgba(${rgb},.9)`);gr.addColorStop(1,`rgba(${rgb},0)`);
+    g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,6.283);g.fill()}
+  g.globalCompositeOperation='source-atop';const sg=g.createLinearGradient(0,H*.3,0,H);sg.addColorStop(0,`rgba(${sh},0)`);sg.addColorStop(1,`rgba(${sh},.55)`);g.fillStyle=sg;g.fillRect(0,0,W,H);
+  return{cv,W,H}}
+function wxFogSpr(rgb){const k=WS.k,W=Math.round(420*k),H=Math.round(70*k),[cv,g]=wxCanvas(W,H);g.translate(W/2,H/2);g.scale(1,H/W);
+  const gr=g.createRadialGradient(0,0,0,0,0,W/2);gr.addColorStop(0,`rgba(${rgb},.75)`);gr.addColorStop(.55,`rgba(${rgb},.35)`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.beginPath();g.arc(0,0,W/2,0,6.283);g.fill();return{cv,W,H}}
+function wxBuild(){
+  const s=WS.sc,w=WS.w,h=WS.h,k=WS.k,r=Math.random,N=s.night,K=s.kind;
+  WS.pal=wxPal(s);WS.H=Math.round(h*.86);
+  const g=WS.g,sk=g.createLinearGradient(0,0,0,WS.H);sk.addColorStop(0,WS.pal.top);sk.addColorStop(.55,WS.pal.mid);sk.addColorStop(1,WS.pal.bot);WS.skyG=sk;
+  WS.land=wxLandBuild(s);
+  const wet=['regen','gewitter','niesel'].includes(K);
+  const rgb=s.dusk?(N?'92,86,118':'246,214,196'):N?(wet?'48,52,60':'72,78,94'):K==='gewitter'?'92,97,106':wet?'150,156,163':['bedeckt','schnee','nebel'].includes(K)?'216,218,221':'255,255,255';
+  const sh=N?'14,16,22':K==='gewitter'?'28,30,36':wet?'70,76,84':s.dusk?'130,110,140':'140,150,166';
+  WS.spr=[wxCloudSpr(rgb,sh,3),wxCloudSpr(rgb,sh,11),wxCloudSpr(rgb,sh,29)];
+  WS.deck=['bedeckt','niesel','regen','gewitter','schnee'].includes(K)?`rgba(${rgb},${N?.9:.85})`:K==='nebel'?`rgba(${rgb},.55)`:'';
+  const base={klar:s.cover>25?1:0,heiter:2,wolkig:4,bedeckt:6,nebel:2,niesel:6,regen:7,schnee:6,gewitter:7}[K]??3;
+  const n=Math.round(base*Math.max(.7,Math.min(1.5,w/900)));
+  WS.C=[];for(let i=0;i<n;i++){const s2=.55+r()*.65;WS.C.push({x:r()*(w+260*k)-200*k,y:h*(.01+r()*.34)-30*k*s2,s:s2,v:.5+r()*.6,i:i%3,a:.75+r()*.25})}
+  WS.C.sort((a,b)=>a.s-b.s);
+  const area=w*h/(900*240);
+  const pr=K==='regen'?150:K==='gewitter'?190:K==='niesel'?75:0;WS.P=[];
+  for(let i=0;i<Math.round(pr*s.inten*area);i++)WS.P.push(wxDrop(true));
+  WS.F=[];if(K==='schnee')for(let i=0;i<Math.round(120*s.inten*area);i++)WS.F.push(wxFlake(true));
+  WS.ST=[];if(N&&s.cover<85)for(let i=0;i<Math.round(70*Math.max(.6,w/900));i++)WS.ST.push({x:r()*w,y:r()*WS.H*.7,r:.4+r()*1.1,p:r()*6.28,s:.6+r()*1.6});
+  WS.SH=[];for(let i=0;i<Math.round(22*Math.max(.6,w/900));i++)WS.SH.push({x:r()*w,y:WS.H+3*k+r()*(h-WS.H-5*k),l:(6+r()*22)*k,p:r()*6.28});
+  WS.RP=[];WS.FG=[];
+  if(K==='nebel'){WS.fogS=wxFogSpr(N?'120,124,132':'238,236,230');for(let i=0;i<6;i++)WS.FG.push({x:r()*w,y:h*(.42+r()*.5),v:(4+r()*7)*(r()<.5?-1:1),s:.8+r()*.8})}
+  WS.flash=0;WS.bolt=null;WS.nb=WS.t+2+r()*4}
+function wxDrop(any){const s=WS.sc,h=WS.h,w=WS.w,r=Math.random,z=r();return{x:r()*(w+80)-40,y:any?r()*h:-20-r()*40,v:(420+z*380)*(s.kind==='niesel'?.55:1),l:(s.kind==='niesel'?5:9)+z*12,z}}
+function wxFlake(any){const r=Math.random,z=r();return{x:r()*WS.w,y:any?r()*WS.h:-6,r:.7+z*2.1,v:18+z*42,a:r()*6.28,s:.5+r()*1.2,o:.55+z*.45}}
+function wxBoltMake(){const w=WS.w,k=WS.k,r=Math.random;let x=w*(.5+r()*.42),y=WS.h*.16;const pts=[[x,y]];
+  while(y<WS.H-12*k){y+=(8+r()*14)*k;x+=(r()-.5)*22*k;pts.push([x,y])}return pts}
+function wxStep(dt){
+  const s=WS.sc,w=WS.w,h=WS.h,k=WS.k,wf=Math.min(1,s.wind/40);
+  const cv=(6+s.wind*.7)*k;
+  for(const c of WS.C){c.x+=cv*c.v*(.5+c.s*.6)*dt;const sw=WS.spr[c.i].W*c.s;if(c.x>w+10)c.x=-sw-Math.random()*80*k}
+  const sx=(.12+wf*.55);
+  for(const p of WS.P){p.y+=p.v*dt;p.x+=p.v*sx*dt;if(p.y>h||p.x>w+40){
+    if(p.y>WS.H&&WS.RP.length<28&&Math.random()<.35)WS.RP.push({x:p.x,y:WS.H+4*k+Math.random()*(h-WS.H-6*k),r:1,a:.55});
+    Object.assign(p,wxDrop(false))}}
+  for(const f of WS.F){f.a+=f.s*dt;f.y+=f.v*dt;f.x+=(Math.sin(f.a)*14+s.wind*.5)*dt;if(f.y>h+6)Object.assign(f,wxFlake(false));if(f.x>w+6)f.x=-5;else if(f.x<-6)f.x=w+5}
+  for(const q of WS.RP){q.r+=9*k*dt;q.a-=dt*.9}WS.RP=WS.RP.filter(q=>q.a>0);
+  for(const f of WS.FG){f.x+=f.v*k*dt;const fw=WS.fogS.W*f.s;if(f.x>w+fw/2)f.x=-fw/2;else if(f.x<-fw/2)f.x=w+fw/2}
+  for(const q of WS.SH){q.x+=(5+wf*10)*k*dt;if(q.x>w+30*k)q.x=-30*k}
+  if(s.kind==='gewitter'){if(WS.t>=WS.nb){WS.flash=1;WS.bolt=wxBoltMake();WS.nb=WS.t+3+Math.random()*6;WS.fl2=Math.random()<.6}
+    if(WS.flash>0){WS.flash-=dt*2.6;if(WS.fl2&&WS.flash<.35){WS.flash=.85;WS.fl2=false}if(WS.flash<=0){WS.flash=0;WS.bolt=null}}}
+  WS.t+=dt}
+// Mond: beleuchteter Teil je nach Phase (zunehmend rechts, abnehmend links), Schatten durchsichtig
+function wxMoonSpr(R,ph){const key=Math.round(ph*60)+'|'+R.toFixed(1)+'|'+WS.dpr;if(WS.moon&&WS.moon.key===key)return WS.moon.cv;
+  const S=R*2+4,[cv,g]=wxCanvas(S,S),c=S/2;let lit=ph<.5?ph*2:(1-ph)*2;lit=Math.max(.2,lit);
+  g.fillStyle='#efe8d6';g.beginPath();g.arc(c,c,R,0,6.283);g.fill();
+  if(lit<.97){g.globalCompositeOperation='destination-out';g.beginPath();g.arc(c+(ph<.5?-1:1)*R*2*lit,c,R*1.05,0,6.283);g.fill()}
+  WS.moon={key,cv};return cv}
+function wxMoonPhase(){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);return(((Date.now()-ref)/864e5)%syn+syn)%syn/syn}
+function wxDraw(){
+  if(!WS.skyG||!WS.land||!WS.sc)return;
+  const g=WS.g,s=WS.sc,w=WS.w,h=WS.h,k=WS.k,t=WS.t,N=s.night,K=s.kind,H=WS.H,cov=Math.max(0,Math.min(100,s.cover))/100;
+  g.setTransform(WS.dpr,0,0,WS.dpr,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  g.fillStyle=WS.skyG;g.fillRect(0,0,w,H+2);
+  // Sterne
+  if(WS.ST.length){g.fillStyle='#fff';for(const p of WS.ST){g.globalAlpha=(1-cov*.9)*(.35+.65*Math.abs(Math.sin(t*p.s+p.p)));g.fillRect(p.x,p.y,p.r,p.r)}g.globalAlpha=1}
+  // Sonne oder Mond
+  const hide=['bedeckt','niesel','regen','gewitter','schnee','nebel'].includes(K);
+  if(!N){const p=s.sunP,x=w*(.44+.48*p),y=H-(H*.12)-Math.sin(Math.PI*p)*H*.62,vis=hide?.18:1-cov*.55,R=15*k,pu=1+.04*Math.sin(t*.9);
+    g.globalAlpha=vis;const gl=g.createRadialGradient(x,y,R*.6,x,y,R*5.5*pu);gl.addColorStop(0,s.dusk?'rgba(255,214,160,.75)':'rgba(255,240,200,.7)');gl.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gl;g.fillRect(x-R*6,y-R*6,R*12,R*12);
+    if(!hide&&K!=='wolkig'){g.save();g.translate(x,y);g.rotate(t*.04);g.fillStyle='rgba(255,244,214,.10)';for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.beginPath();g.moveTo(0,-R*1.3);g.lineTo(R*.35,-R*6.2);g.lineTo(-R*.35,-R*6.2);g.closePath();g.fill()}g.restore()}
+    if(!hide){g.fillStyle=s.dusk?'#ffd9a6':'#fff6df';g.beginPath();g.arc(x,y,R,0,6.283);g.fill()}
+    g.globalAlpha=1}
+  else{const x=w*.82,y=H*.26,R=11*k,vis=hide?.12:1-cov*.6,ph=wxMoonPhase();
+    g.globalAlpha=vis;const gl=g.createRadialGradient(x,y,R*.8,x,y,R*5);gl.addColorStop(0,'rgba(230,226,210,.32)');gl.addColorStop(1,'rgba(230,226,210,0)');g.fillStyle=gl;g.fillRect(x-R*5,y-R*5,R*10,R*10);
+    if(!hide){g.fillStyle='rgba(239,232,214,.13)';g.beginPath();g.arc(x,y,R,0,6.283);g.fill();g.drawImage(wxMoonSpr(R,ph),x-R-2,y-R-2,R*2+4,R*2+4)}
+    g.globalAlpha=1}
+  // Wolkendecke
+  if(WS.deck){const dg=g.createLinearGradient(0,0,0,H*.75);dg.addColorStop(0,WS.deck);dg.addColorStop(1,WS.deck.replace(/[\d.]+\)$/,'0)'));g.fillStyle=dg;g.fillRect(0,0,w,H*.75)}
+  // Wolken
+  for(const c of WS.C){const sp=WS.spr[c.i];g.globalAlpha=c.a;g.drawImage(sp.cv,c.x,c.y,sp.W*c.s,sp.H*c.s)}g.globalAlpha=1;
+  // Blitz hinter der Stadt
+  if(WS.flash>0){g.fillStyle=`rgba(235,238,255,${WS.flash*.32})`;g.fillRect(0,0,w,H)}
+  // Stadt und See
+  g.drawImage(WS.land,0,0,w,h);
+  if(WS.bolt&&WS.flash>.45){g.save();g.strokeStyle=`rgba(255,255,255,${WS.flash})`;g.lineWidth=1.8*k;g.shadowColor='rgba(190,205,255,.9)';g.shadowBlur=14*k;g.beginPath();WS.bolt.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.stroke();g.restore()}
+  // Glitzern auf dem See
+  g.strokeStyle=N?'rgba(236,196,120,.5)':'rgba(255,255,255,.55)';g.lineWidth=1;
+  for(const q of WS.SH){g.globalAlpha=(.15+.5*Math.abs(Math.sin(t*1.3+q.p)))*(hide&&!N?.5:1);g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x+q.l,q.y);g.stroke()}
+  g.globalAlpha=1;
+  if(WS.RP.length){g.strokeStyle='rgba(235,240,248,.8)';g.lineWidth=.8;for(const q of WS.RP){g.globalAlpha=q.a;g.beginPath();g.ellipse(q.x,q.y,q.r,q.r*.3,0,0,6.283);g.stroke()}g.globalAlpha=1}
+  // Nebel
+  if(WS.FG.length){for(const f of WS.FG){const sp=WS.fogS,fw=sp.W*f.s,fh=sp.H*f.s*1.4;g.drawImage(sp.cv,f.x-fw/2,f.y-fh/2,fw,fh)}
+    g.fillStyle=N?'rgba(110,114,122,.18)':'rgba(236,234,228,.28)';g.fillRect(0,0,w,h)}
+  // Regen
+  if(WS.P.length){const wf=.12+Math.min(1,s.wind/40)*.55;
+    for(const far of[1,0]){g.strokeStyle=N?(far?'rgba(170,185,205,.35)':'rgba(200,214,232,.6)'):(far?'rgba(225,232,242,.35)':'rgba(240,245,252,.7)');g.lineWidth=far?.8:1.2;g.beginPath();
+      for(const p of WS.P){if((p.z<.5)!==!!far)continue;g.moveTo(p.x,p.y);g.lineTo(p.x-p.l*wf,p.y-p.l)}g.stroke()}}
+  // Schnee
+  if(WS.F.length){g.fillStyle='#fff';for(const f of WS.F){g.globalAlpha=f.o;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill()}g.globalAlpha=1}
 }
+function wxResize(){
+  const h0=WS.cv&&WS.cv.parentNode;if(!h0)return;
+  const w=Math.round(h0.clientWidth),h=Math.round(h0.clientHeight);if(!w||!h)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1),sc=wxScene();
+  const key=[w,h,dpr,sc.kind,sc.night,sc.dusk,Math.round(sc.inten*10),Math.round(sc.cover/20)].join('|');
+  WS.sc=sc;if(key===WS.key&&WS.skyG)return;
+  WS.key=key;WS.w=w;WS.h=h;WS.dpr=dpr;WS.k=Math.max(.7,Math.min(1.35,h/236));
+  WS.cv.width=Math.round(w*dpr);WS.cv.height=Math.round(h*dpr);wxBuild();
+  // ein paar Schritte vorab, damit schon das erste Bild „mitten im Wetter“ ist
+  for(let i=0;i<3;i++)wxStep(.02);wxDraw()}
+function wxLoop(ts){
+  WS.raf=requestAnimationFrame(wxLoop);
+  if(!WS.cv||!WS.cv.isConnected){cancelAnimationFrame(WS.raf);WS.raf=0;return}
+  if(WS.last&&ts-WS.last<32)return;
+  const dt=WS.last?Math.min(.1,(ts-WS.last)/1000):1/30;WS.last=ts;
+  if(!WS.chk||ts-WS.chk>30000){WS.chk=ts;wxResize()}
+  wxStep(dt);wxDraw()}
+function wxKick(){
+  if(!WS.cv)return;const on=WS.cv.isConnected,run=on&&WS.vis&&!document.hidden&&!wxCalm();
+  if(run&&!WS.raf){WS.last=0;WS.raf=requestAnimationFrame(wxLoop)}
+  else if(!run&&WS.raf){cancelAnimationFrame(WS.raf);WS.raf=0}
+  if(on&&!run)wxDraw()}
+function wxMount(){
+  const ho=document.querySelector('.wxsc');
+  if(!ho){if(WS.raf){cancelAnimationFrame(WS.raf);WS.raf=0}return}
+  if(!WS.cv){WS.cv=document.createElement('canvas');WS.cv.className='wxcv';WS.g=WS.cv.getContext('2d');
+    addEventListener('resize',()=>{clearTimeout(WS.rt);WS.rt=setTimeout(()=>{if(WS.cv.isConnected)wxResize()},120)});
+    document.addEventListener('visibilitychange',wxKick);
+    try{matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',wxKick)}catch(e){}}
+  if(WS.cv.parentNode!==ho)ho.appendChild(WS.cv);
+  if(WS.io)WS.io.disconnect();
+  if('IntersectionObserver' in window){WS.io=new IntersectionObserver(es=>{WS.vis=es.some(e=>e.isIntersecting);wxKick()});WS.io.observe(ho)}
+  WS.chk=0;wxResize();wxKick()}
+
+// ===== Bausteine =====
+function wxCond(){
+  const c=new Set();
+  if(WX.d){const w=WX.d,co=w.code,cc=w.cur.code;
+    for(const x of[co,cc]){if((x>=51&&x<=67)||(x>=80&&x<=82)||x>=95)c.add('Regen');if((x>=71&&x<=77)||x===85||x===86)c.add('Schnee')}
+    if(w.rain>=1)c.add('Regen');if(w.min<=3)c.add('Kälte');if(w.max>=28)c.add('Hitze');if(w.wind>=40)c.add('Wind');if(co<=1)c.add('Sonne')}
+  return c}
+function wxOld(){ // Ersatz, wenn Open-Meteo nicht antwortet: Text aus „Zürich Heute“
+  const zh=(D.heute||[]).find(x=>x.datum===todayStr());if(!zh)return{c:new Set(),line:''};
+  const c=new Set(),tx=((zh.titel||'')+' '+(zh.inhalt||'')).toLowerCase();
+  if(/regen|schauer|niesel/.test(tx))c.add('Regen');if(/schnee/.test(tx))c.add('Schnee');
+  const mm=tx.match(/(-?\d+)\s*bis\s*(-?\d+)\s*°/);if(mm&&+mm[1]<=3)c.add('Kälte');if(mm&&+mm[2]>=28)c.add('Hitze');
+  const wd2=tx.match(/wind bis (\d+)/);if(wd2&&+wd2[1]>=40)c.add('Wind');if(/sonnig|sonne\b|heiter/.test(tx))c.add('Sonne');
+  const raw=(zh.titel||'')+' '+(zh.inhalt||'');return{c,line:(raw.match(/Wetter:\s*([^\n]+)/)||[])[1]||zh.titel||''}}
+function wxTips(){
+  const c=WX.d?wxCond():wxOld().c;const tips=(D.wetter||[]).filter(x=>c.has(x.bedingung));if(!tips.length)return '';
+  return `<div class="wxtp"><span class="wxtpk">${wxL('Tipps fürs Team','Tips for the team')}</span>${tips.slice(0,4).map(x=>`<a class="wxtip" href="#wetter" title="${esc(String(x.text||'').slice(0,160))}"><b>${esc(x.bedingung)}</b>${esc(x.titel||'')}</a>`).join('')}</div>`}
+function wxStage(big){
+  const d=WX.d,sc=wxScene(),pal=wxPal(sc);let inner;
+  if(d){const c=d.cur,t0=d.days[0]||{},dm=WS.demo,code=dm?dm.code:c.code,day=dm?!dm.night:c.day,nc=dm?'':wxNowcast(d);
+    inner=`<div class="wxnow"><div class="wxk">${wxL('Zürich · jetzt','Zurich · now')}${dm?` · <b>${wxL('Vorschau','Preview')}</b>`:''}</div>
+      <div class="wxbig">${dm?'':`<span class="wxdeg">${wxDeg(c.temp)}</span>`}${wxIco(code,day)}</div>
+      <div class="wxtx">${esc(wxTxt(code,day))}</div>
+      ${dm?'':`<div class="wxsub">${wxL('Gefühlt','Feels like')} ${wxDeg(c.feel)} · ${wxL('Heute','Today')} ${wxDeg(t0.min)} ${wxL('bis','to')} ${wxDeg(t0.max)}</div>`}</div>
+      ${nc?`<div class="wxnc">${nc}</div>`:''}`}
+  else{const o=wxOld();inner=`<div class="wxnow"><div class="wxk">Zürich</div><div class="wxtx">${WX.err?esc(WX.err):wxL('Lädt das Live-Wetter …','Loading live weather …')}</div>${o.line?`<div class="wxsub">${esc(o.line)}</div>`:''}</div>`}
+  return `<div class="wxst${pal.dk?' wxdk':''}${big?' wxlg':''}" data-notr><div class="wxsc" aria-hidden="true"></div><div class="wxveil"></div>${inner}</div>`}
+function wxFacts(d,full){
+  const c=d.cur,t0=d.days[0]||{};
+  const it=(k,v,x)=>`<div class="wxf"><span>${k}</span><b>${v}</b>${x?`<i>${x}</i>`:''}</div>`;
+  const arr=c.dir!=null?`<svg class="wxar" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${Math.round(c.dir+180)}deg)"><path d="M8 1.5l4.2 11L8 9.8l-4.2 2.7z"/></svg>`:'';
+  const f=[it(wxL('Wind','Wind'),`${arr}${c.wind} km/h`,[wxDir(c.dir),c.gust>=c.wind+8?wxL('Böen ','gusts ')+c.gust:''].filter(Boolean).join(' · ')),
+    it(wxL('Niederschlag heute','Precipitation today'),`${wxNum(t0.rain||0)} mm`,t0.pp!=null?t0.pp+' % '+wxL('Wahrscheinlichkeit','chance'):''),
+    it(wxL('Luftfeuchte','Humidity'),c.hum!=null?Math.round(c.hum)+' %':'–'),
+    it(wxL('Sonne','Sun'),`<span class="nw">↑ ${esc(t0.auf||'–')}</span> <span class="nw">↓ ${esc(t0.unter||'–')}</span>`)];
+  if(full){f.push(it(wxL('Wolken','Cloud cover'),c.cloud!=null?Math.round(c.cloud)+' %':'–'));if(t0.uv!=null)f.push(it('UV max',wxNum(t0.uv),t0.uv>=6?wxL('hoch','high'):t0.uv>=3?wxL('mässig','moderate'):wxL('niedrig','low')))}
+  return `<div class="wxfs">${f.join('')}</div>`}
+function wxHours(d,n){
+  const L=d.hours.slice(0,n);if(!L.length)return '';
+  return `<div class="wxhs" tabindex="0" aria-label="${wxL('Stundenprognose','Hourly forecast')}">${L.map((x,i)=>`<div class="wxhr${i===0?' on':''}"><span class="wxht">${i===0?wxL('Jetzt','Now'):wxHM(x.t)}</span>${wxIco(x.code,x.day)}<b>${wxDeg(x.temp)}</b><span class="wxpp${x.pp>=50?' hi':''}">${x.pp!=null&&x.pp>=10?x.pp+' %':'&nbsp;'}</span></div>`).join('')}</div>`}
+function wxDays(d,n,bars){
+  const L=d.days.slice(0,n);if(!L.length)return '';
+  const lo=Math.min(...L.map(x=>x.min)),hi=Math.max(...L.map(x=>x.max)),sp=Math.max(1,hi-lo);
+  return `<div class="wxds${bars?' wxdb':''}">${L.map((x,i)=>`<div class="wxd${i===0?' on':''}"><span class="wxdn">${i===0?wxL('Heute','Today'):esc(wxWd(x.datum))}</span>${wxIco(x.code,true)}${bars?`<span class="wxdx">${esc(wxTxt(x.code,true))}</span>`:''}<span class="wxdlo">${wxDeg(x.min)}</span>${bars?`<span class="wxbar"><i style="left:${((x.min-lo)/sp*100).toFixed(1)}%;right:${((hi-x.max)/sp*100).toFixed(1)}%"></i></span>`:'<span class="wxsep">/</span>'}<span class="wxdhi">${wxDeg(x.max)}</span><span class="wxdr">${x.rain>=.5?wxNum(x.rain)+' mm':x.pp!=null&&x.pp>=30?x.pp+' %':''}</span></div>`).join('')}</div>`}
+function wxFoot(){if(!WX.t)return 'Open-Meteo';const d=new Date(WX.t);return `Live · ${wxL('Stand','as of')} ${pad(d.getHours())}:${pad(d.getMinutes())} · Open-Meteo`}
 function wxBox(){
-  const c=new Set();let line='';
-  if(WX.d){const w=WX.d,co=w.code;
-    line=`${WXT[co]||'Wetter'}, ${w.min} bis ${w.max} °C${w.rain>=0.5?', '+String(Math.round(w.rain*10)/10).replace('.',',')+' mm Niederschlag':''}, Wind bis ${w.wind} km/h, Sonnenuntergang ${w.sunset}`;
-    if((co>=51&&co<=67)||(co>=80&&co<=82)||co>=95||w.rain>=1)c.add('Regen');if((co>=71&&co<=77)||co===85||co===86)c.add('Schnee');
-    if(w.min<=3)c.add('Kälte');if(w.max>=28)c.add('Hitze');if(w.wind>=40)c.add('Wind');if(co<=1)c.add('Sonne')}
-  else{const zh=D.heute.find(x=>x.datum===todayStr());if(!zh)return '';
-    const tx=((zh.titel||'')+' '+(zh.inhalt||'')).toLowerCase();
-    if(/regen|schauer|niesel/.test(tx))c.add('Regen');if(/schnee/.test(tx))c.add('Schnee');
-    const mm=tx.match(/(-?\d+)\s*bis\s*(-?\d+)\s*°/);if(mm&&+mm[1]<=3)c.add('Kälte');if(mm&&+mm[2]>=28)c.add('Hitze');
-    const wd=tx.match(/wind bis (\d+)/);if(wd&&+wd[1]>=40)c.add('Wind');if(/sonnig|sonne\b|heiter/.test(tx))c.add('Sonne');
-    const raw=(zh.titel||'')+' '+(zh.inhalt||'');line=(raw.match(/Wetter:\s*([^\n]+)/)||[])[1]||zh.titel||''}
-  const tips=D.wetter.filter(x=>c.has(x.bedingung));
-  return `<section class="box"><h3>Wetter heute <a href="#wetter">Alle Tipps</a></h3><p style="margin:0 0 6px;font-size:15px">${esc(line.charAt(0).toUpperCase()+line.slice(1))}</p>${tips.length?'<ul>'+tips.slice(0,5).map(x=>`<li><span class="t">${esc(x.bedingung)}</span><span>${esc(x.titel||'')}<br><span class="hint">${esc(String(x.text||'').slice(0,110))}</span></span></li>`).join('')+'</ul>':'<p class="none">Keine besonderen Tipps für dieses Wetter.</p>'}${WX.d?'<p class="hint" style="margin:6px 0 0">Live-Wetter für Zürich, Quelle: Open-Meteo.</p>':''}</section>`;
-}
+  if(WS.demo){WS.demo=null;WS.key=''}
+  const d=WX.d;
+  return `<section class="box wxh" id="wxHero" style="grid-column:1/-1">${wxStage(false)}${d?`${wxFacts(d,false)}<div class="wxbd"><div class="wxcol"><h4 class="dh">${wxL('Nächste Stunden','Next hours')}</h4>${wxHours(d,13)}</div><div class="wxcol"><h4 class="dh">${wxL('Nächste Tage','Next days')}</h4>${wxDays(d,5,false)}</div></div>`:''}${wxTips()}
+  <p class="wxft hint">${wxFoot()} · <a href="#wetterlive">${wxL('Radar & 7 Tage','Radar & 7 days')}</a> · <a href="#wetter">${wxL('Alle Tipps','All tips')}</a></p></section>`}
+const WX_DEMO=[['','Live','Live'],['0|0','Sonne','Sun'],['2|0','Wolken','Clouds'],['63|0','Regen','Rain'],['73|0','Schnee','Snow'],['45|0','Nebel','Fog'],['95|0','Gewitter','Storm'],['0|1','Nacht','Night']];
+function wxPageInner(){
+  const d=WX.d,cur=WS.demo?WS.demo.code+'|'+(WS.demo.night?1:0):'';
+  return `${wxStage(true)}${d?wxFacts(d,true):''}
+   <div class="wxpv" role="group" aria-label="${wxL('Szenen ansehen','Preview scenes')}"><span class="hint">${wxL('Szenen ansehen:','Preview scenes:')}</span>${WX_DEMO.map(([v,de,en])=>`<button type="button" class="wxpb${v===cur?' on':''}" data-wxd="${v}" aria-pressed="${v===cur}">${wxL(de,en)}</button>`).join('')}</div>
+   ${d?`<div class="wxpg"><h4 class="dh">${wxL('Nächste 24 Stunden','Next 24 hours')}</h4>${wxHours(d,25)}<h4 class="dh">${wxL('7 Tage','7 days')}</h4>${wxDays(d,7,true)}</div>`:''}
+   ${wxTips()}<p class="wxft hint">${wxFoot()} <button class="btn sm" id="wxReload" type="button">${wxL('Neu laden','Reload')}</button></p>`}
+const WX_RADAR='https://embed.windy.com/embed2.html?lat=47.30&lon=8.55&detailLat=47.3667&detailLon=8.5361&zoom=8&level=surface&overlay=radar&product=radar&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
+function wxRadar(){return WS.radar?`<iframe class="wxrad" src="${WX_RADAR}" title="${wxL('Regenradar Region Zürich','Rain radar Zurich region')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+  :`<div class="wxradph"><button class="btn pri" type="button" id="wxRadBtn">${wxL('Radar laden','Load radar')}</button><span class="hint">${wxL('Bewegte Regen- und Schneekarte der letzten Stunden für die Region Zürich (Windy.com). Wird erst auf Klick geladen.','Animated rain and snow map of the last hours for the Zurich region (Windy.com). Loads only on click.')}</span></div>`}
+function wxRender(){
+  return `<div class="head" id="wxRoot"><div><h2>${wxL('Wetter live','Live weather')}</h2><p class="lead">${wxL('Das Wetter über Zürich, wie es gerade ist: bewegte Szene, aktuelle Werte, die nächsten 24 Stunden, 7 Tage und das Regenradar.','The weather over Zurich right now: animated scene, current values, the next 24 hours, 7 days and the rain radar.')}</p></div></div>
+  <section class="box wxh" id="wxPage">${wxPageInner()}</section>
+  <section class="box"><h3>${wxL('Regenradar','Rain radar')} <a href="https://www.meteoschweiz.admin.ch/" target="_blank" rel="noopener">MeteoSchweiz ↗</a></h3><div id="wxRad">${wxRadar()}</div>
+   <p class="hint" style="margin:8px 0 0">${wxL('Unwetterwarnungen','Severe weather warnings')}: <a href="https://www.naturgefahren.ch/" target="_blank" rel="noopener">naturgefahren.ch ↗</a> · ${wxL('Radar gross','Radar full size')}: <a href="https://www.windy.com/-Weather-radar-radar?radar,47.37,8.54,9" target="_blank" rel="noopener">Windy ↗</a></p></section>`}
+function wxBind(m){
+  m.querySelectorAll('[data-wxd]').forEach(b=>b.onclick=()=>{const v=b.dataset.wxd;WS.demo=v?{code:+v.split('|')[0],night:v.split('|')[1]==='1'}:null;WS.key='';wxPaint()});
+  const rl=$('#wxReload');if(rl)rl.onclick=()=>loadWX(true);
+  const rb=$('#wxRadBtn');if(rb)rb.onclick=()=>{WS.radar=true;const x=$('#wxRad');if(x)x.innerHTML=wxRadar()};
+  if(!WX.d&&!WX.busy)loadWX();
+  wxMount()}
+// Nur den Wetterteil neu zeichnen (keine ganze Seite, Radar bleibt stehen)
+function wxPaint(){
+  const r=route();
+  if(r==='start'){if($('#dlg')&&$('#dlg').open)return;const b=document.getElementById('wxHero');if(b){b.outerHTML=wxBox();wxMount()}}
+  else if(r==='wetterlive'){const b=document.getElementById('wxPage');if(b){b.innerHTML=wxPageInner();wxBind(document.getElementById('main'))}}}
 let vkAus='',vkTab=(()=>{try{return localStorage.getItem('vkTab')||''}catch{return ''}})();
 const HB={stand:'',zuege:[],err:'',busy:false,t:0};
 function nowHM(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -1005,6 +1444,7 @@ function renderStart(){
   return `<div class="head"><div><h2>${fxGreet()}</h2><div class="today">${esc(wd(t))}</div>${xmLine()}</div></div>
   ${fxStats()}
   <div class="dash">
+   ${wxBox()}
    ${dienstBox()}
    ${trStartBox()}
    ${amStartBox()}
@@ -1018,7 +1458,6 @@ function renderStart(){
      return `<h4 class="dh evhh">Im Haus</h4>${h.length?'<ul>'+h.map(li).join('')+'</ul>':'<p class="none">Keine Events im Haus.</p>'}<h4 class="dh">Zürich</h4>${z.length?'<ul>'+z.slice(0,6).map(li).join('')+'</ul>'+(z.length>6?`<p class="hint" style="margin:4px 0 0"><a href="#events">+ ${z.length-6} weitere</a></p>`:''):'<p class="none">Nichts für heute eingetragen.</p>'}`})()}</section>
    <section class="box"><h3>Reservierungen heute <a href="#reservierungen">Alle</a></h3>${dashList(on('reservierungen').filter(x=>x.status!=='Storniert'),x=>`<li><span class="t">${esc(x.zeit||'–')}</span><span>${esc(x.restaurant||'')}<br><span class="hint">${esc([x.gast,x.personen&&x.personen+' P.',x.zimmer&&'Zi. '+x.zimmer].filter(Boolean).join(' · '))}</span></span></li>`)}</section>
    ${agStartBox()}
-   ${wxBox()}
    <section class="box"><h3>VIPs im Haus <a href="#vips">Alle</a></h3>${vip.length?'<ul>'+vip.map(x=>`<li><span class="t">${esc(x.zimmer||'–')}</span><span>${esc(x.name||'')} <span class="hint">${esc(x.stufe||'')}</span></span></li>`).join('')+'</ul>':'<p class="none">Keine VIPs eingetragen.</p>'}</section>
    ${imp.length?`<section class="box"><h3>Wichtige Notizen <a href="#notizen">Alle</a></h3><ul>${imp.map(x=>`<li><span class="t" style="color:var(--red)">!</span><span><b>${esc(x.titel||'')}</b><br><span class="hint">${esc(String(x.text||'').slice(0,160))}</span></span></li>`).join('')}</ul></section>`:''}
   </div>${statusLine()}`;
@@ -1085,16 +1524,18 @@ function render(){
   if(LVR.includes(k)&&k!=='flug'&&m.dataset.view===k&&$('#lvRoot'))return;
   if(k==='paket'&&m.dataset.view==='paket'&&$('#pkF'))return;
   if(k==='notfall'&&m.dataset.view==='notfall'&&$('#ntRoot'))return;
+  if(k==='wetterlive'&&m.dataset.view==='wetterlive'&&$('#wxRoot'))return;
   if(k==='standards'&&m.dataset.view==='standards'&&$('#tqRoot')&&m.dataset.trn===trnSig())return;
   if(k==='infoblatt'&&m.dataset.view==='infoblatt'&&$('#ibF')&&m.dataset.ibn===ibN())return;
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
   if(LVR.includes(k)){lvBind(m,k);return}
+  if(k==='wetterlive'){wxBind(m);return}
   if(k==='notfall'){ntBind(m);return}
   if(k==='standards'){trnBind(m);return}
   if(k==='infoblatt'){ibBind(m);return}
@@ -1107,6 +1548,7 @@ function render(){
   if(k==='verkehr'){const sel=$('#vkAus');if(sel)sel.onchange=()=>{vkAus=sel.value;render()};
     m.querySelectorAll('[data-vk]').forEach(b=>b.onclick=()=>{vkTab=b.dataset.vk;try{localStorage.setItem('vkTab',vkTab)}catch(e){}render()});
     const rl=$('#hbReload');if(rl)rl.onclick=()=>loadHB(true)}
+  if(k==='start')wxMount();
   if(k==='start'||k==='verkehr'){bindLid(m);return}
   const q=$('#q');q.oninput=e=>{ST[k].q=e.target.value;render()};
   if(qf){q.focus();q.setSelectionRange(pos,pos)}
@@ -1998,7 +2440,7 @@ const I18N={
 'Nichts gefunden. Anders schreiben oder weniger Wörter versuchen.':'Nothing found. Try other spelling or fewer words.',
 'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
-'Übersicht':'Overview','Standards & Training':'Standards & training','Basis (alle)':'Basics (all)','Selbst-Audit':'Self-audit','Selbst-Audit starten':'Start self-audit','Abschliessen und speichern':'Finish and save','Ergänzend':'Additional','Original (PDF)':'Original (PDF)','Basis-Standards für alle':'Basic standards for everyone','So prüft Forbes':'How Forbes inspects','Original-Audits':'Original audits','Geprüfte Forbes-Punkte':'Forbes points checked','Inhalte werden geladen':'Loading content','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+'Übersicht':'Overview','Wetter live':'Live weather','Standards & Training':'Standards & training','Basis (alle)':'Basics (all)','Selbst-Audit':'Self-audit','Selbst-Audit starten':'Start self-audit','Abschliessen und speichern':'Finish and save','Ergänzend':'Additional','Original (PDF)':'Original (PDF)','Basis-Standards für alle':'Basic standards for everyone','So prüft Forbes':'How Forbes inspects','Original-Audits':'Original audits','Geprüfte Forbes-Punkte':'Forbes points checked','Inhalte werden geladen':'Loading content','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
 'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
 // Flughafen & HB
@@ -2375,7 +2817,7 @@ document.addEventListener('change',e=>{
 // Ein Feld oben in der Seitenleiste durchsucht alle Bereiche gleichzeitig, auch die im Browser entschlüsselten Feeds.
 const GS={q:'',back:'start'};
 const gsN=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
-const GS_PAGES=[['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
+const GS_PAGES=[['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
 function gsTitle(k,x){
   if(k==='limousinen')return [x.gast||'Fahrt',x.service].filter(Boolean).join(' · ');
   if(k==='uebergabe')return 'Übergabe '+[fmtD(x.datum),x.schicht].filter(Boolean).join(' · ');

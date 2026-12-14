@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-14",
+"_t": 1797223977475,
+"datum": "2026-12-14",
+"inhalt": "Wetter: Leichter Nieselregen, 4 bis 5 °C, rund 0,5 mm Regen, Wind um 9 km/h.\n\nFür den Desk:\n• Schirm für alle Fälle bereithalten.\n• Montag: Kunsthaus, Landesmuseum, Rietberg und Haus Konstruktiv geschlossen. Offen: Lindt Home of Chocolate (10–19 Uhr) und Zoo (9–17 Uhr).\n• Seit dem Fahrplanwechsel vom 13.12. ist die Tramhaltestelle Bahnhofquai wieder in Betrieb, Trams fahren wieder durchgehend.\n• Abends Klassik um 19:30: Bryn Terfel im Opernhaus und Orgelrezital Wayne Marshall in der Tonhalle.\n\nProgramm heute:\n17:00 Tage der offenen Türchen, Schauspielhaus Zürich, Schiffbau Matchbox\n17:30 Musikalischer Adventskalender, Opernhaus Zürich, Eingangsfoyer\n19:00 Archives of Feelings (Gisèle Vienne), Schauspielhaus Zürich, Schiffbau Halle\n19:30 Liederabend Bryn Terfel «Land and Sea», Opernhaus Zürich, Hauptbühne (Tipp)\n19:30 Orgelrezital Wayne Marshall, Tonhalle Zürich, Grosser Saal (Tipp)\n19:30 Sébastien Tellier, Limmathaus (X-TRA)\n19:30 European Outdoor Film Tour 26/27, Volkshaus Zürich, Stauffacherstrasse 60\n19:30 Monday Jazz mit Journeys, Restaurant Europa\n20:00 Die Leiden des jungen Werther, Schauspielhaus Zürich, Pfauen",
+"titel": "Leichter Nieselregen, 4 bis 5 °C · Museen montags zu, Klassik-Abend"
+},
+{
 "_id": "2026-12-13",
 "_t": 1797137571398,
 "datum": "2026-12-13",
@@ -22,5 +29,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-13T04:52:51Z"
+"stand": "2026-12-14T04:52:57Z"
 }

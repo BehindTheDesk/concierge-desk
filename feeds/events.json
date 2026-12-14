@@ -835,6 +835,126 @@
 "zeit": "20:30"
 },
 {
+"_id": "zh-2026-12-14-bellevue-noel",
+"_t": 1797223977652,
+"bis": "2026-12-23",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Sa 11 bis 22 Uhr, So 11 bis 20 Uhr\nÜber 100 Stände, begehbarer Adventskranz (Zeitfenster-Ticket), Fondue-Chalet für bis zu 400 Gäste.",
+"ort": "Sechseläutenplatz, vor dem Opernhaus",
+"quelle": "Zürich heute",
+"titel": "Bellevue Noël"
+},
+{
+"_id": "zh-2026-12-14-illuminarium",
+"_t": 1797223977652,
+"bis": "2026-12-30",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.zuerich.com/en/visit/illuminarium",
+"notiz": "5.11. bis 30.12.2026\nVorderer Bereich frei zugänglich mit Bar, Fondue-Chalet und Food-Ständen. Kostenpflichtige Lichtshows im hinteren Hof ab 17 Uhr, Do bis Sa DJs bis 23 Uhr.",
+"ort": "Landesmuseum, Innenhof",
+"quelle": "Zürich heute",
+"titel": "ILLUMINARIUM"
+},
+{
+"_id": "zh-2026-12-14-marlitram",
+"_t": 1797223977652,
+"bis": "2026-12-23",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.nume.ch/?p=12491",
+"notiz": "20.11. bis 23.12.2026",
+"ort": "Stadt Zürich",
+"quelle": "Zürich heute",
+"titel": "Märlitram"
+},
+{
+"_id": "zh-2026-12-14-polarzauber-im-hb",
+"_t": 1797223977652,
+"bis": "2026-12-24",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 24.12.2026\nSo bis Mi 11 bis 21 Uhr, Do bis Sa 11 bis 22 Uhr, 24.12. 11 bis 16 Uhr\nFrüher Christkindlimarkt. Fondue-Express und Lindt-Weihnachtszug, ideal bei Regen.",
+"ort": "Hauptbahnhof, Bahnhofhalle",
+"quelle": "Zürich heute",
+"titel": "Polarzauber im HB"
+},
+{
+"_id": "zh-2026-12-14-singing-christmas-tree",
+"_t": 1797223977652,
+"bis": "2026-12-23",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Do 16 bis 21 Uhr, Fr 16 bis 22 Uhr, Sa 13 bis 22 Uhr, So 13 bis 21 Uhr\nChöre auf der Baum-Bühne: Mo bis Do 17:30 und 18:30, Sa und So auch 14:30 und 15:30. Eintritt frei.\nBitte prüfen: Freitag je nach Quelle bis 21 oder 22 Uhr",
+"ort": "Werdmühleplatz",
+"quelle": "Zürich heute",
+"titel": "Singing Christmas Tree"
+},
+{
+"_id": "zh-2026-12-14-uetliberg-winter-magic",
+"_t": 1797223977652,
+"bis": "2026-12-20",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "Wochenenden bis 20.12.2026\nSa 12 bis 20 Uhr, So 10 bis 18 Uhr\nKleiner Markt auf dem Hausberg, mit Fondue im Maiensäss. Bis 12.12. ist der SZU-Bahnhof am HB gesperrt: zu Fuss nach Selnau (12 Min.) oder mit Tram 14 bis Triemli und dort in die S10. Ab 13.12. fährt die S10 wieder ab HB.\nBitte prüfen: Zeiten je nach Quelle leicht anders",
+"ort": "Uto Kulm, Uetliberg",
+"quelle": "Zürich heute",
+"titel": "Uetliberg Winter Magic"
+},
+{
+"_id": "zh-2026-12-14-weihnachtsbeleuchtung-lucy",
+"_t": 1797223977652,
+"bis": "2027-01-04",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.nume.ch/?p=12491",
+"notiz": "19.11.2026 bis 4.1.2027\nSeit 19.11. eingeschaltet.",
+"ort": "Bahnhofstrasse",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsbeleuchtung «Lucy»"
+},
+{
+"_id": "zh-2026-12-14-weihnachtsmarkt-dorfli",
+"_t": 1797223977652,
+"bis": "2026-12-23",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Do 11 bis 21 Uhr, Fr und Sa 11 bis 22 Uhr, So 11 bis 20 Uhr\nRund 70 Hütten, Feuershows auf Zwingli- und Hirschenplatz, «Pink Noël» im Rosenhof.",
+"ort": "Niederdorf, Altstadtgassen",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsmarkt Dörfli"
+},
+{
+"_id": "zh-2026-12-14-weihnachtsmarkt-munsterhof",
+"_t": 1797223977652,
+"bis": "2026-12-24",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 24.12.2026\nMo bis Sa 11 bis 21:30 Uhr, So 11 bis 19:30 Uhr\nZürcher Stände, Kulturzelt mit Konzerten an den meisten Abenden.",
+"ort": "Münsterhof, vor dem Fraumünster",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsmarkt Münsterhof"
+},
+{
+"_id": "zh-2026-12-14-zurcher-weihnachtsallee",
+"_t": 1797223977652,
+"bis": "2026-12-23",
+"datum": "2026-12-14",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Sa 11 bis 22 Uhr, So 11 bis 20 Uhr\nRund 80 wechselnde Aussteller, Fondue-Chalet, Karaoke-Bar und Kerzenziehen. Dienstags Comedy auf Englisch.",
+"ort": "Europaallee, beim HB",
+"quelle": "Zürich heute",
+"titel": "Zürcher Weihnachtsallee"
+},
+{
 "_id": "zh-2026-12-14-tage-der-offenen-turchen",
 "_t": 1797025827679,
 "datum": "2026-12-14",
@@ -984,13 +1104,13 @@
 },
 {
 "_id": "zh-2026-12-15-underground-tour",
-"_t": 1797137571553,
+"_t": 1797223977652,
 "datum": "2026-12-15",
 "ende": "20:00",
 "kategorie": "Kultur",
 "link": "https://zuri.net/de/zurich/agenda/15-12-2026",
-"notiz": "Stadtführung zu römischen, karolingischen und mittelalterlichen Spuren unter dem Boden.\nBitte prüfen: Treffpunkt und Sprache in der Agenda nicht angegeben.",
-"ort": "Zürich, Treffpunkt bei Buchung",
+"notiz": "Stadtführung zu römischen, karolingischen und mittelalterlichen Spuren unter dem Boden.\nBitte prüfen: Sprache in der Agenda nicht angegeben.",
+"ort": "Treffpunkt Central (Polybahn), Limmatquai 142",
 "quelle": "Zürich heute",
 "titel": "Underground Tour",
 "zeit": "18:00"
@@ -1244,6 +1364,18 @@
 "zeit": "18:30"
 },
 {
+"_id": "zh-2026-12-17-archives-of-feelings-gisele-vienne",
+"_t": 1797223977652,
+"datum": "2026-12-17",
+"kategorie": "Show & Bühne",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Französisch mit deutschen und englischen Übertiteln.",
+"ort": "Schauspielhaus Zürich, Schiffbau Halle",
+"quelle": "Zürich heute",
+"titel": "Archives of Feelings (Gisèle Vienne)",
+"zeit": "19:00"
+},
+{
 "_id": "zh-2026-12-17-das-rheingold-richard-wagner-letzte-vorstellung",
 "_t": 1797137571553,
 "datum": "2026-12-17",
@@ -1321,17 +1453,16 @@
 "zeit": "19:30"
 },
 {
-"_id": "zh-2026-12-17-winterkonzert-universitatsorchester-polyphonia-z",
-"_t": 1797137571553,
+"_id": "zh-2026-12-17-christina-jaccard-gospel-and-more",
+"_t": 1797223977652,
 "datum": "2026-12-17",
-"ende": "22:00",
-"kategorie": "Klassik & Oper",
+"kategorie": "Advent",
 "link": "https://zuri.net/de/zurich/agenda/17-12-2026",
-"notiz": "Werke von Williams, Chaminade und Dvořák.",
-"ort": "Kirche Neumünster",
+"notiz": "Gospelkonzert in der Adventszeit.",
+"ort": "Kulturclub Lebewohlfabrik",
 "quelle": "Zürich heute",
-"titel": "Winterkonzert Universitätsorchester Polyphonia Zürich",
-"zeit": "19:30"
+"titel": "Christina Jaccard: Gospel and More",
+"zeit": "20:00"
 },
 {
 "_id": "zh-2026-12-18-highlights-objects-in-the-spotlight-fuhrung-auf-",
@@ -1372,11 +1503,11 @@
 },
 {
 "_id": "zh-2026-12-18-manon-lescaut-giacomo-puccini",
-"_t": 1797137571553,
+"_t": 1797223977652,
 "datum": "2026-12-18",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/manon-lescaut/",
-"notiz": "Puccini-Oper in der Regie von Barrie Kosky. Weitere Vorstellungen am 22. und 26.12.\nBitte prüfen: Ticketstatus auf der Seite nicht angegeben, Verfügbarkeit beim Opernhaus prüfen.",
+"notiz": "Puccini-Oper in der Regie von Barrie Kosky, laut Spielplan Karten erhältlich. Weitere Vorstellungen am 22. und 26.12.",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
 "tipp": true,
@@ -1584,31 +1715,88 @@
 "zeit": "20:00"
 },
 {
-"_id": "zh-2026-12-20-4-advent-handels-messiah-in-der-tonhalle-und-zur",
-"_t": 1797137571553,
-"datum": "2026-12-20",
-"link": "https://zuri.net/de/zurich/agenda/20-12-2026",
-"ort": "Tonhalle Zürich, Fraumünster und Opernhaus Zürich",
+"_id": "zh-2026-12-19-r-n-b-christmas-mit-der-ludwig-seuss-band",
+"_t": 1797223977652,
+"datum": "2026-12-19",
+"kategorie": "Konzert",
+"link": "https://zuri.net/de/zurich/agenda/19-12-2026",
+"notiz": "Weihnachtskonzert mit Rhythm and Blues.",
+"ort": "Club Silbando",
 "quelle": "Zürich heute",
-"titel": "4. Advent: Händels Messiah in der Tonhalle und Zürcher Sängerknaben im Fraumünster (je 17:00), Premiere La traviata im Opernhaus (18:00, laut Spielplan ausverkauft)"
+"titel": "R'n'B Christmas mit der Ludwig Seuss Band",
+"zeit": "20:00"
 },
 {
-"_id": "zh-2026-12-20-hermanos-gutierrez-20-00-laut-kaufleuten-ausverk",
-"_t": 1797137571553,
+"_id": "zh-2026-12-20-the-art-of-understanding-opera-la-traviata",
+"_t": 1797223977652,
 "datum": "2026-12-20",
-"link": "https://kaufleuten.ch/en/event/hermanos-gutierrez-kaufleuten-1-2026/",
-"ort": "Kaufleuten, Klubsaal",
+"ende": "15:30",
+"kategorie": "Kultur",
+"link": "https://zuri.net/de/zurich/agenda/20-12-2026",
+"notiz": "Vortrag zu Verdis La traviata vor der Aufführung im Opernhaus.\nBitte prüfen: Sprache in der Agenda nicht angegeben.",
+"ort": "Utoquai 47",
 "quelle": "Zürich heute",
-"titel": "Hermanos Gutiérrez (20:00, laut Kaufleuten ausverkauft, zweites Konzert am 21.12.)"
+"titel": "The Art of Understanding Opera: La Traviata",
+"zeit": "13:30"
+},
+{
+"_id": "zh-2026-12-20-das-grosse-heft",
+"_t": 1797223977652,
+"datum": "2026-12-20",
+"kategorie": "Show & Bühne",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Mit englischen und französischen Übertiteln.",
+"ort": "Schauspielhaus Zürich, Pfauen",
+"quelle": "Zürich heute",
+"titel": "Das grosse Heft",
+"zeit": "15:00"
+},
+{
+"_id": "zh-2026-12-20-huitres-bulles-im-philosophe",
+"_t": 1797223977652,
+"datum": "2026-12-20",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/20-12-2026",
+"notiz": "Austern und Champagner als Spezialangebot in der Altstadt.",
+"ort": "Mère Catherine, Altstadt",
+"quelle": "Zürich heute",
+"titel": "Huîtres & Bulles im Philosophe",
+"zeit": "15:00"
+},
+{
+"_id": "zh-2026-12-20-archives-of-feelings-gisele-vienne",
+"_t": 1797223977652,
+"datum": "2026-12-20",
+"kategorie": "Show & Bühne",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Französisch mit deutschen und englischen Übertiteln.",
+"ort": "Schauspielhaus Zürich, Schiffbau Halle",
+"quelle": "Zürich heute",
+"titel": "Archives of Feelings (Gisèle Vienne)",
+"zeit": "16:00"
+},
+{
+"_id": "zh-2026-12-20-christmas-classics-von-tim-burton",
+"_t": 1797223977652,
+"datum": "2026-12-20",
+"ende": "19:00",
+"kategorie": "Konzert",
+"link": "https://zuri.net/de/zurich/agenda/20-12-2026",
+"notiz": "Orchesterkonzert mit Musik aus Tim-Burton-Filmen.",
+"ort": "Kulturhaus Helferei",
+"quelle": "Zürich heute",
+"titel": "Christmas Classics von Tim Burton",
+"zeit": "17:00"
 },
 {
 "_id": "zh-2026-12-20-handels-messiah",
-"_t": 1797025827679,
+"_t": 1797223977652,
 "datum": "2026-12-20",
+"ende": "19:00",
 "kategorie": "Klassik & Oper",
-"link": "https://bachtrack.com/de_DE/venue/tonhalle-zurich",
-"notiz": "Schweizer Jugendchor und La Cetra Barockorchester Basel, Leitung Nicolas Fink, mit Miriam Feuersinger.",
-"ort": "Tonhalle Zürich, Grosser Saal",
+"link": "https://zuri.net/de/zurich/agenda/20-12-2026",
+"notiz": "Schweizer Jugendchor mit La Cetra auf Originalinstrumenten.",
+"ort": "Tonhalle Zürich",
 "quelle": "Zürich heute",
 "tipp": true,
 "titel": "Händels Messiah",
@@ -1616,11 +1804,12 @@
 },
 {
 "_id": "zh-2026-12-20-weihnachtskonzert-der-zurcher-sangerknaben",
-"_t": 1797137571553,
+"_t": 1797223977652,
 "datum": "2026-12-20",
+"ende": "19:00",
 "kategorie": "Advent",
 "link": "https://zuri.net/de/zurich/agenda/20-12-2026",
-"notiz": "Zweites Konzert nach dem 19.12.",
+"notiz": "Weihnachtslieder und Mozarts Regina Coeli, zweites Konzert nach dem 19.12.",
 "ort": "Fraumünster",
 "quelle": "Zürich heute",
 "titel": "Weihnachtskonzert der Zürcher Sängerknaben",
@@ -1628,10 +1817,11 @@
 },
 {
 "_id": "zh-2026-12-20-weihnachtsmusik-bei-kerzenlicht",
-"_t": 1797137571553,
+"_t": 1797223977652,
 "datum": "2026-12-20",
 "kategorie": "Advent",
 "link": "https://zuri.net/de/zurich/agenda/20-12-2026",
+"notiz": "Barockes Weihnachtskonzert bei Kerzenlicht.",
 "ort": "Kirche Neumünster",
 "quelle": "Zürich heute",
 "titel": "Weihnachtsmusik bei Kerzenlicht",
@@ -1639,15 +1829,42 @@
 },
 {
 "_id": "zh-2026-12-20-premiere-la-traviata",
-"_t": 1797025827679,
+"_t": 1797223977652,
 "datum": "2026-12-20",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
-"notiz": "Premiere laut Spielplan ausverkauft, Restkarten an der Abendkasse. Weitere Vorstellungen am 23.12. (20 Uhr), 29.12. (19 Uhr), 1.1. (19 Uhr) und 3.1. (13 Uhr, beide laut Spielplan ausverkauft) sowie 6.1. (19 Uhr).",
+"notiz": "Italienisch mit deutschen und englischen Übertiteln, laut Spielplan nicht als ausverkauft markiert. Weitere Vorstellungen am 23.12. (20 Uhr), 29.12. (19 Uhr), 1.1. (19 Uhr) und 3.1. (13 Uhr, beide laut Spielplan ausverkauft) sowie 6.1. (19 Uhr).",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
+"tipp": true,
 "titel": "Premiere: La traviata",
 "zeit": "18:00"
+},
+{
+"_id": "zh-2026-12-20-premiere-la-traviata-giuseppe-verdi",
+"_t": 1797223977652,
+"datum": "2026-12-20",
+"kategorie": "Klassik & Oper",
+"link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
+"notiz": "Regie Christof Loy, Leitung Alexander Soddy. Italienisch mit deutschen und englischen Übertiteln. Laut Spielplan nicht als ausverkauft markiert.",
+"ort": "Opernhaus Zürich, Hauptbühne",
+"quelle": "Zürich heute",
+"tipp": true,
+"titel": "Premiere: La traviata (Giuseppe Verdi)",
+"zeit": "18:00"
+},
+{
+"_id": "zh-2026-12-20-hermanos-gutierrez",
+"_t": 1797223977652,
+"datum": "2026-12-20",
+"ende": "22:00",
+"kategorie": "Konzert",
+"link": "https://kaufleuten.ch/en/event/hermanos-gutierrez-kaufleuten-1-2026/",
+"notiz": "Laut Kaufleuten ausverkauft (Ticketverlosung). Zweites Konzert am 21.12.",
+"ort": "Kaufleuten, Klubsaal",
+"quelle": "Zürich heute",
+"titel": "Hermanos Gutiérrez",
+"zeit": "20:00"
 },
 {
 "_id": "zh-2026-12-20-hermanos-gutierrez-konzert",
@@ -1662,15 +1879,33 @@
 "zeit": "20:00"
 },
 {
+"_id": "zh-2026-12-21-hermanos-gutierrez-zweites-konzert",
+"_t": 1797223977652,
+"datum": "2026-12-21",
+"link": "https://kaufleuten.ch/en/event/hermanos-gutierrez-kaufleuten-1-2026/",
+"ort": "Kaufleuten, Klubsaal",
+"quelle": "Zürich heute",
+"titel": "Hermanos Gutiérrez: zweites Konzert"
+},
+{
 "_id": "zh-2026-12-21-the-michael-jackson-celebration",
-"_t": 1797025827679,
+"_t": 1797223977652,
 "datum": "2026-12-21",
 "kategorie": "Show & Bühne",
-"link": "https://kongresshaus.ch/en/experience/event-calendar",
+"link": "https://kongresshaus.ch/en/experience/event-calendar/the-michael-jackson-celebration-2",
 "notiz": "Tribute-Show von Sergio Cortés.\nBitte prüfen: Uhrzeit im Kongresshaus-Kalender nicht angegeben.",
 "ort": "Kongresshaus Zürich",
 "quelle": "Zürich heute",
 "titel": "The Michael Jackson Celebration"
+},
+{
+"_id": "zh-2026-12-21-the-michael-jackson-celebration-mit-sergio-corte",
+"_t": 1797223977652,
+"datum": "2026-12-21",
+"link": "https://kongresshaus.ch/en/experience/event-calendar",
+"ort": "Kongresshaus Zürich",
+"quelle": "Zürich heute",
+"titel": "The Michael Jackson Celebration mit Sergio Cortés"
 },
 {
 "_id": "zh-2026-12-21-2-la-scintilla-konzert",
@@ -1834,6 +2069,15 @@
 "zeit": "19:30"
 },
 {
+"_id": "zh-2026-12-29-la-traviata-19-00-mit-deutschen-und-englischen-u",
+"_t": 1797223977652,
+"datum": "2026-12-29",
+"link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
+"ort": "Opernhaus Zürich",
+"quelle": "Zürich heute",
+"titel": "La traviata (19:00, mit deutschen und englischen Übertiteln)"
+},
+{
 "_id": "zh-2026-12-30-cinderella-das-musical",
 "_t": 1797025827679,
 "bis": "2027-01-03",
@@ -1912,12 +2156,21 @@
 "titel": "Pierre Omer's Swing Revue"
 },
 {
+"_id": "zh-2026-12-31-silvesterzauber-am-see-glockengelaut-23-40-feuer",
+"_t": 1797223977652,
+"datum": "2026-12-31",
+"link": "https://www.zuerich.com/de/besuchen/silvester-in-zuerich",
+"ort": "Seebecken, Bürkliplatz bis General-Guisan-Quai",
+"quelle": "Zürich heute",
+"titel": "Silvesterzauber am See: Glockengeläut 23:40, Feuerwerk 00:20 bis 00:35"
+},
+{
 "_id": "zh-2026-12-31-silvesterzauber-am-see",
-"_t": 1797025827679,
+"_t": 1797223977652,
 "datum": "2026-12-31",
 "kategorie": "Kultur",
 "link": "https://www.zuerich.com/de/besuchen/silvester-in-zuerich",
-"notiz": "Streetfood und Bars ab 14 Uhr, Musik und Tanz ab 20 Uhr. Glockengeläut 23:40 bis 23:58, Lichterlöschen um 00:19, danach Feuerwerk über dem Seebecken ab 00:20. Eintritt frei, privates Feuerwerk auf dem Festgelände verboten.\nBitte prüfen: Eine Fassung der Seite von Zürich Tourismus nennt 11:30 als Programmbeginn, die ZVV 14 Uhr.",
+"notiz": "Streetfood und Bars ab 14 Uhr, Musik und Tanz auf den Festplätzen ab 20 Uhr. Glockengeläut 23:40 bis 23:58, Lichterlöschen um 00:19, Feuerwerk über dem Seebecken 00:20 bis 00:35. Eintritt frei, privates Feuerwerk auf dem Festgelände verboten.\nBitte prüfen: Eine Fassung der Seite von Zürich Tourismus nennt 11:30 als Programmbeginn, die ZVV 14 Uhr.",
 "ort": "Bürkliplatz, Schifflände, General-Guisan-Quai",
 "quelle": "Zürich heute",
 "tipp": true,
@@ -1950,11 +2203,11 @@
 },
 {
 "_id": "zh-2026-12-31-silvesterkonzert-mit-wayne-marshall",
-"_t": 1797137571553,
+"_t": 1797223977652,
 "datum": "2026-12-31",
 "kategorie": "Klassik & Oper",
-"link": "https://www.myswitzerland.com/en-ch/experiences/events/silvesterkonzert-mit-wayne-marshall-1/",
-"notiz": "Tonhalle-Orchester mit Gershwin, Bernstein und dem Nussknacker von Ellington. Auch am 30.12. um 19:30.\nBitte prüfen: Bachtrack führt das Konzert auch am 30.12., Datum und Zeit beim Tonhalle-Orchester bestätigen.",
+"link": "https://www.tonhalle-orchester.ch/en/concerts/kalender/",
+"notiz": "Tonhalle-Orchester mit Werken von Gershwin, Ellington, Bernstein, Tschaikowsky und Farrington. Auch am 30.12. um 19:30.",
 "ort": "Tonhalle Zürich",
 "quelle": "Zürich heute",
 "tipp": true,
@@ -2021,6 +2274,6 @@
 "zeit": "19:45"
 }
 ],
-"quelle_stand": "2026-12-13T05:49:23+01:00",
-"stand": "2026-12-13T04:52:51Z"
+"quelle_stand": "2026-12-14T05:44:45+01:00",
+"stand": "2026-12-14T04:52:57Z"
 }

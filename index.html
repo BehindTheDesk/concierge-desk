@@ -451,24 +451,28 @@ dialog.abd{width:min(760px,96vw)}
 .tqtabs{margin:0 0 16px}
 .tqg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start;margin-bottom:16px}
 .tqbody>.box{margin-bottom:16px}
-.tqa{display:inline-block;min-width:62px;text-align:center;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);white-space:nowrap;align-self:start;margin-top:2px}
-.tqa-f{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#141311)}
-.tqa-b{background:var(--panel);color:var(--ink)}
-.tqa-h{background:transparent;color:var(--blue);border-color:var(--blue)}
+.tqa{display:inline-block;min-width:66px;text-align:center;padding:1px 8px;border-radius:99px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);white-space:nowrap;align-self:start;margin-top:2px}
+.tqa-o{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#141311)}
+.tqa-p{background:color-mix(in srgb,var(--blue) 14%,transparent);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));color:var(--ink)}
+.tqa-b{background:var(--panel);color:var(--mute)}
+.tqa-h{background:transparent;color:var(--blue);border-color:var(--blue);border-style:dashed}
 .tqleg{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;font-size:13px;color:var(--mute)}
 .tqleg span{display:flex;gap:10px;align-items:flex-start}
 .box li.tqs{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 0}
-.tqs b{font-weight:500;display:block}.tqs .hint{font-size:13.5px;display:block;margin-top:2px}
+.tqs b{font-weight:500;display:block}.tqs .hint{font-size:13.5px;display:block;margin-top:3px}
 .tqs .hint a{color:var(--blue);text-decoration:none;font-size:12px}.tqs .hint a:hover{text-decoration:underline}
+.tqen{display:block;font-style:italic;color:var(--mute);font-size:13px;margin-top:2px}
+.tqin{display:block;font-size:11.5px;letter-spacing:.04em;color:var(--blue);margin-top:3px}
+.box ul.tqk li.tqs{padding:6px 0}
 .box ul.tqb{list-style:disc;padding-left:20px;margin:4px 0 6px}
 .box ul.tqb li{display:list-item;border:0;padding:3px 0}
 .box ul.tqx li::marker{color:var(--red)}
 .tqm.done{border-color:color-mix(in srgb,var(--blue) 55%,var(--line))}
-.tqm.done h3 span::after{content:" ✓";color:var(--blue)}
+.tqm.done h3>span:first-child::after{content:" ✓";color:var(--blue)}
 .tqm .chk{margin-top:10px;font-weight:500}
 .tqp{margin:0 0 6px}.box .tqp li{grid-template-columns:minmax(0,1fr) auto}
 .box details summary{cursor:pointer;color:var(--blue);margin-top:8px;font-weight:500}
-.tqc{display:flex;flex-direction:column;gap:2px}.tqc .chk{padding:6px 0;border-top:1px solid var(--line);align-items:flex-start!important}.tqc .chk:first-child{border-top:0}.tqc .chk input{margin-top:4px}
+.tqc{display:flex;flex-direction:column;gap:2px}.tqc .chk{padding:6px 0;border-top:1px solid var(--line);align-items:flex-start!important}.tqc .chk:first-child{border-top:0}.tqc .chk input{margin-top:4px}.tqc .chk span{flex:1}.tqc .tqa{min-width:0;margin-left:6px}
 .tqbar .sp{flex:1}
 .tqq{margin:0;padding-left:22px}.tqq>li{padding:10px 0;border-top:1px solid var(--line)}.tqq>li:first-child{border-top:0}
 .box ol.tqq>li{display:list-item}
@@ -476,10 +480,25 @@ dialog.abd{width:min(760px,96vw)}
 .tqo .btn.ok{background:color-mix(in srgb,var(--blue) 22%,transparent);border-color:var(--blue)}
 .tqo .btn.no{background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)}
 .tqo .btn[disabled]{opacity:1;cursor:default}
+.tqo .btn.ok::before{content:"✓ ";color:var(--blue)}.tqo .btn.no::before{content:"✗ ";color:var(--red)}
 .tqe{margin-top:6px!important;font-size:13.5px}
 .tqr{font-size:17px;margin:14px 0 0}
 .tqsrc{margin:6px 0 0;font-size:12.5px;line-height:1.6}.tqsrc a{color:var(--mute)}
-.tqo .btn.ok::before{content:"✓ ";color:var(--blue)}.tqo .btn.no::before{content:"✗ ";color:var(--red)}
+/* Selbst-Audit */
+.tqdet{display:flex;flex-direction:column;gap:4px;margin:6px 0 12px;font-size:14px;color:var(--mute)}
+.tqsc{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:10px 12px;margin:0 0 6px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fffdf9,#1d1b18);font-size:14px}
+.tqsc .tqpct{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1;color:var(--blue);font-variant-numeric:lining-nums}
+.tqau{list-style:none;margin:0;padding:0}
+.box ol.tqau>li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.box ol.tqau>li:first-child{border-top:0}
+.tqnr{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600;padding-top:1px}
+.tqat b{font-weight:500;display:block}
+.tqyn{display:flex;gap:6px;margin-top:8px}.tqyn .btn{min-width:64px}
+.tqyn .btn.on{background:var(--blueBg);border-color:var(--blueBg);color:#f3ede3}
+.tqau li.v-j .tqnr{color:var(--blue)}.tqau li.v-j .tqnr::after{content:" ✓"}
+.tqau li.v-n .tqnr{color:var(--red)}.tqau li.v-n .tqyn .btn.on{background:var(--red);border-color:var(--red)}
+.tqau li.v-x{opacity:.7}
+.tqcm{margin-top:8px;width:100%}
 
 @media(prefers-reduced-motion:reduce){.tkv{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tkg[aria-hidden]{display:none}}
 /* Anzeige-Schalter in der Seitenleiste */
@@ -1066,7 +1085,7 @@ function render(){
   if(LVR.includes(k)&&k!=='flug'&&m.dataset.view===k&&$('#lvRoot'))return;
   if(k==='paket'&&m.dataset.view==='paket'&&$('#pkF'))return;
   if(k==='notfall'&&m.dataset.view==='notfall'&&$('#ntRoot'))return;
-  if(k==='standards'&&m.dataset.view==='standards'&&$('#tqRoot'))return;
+  if(k==='standards'&&m.dataset.view==='standards'&&$('#tqRoot')&&m.dataset.trn===trnSig())return;
   if(k==='infoblatt'&&m.dataset.view==='infoblatt'&&$('#ibF')&&m.dataset.ibn===ibN())return;
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
@@ -1191,6 +1210,7 @@ async function loadFeeds0(){
   if(FKEY)for(const k of FEEDS_ENC){try{const r=await fetch('feeds/'+k+'.enc?t='+Date.now(),{cache:'no-store'});if(r.ok)put(k,await decryptJson(await r.json(),FKEY))}catch(e){}}
   if(FKEY)for(const[f,k]of Object.entries(FEEDS_ADD)){try{const r=await fetch('feeds/'+f+'.enc?t='+Date.now(),{cache:'no-store'});if(r.ok){const o=await decryptJson(await r.json(),FKEY);FEED[k]=FEED[k].concat((o&&Array.isArray(o.eintraege)?o.eintraege:[]).map(x=>({...x,_feed:1,_id:'feed-'+f+'-'+(x._id||Math.random().toString(36).slice(2))})));mergeD(k)}}catch(e){}}
   if(FKEY){try{const r=await fetch('feeds/bkvorlagen.enc?t='+Date.now(),{cache:'no-store'});if(r.ok){const o=await decryptJson(await r.json(),FKEY);if(o&&Array.isArray(o.restaurants))BKV=o}}catch(e){}}
+  if(FKEY){try{const r=await fetch('feeds/standards.enc?t='+Date.now(),{cache:'no-store'});if(r.ok){const o=await decryptJson(await r.json(),FKEY);if(o&&Array.isArray(o.audits))TRN_D=o}}catch(e){}}
   if(!$('#dlg').open)render();
 }
 async function uploadFile(file){
@@ -1908,12 +1928,13 @@ function bindBaukasten(){
   const pdf=$('#bkPdf');if(pdf)pdf.onclick=bkDruck;
 }
 // ---- Taxi-Rechner: ungefähre Preise Taxi, Uber und Limousine ab/zum Hotel ----
-// Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. "Typisch" = zuerich.com (ca. CHF 6 + 3.80/km),
-// "Obergrenze bis 2023" = früherer Stadtzürcher Höchsttarif (CHF 8 + 5.00/km, Warten 1.33/Min.).
+// Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. Die meisten Taxameter laufen weiter mit dem früheren
+// Stadtzürcher Tarif CHF 8 + 5.00/km + Warten 1.33/Min. (≈ CHF 80/h). Kontrolle: Flughafen nennt ca. CHF 65 Flughafen → Innenstadt.
+// Niedriger Wert = normaler Verkehr, höherer Wert = Stossverkehr (Taxameter zählt im Stau Zeit statt km).
 // Uber: keine aktuellen Tarife veröffentlicht; Schätzung aus der letzten öffentlichen Preisliste (UberX 3 + 1.80/km + 0.30/Min., Black 6 + 3.60/km + 0.60/Min.) mit Aufschlag.
 const TX={ziel:'zrh',km:'',min:'',pers:'1'};
 const TX_ZIELE=[
- ['zrh','Flughafen Zürich',12,22],['hb','Zürich HB',2,8],['enge','Bahnhof Enge',0.8,4],['oper','Opernhaus',1.5,6],['kunsthaus','Kunsthaus',2.5,9],
+ ['zrh','Flughafen Zürich',12,22],['hb','Zürich HB',2.4,10],['enge','Bahnhof Enge',0.8,4],['oper','Opernhaus',1.5,6],['kunsthaus','Kunsthaus',2.5,9],
  ['dolder','The Dolder Grand',4.5,13],['zoo','Zoo Zürich',6,18],['messe','Messe Zürich / Hallenstadion',7,18],['letzigrund','Letzigrund',4,12],
  ['uetliberg','Uetliberg (Uto Kulm)',10,22],['lindt','Lindt Home of Chocolate',6.5,14],['fifa','FIFA Museum',0.7,4],
  ['baden','Baden',25,30],['winterthur','Winterthur',28,30],['zug','Zug',30,30],['rapperswil','Rapperswil',35,40],['luzern','Luzern',52,45]];
@@ -1926,12 +1947,14 @@ function txStrecke(){
   if(x&&KA.hotel){const d=kDist(x);if(d==null)return null;const km=Math.max(0.6,Math.round(d*1.35*10)/10);return{km,mi:Math.round(km*2.6+3),name:x.name,karte:1}}
   return null}
 function txCalc(){
-  const s=txStrecke();if(!s)return null;const{km,mi}=s,warte=Math.max(0,mi-km*2);
-  const taxiLo=6+3.8*km,taxiHi=8+5*km+1.33*warte;
-  const ux=Math.max(6,3+1.8*km+0.3*mi),ub=Math.max(15,6+3.6*km+0.6*mi);
+  const s=txStrecke();if(!s)return null;const{km,mi}=s;
+  // Zeit über ca. 30 km/h hinaus zählt als Wartezeit; Stossverkehr = 1.4 × Fahrzeit + 3 Min.
+  const warte=Math.max(0,mi-km*2),stau=Math.max(0,mi*1.4+3-km*2),fahrt=8+5*km;
+  const taxiLo=fahrt+1.33*warte,taxiHi=Math.max(fahrt+1.33*stau,taxiLo*1.1);
+  const ux=Math.max(10,3+1.8*km+0.3*mi),ub=Math.max(25,6+3.6*km+0.6*mi);
   const big=+TX.pers>4;
   const rows=[
-    {t:L2('Taxi','Taxi'),lo:r5(taxiLo+(big?8:0)),hi:r5(taxiHi+(big?8:0)),h:L2('Typischer Preis mit Taxameter. Vorher nach dem Preis fragen, manche Anbieter verlangen deutlich mehr.','Typical metered fare. Ask for the price first, some operators charge much more.')+(big?L2(' Inkl. ca. CHF 8 für Grossraumtaxi.',' Incl. approx. CHF 8 for a large taxi.'):'')},
+    {t:L2('Taxi','Taxi'),lo:r5(taxiLo+(big?8:0)),hi:r5(taxiHi+(big?8:0)),h:L2('Taxameter (CHF 8 + 5/km + Wartezeit). Höherer Wert bei Stossverkehr. Vorher nach dem Preis fragen, einzelne Anbieter verlangen mehr.','Metered fare (CHF 8 + 5/km + waiting time). Higher figure in rush hour. Ask for the price first, some operators charge more.')+(big?L2(' Inkl. ca. CHF 8 für Grossraumtaxi.',' Incl. approx. CHF 8 for a large taxi.'):'')},
     {t:big?'UberXL':'UberX',lo:r5(ux*(big?1.5:1)*1.2),hi:r5(ux*(big?1.5:1)*1.7),h:L2('Grobe Schätzung. Bei hoher Nachfrage (Regen, Messe, Wochenende nachts) teurer. Genauen Preis zeigt die App.','Rough estimate. More expensive at peak demand (rain, trade fairs, weekend nights). The app shows the exact price.')},
     {t:'Uber Black',lo:r5(ub*1.1),hi:r5(ub*1.5),h:L2('Grobe Schätzung, Preis in der App prüfen.','Rough estimate, check the price in the app.')}];
   if(TX.ziel==='zrh')rows.push({t:L2('Limousine SGS (S-Klasse)','Limousine SGS (S-Class)'),lo:165,hi:165,h:L2('Fixpreis laut Preisliste 2027, exkl. MWST. V-Klasse CHF 180.','Fixed price per 2027 price list, excl. VAT. V-Class CHF 180.')});
@@ -1949,7 +1972,7 @@ function renderTaxi(){
   const o=(v,t,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(t)}</option>`;
   const kl=[...(KA.list||[])].sort((a,b)=>String(a.name).localeCompare(String(b.name),'de'));
   return `<div class="head"><div><h2>Taxi-Rechner</h2><p class="lead">Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.</p></div></div>
-  <div class="auto"><i>Stand</i><span>Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.</span></div>
+  <div class="auto"><i>Stand</i><span>Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Die meisten Taxameter rechnen CHF 8 Grundtaxe, CHF 5 pro km und CHF 1.33 pro Minute Wartezeit (auch im Stau). Richtwert Flughafen → Hotel ca. CHF 70–80. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.</span></div>
   <div class="pkwrap"><form class="box pkf" id="txF" onsubmit="return false">
    <label>Ziel ab Hotel (oder zum Hotel)<select id="txZ" data-tx="ziel"><optgroup label="Häufige Ziele">${TX_ZIELE.map(z=>o(z[0],z[1],TX.ziel)).join('')}</optgroup>${kl.length?`<optgroup label="Restaurants und Bars (Karte)">${kl.map(x=>o('k:'+x._id,x.name,TX.ziel)).join('')}</optgroup>`:''}<option value="manuell"${TX.ziel==='manuell'?' selected':''}>Andere Strecke (km eingeben)</option></select></label>
    ${TX.ziel==='manuell'?`<div class="row2"><label>Kilometer<input data-tx="km" inputmode="decimal" value="${esc(TX.km)}" placeholder="z. B. 8"></label><label>Minuten (freiwillig)<input data-tx="min" inputmode="numeric" value="${esc(TX.min)}" placeholder="z. B. 20"></label></div>`:''}
@@ -1975,7 +1998,7 @@ const I18N={
 'Nichts gefunden. Anders schreiben oder weniger Wörter versuchen.':'Nothing found. Try other spelling or fewer words.',
 'App installieren':'Install app',
 // Navigation, Gruppen, Seiten
-'Übersicht':'Overview','Standards & Training':'Standards & training','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
+'Übersicht':'Overview','Standards & Training':'Standards & training','Basis (alle)':'Basics (all)','Selbst-Audit':'Self-audit','Selbst-Audit starten':'Start self-audit','Abschliessen und speichern':'Finish and save','Ergänzend':'Additional','Original (PDF)':'Original (PDF)','Basis-Standards für alle':'Basic standards for everyone','So prüft Forbes':'How Forbes inspects','Original-Audits':'Original audits','Geprüfte Forbes-Punkte':'Forbes points checked','Inhalte werden geladen':'Loading content','Überblick':'Overview','Lernmodule':'Learning modules','Rollenspiele':'Role plays','Checklisten':'Checklists','Quiz':'Quiz','Alle':'All','Haus':'House','Branche':'Industry','Drucken':'Print','Alle Haken löschen':'Clear all ticks','Modul erledigt':'Module done','Neu beginnen':'Start again','Gute Sätze':'Good phrases','Kernpunkte':'Key points','Typische Fehler':'Typical mistakes','Übung':'Exercise','Beobachten':'Observe','Dein Stand':'Your progress','Worum es geht':'What this is about','Wie Forbes bewertet':'How Forbes rates','Zum Quiz':'Go to quiz','Mit den Modulen beginnen':'Start with the modules','Unser Haus':'Our hotel','Amenities auf einen Blick':'Amenities at a glance','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Familie & Haustiere':'Families & pets','Kontakt & Buchung':'Contact & booking','offen':'open','zu':'closed','eigene':'own','Alle bearbeiten':'Edit all','Notfall':'Emergency','Gäste-Infoblatt':'Guest info sheet','Arzt & Zahnarzt':'Doctor & dentist','Apotheken':'Pharmacies','Spitäler & Notfallstationen':'Hospitals & emergency rooms','Krise & Hilfe':'Crisis & help','Botschaften & Konsulate':'Embassies & consulates','Land suchen …':'Search country …','Land':'Country','Ort':'Location','Adresse':'Address','Telefon':'Phone','24 Stunden':'24 hours','Sprache auf dem Blatt':'Language on the sheet','Für':'For','Heute':'Today','Morgen':'Tomorrow','Drucken':'Print','In neuem Fenster öffnen (PDF)':'Open in new window (PDF)','Laufende Veranstaltungen':'Ongoing events','Empfehlungen neu nach Wetter vorschlagen':'Suggest recommendations again for the weather','Persönliche Notiz (freiwillig)':'Personal note (optional)','Passt auf eine A4-Seite.':'Fits on one A4 page.','Live':'Live','Tram & Bus':'Tram & bus','Flugstatus':'Flight status','Ski & Bergbahnen':'Ski & mountain railways','Webcams':'Webcams','Laufband an':'News ticker on','Laufband aus':'News ticker off','Winterzauber an':'Winter magic on','Winterzauber aus':'Winter magic off','ÖV live':'Transit live','Tram & Bus Stockerstrasse':'Tram & bus Stockerstrasse','Ab Zürich, Stockerstrasse':'From Zürich, Stockerstrasse','Abfahrt':'Departure','In':'In','Linie':'Line','Richtung':'Direction','jetzt':'now','Weiter planen':'Plan ahead','Hinzufügen':'Add','Live prüfen':'Check live','Entfernen':'Remove','Status & Gate':'Status & gate','In der Luft':'Airborne','Am Boden':'On the ground','Noch nicht geprüft.':'Not checked yet.','Prüft …':'Checking …','(grob geschätzt)':'(rough estimate)','cm Schnee':'cm snow','cm neu (24 h)':'cm new (24 h)','Offene Anlagen':'Open lifts','Website':'Website','Gross öffnen':'Open large','Lädt die Abfahrten …':'Loading departures …','Keine grösseren Störungen gemeldet. Gute Fahrt!':'No major disruptions reported. Safe travels!','Heute ist Heiligabend':'Today is Christmas Eve','Morgen ist Heiligabend':'Christmas Eve is tomorrow','Frohe Weihnachten!':'Merry Christmas!','Ein gutes neues Jahr!':'Happy New Year!','Morgen ist Silvester':'New Year’s Eve is tomorrow','Heute ist Silvester. Guten Rutsch!':'It’s New Year’s Eve. Happy New Year!','Flughafen & HB':'Airport & Station','Karte':'Map','Tagesgeschäft':'Daily business','Limousinen':'Limousines','Zürich Heute':'Zurich Today','Kalender':'Calendar','Events':'Events','Übergabe':'Handover','Dienstpläne':'Rosters','Gäste':'Guests','Gäste-Anfragen':'Guest requests','Reservierungen':'Reservations','VIPs':'VIPs','(privat)':'(private)','Tickets & Kontingente':'Tickets & allocations','Empfehlungen':'Recommendations','Restaurants':'Restaurants','Neue Restaurants':'New restaurants','Reiseziele':'Destinations','Shopping-Guide':'Shopping guide','Kinder & Familie':'Kids & family','Info':'Info','Paketservice':'Parcel service','Wichtige Kontakte':'Important contacts','Gepäckservice':'Luggage service','Öffnungszeiten & Feiertage':'Opening hours & holidays','Wetter-Tipps':'Weather tips','Vorlagen':'Templates','Antwort-Baukasten':'Reply builder','Outlook-Templates':'Outlook templates','Textbausteine':'Text snippets','Signaturen':'Signatures','Team':'Team','Notizen':'Notes','Verwaltung':'Admin','Daten & Team':'Data & team','Angemeldet als':'Signed in as','Abmelden':'Sign out',
 // Start
 'Guten Tag':'Hello','Heute im Dienst':'On duty today','Plan':'Roster','Für heute ist kein Plan eingetragen.':'No roster entered for today.','Heute niemand im Dienst.':'Nobody on duty today.','jetzt':'now','Limousinen heute':'Limousines today','Alle':'All','Nichts für heute eingetragen.':'Nothing entered for today.','Übergabe offen':'Open handover','Keine offenen Punkte.':'No open items.','Noch keine Ausgabe eingetragen.':'No issue entered yet.','Kalender heute':'Calendar today','Events heute':'Events today','Reservierungen heute':'Reservations today','Offene Anfragen':'Open requests','Keine offenen Anfragen.':'No open requests.','VIPs im Haus':'VIPs in house','Keine VIPs eingetragen.':'No VIPs entered.','Wichtige Notizen':'Important notes','Wetter heute':'Weather today','Alle Tipps':'All tips','Keine besonderen Tipps für dieses Wetter.':'No special tips for this weather.','Live-Wetter für Zürich, Quelle: Open-Meteo.':'Live weather for Zurich, source: Open-Meteo.',
 // Flughafen & HB
@@ -2100,7 +2123,7 @@ const I18N={
 'Ferientage = Montag bis Freitag innerhalb der Ferien. Wochenenden, OFF-Tage und Freiwünsche zählen nicht.':'Holidays = Monday to Friday within a holiday. Weekends, days off and day-off requests do not count.',
 'geändert':'changed','Auf der Seite geändert, weicht von der Excel ab':'Changed on the site, differs from the Excel','(zählt)':'(counts)','(OFF oder Wochenende im Urlaub, zählt nicht)':'(day off or weekend during a holiday, does not count)','Urlaubstag':'Holiday','Sa/So in diesen Ferien':'Sat/Sun in this holiday','frei (wie Excel)':'off (as in the Excel)','Urlaub (zählt)':'holiday (counts)','Wie in der Excel: In den Ferien sind Montag bis Freitag Urlaubstage (U), Samstag und Sonntag frei (F). Hat jemand auch am Wochenende Urlaub, im Eintrag „Sa/So in diesen Ferien“ auf „Urlaub“ stellen, dann sind es U und sie zählen mit. OFF-Tage und Freiwünsche zählen nicht.':'As in the Excel: during a holiday Monday to Friday are holiday days (U), Saturday and Sunday are off (F). If someone is also on holiday at the weekend, set “Sat/Sun in this holiday” to “holiday” in the entry; then they show as U and count. Days off and day-off requests do not count.','Sprache / Language':'Language',
 // Taxi-Rechner
-'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Typisch sind etwa CHF 6 Grundtaxe und CHF 3.80 pro km, einzelne Anbieter verlangen viel mehr. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Typical is about CHF 6 base fare and CHF 3.80 per km, some operators charge much more. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
+'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Die meisten Taxameter rechnen CHF 8 Grundtaxe, CHF 5 pro km und CHF 1.33 pro Minute Wartezeit (auch im Stau). Richtwert Flughafen → Hotel ca. CHF 70–80. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Most meters charge CHF 8 base fare, CHF 5 per km and CHF 1.33 per minute of waiting (also in traffic jams). Guide price airport → hotel approx. CHF 70–80. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
 [/^Noch (\d+) Tage bis Heiligabend$/,'$1 days until Christmas Eve'],[/^Noch (\d+) Tage bis Silvester$/,'$1 days until New Year’s Eve'],[/^(\d+) Min$/,'$1 min'],[/^Live · Stand (.+)$/,'Live · as of $1'],[/^Geprüft (.+)$/,'Checked $1'],[/^(.+) ab Zürich$/,'$1 from Zürich'],
@@ -3284,160 +3307,107 @@ function amStartBox(){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-am]');if(!b)return;const x=(D.amenities||[]).find(y=>y._id===b.dataset.am);if(x)edit('amenities',x)});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='amDet')localStorage.setItem('amOpen',e.target.open?'1':'0')},true);
 setInterval(()=>{const b=document.getElementById('amBox');if(b&&!document.hidden){const o=b.querySelector('details');if(o)localStorage.setItem('amOpen',o.open?'1':'0');b.outerHTML=amStartBox()}},300000);
-// ---- Standards & Training: Forbes Travel Guide für Concierge und Bell/Door (14.12.2026) ----
-// Die vollständigen Forbes-Standards sind vertraulich (nur für Kunden von Forbes). Hier steht nur, was öffentlich belegt ist,
-// klar gekennzeichnet nach Herkunft: f = Forbes selbst / Forbes-Vertreter in der Presse, b = Branchenquellen (nicht von Forbes bestätigt),
-// h = gute Praxis im Luxus-Service, Vorschlag fürs Haus (kein Forbes-Wortlaut). Inhalte in eigenen Worten.
-const TRN_STAND='Dezember 2026';
-const TRN_Q={
- f1:['Forbes Travel Guide: About (offizielle Website)','https://www.forbestravelguide.com/about/forbes-travel-guide'],
- f2:['„What Makes A Forbes Travel Guide Five-Star?“, Beitrag von Forbes Travel Guide auf Hospitality Net','https://www.hospitalitynet.org/external/4110232.html'],
- f3:['Manila Bulletin, 7.4.2019: Aussagen eines Forbes-Vertreters zu Gewichtung und Schwelle','https://www.pressreader.com/philippines/manila-bulletin/20190407/282149292685722'],
- f4:['TravelAge West: „8 Things You Didn’t Know About Forbes Travel Guide’s Star Ratings“ (mit CEO und SVP Ratings)','https://www.travelagewest.com/industry-insight/business-features/8-things-you-didn-t-know-about-forbes-travel-guide-s-star-ratings'],
- f5:['Las Vegas Weekly, 18.2.2015: Amanda Frasier (Forbes, Ratings) über Five-Star-Kriterien, sinngemäss','https://lasvegasweekly.com/as-we-see-it/2015/feb/18/forbes-travel-guide-las-vegas-five-star-criteria/'],
- b1:['GoAudits: „Forbes Standards: Unlocking Excellence“ (Branchen-Blog)','https://goaudits.com/blog/forbes-standards-unlocking-excellence-and-top-ratings/'],
- b2:['Roommaster: „Forbes Hotel Standards Checklist“ (Software-Anbieter)','https://www.roommaster.com/template/forbes-hotel-standards-checklist'],
- b3:['Skift, 29.5.2018: „Meet the Stealth Inspectors …“','https://skift.com/2018/05/29/meet-the-stealth-inspectors-who-ensure-luxe-stays-in-luxury-hotels']
-};
-const TRN_ART={f:['Forbes','Von Forbes selbst veröffentlicht oder von Forbes-Vertretern öffentlich gesagt'],b:['Branche','In Branchen-Checklisten als Forbes-Standard genannt, von Forbes nicht öffentlich bestätigt'],h:['Haus','Gute Praxis im Luxus-Service, Vorschlag für unser Team, kein Forbes-Wortlaut']};
-// [Herkunft, Bereich, Standard, Erklärung/Tipp, Quellen]
-const TRN_ALLG=[
- ['f','Bewertung','Bis zu 900 objektive Kriterien, Service zählt mehr als Ausstattung.','Forbes betont selbst, dass das Rating den Service in den Mittelpunkt stellt.',['f1']],
- ['f','Bewertung','Inspektoren kommen anonym und bleiben mindestens zwei Nächte.','Sie erleben das Haus wie ein normaler Gast. Jeder Gast könnte also der Inspektor sein.',['f1','f4']],
- ['f','Bewertung','Fünf Sterne heisst: durchgehend ein stark persönlich zugeschnittener Service.','Kein Rating ist käuflich. Entscheidend ist, dass der Service beständig ist, nicht einmal gut.',['f1']],
- ['f','Bewertung','Rund 75 % der Standards betreffen Service und das emotionale Erlebnis, für fünf Sterne braucht es etwa 90 %.','Aussage eines Forbes-Vertreters 2019. Branchenquellen nennen zusätzlich 82 % für vier Sterne.',['f3','b1']],
- ['f','Haltung','Blickkontakt und Lächeln, angepasst an kulturelle Gewohnheiten.','Forbes passt solche Standards an das Land an. Gemeint ist echte Herzlichkeit, nicht ein Pflichtlächeln.',['f4']],
- ['f','Haltung','Intuitiver, vorausdenkender Service: wissen, was der Gast braucht, bevor er fragt.','Das ist der Kern von „Five-Star“. Beispiele siehe Concierge und Bell & Door.',['f2']],
- ['b','Haltung','Gäste angemessen ansprechen, passend zur Kultur und zum Wunsch des Gastes.','Den Namen nutzen, aber diskret und nicht in jedem Satz.',['b3']],
-];
-const TRN_CON=[
- ['f','Restaurant','Über Reservation und Wegbeschreibung hinausgehen: im Restaurant vorab anrufen, um den besten Tisch zu sichern.','Beispiel aus dem Forbes-Beitrag. Bei Stammgästen Vorlieben (Fensterplatz, Allergien) gleich mitgeben.',['f2']],
- ['f','Wissen','Vorbereitet und kundig sein, mit mehreren Restaurant-Vorschlägen (Forbes nannte drei) sofort zur Hand.','Unsere Empfehlungen, Karte und „Ausgebucht – Alternativen“ helfen dabei.',['f5']],
- ['f','Haltung','Persönlicher, auf den Gast zugeschnittener Service.','Fragen statt raten: Anlass, Budget, Stil, Allergien, Mobilität.',['f1','f2']],
- ['b','Telefon','Anrufe innerhalb von drei Klingeltönen annehmen.','Gilt für Reservationen und Hausanrufe. Wird in mehreren Branchenquellen gleich genannt.',['b1','b2','b3']],
- ['b','Ankunft','Gäste zuerst grüssen, bevor sie selbst etwas sagen müssen.','Auch wenn man telefoniert: Blickkontakt und Handzeichen, sofort danach ansprechen.',['b2']],
- ['b','Vorbereitung','Wünsche und Vorlieben vor der Ankunft erfassen, nicht erst beim Check-in.','Bei VIPs und Stammgästen: Profil, frühere Wünsche, Anlass.',['b2']],
- ['h','Telefon','Vor dem Halten um Erlaubnis fragen und spätestens alle 30 Sekunden zurückmelden.','30 Sekunden ist ein Vorschlag aus einer Branchenquelle, kein bestätigter Forbes-Wert.',['b1']],
- ['h','Antworten','Nie nur „Nein“ oder „Weiss ich nicht“: immer eine Alternative oder ein Rückruf mit Zeit.','„Let me find out for you, I’ll call you back within ten minutes.“',[]],
- ['h','Bestätigung','Jede Buchung schriftlich bestätigen (Antwort-Baukasten) und Details wiederholen.','Datum, Uhrzeit, Personen, Name der Reservation, Storno-Regel.',[]],
- ['h','Follow-up','Nach dem Erlebnis nachfragen und das Feedback festhalten.','„How was dinner at …?“ Feedback in Übergabe oder Restaurant-Notiz eintragen.',[]],
- ['h','Begleiten','Im Haus begleiten statt nur den Weg zeigen.','Wenn der Desk nicht leer bleiben darf: Kollegen rufen, der begleitet.',[]],
-];
-const TRN_BEL=[
- ['f','Ankunft','Gäste am Fahrzeug innerhalb von etwa 60 Sekunden begrüssen.','Sinngemäss von Forbes 2015 genannt. Fahrzeuge früh sehen, Tür öffnen, Gast mit Namen begrüssen, wenn er bekannt ist.',['f5']],
- ['f','Vorausdenken','Bedürfnisse erkennen und Service anbieten, z. B. Bügel- oder Schuhputzservice vor einem Geschäftstermin.','Beispiel aus dem Forbes-Beitrag: Der Bellman merkt beim Gespräch, dass es eine Geschäftsreise ist.',['f2']],
- ['f','Haltung','Blickkontakt, Lächeln, herzlich und professionell.','Angepasst an die Kultur des Gastes.',['f4']],
- ['b','Gepäck','Gepäck innerhalb von 10 Minuten nach der Registrierung im Zimmer.','Uhr läuft ab Registrierung, nicht ab Ankunft vor dem Haus. Branchenquelle, nicht von Forbes bestätigt.',['b1','b2']],
- ['b','Ankunft','Gast zuerst und von sich aus grüssen.','Nicht warten, bis der Gast fragt.',['b2']],
- ['b','Zimmer','Gast aufs Zimmer begleiten und das Wichtigste erklären: Technik, Angebote, Öffnungszeiten.','Kurz halten, nach Wunsch des Gastes. Stammgäste nicht alles neu erklären.',['b2']],
- ['b','Abreise','Abschied persönlich und nicht auswendig gelernt.','Den Namen nutzen, auf den Aufenthalt Bezug nehmen.',['b2']],
- ['b','Abreise','Check-out ist in Branchenquellen in höchstens 5 Minuten erledigt.','Betrifft vor allem die Rezeption. Gepäck und Wagen sollen dafür bereitstehen.',['b1','b2']],
- ['h','Gepäck','Anzahl Gepäckstücke mit dem Gast bestätigen, Anhänger mit Name oder Zimmer, nie unbeaufsichtigt lassen.','Bei der Übergabe im Zimmer nochmals zählen.',[]],
- ['h','Ankunft','Tür öffnen (wenn nicht automatisch) und den Gast zur Rezeption begleiten.','Den Kollegen an der Rezeption den Namen des Gastes nennen.',[]],
- ['h','Zimmer','Anklopfen und ansagen, Gepäck auf die Ablage, Mantel oder Kleidersack aufhängen anbieten.','Vor dem Gehen fragen: „Is there anything else I can do for you?“',[]],
- ['h','Abreise','Gepäck zur vereinbarten Zeit abholen, Stückzahl prüfen, Wagen bereit, bei Regen Schirm.','Wasser für die Fahrt anbieten, Tür halten, warten bis der Wagen losfährt.',[]],
- ['h','Auftritt','Uniform und Namensschild tadellos, kein privates Handy im Gästebereich, Hände nicht in den Taschen.','Der Eingang ist die erste und letzte Szene des Aufenthalts.',[]],
-];
-// Lernmodule: [id, Titel, Ziel, Kernpunkte[], typische Fehler[], Übung]
-const TRN_MOD=[
- ['m1','Wie Forbes bewertet','Verstehen, warum jeder Kontakt zählt.',['Anonyme Inspektoren, mindestens zwei Nächte, bis zu 900 Kriterien.','Service wiegt schwerer als Ausstattung (rund 75 %).','Fünf Sterne verlangen etwa 90 % und vor allem Beständigkeit.','Jeder Gast kann der Inspektor sein: also gibt es keine „unwichtigen“ Gäste.'],['„Nur bei VIPs“ perfekt sein.','Standards abhaken statt den Gast wahrnehmen.'],'Jede Person nennt einen Moment aus der letzten Schicht, der einen Inspektor beeindruckt hätte, und einen, der Punkte gekostet hätte.'],
- ['m2','Der erste Eindruck: Ankunft','Gäste in der ersten Minute herzlich und sicher empfangen.',['Fahrzeuge früh sehen, innerhalb von etwa 60 Sekunden am Wagen sein.','Zuerst grüssen, Blickkontakt, Lächeln, Namen nutzen wenn bekannt.','Tür öffnen, Gepäck übernehmen, Anzahl bestätigen.','Zur Rezeption begleiten und den Gast dort vorstellen.'],['Gast steht und sucht, weil alle beschäftigt sind.','Gepäck wird ausgeladen, ohne den Gast zu begrüssen.'],'Zu zweit: Einer spielt den ankommenden Gast mit Taxi, die andere Person übt die ersten 60 Sekunden. Zeit stoppen.'],
- ['m3','Gepäck und Zimmerbegleitung','Gepäck schnell, sicher und vollständig ins Zimmer bringen.',['Ziel: Gepäck innerhalb von 10 Minuten nach der Registrierung im Zimmer.','Anhänger, Stückzahl, nie unbeaufsichtigt.','Anklopfen, ansagen, Gepäck auf die Ablage.','Kurze Zimmererklärung nach Wunsch, Service anbieten, weitere Hilfe anbieten.'],['Gepäck bleibt im Lager, weil niemand Bescheid weiss.','Zu lange Zimmererklärung bei müden Gästen.'],'Ablauf vom Gepäckraum bis zum Zimmer einmal mit der Uhr gehen: Wo verlieren wir Zeit?'],
- ['m4','Concierge: von der Anfrage zum Erlebnis','Jede Anfrage persönlich, schnell und zuverlässig lösen.',['Nachfragen: Anlass, Budget, Stil, Allergien, Uhrzeit, Anzahl Personen.','Mehrere passende Vorschläge parat haben (Forbes nannte drei Restaurants).','Im Restaurant vorab anrufen und den besten Tisch sichern, Vorlieben mitgeben.','Schriftlich bestätigen, Aufgabe festhalten, am nächsten Tag nachfragen.'],['Nur eine Option nennen oder sofort „ausgebucht“ sagen.','Zusagen ohne Rückmeldung bis zur versprochenen Zeit.'],'Jede Person bereitet für drei Gästetypen (Geschäftsessen, romantisches Dinner, Familie mit Kindern) je drei Vorschläge vor.'],
- ['m5','Telefon und Erreichbarkeit','Anrufe so annehmen, dass der Gast sich sofort gut aufgehoben fühlt.',['Innerhalb von drei Klingeltönen annehmen.','Begrüssung mit Hotel, Abteilung und Namen, freundlich und klar.','Vor dem Halten um Erlaubnis fragen und regelmässig zurückmelden.','Zum Schluss zusammenfassen und mit Namen verabschieden.'],['Telefon klingeln lassen, weil ein Gast am Desk steht, ohne kurze Entschuldigung.','Weiterleiten ohne den Anrufer anzukündigen.'],'Rollenspiel „Telefon und Gast gleichzeitig“ (siehe Rollenspiele).'],
- ['m6','Vorausdenken und Persönlichkeit','Bedürfnisse erkennen, bevor der Gast fragt.',['Hinweise lesen: Kleidung, Gepäck, Kinder, Wetter, Uhrzeit, Anlass.','Passende Leistungen anbieten (z. B. Bügelservice vor einem Termin, Schirm bei Regen).','Vorlieben festhalten und an die nächste Schicht weitergeben (Übergabe).','Namen diskret und passend verwenden.'],['Standardsätze ohne Bezug zum Gast.','Wissen über den Gast bleibt im Kopf einer einzelnen Person.'],'Jede Person schreibt drei Beobachtungen aus der Lobby auf und welche Leistung man daraus anbieten könnte.'],
- ['m7','Abreise und Abschied','Den letzten Eindruck so gut machen wie den ersten.',['Gepäck zur vereinbarten Zeit abholen, Stückzahl prüfen.','Wagen oder Limousine bereit, Fahrzeit und Verkehr im Blick.','Wasser oder Schirm anbieten, Tür halten.','Persönlich verabschieden, Bezug zum Aufenthalt, zur Rückkehr einladen.'],['Gast wartet auf den Wagen in der Kälte.','Abschied im Vorbeigehen.'],'Zu zweit die Abreise durchspielen: Gast in Eile, Flug in 90 Minuten.'],
-];
-// Rollenspiele: [id, Titel, Team, Situation, Gast, Ziel, Beobachten[], Gute Sätze[]]
-const TRN_RS=[
- ['r1','Regen, sechs Koffer, volle Lobby','Bell & Door','Ein Taxi hält bei starkem Regen, eine Familie mit zwei Kindern und sechs Koffern steigt aus. Zwei Kollegen sind gerade mit anderen Gästen beschäftigt.','Ist müde, die Kinder quengeln, fragt „Where do we go?“','Innert einer Minute am Wagen, Schirm, Kinder und Eltern zuerst ins Trockene, Gepäck sicher und gezählt.',['Wer war zuerst am Wagen, wie schnell?','Wurde die Stückzahl bestätigt?','Wurden die Kinder angesprochen?'],['„Good evening and welcome. Please let me take care of your luggage.“','„I have six pieces, is that correct?“']],
- ['r2','Meeting in einer Stunde','Bell & Door','Ein Geschäftsreisender checkt ein und sagt nebenbei, dass er in einer Stunde ein wichtiges Meeting hat. Sein Anzug ist im Kleidersack.','Wirkt gestresst, erwähnt das Meeting nur kurz.','Vorausdenken: Bügelservice anbieten, Fahrt oder Weg zum Meeting klären.',['Wurde das Meeting aufgegriffen?','Wurde eine konkrete Leistung angeboten?'],['„Would you like us to have your suit pressed before your meeting?“','„Shall I arrange a car for you at a quarter to?“']],
- ['r3','Ausgebucht um 20 Uhr','Concierge','Gäste wollen heute um 20 Uhr für vier Personen in ein bekanntes Restaurant, das voll ist.','Ist enttäuscht: „But we came to Zurich for this restaurant.“','Nie nur „Nein“: Warteliste, andere Uhrzeit, drei ähnliche Alternativen, Rückmeldung mit Zeit.',['Wurden drei Alternativen genannt?','Wurde eine Rückruf-Zeit versprochen und eingehalten?','Wurde schriftlich bestätigt?'],['„I will call them personally to ask for a cancellation and let you know by 6 pm.“','„If you like, I can suggest three places with a similar atmosphere.“']],
- ['r4','Telefon und Gast gleichzeitig','Concierge','Ein Gast steht am Desk und fragt nach dem Weg. Das Telefon klingelt.','Gast am Desk ist geduldig, der Anrufer will einen Tisch reservieren.','Beide Gäste fühlen sich wichtig: kurz entschuldigen, innerhalb von drei Klingeltönen annehmen, Anrufer um Erlaubnis zum Halten bitten oder zurückrufen.',['Wurde vor dem Annehmen der Gast am Desk um einen Moment gebeten?','Wurde der Anrufer gefragt, ob er warten möchte?'],['„Please excuse me for one moment.“','„May I place you on hold for a moment, or would you prefer that I call you back?“']],
- ['r5','Koffer fehlt nach 25 Minuten','Bell & Door','Ein Gast ruft an: Sein Gepäck ist nach 25 Minuten noch nicht im Zimmer.','Verärgert, möchte duschen und sich umziehen.','Entschuldigen ohne Ausreden, sofort lösen, Zeit nennen, nachfassen, Ursache in der Übergabe festhalten.',['Gab es eine konkrete Zeitangabe?','Wurde nachgefasst, ob alles da ist?'],['„I sincerely apologise. Your luggage will be with you within five minutes, I am bringing it myself.“']],
- ['r6','Flug in 90 Minuten, Wagen fehlt','Bell & Door','Ein Gast kommt mit Gepäck in die Lobby, sein Flug geht in 90 Minuten. Die bestellte Limousine ist noch nicht da.','Nervös, schaut auf die Uhr.','Ruhe ausstrahlen, Limousinen-Partner anrufen, Taxi als Plan B, Gepäck bereit, persönlicher Abschied.',['Wurde der Gast informiert, bevor er fragen musste?','Gab es einen Plan B?'],['„Your car will be here in four minutes. Your luggage is ready, may I offer you a bottle of water for the ride?“']],
- ['r7','„Wo höre ich heute Jazz?“','Concierge','Ein Gast fragt nach Live-Jazz heute Abend. Niemand am Desk weiss es sofort.','Neugierig, flexibel.','Nie „Weiss ich nicht“: nachsehen (Events, Zürich heute), Optionen nennen, Tisch oder Tickets anbieten.',['Wurde die Antwort gefunden oder eine Rückmeldung zugesagt?','Wurde direkt angeboten zu reservieren?'],['„Let me find the best option for you tonight.“']],
- ['r8','Stammgast kommt an','Concierge und Bell','Ein Stammgast kommt an. Im Profil: liebt den Fensterplatz im Restaurant, trinkt Espresso ohne Zucker.','Freut sich, wiedererkannt zu werden.','Wiedererkennen mit Namen, Vorliebe von sich aus aufnehmen, ohne aufdringlich zu sein.',['Wurde der Name genutzt?','Wurde eine Vorliebe aufgegriffen?'],['„Welcome back, Mr. …, it’s lovely to see you again.“','„I have reserved your usual table by the window for tonight.“']],
-];
-// Checklisten: [id, Titel, Punkte[]]
-const TRN_CL=[
- ['c0','Schichtbeginn',['Uniform, Namensschild, Schuhe tadellos','Übergabe gelesen (offene Punkte, VIPs, Gruppen)','An- und Abreisen, Limousinen und Events des Tages angesehen','Wetter, Verkehr und Störungen kurz geprüft','Schirme, Wasser, Gepäckanhänger bereit']],
- ['c1','Ankunft am Eingang',['Wagen früh gesehen, in etwa 60 Sekunden am Fahrzeug','Zuerst gegrüsst, Blickkontakt, Lächeln','Name genutzt (wenn bekannt)','Tür geöffnet, Gepäck übernommen','Stückzahl mit Gast bestätigt, Anhänger angebracht','Zur Rezeption begleitet und Namen weitergegeben']],
- ['c2','Gepäck und Zimmer',['Gepäck innerhalb von 10 Minuten nach Registrierung im Zimmer','Angeklopft und angesagt','Gepäck auf der Ablage, Mantel/Kleidersack aufhängen angeboten','Kurze Zimmererklärung nach Wunsch','Passende Leistung angeboten (Bügeln, Schuhputz, Reservation)','Gefragt, ob noch etwas gewünscht ist']],
- ['c3','Concierge-Anfrage',['Gast zuerst gegrüsst, auch beim Telefonieren per Blick','Anlass, Budget, Stil, Allergien, Zeit und Personen geklärt','Mehrere passende Vorschläge gemacht','Restaurant vorab angerufen, Vorlieben mitgegeben','Schriftlich bestätigt (Baukasten)','Aufgabe mit Frist eingetragen, Follow-up geplant']],
- ['c4','Telefon',['In drei Klingeltönen angenommen','Hotel, Abteilung und eigenen Namen genannt','Vor dem Halten um Erlaubnis gefragt, regelmässig zurückgemeldet','Anrufer beim Weiterleiten angekündigt','Zusammengefasst und mit Namen verabschiedet']],
- ['c5','Abreise',['Gepäck zur vereinbarten Zeit abgeholt, Stückzahl geprüft','Wagen oder Limousine bereit, Fahrzeit geprüft','Wasser oder Schirm angeboten','Persönlich verabschiedet, Bezug zum Aufenthalt','Tür gehalten, gewartet bis der Wagen losfährt']],
-];
-// Quiz: [Frage, Antworten[], richtig (Index), Erklärung, Herkunft]
-const TRN_QZ=[
- ['Wie viele Kriterien nennt Forbes für die Bewertung eines Hotels?',['Rund 100','Bis zu 900','Über 5000'],1,'Forbes spricht auf der eigenen Website von bis zu 900 objektiven Kriterien.','f'],
- ['Wie lange bleibt ein Forbes-Inspektor mindestens?',['Eine Stunde in der Lobby','Eine Nacht','Zwei Nächte'],2,'Hotelaufenthalte der Inspektoren dauern mindestens zwei Nächte, anonym.','f'],
- ['Was wiegt bei Forbes schwerer?',['Ausstattung und Design','Service','Lage'],1,'Forbes betont den Service. Ein Forbes-Vertreter nannte rund 75 % Service und Emotion.','f'],
- ['Wie viel Prozent braucht ein Haus ungefähr für fünf Sterne?',['70 %','80 %','90 %'],2,'Ein Forbes-Vertreter nannte 2019 rund 90 %.','f'],
- ['In welcher Zeit sollen Gäste am Wagen begrüsst werden?',['Etwa 60 Sekunden','5 Minuten','Sobald sie in der Lobby stehen'],0,'Sinngemäss von Forbes 2015 genannt: am Fahrzeug innerhalb von 60 Sekunden.','f'],
- ['Nach wie vielen Klingeltönen soll ein Anruf angenommen sein?',['Drei','Fünf','Sieben'],0,'Drei Klingeltöne, so nennen es mehrere Branchenquellen. Von Forbes nicht öffentlich bestätigt.','b'],
- ['Ab wann läuft die Zeit für das Gepäck (10 Minuten)?',['Ab Ankunft vor dem Haus','Ab der Registrierung','Ab dem Betreten des Zimmers'],1,'Branchenquellen: 10 Minuten ab Registrierung. Von Forbes nicht öffentlich bestätigt.','b'],
- ['Ein Restaurant ist ausgebucht. Was ist richtig?',['Dem Gast sagen, dass es leider nicht geht','Alternativen anbieten und eine Rückmeldung mit Zeit versprechen','Den Gast bitten, es selbst online zu versuchen'],1,'Gute Praxis im Haus: nie nur „Nein“, immer Alternative und Rückmeldung.','h'],
- ['Was ist ein Beispiel für vorausdenkenden Service laut Forbes?',['Gepäck schnell tragen','Bügel- oder Schuhputzservice vor einem Geschäftstermin anbieten','Den Gast nach dem Zimmer fragen'],1,'Beispiel aus dem Forbes-Beitrag: Der Bellman erkennt die Geschäftsreise und bietet den Service an.','f'],
- ['Was tut ein Five-Star-Concierge laut Forbes bei einer Restaurant-Reservation zusätzlich?',['Nichts, die Reservation genügt','Vorab anrufen, um den besten Tisch zu sichern','Dem Gast die Telefonnummer geben'],1,'Beispiel aus dem Forbes-Beitrag.','f'],
- ['Wie geht man mit dem Gastnamen um?',['In jedem Satz verwenden','Gar nicht, das ist zu persönlich','Angemessen und passend zur Kultur und zum Wunsch des Gastes'],2,'Branchenquelle (Skift) und gute Praxis: angemessen, nicht übertrieben.','b'],
- ['Wer könnte ein Inspektor sein?',['Nur Gäste, die allein reisen','Jeder Gast','Nur Gäste mit Suite'],1,'Inspektoren kommen anonym und erleben das Haus wie ein normaler Gast.','f'],
-];
-const TRN={tab:'ueb',u:'',st:null,qa:{}};
+// ---- Standards & Training: Forbes Travel Guide 2026 für Concierge und Bell & Door (14.12.2026) ----
+// Inhalte (offizielle Audit-Punkte, Training, PDFs) kommen verschlüsselt aus feeds/standards.enc (TRN_D), nie im Klartext im Repo.
+// Fortschritt, Haken und Selbst-Audits nur im Browser (localStorage trn:<email>).
+var TRN_D=null;
+const TRN={tab:'ueb',u:'',st:null,qa:{},au:'arrival'};
 function trnLoad(){const e=(user&&user.email)||'';if(TRN.u===e&&TRN.st)return;TRN.u=e;let s=null;try{s=JSON.parse(localStorage.getItem('trn:'+e)||'null')}catch(_){}
-  TRN.st=Object.assign({mod:{},cl:{},best:null,last:null},s||{})}
+  TRN.st=Object.assign({mod:{},cl:{},best:null,last:null,au:{},auh:[]},s||{});TRN.st.au=TRN.st.au||{};TRN.st.auh=TRN.st.auh||[]}
 function trnSave(){try{localStorage.setItem('trn:'+TRN.u,JSON.stringify(TRN.st))}catch(_){}}
-function trnArt(a){const[t,d]=TRN_ART[a];return `<span class="tqa tqa-${a}" title="${esc(d)}">${esc(t)}</span>`}
-function trnSrc(q){return (q||[]).map(k=>{const[t,u]=TRN_Q[k];return `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}" data-notr>[${k.toUpperCase()}]</a>`}).join(' ')}
-function trnStdList(L,fil){const g={};L.filter(x=>!fil||x[0]===fil).forEach(x=>(g[x[1]]=g[x[1]]||[]).push(x));
-  return Object.keys(g).map(k=>`<div class="dh">${esc(k)}</div><ul class="tql">${g[k].map(([a,_b,t,d,q])=>`<li class="tqs">${trnArt(a)}<div><b>${esc(t)}</b><span class="hint">${esc(d)} ${trnSrc(q)}</span></div></li>`).join('')}</ul>`).join('')||'<p class="hint">Keine Einträge mit diesem Filter.</p>'}
-function trnLegend(){return `<div class="tqleg">${Object.keys(TRN_ART).map(a=>`<span>${trnArt(a)} ${esc(TRN_ART[a][1])}</span>`).join('')}</div>`}
-const TRN_TABS=[['ueb','Überblick'],['con','Concierge'],['bel','Bell & Door'],['mod','Lernmodule'],['rs','Rollenspiele'],['cl','Checklisten'],['qz','Quiz']];
-function trnRender(){trnLoad();const t=TRN.tab;
+function trnSig(){return TRN_D?String(TRN_D.stand)+'·'+TRN_D.v:'0'}
+const trnEN=()=>typeof LANG!=='undefined'&&LANG==='en';
+function trnArt(a){const A=(TRN_D&&TRN_D.art&&TRN_D.art[a])||[a,''];return `<span class="tqa tqa-${esc(a)}" title="${esc(A[1])}">${esc(A[0])}</span>`}
+function trnSrc(q){return (q||[]).map(k=>{const Q=TRN_D.quellen[k];return Q?`<a href="${esc(Q[1])}" target="_blank" rel="noopener" title="${esc(Q[0])}" data-notr>[${esc(k.toUpperCase())}]</a>`:''}).join(' ')}
+function trnLegend(){return `<div class="tqleg">${['o','p','b','h'].map(a=>`<span>${trnArt(a)} ${esc(TRN_D.art[a][1])}</span>`).join('')}</div>`}
+function trnGroup(L,row){const g={};L.forEach(x=>(g[x.g]=g[x.g]||[]).push(x));return Object.keys(g).map(k=>`<div class="dh">${esc(k)}</div><ul class="tql">${g[k].map(row).join('')}</ul>`).join('')}
+// Offizieller Punkt: Deutsch, Original englisch, Tipp fürs Haus, wo er im Audit steht
+function trnItem(x){const en=trnEN();return `<li class="tqs">${trnArt('o')}<div><b data-notr>${esc(en?x.en:x.de)}</b>${en?'':`<span class="tqen" data-notr lang="en">${esc(x.en)}</span>`}${x.tip?`<span class="hint">Tipp: ${esc(x.tip)}</span>`:''}${x.in?`<span class="tqin">${esc(x.in.join(' · '))}</span>`:''}</div></li>`}
+function trnErg(L){return L&&L.length?`<div class="dh">Ergänzend</div><ul class="tql">${L.map(([a,g,t,d,q])=>`<li class="tqs">${trnArt(a)}<div><b>${esc(t)}</b><span class="hint">${esc(g)}: ${esc(d)} ${trnSrc(q)}</span></div></li>`).join('')}</ul>`:''}
+function trnSpecific(team){const B=new Set(TRN_D.basis.map(x=>x.k)),seen=new Set(),out=[];
+  TRN_D.audits.filter(a=>a.team===team).forEach(a=>a.items.forEach(x=>{if(B.has(x.k)||seen.has(x.k))return;seen.add(x.k);
+    const w=TRN_D.audits.filter(b=>b.team===team&&b.items.some(y=>y.k===x.k)).map(b=>b.de+' '+b.items.find(y=>y.k===x.k).n);out.push({...x,in:w})}));return out}
+function trnPdfBtns(){return TRN_D.audits.map(a=>`<button class="btn sm" type="button" data-encpdf="${esc(a.pdf)}" data-pdfname="${esc(a.pdfname)}" data-was="Audit">${esc(a.t)} (PDF)</button>`).join('')}
+function trnAuState(id){return TRN.st.au[id]||(TRN.st.au[id]={d:'',a:{},c:{},t:Date.now()})}
+function trnScore(a,s){let j=0,n=0,x=0;a.items.forEach(i=>{const v=s.a[i.n];if(v==='j')j++;else if(v==='n')n++;else if(v==='x')x++});return {j,n,x,offen:a.items.length-j-n-x,pct:j+n?Math.round(j*100/(j+n)):null}}
+function trnVerdict(p){return p==null?'':p>=90?'Five-Star-Niveau':p>=80?'Gut, einzelne Punkte nachschärfen':'Training empfohlen'}
+function trnScoreHtml(sc){return `<span><b>${sc.j}</b> Ja</span><span><b>${sc.n}</b> Nein</span><span><b>${sc.x}</b> N/A</span><span><b>${sc.offen}</b> offen</span><span class="tqpct">${sc.pct==null?'–':sc.pct+' %'}</span><span class="hint">${esc(trnVerdict(sc.pct))}${sc.pct!=null?' · Zum Vergleich: Für fünf Sterne verlangt Forbes insgesamt rund 90 %':''}</span>`}
+const TRN_TABS=[['ueb','Überblick'],['basis','Basis (alle)'],['con','Concierge'],['bel','Bell & Door'],['audit','Selbst-Audit'],['mod','Lernmodule'],['rs','Rollenspiele'],['cl','Checklisten'],['qz','Quiz']];
+function trnRender(){trnLoad();
+  const head=`<div class="head" id="tqRoot"><div><h2>Standards & Training</h2><p class="lead">Die offiziellen Forbes-Standards 2026 für Concierge und Bell & Door, mit Übersetzung und Tipps fürs Haus, dazu Selbst-Audit, Lernmodule, Rollenspiele, Checklisten und Quiz.</p></div></div>`;
+  if(!TRN_D)return head+`<section class="box"><h3>Inhalte werden geladen</h3><p>Die Forbes-Standards sind verschlüsselt hinterlegt und erscheinen nach der Anmeldung. Falls hier nichts erscheint: Seite neu laden oder einmal ab- und wieder anmelden.</p></section>`;
+  const t=TRN.tab,D=TRN_D;
   const tabs=`<div class="seg tqtabs" role="tablist">${TRN_TABS.map(([k,n])=>`<button class="btn sm${t===k?' pri':''}" type="button" role="tab" aria-selected="${t===k}" data-tqt="${k}">${esc(n)}</button>`).join('')}</div>`;
-  const nm=TRN_MOD.filter(m=>TRN.st.mod[m[0]]).length;
-  let body='';
-  if(t==='ueb')body=`<div class="tqg"><section class="box"><h3>Worum es geht</h3><p>Forbes Travel Guide bewertet Luxushotels mit anonymen Inspektoren. Die vollständigen Standards sind vertraulich und nur für Häuser erhältlich, die mit Forbes zusammenarbeiten. Diese Seite sammelt, was <b>öffentlich</b> belegt ist, und macht daraus ein Training für Concierge und Bell & Door.</p>
-   <p class="hint">Wer die offiziellen Standards des aktuellen Jahres braucht: bei der Qualitäts- oder Trainingsverantwortung im Haus nachfragen. Werte aus Branchenquellen sind als solche markiert und können vom offiziellen Wortlaut abweichen.</p>${trnLegend()}</section>
-   <section class="box"><h3>Dein Stand</h3><ul class="tqp"><li><span>Lernmodule</span><b>${nm} von ${TRN_MOD.length}</b></li><li><span>Quiz, bestes Ergebnis</span><b>${TRN.st.best==null?'noch nicht gemacht':TRN.st.best+' von '+TRN_QZ.length}</b></li></ul>
-   <div class="bka"><button class="btn sm pri" type="button" data-tqt="mod">Mit den Modulen beginnen</button><button class="btn sm" type="button" data-tqt="qz">Zum Quiz</button></div></section></div>
-   <section class="box"><h3>Wie Forbes bewertet</h3>${trnStdList(TRN_ALLG)}</section>`;
-  else if(t==='con'||t==='bel'){const L=t==='con'?TRN_CON:TRN_BEL,f=TRN.fil||'';
-   body=`<section class="box"><h3>${t==='con'?'Standards Concierge':'Standards Bell & Door'}<span class="seg">${[['','Alle'],['f','Forbes'],['b','Branche'],['h','Haus']].map(([v,n])=>`<button class="btn sm${f===v?' pri':''}" type="button" data-tqf="${v}">${esc(n)}</button>`).join('')}</span></h3>${trnStdList(L,f)}</section>${trnLegend()}`}
-  else if(t==='mod')body=`<p class="hint">${nm} von ${TRN_MOD.length} Modulen erledigt. Der Haken wird nur in diesem Browser gespeichert.</p><div class="tqg">${TRN_MOD.map(([id,ti,z,k,fe,u],i)=>`<section class="box tqm${TRN.st.mod[id]?' done':''}"><h3><span>${i+1}. ${esc(ti)}</span></h3><p class="hint">Ziel: ${esc(z)}</p>
-   <div class="dh">Kernpunkte</div><ul class="tqb">${k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="dh">Typische Fehler</div><ul class="tqb tqx">${fe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  const nm=D.mod.filter(m=>TRN.st.mod[m[0]]).length;let body='';
+  if(t==='ueb'){const last=TRN.st.auh.slice(0,5);
+   body=`<div class="tqg"><section class="box"><h3>Worum es geht</h3><p>Forbes Travel Guide prüft anonym mit Audit-Bögen. Hier stehen die <b>offiziellen Punkte 2026</b> der drei Audits, die unser Team betreffen: <b>Guest Service (Concierge)</b>, <b>Front Drive & Valet</b> und <b>Arrival</b>. Jeder Punkt hat den englischen Originaltext, eine Übersetzung und einen Tipp, wie wir ihn im Haus umsetzen.</p>
+    <p class="hint">Vertraulich: Die Forbes-Unterlagen sind nur für unser Team. Nicht an Gäste oder Externe weitergeben.</p>${trnLegend()}
+    <div class="dh">Original-Audits</div><div class="bka" style="margin-top:4px">${trnPdfBtns()}</div></section>
+    <section class="box"><h3>Dein Stand</h3><ul class="tqp"><li><span>Lernmodule</span><b>${nm} von ${D.mod.length}</b></li><li><span>Quiz, bestes Ergebnis</span><b>${TRN.st.best==null?'noch nicht gemacht':TRN.st.best+' von '+D.qz.length}</b></li><li><span>Selbst-Audits</span><b>${TRN.st.auh.length}</b></li></ul>
+    ${last.length?`<div class="dh">Letzte Selbst-Audits</div><ul class="tqp">${last.map(h=>`<li><span>${esc(new Date(h.t).toLocaleDateString('de-CH'))} · ${esc(h.de)}${h.d?' · '+esc(h.d):''}</span><b>${h.pct==null?'–':h.pct+' %'}</b></li>`).join('')}</ul>`:''}
+    <div class="bka"><button class="btn sm pri" type="button" data-tqt="mod">Mit den Modulen beginnen</button><button class="btn sm" type="button" data-tqt="audit">Selbst-Audit starten</button><button class="btn sm" type="button" data-tqt="qz">Zum Quiz</button></div></section></div>
+    <section class="box"><h3>So prüft Forbes</h3><ul class="tql">${D.allg.map(([a,g,tx,d,q])=>`<li class="tqs">${trnArt(a)}<div><b>${esc(tx)}</b><span class="hint">${esc(d)} ${trnSrc(q)}</span></div></li>`).join('')}</ul></section>`}
+  else if(t==='basis')body=`<section class="box"><h3>Basis-Standards für alle</h3><p class="hint">Diese ${D.basis.length} Punkte stehen in den Audits für Concierge, Vorfahrt & Valet und Ankunft (Nummern unter jedem Punkt). Sie gelten für jede Person im Team, am Desk, an der Tür und am Telefon.</p>${trnGroup(D.basis,trnItem)}</section>`;
+  else if(t==='con'||t==='bel'){const L=trnSpecific(t);
+   body=`<section class="box"><h3>${t==='con'?'Concierge: Punkte aus dem Audit „Guest Service (Concierge)“':'Bell & Door: Punkte aus „Front Drive & Valet“ und „Arrival“'}</h3><p class="hint">Dazu kommen immer die <a href="#standards" data-tqt="basis">Basis-Standards</a>. Hier stehen die Punkte, die nur für ${t==='con'?'den Concierge':'Tür, Gepäck und Ankunft'} gelten.</p>${trnGroup(L,trnItem)}${trnErg(D.erg[t])}</section>`}
+  else if(t==='audit'){const a=D.audits.find(x=>x.id===TRN.au)||D.audits[0],s=trnAuState(a.id),sc=trnScore(a,s),en=trnEN();
+   body=`<section class="box"><h3><span>Selbst-Audit</span><span class="seg">${D.audits.map(x=>`<button class="btn sm${x.id===a.id?' pri':''}" type="button" data-tqau="${esc(x.id)}">${esc(x.de)}</button>`).join('')}</span></h3>
+    <p class="hint">Wie der Forbes-Inspektor: jeden Punkt mit Ja, Nein oder N/A bewerten, bei Nein kurz notieren, was fehlte. Gut zum gegenseitigen Beobachten im Team. Gespeichert nur in diesem Browser.</p>
+    <label class="tqdet">Was wurde geprüft? (Situation, Ort, Zeit)<input id="tqDet" type="text" value="${esc(s.d)}" placeholder="z. B. Check-in Familie 15:40, Vorfahrt" autocomplete="off"></label>
+    <div class="tqsc">${trnScoreHtml(sc)}</div>
+    <ol class="tqau">${a.items.map(i=>{const v=s.a[i.n]||'';return `<li class="${v?'v-'+v:''}"><span class="tqnr">${i.n}</span><div class="tqat"><b data-notr>${esc(en?i.en:i.de)}</b>${en?'':`<span class="tqen" data-notr lang="en">${esc(i.en)}</span>`}
+     <div class="tqyn" role="group" aria-label="Bewertung">${[['j',en?'Yes':'Ja'],['n',en?'No':'Nein'],['x','N/A']].map(([k,l])=>`<button class="btn sm${v===k?' on':''}" type="button" data-tqv="${i.n}:${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
+     ${v==='n'?`<input class="tqcm" data-tqcm="${i.n}" type="text" value="${esc(s.c[i.n]||'')}" placeholder="Was fehlte? Was machen wir nächstes Mal?" autocomplete="off">`:''}</div></li>`}).join('')}</ol>
+    <div class="bka"><button class="btn sm pri" type="button" id="tqAuFin">Abschliessen und speichern</button><button class="btn sm" type="button" id="tqAuPr">Drucken</button><button class="btn sm" type="button" id="tqAuNew">Neu beginnen</button><button class="btn sm" type="button" data-encpdf="${esc(a.pdf)}" data-pdfname="${esc(a.pdfname)}" data-was="Audit">Original (PDF)</button></div></section>`}
+  else if(t==='mod')body=`<p class="hint">${nm} von ${D.mod.length} Modulen erledigt. Der Haken wird nur in diesem Browser gespeichert.</p><div class="tqg">${D.mod.map(([id,ti,tm,z,k,fe,u],i)=>`<section class="box tqm${TRN.st.mod[id]?' done':''}"><h3><span>${i+1}. ${esc(ti)}</span><span class="pill">${esc(tm)}</span></h3><p class="hint">Ziel: ${esc(z)}</p>
+   <div class="dh">Kernpunkte</div><ul class="tql tqk">${k.map(([x,a])=>`<li class="tqs">${trnArt(a)}<div>${esc(x)}</div></li>`).join('')}</ul><div class="dh">Typische Fehler</div><ul class="tqb tqx">${fe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    <div class="dh">Übung</div><p>${esc(u)}</p><label class="chk"><input type="checkbox" data-tqm="${id}"${TRN.st.mod[id]?' checked':''}> Modul erledigt</label></section>`).join('')}</div>`;
-  else if(t==='rs')body=`<p class="hint">Zu dritt üben: eine Person spielt den Gast, eine das Team, eine beobachtet und gibt danach Rückmeldung. Die Sätze sind Englisch, wie am Desk.</p><div class="tqg">${TRN_RS.map(([id,ti,tm,si,ga,zi,be,sa])=>`<section class="box"><h3><span>${esc(ti)}</span><span class="pill">${esc(tm)}</span></h3>
+  else if(t==='rs')body=`<p class="hint">Zu dritt üben: eine Person spielt den Gast, eine das Team, eine beobachtet mit dem Selbst-Audit und gibt danach Rückmeldung. Die Sätze sind Englisch, wie am Desk.</p><div class="tqg">${D.rs.map(([id,ti,tm,si,ga,zi,be,sa,ks])=>`<section class="box"><h3><span>${esc(ti)}</span><span class="pill">${esc(tm)}</span></h3>
    <p><b>Situation:</b> ${esc(si)}</p><p><b>Gast:</b> ${esc(ga)}</p><p><b>Ziel:</b> ${esc(zi)}</p><div class="dh">Beobachten</div><ul class="tqb">${be.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-   <details><summary>Gute Sätze</summary><ul class="tqb">${sa.map(x=>`<li data-notr><i>${esc(x)}</i></li>`).join('')}</ul></details></section>`).join('')}</div>`;
+   <details><summary>Gute Sätze</summary><ul class="tqb">${sa.map(x=>`<li data-notr lang="en"><i>„${esc(x)}“</i></li>`).join('')}</ul></details>
+   <details><summary>Geprüfte Forbes-Punkte</summary><ul class="tqb">${ks.map(k=>`<li>${esc((D.p[k]||['',''])[1])}</li>`).join('')}</ul></details></section>`).join('')}</div>`;
   else if(t==='cl')body=`<div class="bar tqbar"><span class="hint">Abhaken während der Schicht. Gespeichert nur in diesem Browser.</span><span class="sp"></span><button class="btn sm" type="button" id="tqClR">Alle Haken löschen</button><button class="btn sm" type="button" id="tqClP">Drucken</button></div>
-   <div class="tqg" id="tqCl">${TRN_CL.map(([id,ti,P])=>`<section class="box"><h3>${esc(ti)}</h3><div class="tqc">${P.map((p,i)=>`<label class="chk"><input type="checkbox" data-tqc="${id}:${i}"${TRN.st.cl[id+':'+i]?' checked':''}> ${esc(p)}</label>`).join('')}</div></section>`).join('')}</div>`;
-  else if(t==='qz'){const a=TRN.qa,done=Object.keys(a).length===TRN_QZ.length,ok=TRN_QZ.filter((q,i)=>a[i]===q[2]).length;
-   body=`<section class="box"><h3><span>Quiz: Forbes-Standards</span><span class="hint">${TRN.st.best==null?'':'Bestes Ergebnis '+TRN.st.best+' von '+TRN_QZ.length}</span></h3><ol class="tqq">${TRN_QZ.map(([f,A,r,e,h],i)=>{const g=a[i];return `<li><p><b>${esc(f)}</b></p><div class="tqo">${A.map((x,j)=>`<button class="btn sm${g==null?'':j===r?' ok':j===g?' no':''}" type="button" data-tqq="${i}:${j}"${g!=null?' disabled':''}>${esc(x)}</button>`).join('')}</div>${g!=null?`<p class="hint tqe">${g===r?'Richtig. ':'Nicht ganz. '}${esc(e)} ${trnArt(h)}</p>`:''}</li>`}).join('')}</ol>
-   ${done?`<p class="tqr"><b>${ok} von ${TRN_QZ.length} richtig.</b> ${ok>=11?'Hervorragend, Five-Star-reif!':ok>=8?'Gut. Die markierten Fragen nochmals in den Standards nachlesen.':'Am besten die Lernmodule durchgehen und dann nochmals versuchen.'}</p>`:''}
+   <div class="tqg">${D.cl.map(([id,ti,P])=>`<section class="box"><h3>${esc(ti)}</h3><div class="tqc">${P.map(([p,a],i)=>`<label class="chk"><input type="checkbox" data-tqc="${id}:${i}"${TRN.st.cl[id+':'+i]?' checked':''}> <span>${esc(p)}</span>${trnArt(a)}</label>`).join('')}</div></section>`).join('')}</div>`;
+  else if(t==='qz'){const a=TRN.qa,done=Object.keys(a).length===D.qz.length,ok=D.qz.filter((q,i)=>a[i]===q[2]).length;
+   body=`<section class="box"><h3><span>Quiz: Forbes-Standards 2026</span><span class="hint">${TRN.st.best==null?'':'Bestes Ergebnis '+TRN.st.best+' von '+D.qz.length}</span></h3><ol class="tqq">${D.qz.map(([f,A,r,e,h],i)=>{const g=a[i];return `<li><p><b>${esc(f)}</b></p><div class="tqo">${A.map((x,j)=>`<button class="btn sm${g==null?'':j===r?' ok':j===g?' no':''}" type="button" data-tqq="${i}:${j}"${g!=null?' disabled':''}>${esc(x)}</button>`).join('')}</div>${g!=null?`<p class="hint tqe">${g===r?'Richtig. ':'Nicht ganz. '}${esc(e)} ${trnArt(h)}</p>`:''}</li>`}).join('')}</ol>
+   ${done?`<p class="tqr"><b>${ok} von ${D.qz.length} richtig.</b> ${ok>=D.qz.length-1?'Hervorragend, Five-Star-reif!':ok>=Math.ceil(D.qz.length*.7)?'Gut. Die falschen Fragen in den Standards nachlesen.':'Am besten die Lernmodule durchgehen und nochmals versuchen.'}</p>`:''}
    <div class="bka"><button class="btn sm" type="button" id="tqRe">Neu beginnen</button></div></section>`}
-  return `<div class="head" id="tqRoot"><div><h2>Standards & Training</h2><p class="lead">Forbes Travel Guide: was für Concierge und Bell & Door öffentlich bekannt ist, klar nach Herkunft gekennzeichnet, dazu Lernmodule, Rollenspiele, Checklisten und ein Quiz.</p></div></div>${tabs}<div class="tqbody">${body}</div>
-  <p class="hint tqsrc">Stand ${TRN_STAND}. Quellen: ${Object.keys(TRN_Q).map(k=>`<a href="${esc(TRN_Q[k][1])}" target="_blank" rel="noopener" data-notr>[${k.toUpperCase()}] ${esc(TRN_Q[k][0])}</a>`).join(' · ')}</p>`}
+  return head+tabs+`<div class="tqbody">${body}</div><p class="hint tqsrc">Stand: ${esc(D.stand)} (Audit-Bögen Service Energizers). Übersetzungen und Tipps sind unsere eigenen. Öffentliche Quellen: ${Object.keys(D.quellen).map(k=>`<a href="${esc(D.quellen[k][1])}" target="_blank" rel="noopener" data-notr>[${esc(k.toUpperCase())}] ${esc(D.quellen[k][0])}</a>`).join(' · ')}</p>`}
 function trnRe(m){m.innerHTML=trnRender();trnBind(m);if(typeof trTree==='function')try{trTree(m)}catch(_){}}
-function trnBind(m){
-  m.querySelectorAll('[data-tqt]').forEach(b=>b.onclick=()=>{TRN.tab=b.dataset.tqt;TRN.fil='';trnRe(m);const r=$('#tqRoot');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start'})});
-  m.querySelectorAll('[data-tqf]').forEach(b=>b.onclick=()=>{TRN.fil=b.dataset.tqf;trnRe(m)});
+function trnBind(m){m.dataset.trn=trnSig();
+  m.querySelectorAll('[data-tqt]').forEach(b=>b.onclick=e=>{e.preventDefault();TRN.tab=b.dataset.tqt;trnRe(m);const r=$('#tqRoot');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start'})});
   m.querySelectorAll('[data-tqm]').forEach(c=>c.onchange=()=>{TRN.st.mod[c.dataset.tqm]=c.checked||undefined;trnSave();c.closest('.tqm').classList.toggle('done',c.checked)});
   m.querySelectorAll('[data-tqc]').forEach(c=>c.onchange=()=>{TRN.st.cl[c.dataset.tqc]=c.checked||undefined;trnSave()});
   const r=$('#tqClR');if(r)r.onclick=()=>{TRN.st.cl={};trnSave();trnRe(m)};
-  const p=$('#tqClP');if(p)p.onclick=trnPrint;
+  const p=$('#tqClP');if(p)p.onclick=trnPrintCl;
   m.querySelectorAll('[data-tqq]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.tqq.split(':').map(Number);if(TRN.qa[i]!=null)return;TRN.qa[i]=j;
-    if(Object.keys(TRN.qa).length===TRN_QZ.length){const ok=TRN_QZ.filter((q,k)=>TRN.qa[k]===q[2]).length;TRN.st.last=ok;if(TRN.st.best==null||ok>TRN.st.best)TRN.st.best=ok;trnSave()}
+    if(Object.keys(TRN.qa).length===TRN_D.qz.length){const ok=TRN_D.qz.filter((q,k)=>TRN.qa[k]===q[2]).length;TRN.st.last=ok;if(TRN.st.best==null||ok>TRN.st.best)TRN.st.best=ok;trnSave()}
     trnRe(m);const li=m.querySelectorAll('.tqq>li')[i];if(li&&li.scrollIntoView)li.scrollIntoView({block:'nearest'})});
   const q=$('#tqRe');if(q)q.onclick=()=>{TRN.qa={};trnRe(m)};
+  // Selbst-Audit
+  m.querySelectorAll('[data-tqau]').forEach(b=>b.onclick=()=>{TRN.au=b.dataset.tqau;trnRe(m)});
+  const a=TRN_D&&TRN.tab==='audit'&&(TRN_D.audits.find(x=>x.id===TRN.au)||TRN_D.audits[0]);if(!a)return;const s=trnAuState(a.id);
+  const det=$('#tqDet');if(det)det.oninput=()=>{s.d=det.value;trnSave()};
+  m.querySelectorAll('[data-tqv]').forEach(b=>b.onclick=()=>{const[n,v]=b.dataset.tqv.split(':');if(s.a[n]===v)delete s.a[n];else s.a[n]=v;if(s.a[n]!=='n')delete s.c[n];trnSave();
+    const y=window.scrollY;trnRe(m);window.scrollTo(0,y);if(s.a[n]==='n'){const c=m.querySelector(`[data-tqcm="${n}"]`);if(c)c.focus({preventScroll:true})}});
+  m.querySelectorAll('[data-tqcm]').forEach(c=>c.oninput=()=>{s.c[c.dataset.tqcm]=c.value;trnSave()});
+  const fin=$('#tqAuFin');if(fin)fin.onclick=()=>{const sc=trnScore(a,s);if(!sc.j&&!sc.n){toast('Zuerst Punkte bewerten');return}
+    TRN.st.auh.unshift({id:a.id,de:a.de,t:Date.now(),d:s.d,j:sc.j,n:sc.n,x:sc.x,pct:sc.pct});TRN.st.auh=TRN.st.auh.slice(0,30);trnSave();toast('Selbst-Audit gespeichert: '+(sc.pct==null?'–':sc.pct+' %'))};
+  const pr=$('#tqAuPr');if(pr)pr.onclick=()=>trnPrintAu(a,s);
+  const nw=$('#tqAuNew');if(nw)nw.onclick=()=>{delete TRN.st.au[a.id];trnSave();trnRe(m)};
 }
-function trnPrint(){const w=window.open('','_blank');if(!w)return;
-  const h=TRN_CL.map(([id,ti,P])=>`<section><h2>${esc(ti)}</h2>${P.map(p=>`<p>☐ ${esc(p)}</p>`).join('')}</section>`).join('');
-  w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Checklisten Concierge & Bell</title><style>body{font:11pt/1.4 Georgia,serif;margin:14mm;color:#222}h1{font-size:18pt;margin:0 0 6mm}h2{font-size:13pt;margin:6mm 0 2mm;border-bottom:1px solid #b8975e}p{margin:1.2mm 0}section{break-inside:avoid}.f{margin-top:8mm;font-size:9pt;color:#777}</style></head><body><h1>Checklisten Concierge & Bell & Door</h1>${h}<p class="f">Datum: ____________ Name: ________________________</p><script>window.onload=function(){window.print()}<\/script></body></html>`);w.document.close()}
-function trnGs(){const o=[['standards','Standards & Training','Forbes Travel Guide Standards Training Schulung Quiz Rollenspiel Checkliste Concierge Bell Door Doorman Gepäck Luggage Ankunft Abreise Telefon Inspektor Sterne Five Star']];
-  [['Concierge',TRN_CON],['Bell & Door',TRN_BEL],['Allgemein',TRN_ALLG]].forEach(([g,L])=>L.forEach(x=>o.push(['standards','Standard '+g+' · '+x[2],x[1]+' '+x[3]+' Forbes Standard'])));
-  TRN_RS.forEach(x=>o.push(['standards','Rollenspiel · '+x[1],x[3]+' Training']));
-  TRN_CL.forEach(x=>o.push(['standards','Checkliste · '+x[1],x[2].join(' ')]));
+function trnWin(title,body){const w=window.open('','_blank');if(!w){toast('Bitte Pop-ups erlauben');return}
+  w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:10.5pt/1.4 Georgia,serif;margin:14mm;color:#222}h1{font-size:17pt;margin:0 0 2mm}h2{font-size:12.5pt;margin:5mm 0 2mm;border-bottom:1px solid #b8975e}p{margin:1.2mm 0}section{break-inside:avoid}.m{color:#666;font-size:9pt}.en{display:block;color:#777;font-style:italic;font-size:9pt}.n{display:block;color:#a33}table{width:100%;border-collapse:collapse}td{border-top:1px solid #ddd;padding:1.6mm 1mm;vertical-align:top}td.r{width:16mm;text-align:center;font-weight:bold}td.r.n{display:table-cell}.f{margin-top:8mm;font-size:9pt;color:#777}</style></head><body>${body}<p class="f">Vertraulich, nur für das Team. Forbes-Audit-Punkte 2026, Übersetzung intern.</p><script>window.onload=function(){window.print()}<\/script></body></html>`);w.document.close()}
+function trnPrintCl(){if(!TRN_D)return;trnWin('Checklisten Concierge & Bell',`<h1>Checklisten Concierge und Bell & Door</h1>${TRN_D.cl.map(([id,ti,P])=>`<section><h2>${esc(ti)}</h2>${P.map(([p])=>`<p>☐ ${esc(p)}</p>`).join('')}</section>`).join('')}<p class="f">Datum: ____________ Name: ________________________</p>`)}
+function trnPrintAu(a,s){const sc=trnScore(a,s),wer=typeof cuName==='function'?cuName(user&&user.email):'';
+  trnWin('Selbst-Audit '+a.de,`<h1>Selbst-Audit · ${esc(a.t)}</h1><p class="m">${esc(new Date().toLocaleString('de-CH'))}${wer?' · geprüft von '+esc(wer):''}${s.d?' · '+esc(s.d):''}</p>
+   <p><b>${sc.j} Ja · ${sc.n} Nein · ${sc.x} N/A · ${sc.offen} offen · Ergebnis ${sc.pct==null?'–':sc.pct+' %'}</b> ${esc(trnVerdict(sc.pct))}</p>
+   <table>${a.items.map(i=>{const v=s.a[i.n];return `<tr><td class="m">${i.n}</td><td>${esc(i.de)}<span class="en">${esc(i.en)}</span>${v==='n'&&s.c[i.n]?`<span class="n">→ ${esc(s.c[i.n])}</span>`:''}</td><td class="r${v==='n'?' n':''}">${v==='j'?'Ja':v==='n'?'Nein':v==='x'?'N/A':'–'}</td></tr>`}).join('')}</table>`)}
+function trnGs(){const o=[['standards','Standards & Training','Forbes Travel Guide Standards Audit Training Schulung Quiz Rollenspiel Checkliste Selbst-Audit Concierge Bell Door Doorman Valet Gepäck Luggage Ankunft Arrival Telefon Inspektor Sterne Five Star']];
+  if(!TRN_D)return o;
+  TRN_D.audits.forEach(a=>a.items.forEach(i=>o.push(['standards','Forbes '+a.de+' '+i.n+' · '+i.de,i.en+' '+i.g+' '+(i.tip||'')+' Forbes Standard Audit'])));
+  TRN_D.rs.forEach(x=>o.push(['standards','Rollenspiel · '+x[1],x[3]+' Training']));
+  TRN_D.cl.forEach(x=>o.push(['standards','Checkliste · '+x[1],x[2].map(p=>p[0]).join(' ')]));
   return o}
 function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>

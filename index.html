@@ -2994,7 +2994,10 @@ const fxCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fxFlash(id){if(id)FX.flash[id]=Date.now()+1500}
 function fxPop(id){if(id)FX.pop[id]=Date.now()+600}
 function fxBusy(n){FX.busy=Math.max(0,FX.busy+n);const b=$('#fxbar');if(b)b.classList.toggle('on',FX.busy>0)}
+// Jens wird persönlich begrüsst (Wunsch Moritz 14.12.2026): nur Guten Tag / Guten Abend, immer „Herr Großmeister“
+function fxIstJens(){return !!user&&/(^|[._-])jens([._-]|\d|$)/i.test(String(user.email||'').split('@')[0])}
 function fxGreet(){const h=new Date().getHours(),n=user?cuName(user.email).split(' ')[0]:'';
+  if(fxIstJens())return `<span data-notr>${h>=5&&h<18?'Guten Tag':'Guten Abend'}<span class="gname">, Herr Großmeister</span></span>`;
   return `${h<5?'Gute Nacht':h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'}${n?`<span class="gname" data-notr>, ${esc(n)}</span>`:''}`}
 function fxStats(){const t=todayStr(),y=cuAdd(t,-1);
   const lim=D.limousinen.filter(x=>x.datum===t&&x.status!=='Storniert').length;

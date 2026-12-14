@@ -1,10 +1,10 @@
-// Chez Moritz – Service Worker 2026-12-14c
+// Chez Moritz – Service Worker 2026-12-14f
 // Immer zuerst das Netz (neue Versionen kommen sofort an), Speicher nur als Notlösung ohne Verbindung.
-const C='cd-2026-12-14c';
+const C='cd-2026-12-14f';
 const SHELL=['./','index.html','firebase-config.js','manifest.webmanifest','icons/icon-192.png','lib/firebase-app-compat.js','lib/firebase-auth-compat.js','lib/firebase-firestore-compat.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})())});
-function klein(u){return !/\/feeds\/(touren|outlook|vorlagen)\//.test(u.pathname)}
+function klein(u){return !/\/feeds\/(touren|outlook|vorlagen|standards)\//.test(u.pathname)}
 // Klick auf eine Benachrichtigung: offenes Fenster holen und zur Stelle springen
 self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},href=d.href||'#start';
  e.waitUntil((async()=>{const L=await self.clients.matchAll({type:'window',includeUncontrolled:true});

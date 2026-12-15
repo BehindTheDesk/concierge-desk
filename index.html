@@ -3088,6 +3088,42 @@ function fxIstJens(){return !!user&&/(^|[._-])jens([._-]|\d|$)/i.test(String(use
 function fxGreet(){const h=new Date().getHours(),n=user?cuName(user.email).split(' ')[0]:'';
   if(fxIstJens())return `<span data-notr>${h>=5&&h<18?'Guten Tag':'Guten Abend'}<span class="gname">, Herr Großmeister</span></span>`;
   return `${h<5?'Gute Nacht':h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'}${n?`<span class="gname" data-notr>, ${esc(n)}</span>`:''}`}
+// Fanfare für Jens (Wunsch Moritz 15.12.2026): beim Öffnen/Anmelden einmal pro Tag Trompeten (Web Audio, eigene Töne), Konfetti, „Another day, another dollar“
+function fxJensTon(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;FX.ac=FX.ac||new C();return FX.ac}catch(e){return null}}
+function fxJensSpiel(ac){if(!ac||FX.jensTon)return;FX.jensTon=1;const t0=ac.currentTime+.05,M=ac.createGain();M.gain.value=.22;M.connect(ac.destination);
+  // ta-ta-ta-taaa, ta-ta-taaa (C-Dur, zwei leicht verstimmte Trompeten + Oktave)
+  const N=[[392,0,.14],[392,.16,.14],[392,.32,.14],[523.25,.48,.5],[440,1.02,.14],[523.25,1.18,.14],[659.25,1.34,1.1]];
+  N.forEach(([f,s,d])=>[[-6,1],[6,1],[0,.35,2]].forEach(([dt,v,o])=>{const os=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain(),a=t0+s;
+    os.type='sawtooth';os.frequency.value=f*(o||1);os.detune.value=dt;lp.type='lowpass';lp.Q.value=3;
+    lp.frequency.setValueAtTime(600,a);lp.frequency.linearRampToValueAtTime(3200,a+.05);lp.frequency.linearRampToValueAtTime(1800,a+d);
+    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.03);g.gain.setValueAtTime(v*.8,a+d-.06);g.gain.linearRampToValueAtTime(0,a+d);
+    os.connect(lp);lp.connect(g);g.connect(M);os.start(a);os.stop(a+d+.05)}))}
+function fxJensKonfetti(cv){if(fxCalm())return;const x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,
+  F=['#b08d57','#d4af37','#f3e5c0','#2f2f2f','#c0392b','#2e86c1','#27ae60','#ffffff'],P=[];
+  for(let i=0;i<220;i++){const l=i%2,a=(l?-1:1)*(.35+Math.random()*.6);P.push({x:l?W:0,y:H*.75,vx:Math.cos(a)*(6+Math.random()*10)*(l?1:1),vy:-(9+Math.random()*11),r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:3+Math.random()*5,c:F[i%F.length]})}
+  P.forEach(p=>{p.vx=Math.abs(p.vx)*(p.x?-1:1)});const t0=performance.now();
+  const step=t=>{if(!cv.isConnected)return;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));x.restore()});
+    if(t-t0<5000)requestAnimationFrame(step);else x.clearRect(0,0,W,H)};requestAnimationFrame(step)}
+function fxJensFanfare(){if(!fxIstJens()||$('#jfx'))return;const tag=todayStr(),k='jfx:'+(user.email||'');
+  try{if(localStorage.getItem(k)===tag)return;localStorage.setItem(k,tag)}catch(e){}
+  if(!$('#jfxcss')){const s=document.createElement('style');s.id='jfxcss';s.textContent=`#jfx{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(20,18,15,.35);cursor:pointer;animation:jfxIn .3s ease-out}
+#jfx canvas{position:absolute;inset:0;pointer-events:none}#jfx .jt{position:relative;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;color:#fff;padding:1.2em 1.6em;
+  text-shadow:0 2px 14px rgba(0,0,0,.55);animation:jfxPop .9s cubic-bezier(.2,1.6,.4,1) both}
+#jfx .jt b{display:block;font-size:clamp(2.2rem,7vw,5rem);font-weight:600;letter-spacing:.02em;line-height:1.05}#jfx .jt span{display:block;margin-top:.6em;font-size:clamp(1rem,2.4vw,1.4rem);font-style:italic;opacity:.9}
+#jfx .jt i{display:block;font-size:clamp(2.4rem,6vw,4rem);font-style:normal;animation:jfxBl .5s ease-in-out 3 alternate}#jfx .jx{position:absolute;top:14px;right:18px;font-size:1.8rem;color:#fff;background:none;border:0;cursor:pointer}
+#jfx.weg{animation:jfxOut .4s ease-in forwards}@keyframes jfxIn{from{opacity:0}}@keyframes jfxOut{to{opacity:0}}@keyframes jfxPop{from{transform:scale(.3) rotate(-6deg);opacity:0}}@keyframes jfxBl{to{transform:rotate(-12deg) scale(1.15)}}
+@media (prefers-reduced-motion: reduce){#jfx,#jfx .jt,#jfx .jt i{animation:none}}`;document.head.appendChild(s)}
+  const o=document.createElement('div');o.id='jfx';o.setAttribute('data-notr','');o.setAttribute('role','dialog');o.setAttribute('aria-label','Another day, another dollar');
+  o.innerHTML='<canvas></canvas><div class="jt"><i>🎺🎉🎺</i><b>Another day,<br>another dollar</b><span>Willkommen, Herr Großmeister</span></div><button class="jx" aria-label="Schliessen">×</button>';
+  document.body.appendChild(o);fxJensKonfetti(o.querySelector('canvas'));
+  const ac=fxJensTon();let zu=0;const weg=()=>{if(zu)return;zu=1;clearTimeout(o._t);o.classList.add('weg');setTimeout(()=>o.remove(),400)};
+  const los=()=>{if(!ac)return;if(ac.state==='running')return fxJensSpiel(ac);ac.resume().then(()=>fxJensSpiel(ac)).catch(()=>{})};
+  los();
+  // Browser blockiert den Ton ohne Klick: dann spielt ihn der erste Klick/Tastendruck nach (auch nach dem Wegklicken)
+  const nach=()=>{los();if(FX.jensTon)['pointerdown','keydown'].forEach(e=>removeEventListener(e,nach,true))};
+  if(ac&&ac.state!=='running')['pointerdown','keydown'].forEach(e=>addEventListener(e,nach,true));
+  o.addEventListener('click',e=>{if(e.target.closest('.jx')||FX.jensTon)weg()});o._t=setTimeout(weg,7000)}
 function fxStats(){const t=todayStr(),y=cuAdd(t,-1);
   const lim=D.limousinen.filter(x=>x.datum===t&&x.status!=='Storniert').length;
   const ag=agOpen().length,agd=agOpen().filter(x=>x.frist&&x.frist<=t).length;
@@ -4397,7 +4433,7 @@ if(CFG&&window.firebase){
       if(isAdmin())egStart();
       loadFeedKey();loadWX();
     }else canW=false;
-    render();
+    render();if(u)setTimeout(fxJensFanfare,500);
   });
 }
 setInterval(()=>{if(document.hidden||!user)return;loadWX();

@@ -3178,6 +3178,78 @@ function fxJensFanfare(){if(!fxIstJens()||$('#jfx'))return;const tag=todayStr(),
   const nach=()=>{los();if(FX.jensTon)['pointerdown','keydown'].forEach(e=>removeEventListener(e,nach,true))};
   if(ac&&ac.state!=='running')['pointerdown','keydown'].forEach(e=>addEventListener(e,nach,true));
   o.addEventListener('click',e=>{if(e.target.closest('.jx')||FX.jensTon)weg()});o._t=setTimeout(weg,7000)}
+// Epische Begrüssung für Moritz (Wunsch Moritz 15.12.2026): düstere Fantasy-Epik, eigene Gestaltung (Wappen CM, Eisen, Feuer, Schnee, Trommeln + Horn), einmal pro Tag
+function fxIstMoritz(){return !!user&&/(^|[._-])moritz([._-]|\d|$)/i.test(String(user.email||'').split('@')[0])}
+function fxMoritzSpiel(ac){if(!ac||FX.morTon)return;FX.morTon=1;const t0=ac.currentTime+.05,M=ac.createGain();M.gain.value=.3;M.connect(ac.destination);
+  // Kriegstrommeln: tiefer Sinus mit Tonhöhen-Fall + Rauschschlag
+  const nb=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,3);
+  const drum=(a,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(110,a);o.frequency.exponentialRampToValueAtTime(38,a+.35);
+    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.008);g.gain.exponentialRampToValueAtTime(.001,a+.9);o.connect(g);g.connect(M);o.start(a);o.stop(a+1);
+    const n=ac.createBufferSource(),f=ac.createBiquadFilter(),gn=ac.createGain();n.buffer=nb;f.type='lowpass';f.frequency.value=900;gn.gain.value=v*.35;n.connect(f);f.connect(gn);gn.connect(M);n.start(a)};
+  [[0,1],[.9,.8],[1.35,.7],[1.8,1.1],[3.4,.8],[3.85,.7],[4.3,1.2],[5.9,.6],[6.2,.6],[6.5,1.2]].forEach(([s,v])=>drum(t0+s,v));
+  // Horn: eigener Ruf in d-Moll (zwei verstimmte Sägezähne, dunkel gefiltert) über einem Grundton
+  const horn=(f,s,d,v)=>[-7,7].forEach(dt=>{const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain(),a=t0+s;o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;
+    lp.type='lowpass';lp.Q.value=1.5;lp.frequency.setValueAtTime(300,a);lp.frequency.linearRampToValueAtTime(1400,a+.25);lp.frequency.linearRampToValueAtTime(700,a+d);
+    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.18);g.gain.setValueAtTime(v*.85,a+d-.3);g.gain.linearRampToValueAtTime(0,a+d);o.connect(lp);lp.connect(g);g.connect(M);o.start(a);o.stop(a+d+.05)});
+  horn(73.42,0,7.2,.22);horn(110,1.8,7.2-1.8,.12);
+  [[146.83,1.8,.9],[220,2.75,.55],[293.66,3.35,1.4],[261.63,4.85,.45],[233.08,5.35,.45],[220,5.85,1.6]].forEach(([f,s,d])=>horn(f,s,d,.42))}
+function fxMoritzFlammen(cv){const x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,S=[],E=[],calm=fxCalm();
+  for(let i=0;i<(calm?0:140);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*2.2,v:.3+Math.random()*1.1,w:Math.random()*6.3});
+  const t0=performance.now();
+  const step=t=>{if(!cv.isConnected)return;x.clearRect(0,0,W,H);const z=(t-t0)/1000;
+    if(!calm&&E.length<Math.min(160,W/6)&&z<7.5)for(let k=0;k<(W<600?2:4);k++)E.push({x:W*(.15+Math.random()*.7),y:H+5,vx:(Math.random()-.5)*.8,vy:-(1.2+Math.random()*2.6),l:1,r:1+Math.random()*2.4});
+    x.globalCompositeOperation='lighter';
+    for(let i=E.length-1;i>=0;i--){const p=E[i];p.x+=p.vx+Math.sin((p.y+z*60)/40)*.4;p.y+=p.vy;p.l-=.006;if(p.l<=0||p.y<-10){E.splice(i,1);continue}
+      x.fillStyle=`rgba(255,${90+((p.l*120)|0)},30,${p.l*.25})`;x.beginPath();x.arc(p.x,p.y,p.r*3,0,7);x.fill();x.fillStyle=`rgba(255,${150+((p.l*100)|0)},70,${p.l})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+    x.globalCompositeOperation='source-over';x.fillStyle='rgba(235,240,248,.8)';
+    S.forEach(s=>{s.y+=s.v;s.x+=Math.sin(z+s.w)*.5-.25;if(s.y>H)s.y=-5,s.x=Math.random()*W;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});
+    requestAnimationFrame(step)};requestAnimationFrame(step)}
+function fxMoritzEpos(){if(!fxIstMoritz()||$('#mfx'))return;const tag=todayStr(),k='mfx:'+(user.email||'');
+  try{if(!/[?&#]epos\b/.test(location.search+location.hash)){if(localStorage.getItem(k)===tag)return;localStorage.setItem(k,tag)}}catch(e){}
+  if(!$('#mfxcss')){const s=document.createElement('style');s.id='mfxcss';s.textContent=`#mfx{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 115%,rgba(190,70,20,.55),rgba(60,20,8,.5) 35%,transparent 65%),radial-gradient(ellipse at 50% 40%,#22262c,#0b0c0e 75%);animation:mfxIn .8s ease-out}
+#mfx canvas{position:absolute;inset:0;pointer-events:none}
+#mfx .mt{position:relative;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;color:#e9e4da;padding:1em}
+#mfx svg{width:clamp(130px,22vw,210px);height:auto;filter:drop-shadow(0 0 22px rgba(255,110,30,.35)) drop-shadow(0 10px 18px rgba(0,0,0,.8));animation:mfxSch 1.6s cubic-bezier(.2,.9,.3,1.15) .5s both}
+#mfx .glanz{animation:mfxGl 2.4s ease-in-out 1.9s both}
+#mfx .ti{margin:.35em -.32em 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(2.2rem,8vw,5.6rem);letter-spacing:.32em;text-transform:uppercase;line-height:1;
+  color:#ece6da;text-shadow:0 0 18px rgba(255,120,40,.45),0 3px 2px rgba(0,0,0,.9)}
+#mfx .ti span{display:inline-block;animation:mfxBu 1.1s ease-out both}
+#mfx .sub{margin-top:.7em;font-size:clamp(1rem,2.6vw,1.5rem);letter-spacing:.28em;text-transform:uppercase;color:#c9a56a;animation:mfxBu 1.4s ease-out 3.4s both}
+#mfx .mot{margin-top:1.1em;font-style:italic;font-size:clamp(.95rem,2vw,1.2rem);color:#9da3ab;letter-spacing:.06em;animation:mfxBu 1.4s ease-out 4.6s both}
+#mfx .lin{width:min(60vw,420px);height:1px;margin:.9em auto 0;background:linear-gradient(90deg,transparent,#c9a56a,transparent);animation:mfxLi 1.6s ease-out 3.1s both}
+#mfx .jx{position:absolute;top:14px;right:18px;font-size:1.8rem;color:#bbb;background:none;border:0;cursor:pointer;z-index:2}
+#mfx.weg{animation:mfxOut 1s ease-in forwards}
+@keyframes mfxIn{from{opacity:0}}@keyframes mfxOut{to{opacity:0;filter:brightness(2.2) blur(6px)}}
+@keyframes mfxSch{0%{transform:translateY(-40px) scale(1.5);opacity:0;filter:blur(8px) brightness(.2)}55%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes mfxGl{from{transform:translateX(-160px)}to{transform:translateX(160px)}}
+@keyframes mfxBu{from{opacity:0;letter-spacing:.6em;filter:blur(6px)}}@keyframes mfxLi{from{transform:scaleX(0);opacity:0}}
+@media (prefers-reduced-motion: reduce){#mfx,#mfx *{animation:none!important}}`;document.head.appendChild(s)}
+  const name='Lord Moritz',o=document.createElement('div');o.id='mfx';o.setAttribute('data-notr','');o.setAttribute('role','dialog');o.setAttribute('aria-label',name+', Hüter des Concierge-Desks');
+  // Eigenes Wappen: eiserner Schild, gekreuzte Schlüssel, Monogramm CM, Krone aus Zacken
+  const wap=`<svg viewBox="0 0 200 240" aria-hidden="true"><defs>
+   <linearGradient id="mfE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6f75"/><stop offset=".45" stop-color="#34373c"/><stop offset="1" stop-color="#16171a"/></linearGradient>
+   <linearGradient id="mfG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d9a0"/><stop offset=".5" stop-color="#c9a56a"/><stop offset="1" stop-color="#7a5a2a"/></linearGradient>
+   <linearGradient id="mfL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <clipPath id="mfC"><path d="M100 30 L172 48 V120 C172 170 140 200 100 222 C60 200 28 170 28 120 V48 Z"/></clipPath></defs>
+   <path d="M70 26 L78 6 L88 22 L100 0 L112 22 L122 6 L130 26 Z" fill="url(#mfG)"/>
+   <path d="M100 30 L172 48 V120 C172 170 140 200 100 222 C60 200 28 170 28 120 V48 Z" fill="url(#mfE)" stroke="#8a8e94" stroke-width="3"/>
+   <path d="M100 40 L162 55 V120 C162 164 134 190 100 210 C66 190 38 164 38 120 V55 Z" fill="none" stroke="#c9a56a" stroke-width="1.5" opacity=".7"/>
+   ${[[40,62],[160,62],[40,150],[160,150],[100,214]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.2" fill="#9a9ea4"/>`).join('')}
+   <g stroke="url(#mfG)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55">
+    <path d="M62 80 L138 176"/><circle cx="56" cy="73" r="9"/><path d="M128 163 l9 -7 M133 170 l9 -7"/>
+    <path d="M138 80 L62 176"/><circle cx="144" cy="73" r="9"/><path d="M72 163 l-9 -7 M67 170 l-9 -7"/></g>
+   <text x="100" y="146" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="66" font-weight="600" fill="url(#mfG)" stroke="#2a1d0c" stroke-width="1">CM</text>
+   <g clip-path="url(#mfC)"><rect class="glanz" x="40" y="0" width="60" height="240" fill="url(#mfL)" transform="skewX(-15)"/></g></svg>`;
+  o.innerHTML=`<canvas></canvas><div class="mt">${wap}<div class="ti">${[...name].map((c,i)=>`<span style="animation-delay:${(1.9+i*.09).toFixed(2)}s">${c===' '?'&nbsp;':c}</span>`).join('')}</div>
+   <div class="lin"></div><div class="sub">Hüter des Concierge-Desks</div><div class="mot">„Aus Eisen das Wort, aus Gold der Dienst.“</div></div><button class="jx" aria-label="Schliessen">×</button>`;
+  document.body.appendChild(o);fxMoritzFlammen(o.querySelector('canvas'));
+  const ac=fxJensTon();let zu=0;const weg=()=>{if(zu)return;zu=1;clearTimeout(o._t);o.classList.add('weg');setTimeout(()=>o.remove(),1000)};
+  const los=()=>{if(!ac)return;if(ac.state==='running')return fxMoritzSpiel(ac);ac.resume().then(()=>fxMoritzSpiel(ac)).catch(()=>{})};
+  los();
+  const nach=()=>{los();if(FX.morTon)['pointerdown','keydown'].forEach(e=>removeEventListener(e,nach,true))};
+  if(ac&&ac.state!=='running')['pointerdown','keydown'].forEach(e=>addEventListener(e,nach,true));
+  o.addEventListener('click',e=>{if(e.target.closest('.jx')||FX.morTon)weg()});o._t=setTimeout(weg,9500)}
 function fxStats(){const t=todayStr(),y=cuAdd(t,-1);
   const lim=D.limousinen.filter(x=>x.datum===t&&x.status!=='Storniert').length;
   const ag=agOpen().length,agd=agOpen().filter(x=>x.frist&&x.frist<=t).length;
@@ -4487,7 +4559,7 @@ if(CFG&&window.firebase){
       if(isAdmin())egStart();
       loadFeedKey();loadWX();
     }else canW=false;
-    render();if(u)setTimeout(fxJensFanfare,500);
+    render();if(u){setTimeout(fxJensFanfare,500);setTimeout(fxMoritzEpos,500)}
   });
 }
 setInterval(()=>{if(document.hidden||!user)return;loadWX();

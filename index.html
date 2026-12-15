@@ -1648,7 +1648,7 @@ function edit(k,x){
     if(b&&['date','time'].includes(a[2])&&['date','time'].includes(b[2])){inner+=`<div class="row2">${fieldHtml(a,x?x[a[0]]:k==='cuebergabe'?cuDef(a[0]):k==='urlaub'?ulDef(a[0]):k==='anfragen'?agDef(a[0]):undefined)}${fieldHtml(b,x?x[b[0]]:k==='cuebergabe'?cuDef(b[0]):k==='urlaub'?ulDef(b[0]):k==='anfragen'?agDef(b[0]):undefined)}</div>`;i++}
     else inner+=fieldHtml(a,x?x[a[0]]:(a[2]==='date'&&['datum','anreise'].includes(a[0])?todayStr():k==='uebergabe'&&a[0]==='schicht'?curSchicht():k==='cuebergabe'?cuDef(a[0]):k==='urlaub'?ulDef(a[0]):k==='anfragen'?agDef(a[0]):''))}
   dlg.innerHTML=`<form class="dlg" id="frm"><h3 style="font-size:20px">${!w?'Eintrag':x?'Eintrag bearbeiten':'Neuer Eintrag'} · ${esc(s.t)}</h3>${x&&x._feed?`<p class="hint" style="margin:0">${s.ovr?'Automatisch übernommen. Wenn du speicherst, gilt ab dann eure Version.':'Automatisch übernommen, darum nur lesen.'}</p>`:''}${x&&!x._feed&&String(x._id).startsWith('feed-')?'<p class="hint" style="margin:0">Eure Version eines automatischen Eintrags. „Zurücksetzen“ holt die automatische Version zurück.</p>':''}${inner}
-   <div class="foot">${k==='urlaub'&&x&&w&&String(x._id).startsWith('feed-')&&x.art!=='Gestrichen'?'<button type="button" class="btn del" id="ulrm">Löschen</button>':''}${x&&w&&!x._feed?`<button type="button" class="btn del" id="rm">${String(x._id).startsWith('feed-')?'Zurücksetzen':'Löschen'}</button>`:''}<span class="sp"></span>${k==='restaurants'&&x&&typeof abBtn==='function'?abBtn(x._id):''}${k==='uebergabe'?'<button type="button" class="btn" id="ued">Drucken / PDF</button>':''}<button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
+   <div class="foot">${k==='urlaub'&&x&&w&&String(x._id).startsWith('feed-')&&x.art!=='Gestrichen'?'<button type="button" class="btn del" id="ulrm">Löschen</button>':''}${x&&w&&!x._feed?`<button type="button" class="btn del" id="rm">${String(x._id).startsWith('feed-')?'Zurücksetzen':'Löschen'}</button>`:''}<span class="sp"></span>${k==='restaurants'&&x&&typeof abBtn==='function'?abBtn(x._id):''}${k==='limousinen'&&x&&typeof bkLimoBtn==='function'?bkLimoBtn(x._id):''}${k==='uebergabe'?'<button type="button" class="btn" id="ued">Drucken / PDF</button>':''}<button type="button" class="btn" id="cx">Schliessen</button>${w?'<button class="btn pri" id="sv">Speichern</button>':''}</div></form>`;
   if(!w)dlg.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);
   dlg.showModal();
   $('#cx').onclick=()=>dlg.close();
@@ -2184,6 +2184,10 @@ function bkDatumBrief(d){const a=bkYmd(d);if(!a)return '';const[y,m,t]=a;
   if(BK.sprache!=='en')return `${t}. ${BK_MON_DE[m-1]} ${y}`;
   const suf=t%100>=11&&t%100<=13?'th':({1:'st',2:'nd',3:'rd'}[t%10]||'th');return `${String(t).padStart(2,'0')}${suf} of ${BK_MON_EN[m-1]} ${y}`}
 // wie in den Vorlagen: "07:00 pm" / "19:00 Uhr"
+// „1030“, „10.30“, „9:5“, „2:30 pm“, „14 Uhr“ → „10:30“ usw.; anderes bleibt wie getippt
+function bkZeitNorm(v){const s=String(v||'').trim(),m=s.match(/^(\d{1,2})(?:\s*[:.h]\s*(\d{1,2})|(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.|uhr|h)?$/i);if(!m)return s;
+  let h=+m[1];const mi=+(m[2]||m[3]||0),ap=(m[4]||'').toLowerCase()[0];if(ap==='p'&&h<12)h+=12;if(ap==='a'&&h===12)h=0;
+  return h<24&&mi<60?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):s}
 function bkZeitBrief(z,kurz){if(!/^\d{1,2}:\d{2}$/.test(z||''))return z||'';const[h,mi]=z.split(':').map(Number);
   if(BK.sprache!=='en')return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')} Uhr`;
   const h12=h%12||12;return kurz?`${h12}:${String(mi).padStart(2,'0')} ${h<12?'AM':'PM'}`:`${String(h12).padStart(2,'0')}:${String(mi).padStart(2,'0')} ${h<12?'am':'pm'}`}
@@ -2373,7 +2377,7 @@ function bkDruck(){const w=window.open('','_blank');const u=URL.createObjectURL(
   setTimeout(()=>URL.revokeObjectURL(u),120000)}
 function renderBaukasten(){
   const o=(v,t,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(t)}</option>`;
-  const inp=(k,l,ph,ty)=>`<label>${esc(l)}<input data-bk="${k}"${ty?` type="${ty}"`:''} value="${esc(BK[k]||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
+  const inp=(k,l,ph,ty)=>ty==='time'?`<label>${esc(l)}<input data-bk="${k}" data-zeit="1" inputmode="numeric" autocomplete="off" value="${esc(BK[k]||'')}" placeholder="${esc(ph||'z. B. 14:30')}"></label>`:`<label>${esc(l)}<input data-bk="${k}"${ty?` type="${ty}"`:''} value="${esc(BK[k]||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
   const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
   let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
@@ -2455,7 +2459,7 @@ function bindBaukasten(){
   const f=$('#bkF');if(!f)return;const main=$('#main');
   const full=()=>{const ae=document.activeElement,a=ae&&ae.dataset?ae.dataset.bk:null;main.innerHTML=renderBaukasten();bindBaukasten();if(a){const e=$(`[data-bk="${a}"]`);if(e){e.focus();try{if(e.value!=null&&e.setSelectionRange&&/^(text|search|tel|email|)$/.test(e.type||''))e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}};
   f.querySelectorAll('[data-bk]').forEach(el=>{const k=el.dataset.bk;
-    const h=()=>{BK[k]=el.type==='checkbox'?el.checked:el.value;
+    const h=()=>{BK[k]=el.type==='checkbox'?el.checked:el.dataset.zeit?bkZeitNorm(el.value):el.value;
       if(k==='sig'){try{localStorage.setItem('bkSig',BK.sig)}catch(e){}}
       if(k==='restaurant'){const r=bkRFind(BK.restaurant);if(r){Object.assign(BK,r);full();return}if(BK.rvorlage){BK.rvorlage=0;BK.rname=''}}
       if(k==='tour'){const r=bkTFind(BK.tour);if(r){Object.assign(BK,r);full();return}if(BK.tvorlage){BK.tvorlage=0}}
@@ -2464,7 +2468,8 @@ function bindBaukasten(){
       if(k==='fz'||k==='schild'||k==='rueck'||k==='total'||k==='slabel'){full();return}
       if(k==='anrede'||(BK.rart==='noshow'&&(k==='personen'||k==='schf'))){if(k==='anrede'){full();return}const t=f.querySelector('[data-l="Total"]');if(t){const n=parseInt(BK.personen,10)||0,g=parseFloat(BK.schf)||0;t.value=n&&g?'CHF '+bkChf(n*g)+' + 5 %':''}}
       $('#bkOut').innerHTML=bkPrev();const kk=$('#bkKal');if(kk)kk.innerHTML=bkKalHtml()};
-    if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h});
+    if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h;
+    if(el.dataset.zeit)el.addEventListener('change',()=>{const z=bkZeitNorm(el.value);if(z!==el.value)el.value=z;h()})});
   const bb=f.querySelector('[data-bkb]');if(bb)bb.onchange=()=>{const[c,id]=bb.value.split(':');const x=(D[c]||[]).find(y=>y._id===id);if(x){let tx=String(x.text||'').trim();if(c==='outlook')tx=tx.replace(/^(Dear \[Name\],|Sehr geehrte[^\n]*,)\s*/,'').replace(/\s*(Freundliche Grüsse|Kind regards|Best regards),?\s*$/,'').trim();BK.text=(BK.text?BK.text.trim()+'\n\n':'')+tx;if(!BK.betreff&&x.betreff)BK.betreff=x.betreff;full()}};
   main.querySelectorAll('[data-bkm]').forEach(b=>b.onclick=()=>{BK.modus=b.dataset.bkm;full()});
   main.querySelectorAll('[data-bkl]').forEach(b=>b.onclick=()=>{BK.sprache=b.dataset.bkl;full()});
@@ -2482,8 +2487,47 @@ function bindBaukasten(){
     if(a==='ol'){if(!x.start){toast('Bitte Datum und Uhrzeit eintragen');return}const q=new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:x.titel,startdt:x.start.toISOString(),enddt:x.ende.toISOString(),body:x.text,location:x.ort});window.open('https://outlook.office.com/calendar/deeplink/compose?'+q.toString().replace(/\+/g,'%20'),'_blank','noopener')}};
   $('#bkSub').onclick=async()=>{try{await navigator.clipboard.writeText(bkInhalt().betreff||'');toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
   $('#bkOl').onclick=()=>{const c=bkInhalt(),to=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BK.email.trim())?BK.email.trim():'';location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(c.betreff||'')+'&body='+encodeURIComponent(bkText())};
+  f.querySelectorAll('[data-bk="flug"],[data-bk="flug2"]').forEach(el=>el.addEventListener('change',()=>bkFlugAuto(el.dataset.bk,full)));
   const pdf=$('#bkPdf');if(pdf)pdf.onclick=bkDruck;
 }
+// ---- Transfer aus „Limousinen“ und Flug-Herkunft automatisch (15.12.2026) ----
+// Flugnummer → „LX 565 from Nice (NCE)“ über adsbdb (frei, ohne Gewähr; Route des Rufzeichens).
+async function bkFlugAuto(k,full){
+  const v=String(BK[k]||'').trim();if(!v||/\bfrom\b|\bvon\b|\baus\b|\(/i.test(v)||typeof flNorm!=='function')return;
+  const f=flNorm(v);if(!f)return;const kurz=f.al+' '+f.nr,icao=(typeof ICAO==='object'&&ICAO[f.al])||'';
+  let txt=kurz;
+  if(icao){try{const r=await fetch('https://api.adsbdb.com/v0/callsign/'+icao+f.nr,{signal:AbortSignal.timeout(8000)});
+    if(r.ok){const j=await r.json(),o=j&&j.response&&j.response.flightroute&&j.response.flightroute.origin;
+      if(o&&o.iata_code&&o.iata_code!=='ZRH')txt=`${kurz} from ${o.municipality||o.name} (${o.iata_code})`}}catch(e){}}
+  if(String(BK[k]||'').trim()!==v)return;
+  BK[k]=txt;if(location.hash==='#baukasten')full();
+  if(txt!==kurz&&typeof toast==='function')toast('Herkunft ergänzt: '+txt.slice(kurz.length+6));
+}
+function bkLimoBtn(id){return `<button type="button" class="btn" data-bklimo="${esc(id)}">Transferbestätigung</button>`}
+function bkVonLimo(x){
+  const t=s=>String(s||'').trim(),svc=t(x.service),orte=t(x.abholung)+' '+t(x.ziel);
+  const std=s=>/park\s*hyatt|flughafen|airport|\bzrh\b|hauptbahnhof|\bhb\b|jet\s*aviation|\bfbo\b/i.test(s);
+  BK.modus='transfer';BK.art=svc==='Arrival'?'Anreise':svc==='Dispo'?'Dispo':'Abreise';BK.rueck=false;BK.total=false;
+  BK.tort=/hauptbahnhof|\bhb\b/i.test(orte)?'hb':/jet\s*aviation|\bfbo\b|privatjet/i.test(orte)?'jet':'ap';
+  BK.datum=t(x.datum);BK.zeit=t(x.zeit);BK.abholung=std(x.abholung)?'':t(x.abholung);BK.ziel=std(x.ziel)?'':t(x.ziel);
+  BK.flug=t(x.flug).replace(/^([A-Z0-9]{2})[\s-]*(\d)/i,(m,a,b)=>a.toUpperCase()+' '+b);BK.zug='';BK.gleis='';if(BK.tort==='hb'){BK.zug=t(x.flug).replace(/^(train|zug)\s+/i,'');BK.flug=''}
+  // Gast: „MR John Laszlo“, „Ms Wan/Kaman“ (Opera: Nachname/Vorname)
+  let g=t(x.gast),an='';const m=g.match(/^(mr\.?\s*(?:&|and|und)\s*mrs\.?|mrs\.?|mr\.?|ms\.?|miss|dr\.?|prof\.?)\s+/i);
+  if(m){an=m[1].toLowerCase().replace(/\./g,'');g=g.slice(m[0].length).trim()}
+  let vn='',nn='';if(g.includes('/')){[nn,vn]=g.split('/').map(t)}else{const p=g.split(/\s+/).filter(Boolean);nn=p.pop()||'';vn=p.join(' ')}
+  BK.anrede=/(&|and|und)/.test(an)?'mrmrs':an==='mrs'?'mrs':an==='ms'||an==='miss'?'ms':an==='dr'?'drm':an==='prof'?'prof':an==='mr'?'mr':(g?'none':'mr');
+  BK.name=nn;BK.vorname=vn;
+  const fz=t(x.fahrzeug);BK.fz=/^s-/i.test(fz)?'S':/^v-/i.test(fz)?'V':/sprinter/i.test(fz)?'Sprinter':fz?'Andere':'S';BK.fzfrei=BK.fz==='Andere'?fz:'';
+  const n=t(x.notiz),z=re=>{const q=n.match(re);return q?q[1]:''};
+  BK.pax=z(/(\d+)\s*Pers/i);BK.gep=z(/(\d+)\s*(?:grosse?\s*|kleine?\s*)?(?:Koffer|Gepäck|bags|luggage)/i);BK.anz=z(/(\d+)\s*Fahrzeuge/i)||'1';
+  BK.comp=!!x.comp;BK.preis=x.comp?'':t(x.preis);BK.notiz='';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bklimo]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const x=(D.limousinen||[]).find(y=>y._id===b.dataset.bklimo);if(!x)return;bkVonLimo(x);
+  const dlg=document.getElementById('dlg');if(dlg&&dlg.open)dlg.close();
+  if(location.hash==='#baukasten')render();else location.hash='#baukasten';
+  if(BK.flug)bkFlugAuto('flug',()=>{if(location.hash==='#baukasten')render()})},true);
+
 // ---- Taxi-Rechner: ungefähre Preise Taxi, Uber und Limousine ab/zum Hotel ----
 // Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. Die meisten Taxameter laufen weiter mit dem früheren
 // Stadtzürcher Tarif CHF 8 + 5.00/km + Warten 1.33/Min. (≈ CHF 80/h). Kontrolle: Flughafen nennt ca. CHF 65 Flughafen → Innenstadt.

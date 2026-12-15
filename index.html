@@ -691,6 +691,12 @@ dialog.abd{width:min(760px,96vw)}
 .egx{flex:none}
 @media(max-width:760px){.egup{grid-template-columns:1fr}.egform,.egsel{grid-column:1;grid-row:auto}}
 
+.asw{max-width:760px}.asf{display:grid;gap:12px}
+.asdrop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px;border:1.5px dashed var(--line,#c9a66b);border-radius:10px;cursor:pointer;text-align:center}
+.asdrop.on{background:rgba(201,166,107,.12)}.asdrop small{opacity:.7}
+.asf textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;width:100%}
+.asmsg{margin:0;font-weight:600}.asbtn{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .sgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 20px;border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:16px;background:light-dark(#fff,#1a1816)}.sgs .comp{display:flex;gap:14px;align-items:center}.sgs .big{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1;color:var(--blue)}.sgs .rules{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}.sgs .rules b{font-weight:600}.sgs details{grid-column:1/-1}.sgs summary{cursor:pointer;color:var(--blue);min-height:32px}.sgs td,.sgs th{cursor:default}.sgs td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:700px){.sgs{grid-template-columns:1fr}}
 .toast{transition:none}}
@@ -870,13 +876,13 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive','eingang'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive','eingang','arrival'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
   h+=`<a href="#start" class="${cur==='start'?'on':''}">Übersicht</a><a href="#karte" class="${cur==='karte'?'on':''}">Karte</a><a href="#notfall" class="ntnav ${cur==='notfall'?'on':''}"><span class="ntx" aria-hidden="true">+</span>Notfall</a><div class="grp">Live</div><a href="#wetterlive" class="${cur==='wetterlive'?'on':''}">Wetter live</a><a href="#verkehr" class="${cur==='verkehr'?'on':''}">Flughafen & HB</a><a href="#tram" class="${cur==='tram'?'on':''}">Tram & Bus</a><a href="#flug" class="${cur==='flug'?'on':''}">Flugstatus</a><a href="#ski" class="${cur==='ski'?'on':''}">Ski & Bergbahnen</a><a href="#webcams" class="${cur==='webcams'?'on':''}">Webcams</a>`;
   for(const k of KEYS){const s=S[k];if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`+(NAVX[g]||[]).map(([r,t])=>`<a href="#${r}" class="${cur===r?'on':''}">${esc(t)}</a>`).join('')}
-    h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:k==='urlaub'?ulAbs(D[k]).length:k==='anfragen'?agOpen().length:D[k].length)||''}</span></a>`}
+    h+=`<a href="#${k}" class="${cur===k?'on':''}">${esc(s.t)}${s.lock?' <small style="opacity:.7">(privat)</small>':''}<span class="n">${(k==='cuebergabe'?cuOpen().length:k==='urlaub'?ulAbs(D[k]).length:k==='anfragen'?agOpen().length:D[k].length)||''}</span></a>`+(k==='cuebergabe'?`<a href="#arrival" class="${cur==='arrival'?'on':''}">Arrival Spicker</a>`:'')}
   if(isAdmin())h+=`<div class="grp">Verwaltung</div><a href="#eingang" class="${cur==='eingang'?'on':''}">Eingang<span class="n">${egOpenN()||''}</span></a><a href="#daten" class="${cur==='daten'?'on':''}">Daten & Team</a>`;
   $('#nav').innerHTML=user?h:'';nfUi();
   $('#who').innerHTML=user?`<span>Angemeldet als<br>${esc(user.email||'')}</span><button id="logout" type="button">Abmelden</button>${langBtns()}${lvSettings()}`:'';tkStart();
@@ -1585,9 +1591,10 @@ function render(){
   if(k==='standards'&&m.dataset.view==='standards'&&$('#tqRoot')&&m.dataset.trn===trnSig())return;
   if(k==='infoblatt'&&m.dataset.view==='infoblatt'&&$('#ibF')&&m.dataset.ibn===ibN())return;
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
+  if(k==='arrival'&&m.dataset.view==='arrival'&&$('#asF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='arrival'?renderArrival():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
@@ -1601,6 +1608,7 @@ function render(){
   if(k==='karte'){bindKarte();return}
   if(k==='paket'){bindPaket();return}
   if(k==='taxi'){bindTaxi();return}
+  if(k==='arrival'){bindArrival();return}
   if(k==='baukasten'){const a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.bk:null;m.dataset.bkn=bkN();bindBaukasten();if(a){const e=$(`[data-bk="${a}"]`);if(e)e.focus()}return}
   if(k==='verkehr'&&curTab()==='hb'&&!HB.t&&!HB.busy)setTimeout(()=>loadHB(),0);
   if(k==='verkehr'){const sel=$('#vkAus');if(sel)sel.onchange=()=>{vkAus=sel.value;render()};
@@ -4200,6 +4208,123 @@ function bindEingang(m){if(!isAdmin())return;
   m.querySelectorAll('[data-egdel]').forEach(b=>b.onclick=()=>egDel(b.dataset.egdel,b));
   m.querySelectorAll('[data-egrp]').forEach(b=>b.onclick=()=>egReply(b.dataset.egrp));
 }
+// ---- Arrival Spicker (15.12.2026): Anreiseliste hochladen → nur Namen → eine Druckseite für die Bellboys ----
+// Alles passiert im Browser. Datei und Namen werden nirgends gespeichert (nur im Speicher dieser Seite).
+// Quellen: Opera-Export „Delimited Data“ (CSV/Tab), XML, PDF mit Textebene, oder eingefügter Text.
+const AS={txt:'',datum:'',vip:true,msg:'',file:''};
+const AS_TIT={MR:'Mr',MRS:'Mrs',MS:'Ms',MISS:'Miss',DR:'Dr',PROF:'Prof',MONSIEUR:'M.',MADAME:'Mme',MADEMOISELLE:'Mlle',HERR:'Herr',FRAU:'Frau',SIR:'Sir',LADY:'Lady',SIGNOR:'Sig.',SIGNORA:'Sig.ra',SENOR:'Sr',SENORA:'Sra',MX:'Mx',SHEIKH:'Sheikh',SHEIKHA:'Sheikha',HE:'H.E.',HH:'H.H.'};
+function asCap(s){s=String(s||'').trim();if(s&&s===s.toUpperCase()&&/[A-ZÄÖÜ]/.test(s))s=s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());return s}
+function asTit(t){const k=String(t||'').replace(/[.\s]/g,'').toUpperCase();return AS_TIT[k]||(t?asCap(t):'')}
+// Eine Zeile im Spicker-Format: "Nachname, Vorname, Anrede [VIP]"
+function asLine(last,first,tit,vip){last=asCap(last);if(!last)return '';return [last,asCap(first),asTit(tit)].join(', ').replace(/(, )+$/,'')+(vip?` [${String(vip).trim()}]`:'')}
+// "Aigrain,Jacques,MONSIEUR" oder "Aigrain, Jacques" → Teile
+function asSplitName(s){const p=String(s).split(',').map(x=>x.trim());return {last:p[0]||'',first:p[1]||'',tit:p[2]||''}}
+const AS_NAMERX=/^[\p{L}][\p{L}'’.\- ]{0,40},\s*[\p{L}][\p{L}'’.\- ]{0,40}(,\s*[\p{L}.]{1,12})?$/u;
+function asCsv(text){
+  const first=(text.split(/\r?\n/).find(l=>l.trim())||'');
+  const cnt=c=>first.split(c).length;const d=['\t',';','|',','].sort((a,b)=>cnt(b)-cnt(a))[0];
+  const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c==='"'&&cell==='')q=true;else if(c===d){row.push(cell);cell=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}
+  if(cell||row.length){row.push(cell);rows.push(row)}
+  return rows.filter(r=>r.some(c=>c.trim()))}
+// Spalten über die Überschrift finden
+function asCols(h){
+  const H=h.map(x=>String(x).trim().toUpperCase().replace(/[\s.]+/g,'_'));
+  const f=re=>H.findIndex(x=>re.test(x));
+  return {full:f(/^(GUEST_?NAME|FULL_?NAME|NAME|DISPLAY_?NAME|GUEST|ALT_?NAME|SGUEST_?NAME|GUEST_?NAME_?\w*)$/),
+    last:f(/^(LAST_?NAME|SURNAME|LAST|NAME_?LAST|FAMILY_?NAME)$/),first:f(/^(FIRST_?NAME|FIRST|GIVEN_?NAME|NAME_?FIRST)$/),
+    tit:f(/^(TITLE|SALUTATION|GUEST_?TITLE|ANREDE)$/),vip:f(/^(VIP|VIP_?STATUS|VIP_?CODE|VIP_?LEVEL)$/)}}
+function asFromRows(rows){
+  const out=[];let hi=-1,c=null;
+  for(let i=0;i<Math.min(rows.length,15);i++){const t=asCols(rows[i]);if(t.full>=0||t.last>=0){hi=i;c=t;break}}
+  if(c){for(const r of rows.slice(hi+1)){let n=c.last>=0?{last:r[c.last],first:c.first>=0?r[c.first]:'',tit:c.tit>=0?r[c.tit]:''}:asSplitName(r[c.full]||'');
+      if(c.last<0&&c.tit>=0&&!n.tit)n.tit=r[c.tit];const l=asLine(n.last,n.first,n.tit,c.vip>=0?r[c.vip]:'');if(l)out.push(l)}
+    return out}
+  // ohne passende Überschrift: Zellen in der Form "Nachname,Vorname,Anrede" suchen
+  for(const r of rows)for(const x of r){const v=String(x).trim();if(AS_NAMERX.test(v)&&!/\d/.test(v)){const n=asSplitName(v);out.push(asLine(n.last,n.first,n.tit,''));break}}
+  return out}
+function asFromXml(text){
+  const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))return null;
+  const recs=new Map();
+  doc.querySelectorAll('*').forEach(el=>{if(el.children.length)return;const k=el.tagName.toUpperCase().replace(/[^A-Z_]/g,'');const p=el.parentElement;if(!p)return;
+    if(!recs.has(p))recs.set(p,{});const o=recs.get(p);if(!(k in o))o[k]=el.textContent.trim()});
+  const out=[];
+  for(const o of recs.values()){const ks=Object.keys(o),c=asCols(ks);if(c.full<0&&c.last<0)continue;
+    const g=i=>i>=0?o[ks[i]]:'';let n=c.last>=0&&g(c.last)?{last:g(c.last),first:g(c.first),tit:g(c.tit)}:asSplitName(g(c.full));
+    if(!n.tit&&c.tit>=0)n.tit=g(c.tit);const l=asLine(n.last,n.first,n.tit,g(c.vip));if(l)out.push(l)}
+  return out}
+// Freitext (eingefügt oder aus PDF): Zeilen mit "Nachname,Vorname,Anrede" nach Zimmerspalte
+function asFromText(text){
+  const out=[];
+  for(const raw0 of text.split(/\r?\n/)){const raw=raw0.replace(/^\s*(\d{1,5}|X{3,})\s+/,'');const m=raw.match(/(?:^|\s)([\p{L}][\p{L}'’.\-]*(?: [\p{L}][\p{L}'’.\-]*)*,[\p{L}][\p{L}'’.\- ]*?(?:,[\p{L}.]{1,12})?)(?=\s{2,}|\s+C-|\s+T-|\s+\d|$)/u);
+    if(m&&!/^(Arrival|Room|Page|Filter|Sort|Market|From|Company)/i.test(m[1])){const n=asSplitName(m[1]);out.push(asLine(n.last,n.first,n.tit,''))}}
+  return out}
+async function asFromPdf(file){
+  const lib=await uebPdfLib(),doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let lines=[];
+  for(let p=1;p<=Math.min(doc.numPages,40);p++){const tc=await (await doc.getPage(p)).getTextContent();const by=new Map();
+    for(const it of tc.items){if(!it.str)continue;const y=Math.round(it.transform[5]/3);if(!by.has(y))by.set(y,[]);by.get(y).push(it)}
+    [...by.keys()].sort((a,b)=>b-a).forEach(y=>lines.push(by.get(y).sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join('  ')))}
+  return lines.join('\n')}
+function asUnique(list){const seen=new Set(),out=[];
+  for(const l of list){const k=l.replace(/\s*\[.*\]$/,'').toLowerCase().split(',').slice(0,2).join(',').replace(/\s+/g,'');if(!k||seen.has(k))continue;seen.add(k);out.push(l)}
+  return out.sort((a,b)=>a.localeCompare(b,'de',{sensitivity:'base'}))}
+async function asRead(file){
+  AS.file=file.name;AS.msg='';let list=[];
+  try{
+    if(/\.pdf$/i.test(file.name)||file.type==='application/pdf'){
+      const t=await asFromPdf(file);
+      if(t.replace(/\s/g,'').length<40){AS.msg='Dieses PDF enthält keinen lesbaren Text (z. B. über „Microsoft Print to PDF“ gedruckt). Bitte im Hotelsystem „Download As… → Delimited Data“ wählen und diese Datei hochladen.';AS.txt='';return}
+      list=asFromText(t)}
+    else{const t=await file.text();
+      if(/^\s*</.test(t)&&!/^\s*<(!doctype )?html/i.test(t))list=asFromXml(t)||[];
+      else if(/^\s*<(!doctype )?html/i.test(t))list=asFromText(new DOMParser().parseFromString(t,'text/html').body.innerText||'');
+      else{list=asFromRows(asCsv(t));if(!list.length)list=asFromText(t)}}
+  }catch(e){AS.msg='Die Datei konnte nicht gelesen werden. Bitte „Delimited Data“ verwenden.';return}
+  list=asUnique(list);
+  AS.txt=list.join('\n');
+  AS.msg=list.length?`${list.length} Gäste gefunden. Bitte kurz prüfen, dann drucken.`:'In der Datei wurden keine Namen gefunden. Bitte „Delimited Data“ verwenden oder die Namen unten eintippen.'}
+function asParse(){return AS.txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const v=(l.match(/\[(.*?)\]\s*$/)||[])[1]||'';const n=asSplitName(l.replace(/\s*\[.*?\]\s*$/,''));return {last:n.last,first:n.first,tit:n.tit,vip:v}})}
+function asDatum(){return AS.datum||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function renderArrival(){
+  const n=asParse().length;
+  return `<div class="head"><div><h2>Arrival Spicker</h2><p class="lead">Anreiseliste hochladen, die Seite zieht nur die Gästenamen heraus. Daraus wird eine Seite für die Tasche der Bellboys, damit sie jeden Gast mit Namen begrüssen können.</p></div></div>
+  <div class="auto"><i>So geht’s</i><span>Im Hotelsystem beim Arrival-Report <b>Download As… → Delimited Data</b> wählen und die Datei hier hochladen (PDF geht nur, wenn es Text enthält). Die Liste bleibt nur in diesem Browserfenster und wird nirgends gespeichert.</span></div>
+  <div class="asw"><form class="box asf" id="asF" onsubmit="return false">
+   <label class="asdrop" id="asDrop"><input type="file" id="asFile" accept=".csv,.txt,.tsv,.xml,.pdf,.htm,.html,text/*,application/pdf" hidden><b>Datei wählen</b> oder hierher ziehen${AS.file?`<small data-notr>${esc(AS.file)}</small>`:''}</label>
+   ${AS.msg?`<p class="hint asmsg">${esc(AS.msg)}</p>`:''}
+   <div class="row2"><label>Anreisedatum<input type="date" id="asD" value="${asDatum()}"></label>
+   <label class="chk" style="align-self:end"><input type="checkbox" id="asV"${AS.vip?' checked':''}> VIP-Code mitdrucken</label></div>
+   <label>Namen (eine Zeile pro Gast: Nachname, Vorname, Anrede [VIP])<textarea id="asT" rows="14" spellcheck="false" data-notr placeholder="Muster, Anna, Mrs [GB]">${esc(AS.txt)}</textarea></label>
+   <div class="asbtn"><button type="button" class="btn primary" id="asP"${n?'':' disabled'}>Drucken / PDF</button><button type="button" class="btn" id="asX"${n?'':' disabled'}>Leeren</button><span class="hint" id="asN">${n?n+' Gäste':''}</span></div>
+  </form></div>`}
+function bindArrival(){
+  const f=$('#asF');if(!f)return;const re=()=>{$('#main').innerHTML=renderArrival();bindArrival()};
+  const take=async file=>{if(!file)return;await asRead(file);re()};
+  $('#asFile').onchange=e=>take(e.target.files[0]);
+  const d=$('#asDrop');d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('on');take(e.dataTransfer.files[0])};
+  $('#asT').oninput=e=>{AS.txt=e.target.value;const n=asParse().length;$('#asN').textContent=n?n+' Gäste':'';$('#asP').disabled=$('#asX').disabled=!n};
+  $('#asD').onchange=e=>AS.datum=e.target.value;$('#asV').onchange=e=>AS.vip=e.target.checked;
+  $('#asX').onclick=()=>{AS.txt='';AS.msg='';AS.file='';re()};
+  $('#asP').onclick=asDruck}
+function asDruck(){
+  const L=asParse(),n=L.length;if(!n)return;
+  const cols=n<=36?2:n<=80?3:4,fs=n<=36?15:n<=60?12.5:n<=80?11:n<=110?9.5:8;
+  const [y,m,d]=asDatum().split('-');const e=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rows=L.map(g=>`<li><b>${e(g.tit?g.tit+' ':'')}${e(g.last)}</b>${g.first?` <span>${e(g.first)}</span>`:''}${AS.vip&&g.vip?` <i>${e(g.vip)}</i>`:''}</li>`).join('');
+  const w=window.open('','_blank');if(!w){toast('Bitte Pop-ups für diese Seite erlauben');return}
+  w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Arrivals ${d}.${m}.${y}</title><style>
+@page{size:A4;margin:9mm}*{box-sizing:border-box}body{margin:0;font:${fs}pt/1.25 Arial,Helvetica,sans-serif;color:#000}
+h1{font-size:13pt;margin:0 0 2mm;display:flex;justify-content:space-between;border-bottom:1.5pt solid #000;padding-bottom:1mm}
+ol{columns:${cols};column-gap:6mm;column-rule:.5pt solid #bbb;margin:0;padding:0 0 0 ${fs*2.1}pt}li{break-inside:avoid;padding:.6mm 0;border-bottom:.3pt dotted #bbb}
+li b{font-weight:700}li span{color:#444}li i{font-style:normal;font-size:.8em;border:.6pt solid #000;border-radius:2pt;padding:0 1.5pt;margin-left:1pt}
+.np{margin:0 0 4mm}@media print{.np{display:none}}</style></head><body>
+<div class="np"><button onclick="print()">Drucken oder als PDF sichern</button></div>
+<h1><span>Arrivals ${d}.${m}.${y}</span><span>${n} Gäste</span></h1><ol>${rows}</ol>
+<script>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close()}
 function setupHtml(){return `<div class="gate"><h2>Chez Moritz</h2><p class="lead">Die Seite ist noch nicht mit der Datenbank verbunden. In der Datei firebase-config.js fehlen die Zugangsdaten des Firebase-Projekts.</p></div>`}
 function loginHtml(){return `<form class="login" id="lgForm"><h2>Chez Moritz</h2><p class="lead" style="margin:0">Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.</p>
   <label for="lgM">E-Mail<input id="lgM" type="email" autocomplete="username" required></label>

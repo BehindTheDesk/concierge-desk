@@ -2358,7 +2358,7 @@ p{margin:0 0 4.2mm;text-align:justify}.dear{margin-bottom:12.6mm;text-align:left
 table{border-collapse:collapse;font-weight:bold;margin:0 0 4.2mm}td{padding:0;vertical-align:top}td:first-child{width:30mm}table.lw td:first-child{width:38mm}
 .gr{margin:8.4mm 0 12.6mm}.sig{line-height:1.2;text-align:left}.sig i{font-style:italic}
 .fuss{margin-top:auto;padding-top:8mm}.h.f{font-weight:bold}
-.pg.tr{padding:0 25mm;height:auto;min-height:296mm;overflow:visible}.pg.tr .lk{height:auto;padding-top:18mm;margin-bottom:14mm}.pg.tr .body{flex:none;padding-bottom:0}.pg.tr .dear{margin-bottom:4.2mm}.pg.tr .gr{margin:8.4mm 0 10mm}.pg.tr .fuss{margin-top:0;padding-top:12mm}.pg.tr td:first-child{width:30mm;padding-right:3mm}.pg.tr table{margin-bottom:5mm}.pg.mc .body{padding-bottom:36mm}.cl{position:absolute;left:0;right:0;bottom:10mm;text-align:center}.cl img{width:63mm}
+.pg.tr{padding:0 25mm;height:296mm;overflow:hidden}.pg.tr .lk{height:auto;padding-top:14mm;margin-bottom:9mm}.pg.tr .body{flex:none;padding-bottom:0}.pg.tr .dear{margin-bottom:4.2mm}.pg.tr .gr{margin:8.4mm 0 10mm}.pg.tr .fuss{margin-top:0;padding-top:8mm;font-size:9.5pt}.pg.tr .fuss p{margin-bottom:2.5mm}.pg.tr.mc .body{padding-bottom:0}.pg.tr .cl{position:static;margin-top:auto;padding:4mm 0 8mm}.pg.tr .cl img{width:auto;height:26mm}.pg.tr td:first-child{width:30mm;padding-right:3mm}.pg.tr table{margin-bottom:5mm}.pg.mc .body{padding-bottom:36mm}.cl{position:absolute;left:0;right:0;bottom:10mm;text-align:center}.cl img{width:63mm}
 @media screen{body{background:#e9e6e0}.pg{margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15)}}</style></head><body>
 <div class="pg${bkClefs()&&BKV.clefs?' mc':''}${c.layout==='tr'?' tr':''}"><div class="lk">${logo}</div><div class="body">
 <p class="dear">${esc(bkGruss())}</p>
@@ -2367,7 +2367,7 @@ ${c.blocks.map(blk).join('\n')}
 <div class="sig">${bkSigZeilen().map(([t,i])=>i?`<i>${esc(t)}</i>`:esc(t)).join('<br>')}</div>
 ${c.fuss.length?`<div class="fuss">${c.fuss.map(blk).join('\n')}</div>`:''}
 </div>${bkClefs()&&BKV.clefs?`<div class="cl"><img src="${BKV.clefs}" alt="Les Clefs d’Or Suisse"></div>`:''}</div>
-<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),300))<\/script></body></html>`}
+<script>function fit(){const g=document.querySelector('.pg.tr');if(!g)return;let f=11;while(g.scrollHeight>g.clientHeight+1&&f>8){f-=.25;g.style.fontSize=f+'pt'}}window.addEventListener('load',()=>{fit();setTimeout(()=>window.print(),300)})<\/script></body></html>`}
 function bkDruck(){const w=window.open('','_blank');const u=URL.createObjectURL(new Blob([bkDruckHtml()],{type:'text/html'}));
   if(w)w.location.href=u;else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
   setTimeout(()=>URL.revokeObjectURL(u),120000)}

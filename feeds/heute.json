@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-15",
+"_t": 1797310368794,
+"datum": "2026-12-15",
+"inhalt": "Wetter: Bedeckt, 1 bis 7 °C, Regen 0.0 mm, Wind 3 km/h.\n\nFür den Desk:\n• Bedeckt und trocken, kaum Wind: guter Abend für einen Marktbummel. Polarzauber im HB heute bis 21 Uhr.\n• Für internationale Gäste: Der Zauberer von Oz im Pfauen mit englischen Übertiteln (20 Uhr, wenige Karten) und Stand-up auf Englisch an der Weihnachtsallee (20 Uhr, Eintritt frei). Klassik: Manon Lescaut im Opernhaus (19 Uhr).\n• Seit dem Fahrplanwechsel am 13.12. ist die Tramhaltestelle Bahnhofquai wieder in Betrieb; bei Routenfragen ZVV-App prüfen. Ab morgen läuft Der Geist der Weihnacht im Theater 11.\n\nProgramm heute:\n17:30 Musikalischer Adventskalender, Opernhaus Zürich, Eingangsfoyer\n17:30 Laternenführung «Weihnachten & Krippen», Landesmuseum Zürich\n18:00 Lea Gasser Low Drift, Kulturclub Lebewohlfabrik\n18:00 Underground Tour, Treffpunkt Central (Polybahn), Limmatquai 142\n19:00 Manon Lescaut (Giacomo Puccini), Opernhaus Zürich, Hauptbühne (Tipp)\n19:30 Gabriel Meyer: Remember Recital, Kulturhaus Helferei\n20:00 Der Zauberer von Oz, Schauspielhaus Zürich, Pfauen (Tipp)\n20:00 Veronica Fusaro, Kaufleuten\n20:00 Comedy at Weihnachtsallee (Eintritt frei), Zürcher Weihnachtsallee, Europaallee (Tipp)\n20:00 Max Barskih, Limmathaus (X-TRA)",
+"titel": "Bedeckt, 1 bis 7 °C · Manon Lescaut und Zauberer von Oz am Abend"
+},
+{
 "_id": "2026-12-14",
 "_t": 1797223977475,
 "datum": "2026-12-14",
@@ -29,5 +36,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-14T04:52:57Z"
+"stand": "2026-12-15T04:52:48Z"
 }

@@ -2131,7 +2131,15 @@ const BK_JET={nord:['Jet Aviation Zurich FBO North, Bimenzältenstrasse 75, 8058
 function bkTrOrt(en){const t=BK.tort;return t==='hb'?(en?'Zurich Main Station (Zurich HB)':'Zürich Hauptbahnhof (Zürich HB)'):t==='jet'?(BK_JET[BK.jet]||BK_JET.nord)[en?0:1]:(en?'Zurich Airport (ZRH)':'Flughafen Zürich (ZRH)')}
 // Kalendereintrag für Outlook (Format des Teams): Art // Name // Flug oder Zug // 1x Fahrzeug // Pax & Gepäck
 const BK_KFZ={S:'Mercedes S-Class',V:'Mercedes V-Class',Sprinter:'Mercedes Sprinter'};
+// Restaurant: Vorname Name // 19:30 // Restaurant // 2 Pax (2 Std.)
+function bkKalRest(){const nm=[BK.vorname.trim(),BK.name.trim()].filter(Boolean).join(' '),R=(BK.rname||BK.restaurant).trim(),z=String(BK.zeit||'').trim(),px=String(BK.personen||'').trim();
+  const t=[nm,z,R,px&&px+' Pax'].filter(Boolean).join(' // ');let st=null;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(BK.datum||'')&&/^\d{1,2}:\d{2}$/.test(z)){const[y,m,d]=BK.datum.split('-').map(Number),[h,mi]=z.split(':').map(Number);st=new Date(y,m-1,d,h,mi)}
+  const adr=String(BK.adresse||'').split('\n').map(x=>x.trim()).filter(Boolean),ort=[R,...adr].filter(Boolean).join(', ');
+  const text=['Restaurant: '+(R||'-'),...(adr.length?['Address: '+adr.join(', ')]:[]),...(BK.telefon?['Phone: '+BK.telefon]:[]),'Guests: '+(px||'-'),...(BK.attire?['Attire: '+BK.attire]:[]),...(BK.notiz.trim()?['Note: '+BK.notiz.trim()]:[])].join('\n');
+  return[{titel:t,start:st,ende:st?new Date(st.getTime()+120*60000):null,ort,text,d:BK.datum,z,dauer:120}]}
 function bkKalEintraege(){
+  if(BK.modus==='restaurant')return bkKalRest();
   const art=BK.art,an=art==='Anreise',dis=art==='Dispo',hb=!dis&&BK.tort==='hb',rk=!dis&&BK.rueck,ORT=bkTrOrt(true),HOT=BK_HOTEL;
   const nm=[BK.vorname.trim(),BK.name.trim()].filter(Boolean).join(' ');
   const n=parseInt(BK.anz,10)||1,fz=BK.fz==='Andere'?BK.fzfrei.trim():(BK_KFZ[BK.fz]?n+'x '+BK_KFZ[BK.fz]:'');
@@ -2386,7 +2394,7 @@ function renderBaukasten(){
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
   if(m==='restaurant')h+=`<div class="seg" role="group" aria-label="Art">${[['best','Bestätigung'],['noshow','No-Show-Gebühr']].map(([v,t])=>`<button class="btn sm${BK.rart===v?' pri':''}" type="button" data-bkr="${v}" aria-pressed="${BK.rart===v}">${esc(t)}</button>`).join('')}</div>`;
   h+=`<div class="row2"><label>Anrede<select data-bk="anrede">${BK_ANR.map(([v,t])=>o(v,t,BK.anrede)).join('')}</select></label>${inp('name','Nachname','z. B. Smith')}</div>
-   ${BK.anrede==='none'?inp('vorname','Vorname'):m==='transfer'?inp('vorname','Vorname (für den Kalendereintrag)','z. B. Margaret'):''}`;
+   ${BK.anrede==='none'?inp('vorname','Vorname'):m==='transfer'||(m==='restaurant'&&BK.rart!=='noshow')?inp('vorname','Vorname (für den Kalendereintrag)','z. B. Margaret'):''}`;
   if(m==='restaurant'){
     const rl=bkRListe(),hint=BK.rvorlage===1?'Aus unserer Vorlage: Adresse, Telefon, Dresscode und Storno übernommen.':BK.rvorlage===2?'Nicht in den Vorlagen: Adresse aus den Empfehlungen, Storno 6 Std. / CHF 100 als Standard. Bitte prüfen.':(BK.restaurant.trim()?'Unbekanntes Restaurant: Felder bitte selbst ausfüllen.':(BKV.restaurants||[]).length+' Restaurants aus unseren Vorlagen. Name eintippen und auswählen.');
     h+=`<label>Restaurant<input data-bk="restaurant" list="bkRl" value="${esc(BK.restaurant)}" placeholder="Name eintippen und auswählen" autocomplete="off"></label><datalist id="bkRl">${rl.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
@@ -2450,8 +2458,8 @@ function renderBaukasten(){
   <section class="box bkp"><h3>Vorschau</h3><div id="bkOut" data-notr>${bkPrev()}</div>
    <div class="acts bka">${m!=='mail'?'<button class="btn pri" type="button" id="bkPdf">Drucken / PDF</button>':''}<button class="btn${m==='mail'?' pri':''}" type="button" id="bkCopy">Mail kopieren</button><button class="btn" type="button" id="bkSub">Betreff kopieren</button><button class="btn" type="button" id="bkOl">In Outlook öffnen</button></div>
    <p class="hint">„Drucken / PDF“ ergibt den Brief wie die Word-Vorlage (mit Briefkopf). „Mail kopieren“ übernimmt die Formatierung, in Outlook einfach einfügen (Strg+V).</p></section>
-  ${m==='transfer'?`<section class="box bkp bkk"><h3>Kalendereintrag (Outlook)</h3><div id="bkKal" data-notr>${bkKalHtml()}</div>
-   <p class="hint">„Titel kopieren“ und in Outlook beim neuen Termin einfügen. „Im Outlook-Kalender öffnen“ legt den Termin mit Titel, Zeit und Details vor, dort nur noch den Kalender „Limousinen and Taxis“ wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.</p></section>`:''}</div>`;
+  ${m==='transfer'||(m==='restaurant'&&!ns)?`<section class="box bkp bkk"><h3>Kalendereintrag (Outlook)</h3><div id="bkKal" data-notr>${bkKalHtml()}</div>
+   <p class="hint">${m==='restaurant'?'„Titel kopieren“ und in Outlook beim neuen Termin einfügen (Name, Uhrzeit, Restaurant, Personen). „Im Outlook-Kalender öffnen“ legt den Termin (2 Std.) mit Adresse und Details vor, dort nur noch den Kalender wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'„Titel kopieren“ und in Outlook beim neuen Termin einfügen. „Im Outlook-Kalender öffnen“ legt den Termin mit Titel, Zeit und Details vor, dort nur noch den Kalender „Limousinen and Taxis“ wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.'}</p></section>`:''}</div>`;
   return h;
 }
 function bkPrev(){const c=bkInhalt();return `<div class="bks"><span class="hint">${LANG==='en'?'Subject':'Betreff'}</span><br><b>${esc(c.betreff||'')}</b></div><div class="bkm bkbrief" dir="auto">${bkHtmlMail(true)}</div>`}
@@ -2481,7 +2489,7 @@ function bindBaukasten(){
   $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','flug2','zug2','gleis2','pax','gep','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','schildtxt','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','xname','xtel','xnr','xpreis','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,total:false,jet:'nord',anz:'1',comp:false,tpax:'2',tstorno:false,tvorlage:0,xfz:'std',schild:'std',xzahl:'fahrer'});full()};
   $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
   const kal=$('#bkKal');if(kal)kal.onclick=async e=>{const b=e.target.closest('button[data-kal]');if(!b)return;const E=bkKalEintraege(),i=+b.dataset.i,x=E[i],a=b.dataset.kal;
-    if(a==='ics'){if(!E.some(y=>y.start)){toast('Bitte Datum und Uhrzeit eintragen');return}const bl=new Blob([bkIcs(E)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='Transfer'+(BK.name.trim()?' '+BK.name.trim():'')+(BK.datum?' '+BK.datum:'')+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+    if(a==='ics'){if(!E.some(y=>y.start)){toast('Bitte Datum und Uhrzeit eintragen');return}const bl=new Blob([bkIcs(E)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=(BK.modus==='restaurant'?'Restaurant':'Transfer')+(BK.name.trim()?' '+BK.name.trim():'')+(BK.datum?' '+BK.datum:'')+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
     if(!x)return;
     if(a==='titel'){try{await navigator.clipboard.writeText(x.titel);toast('Titel kopiert')}catch(err){toast('Kopieren nicht erlaubt')}return}
     if(a==='ol'){if(!x.start){toast('Bitte Datum und Uhrzeit eintragen');return}const q=new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:x.titel,startdt:x.start.toISOString(),enddt:x.ende.toISOString(),body:x.text,location:x.ort});window.open('https://outlook.office.com/calendar/deeplink/compose?'+q.toString().replace(/\+/g,'%20'),'_blank','noopener')}};
@@ -2591,6 +2599,7 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
+'„Titel kopieren“ und in Outlook beim neuen Termin einfügen (Name, Uhrzeit, Restaurant, Personen). „Im Outlook-Kalender öffnen“ legt den Termin (2 Std.) mit Adresse und Details vor, dort nur noch den Kalender wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'“Copy title” and paste it into a new Outlook event (name, time, restaurant, guests). “Open in Outlook calendar” prepares the event (2 h) with address and details, just pick the calendar and save. The .ics file opens in Outlook on the PC with a double-click.',
 'Alles durchsuchen …':'Search everything …','Suchen …':'Search …','Suche':'Search','Bereiche':'Sections','Hinweise':'Notifications','Alle gelesen':'Mark all read','Schliessen':'Close',
 'Browser-Hinweise einschalten':'Turn on browser notifications','Ausschalten':'Turn off','Einschalten':'Turn on','Browser-Hinweise an':'Browser notifications on','Browser-Hinweise aus':'Browser notifications off',
 'Neue Limousinenfahrt':'New limousine ride','Übergabe Belldesk offen':'Open bell desk handover','Concierge-Punkt überfällig':'Concierge item overdue','Concierge-Punkt heute (Hoch)':'Concierge item today (high)','Anfrage überfällig':'Request overdue','Anfrage heute fällig':'Request due today','Neue Gäste-Anfrage':'New guest request','Dir zugeteilt':'Assigned to you','Wichtige Notiz':'Important note','Limousine jetzt':'Limousine now',

@@ -12,6 +12,17 @@
 "quelle": "https://meetz.ch/openings/haerz-winter-pop-up-zurich"
 },
 {
+"_id": "restaurant-oberhof",
+"_t": 1797400107162,
+"adresse": "Zürichbergstrasse 24, 8032 Zürich",
+"beschreibung": "Holzgetäferte Gaststube am Zürichberg, geführt von den Schwestern Özgen und Özlem, mit Wiener Schnitzel, Cordon bleu und Zürcher Geschnetzeltem zu Mittag und am Abend unter der Woche.",
+"bis": "",
+"eroeffnet": "2026-12-01",
+"kueche": "Traditionell schweizerisch",
+"name": "Restaurant Oberhof",
+"quelle": "https://meetz.ch/openings/restaurant-oberhof-zurich"
+},
+{
 "_id": "polo",
 "_t": 1796906500000,
 "adresse": "Ueberlandstrasse 327, 8051 Zürich",
@@ -265,5 +276,5 @@
 "quelle": "https://meetz.ch/openings/florhof-bar-brasserie"
 }
 ],
-"stand": "2026-12-15T05:48:34Z"
+"stand": "2026-12-16T05:48:27Z"
 }

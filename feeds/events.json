@@ -1313,6 +1313,126 @@
 "zeit": "20:00"
 },
 {
+"_id": "zh-2026-12-16-bellevue-noel",
+"_t": 1797396767914,
+"bis": "2026-12-23",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Sa 11 bis 22 Uhr, So 11 bis 20 Uhr\nÜber 100 Stände, begehbarer Adventskranz (Zeitfenster-Ticket), Fondue-Chalet für bis zu 400 Gäste.",
+"ort": "Sechseläutenplatz, vor dem Opernhaus",
+"quelle": "Zürich heute",
+"titel": "Bellevue Noël"
+},
+{
+"_id": "zh-2026-12-16-illuminarium",
+"_t": 1797396767914,
+"bis": "2026-12-30",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.zuerich.com/en/visit/illuminarium",
+"notiz": "5.11. bis 30.12.2026\nVorderer Bereich frei zugänglich mit Bar, Fondue-Chalet und Food-Ständen. Kostenpflichtige Lichtshows im hinteren Hof ab 17 Uhr, Do bis Sa DJs bis 23 Uhr.",
+"ort": "Landesmuseum, Innenhof",
+"quelle": "Zürich heute",
+"titel": "ILLUMINARIUM"
+},
+{
+"_id": "zh-2026-12-16-marlitram",
+"_t": 1797396767914,
+"bis": "2026-12-23",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.nume.ch/?p=12491",
+"notiz": "20.11. bis 23.12.2026",
+"ort": "Stadt Zürich",
+"quelle": "Zürich heute",
+"titel": "Märlitram"
+},
+{
+"_id": "zh-2026-12-16-polarzauber-im-hb",
+"_t": 1797396767914,
+"bis": "2026-12-24",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 24.12.2026\nSo bis Mi 11 bis 21 Uhr, Do bis Sa 11 bis 22 Uhr, 24.12. 11 bis 16 Uhr\nFrüher Christkindlimarkt. Fondue-Express und Lindt-Weihnachtszug, ideal bei Regen.",
+"ort": "Hauptbahnhof, Bahnhofhalle",
+"quelle": "Zürich heute",
+"titel": "Polarzauber im HB"
+},
+{
+"_id": "zh-2026-12-16-singing-christmas-tree",
+"_t": 1797396767914,
+"bis": "2026-12-23",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Do 16 bis 21 Uhr, Fr 16 bis 22 Uhr, Sa 13 bis 22 Uhr, So 13 bis 21 Uhr\nChöre auf der Baum-Bühne: Mo bis Do 17:30 und 18:30, Sa und So auch 14:30 und 15:30. Eintritt frei.\nBitte prüfen: Freitag je nach Quelle bis 21 oder 22 Uhr",
+"ort": "Werdmühleplatz",
+"quelle": "Zürich heute",
+"titel": "Singing Christmas Tree"
+},
+{
+"_id": "zh-2026-12-16-uetliberg-winter-magic",
+"_t": 1797396767914,
+"bis": "2026-12-20",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "Wochenenden bis 20.12.2026\nSa 12 bis 20 Uhr, So 10 bis 18 Uhr\nKleiner Markt auf dem Hausberg, mit Fondue im Maiensäss. Die S10 fährt seit 13.12. wieder ab HB.\nBitte prüfen: Zeiten je nach Quelle leicht anders",
+"ort": "Uto Kulm, Uetliberg",
+"quelle": "Zürich heute",
+"titel": "Uetliberg Winter Magic"
+},
+{
+"_id": "zh-2026-12-16-weihnachtsbeleuchtung-lucy",
+"_t": 1797396767914,
+"bis": "2027-01-04",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.nume.ch/?p=12491",
+"notiz": "19.11.2026 bis 4.1.2027\nSeit 19.11. eingeschaltet.",
+"ort": "Bahnhofstrasse",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsbeleuchtung «Lucy»"
+},
+{
+"_id": "zh-2026-12-16-weihnachtsmarkt-dorfli",
+"_t": 1797396767914,
+"bis": "2026-12-23",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Do 11 bis 21 Uhr, Fr und Sa 11 bis 22 Uhr, So 11 bis 20 Uhr\nRund 70 Hütten, Feuershows auf Zwingli- und Hirschenplatz, «Pink Noël» im Rosenhof.\nBitte prüfen: zuri.net nennt für alle Tage 11 bis 21 Uhr, auch Fr, Sa und So.",
+"ort": "Niederdorf, Altstadtgassen",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsmarkt Dörfli"
+},
+{
+"_id": "zh-2026-12-16-weihnachtsmarkt-munsterhof",
+"_t": 1797396767914,
+"bis": "2026-12-24",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 24.12.2026\nMo bis Sa 11 bis 21:30 Uhr, So 11 bis 19:30 Uhr\nZürcher Stände, Kulturzelt mit Konzerten an den meisten Abenden.",
+"ort": "Münsterhof, vor dem Fraumünster",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsmarkt Münsterhof"
+},
+{
+"_id": "zh-2026-12-16-zurcher-weihnachtsallee",
+"_t": 1797396767914,
+"bis": "2026-12-23",
+"datum": "2026-12-16",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\nMo bis Sa 11 bis 22 Uhr, So 11 bis 20 Uhr\nRund 80 wechselnde Aussteller, Fondue-Chalet, Karaoke-Bar und Kerzenziehen. Dienstags Comedy auf Englisch.",
+"ort": "Europaallee, beim HB",
+"quelle": "Zürich heute",
+"titel": "Zürcher Weihnachtsallee"
+},
+{
 "_id": "zh-2026-12-16-musikalischer-adventskalender",
 "_t": 1797025827679,
 "datum": "2026-12-16",
@@ -1950,11 +2070,11 @@
 },
 {
 "_id": "zh-2026-12-20-premiere-la-traviata",
-"_t": 1797310369001,
+"_t": 1797396767914,
 "datum": "2026-12-20",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
-"notiz": "Italienisch mit deutschen und englischen Übertiteln, laut Spielplan ausverkauft, Restkarten nach Verfügbarkeit an der Abendkasse. Weitere Vorstellungen am 23.12. (20 Uhr), 29.12. (19 Uhr), 1.1. (19 Uhr) und 3.1. (13 Uhr, beide laut Spielplan ausverkauft) sowie 6.1. (19 Uhr).",
+"notiz": "Italienisch mit deutschen und englischen Übertiteln, laut Spielplan (Stand 15.12.) Karten erhältlich. Weitere Vorstellungen am 23.12. (20 Uhr) und 6.1. (19 Uhr) mit Karten; 29.12. (19 Uhr), 1.1. (19 Uhr) und 3.1. (13 Uhr) laut Spielplan ausverkauft.",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
 "titel": "Premiere: La traviata",
@@ -1962,13 +2082,14 @@
 },
 {
 "_id": "zh-2026-12-20-premiere-la-traviata-giuseppe-verdi",
-"_t": 1797310369001,
+"_t": 1797396767914,
 "datum": "2026-12-20",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
-"notiz": "Regie Christof Loy, Leitung Alexander Soddy. Italienisch mit deutschen und englischen Übertiteln. Laut Spielplan ausverkauft, Restkarten nach Verfügbarkeit an der Abendkasse.",
+"notiz": "Regie Christof Loy, Leitung Alexander Soddy. Italienisch mit deutschen und englischen Übertiteln. Laut Spielplan (Stand 15.12.) Karten erhältlich.",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
+"tipp": true,
 "titel": "Premiere: La traviata (Giuseppe Verdi)",
 "zeit": "18:00"
 },
@@ -2009,17 +2130,6 @@
 "titel": "Hermanos Gutiérrez: zweites Konzert"
 },
 {
-"_id": "zh-2026-12-21-the-michael-jackson-celebration",
-"_t": 1797310369001,
-"datum": "2026-12-21",
-"kategorie": "Show & Bühne",
-"link": "https://kongresshaus.ch/en/experience/event-calendar",
-"notiz": "Live-Tribute-Show von Sergio Cortés.\nBitte prüfen: Uhrzeit im Kongresshaus-Kalender nicht angegeben.",
-"ort": "Kongresshaus Zürich",
-"quelle": "Zürich heute",
-"titel": "The Michael Jackson Celebration"
-},
-{
 "_id": "zh-2026-12-21-weihnachten-krippen-winterlicht-im-glas",
 "_t": 1797310369001,
 "datum": "2026-12-21",
@@ -2055,6 +2165,18 @@
 "tipp": true,
 "titel": "Weihnachten mit Mozart",
 "zeit": "17:30"
+},
+{
+"_id": "zh-2026-12-21-the-michael-jackson-celebration",
+"_t": 1797396767914,
+"datum": "2026-12-21",
+"kategorie": "Show & Bühne",
+"link": "https://kongresshaus.ch/en/experience/event-calendar/the-michael-jackson-celebration-2",
+"notiz": "Live-Tribute-Show von Sergio Cortés.\nBitte prüfen: Laut Kongresshaus 18:30 im Kongresssaal; ob Beginn oder Türöffnung, ist nicht angegeben.",
+"ort": "Kongresshaus Zürich, Kongresssaal",
+"quelle": "Zürich heute",
+"titel": "The Michael Jackson Celebration",
+"zeit": "18:30"
 },
 {
 "_id": "zh-2026-12-21-2-la-scintilla-konzert",
@@ -2120,15 +2242,92 @@
 "zeit": "20:00"
 },
 {
-"_id": "zh-2026-12-22-love-actually-in-concert",
-"_t": 1797310369001,
+"_id": "zh-2026-12-22-musikalischer-adventskalender",
+"_t": 1797396767914,
 "datum": "2026-12-22",
-"kategorie": "Konzert",
-"link": "https://kongresshaus.ch/en/experience/event-calendar",
-"notiz": "Film mit live gespielter Musik eines Sinfonieorchesters.\nBitte prüfen: Uhrzeit nicht angegeben; im Kongresshaus-Kalender vom 15.12. nicht mehr aufgeführt, Durchführung beim Veranstalter prüfen.",
-"ort": "Kongresshaus Zürich",
+"kategorie": "Advent",
+"link": "https://www.opernhaus.ch/en/spielplan/calendar/",
+"ort": "Opernhaus Zürich, Eingangsfoyer",
 "quelle": "Zürich heute",
-"titel": "Love Actually in Concert"
+"titel": "Musikalischer Adventskalender",
+"zeit": "17:30"
+},
+{
+"_id": "zh-2026-12-22-taschenlampenfuhrung-im-kulturama",
+"_t": 1797396767914,
+"datum": "2026-12-22",
+"ende": "19:00",
+"kategorie": "Familie",
+"link": "https://zuri.net/de/zurich/agenda/22-12-2026",
+"notiz": "Nächtliche Führung durchs Museum mit eigener Taschenlampe.",
+"ort": "Kulturama",
+"quelle": "Zürich heute",
+"titel": "Taschenlampenführung im Kulturama",
+"zeit": "18:00"
+},
+{
+"_id": "zh-2026-12-22-manon-lescaut-giacomo-puccini",
+"_t": 1797396767914,
+"datum": "2026-12-22",
+"kategorie": "Klassik & Oper",
+"link": "https://www.opernhaus.ch/en/spielplan/calendar/manon-lescaut/",
+"notiz": "Puccini-Oper in der Regie von Barrie Kosky, im Spielplan als Opernhaustag aufgeführt. Weitere Vorstellung am 26.12.",
+"ort": "Opernhaus Zürich, Hauptbühne",
+"quelle": "Zürich heute",
+"tipp": true,
+"titel": "Manon Lescaut (Giacomo Puccini)",
+"zeit": "19:00"
+},
+{
+"_id": "zh-2026-12-22-der-geist-der-weihnacht-musical",
+"_t": 1797396767914,
+"datum": "2026-12-22",
+"kategorie": "Show & Bühne",
+"link": "https://www.myswitzerland.com/en/experiences/events/der-geist-der-weihnacht/",
+"notiz": "Weihnachtsmusical nach Dickens' «A Christmas Carol», auf Deutsch. Spielzeit bis 27.12.",
+"ort": "Theater 11, Thurgauerstrasse 7",
+"quelle": "Zürich heute",
+"titel": "Der Geist der Weihnacht (Musical)",
+"zeit": "19:30"
+},
+{
+"_id": "zh-2026-12-22-die-grosse-weihnachtsgala",
+"_t": 1797396767914,
+"datum": "2026-12-22",
+"ende": "21:45",
+"kategorie": "Klassik & Oper",
+"link": "https://eventfrog.at/en/p/concert/other-music-genres/die-grosse-weihnachtsgala-7419382587007718984.html",
+"notiz": "Philharmonie Baden-Baden und Tschechischer Philharmonischer Chor Brno unter Manfred Obrecht, mit Lesung.",
+"ort": "Tonhalle Zürich",
+"quelle": "Zürich heute",
+"tipp": true,
+"titel": "Die grosse Weihnachtsgala",
+"zeit": "19:30"
+},
+{
+"_id": "zh-2026-12-22-kon-tiki-comedy",
+"_t": 1797396767914,
+"datum": "2026-12-22",
+"ende": "21:30",
+"kategorie": "Show & Bühne",
+"link": "https://zuri.net/de/zurich/agenda/22-12-2026",
+"notiz": "Stand-up-Comedy-Abend auf Englisch.",
+"ort": "Kon-Tiki",
+"quelle": "Zürich heute",
+"titel": "Kon-Tiki Comedy",
+"zeit": "19:30"
+},
+{
+"_id": "zh-2026-12-22-die-leiden-des-jungen-werther",
+"_t": 1797396767914,
+"datum": "2026-12-22",
+"kategorie": "Show & Bühne",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Auf Deutsch, Übertitel im Spielplan nicht angegeben.",
+"ort": "Schauspielhaus Zürich, Pfauen",
+"quelle": "Zürich heute",
+"titel": "Die Leiden des jungen Werther",
+"zeit": "20:00"
 },
 {
 "_id": "zh-2026-12-23-die-dreigroschenoper-mit-englischen-ubertiteln",
@@ -2153,11 +2352,11 @@
 },
 {
 "_id": "zh-2026-12-23-la-traviata-giuseppe-verdi",
-"_t": 1797137571553,
+"_t": 1797396767914,
 "datum": "2026-12-23",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
-"notiz": "Erste Vorstellung nach der ausverkauften Premiere, laut Spielplan Karten erhältlich. Auch am 29.12. mit Karten.",
+"notiz": "Erste Vorstellung nach der Premiere, laut Spielplan Karten erhältlich. Die Vorstellungen am 29.12., 1.1. und 3.1. sind laut Spielplan ausverkauft.",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
 "titel": "La traviata (Giuseppe Verdi)",
@@ -2186,6 +2385,18 @@
 "quelle": "Zürich heute",
 "titel": "Christmas Day Mass auf Englisch",
 "zeit": "11:15"
+},
+{
+"_id": "zh-2026-12-26-der-kleine-prinz",
+"_t": 1797396767914,
+"bis": "2027-01-03",
+"datum": "2026-12-26",
+"kategorie": "Familie",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Familienstück. Laut Spielplan am 26.12. (11 und 16 Uhr), 27.12. (11 Uhr), 31.12. (11 Uhr) und 3.1. (11 und 16 Uhr), jeweils wenige Karten.",
+"ort": "Schauspielhaus Zürich, Pfauen",
+"quelle": "Zürich heute",
+"titel": "Der kleine Prinz"
 },
 {
 "_id": "zh-2026-12-26-festliche-matinee",
@@ -2258,13 +2469,13 @@
 "zeit": "19:30"
 },
 {
-"_id": "zh-2026-12-29-la-traviata-19-00-mit-deutschen-und-englischen-u",
-"_t": 1797223977652,
+"_id": "zh-2026-12-29-la-traviata-19-00-laut-spielplan-ausverkauft",
+"_t": 1797396767914,
 "datum": "2026-12-29",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
 "ort": "Opernhaus Zürich",
 "quelle": "Zürich heute",
-"titel": "La traviata (19:00, mit deutschen und englischen Übertiteln)"
+"titel": "La traviata (19:00, laut Spielplan ausverkauft)"
 },
 {
 "_id": "zh-2026-12-30-cinderella-das-musical",
@@ -2405,11 +2616,11 @@
 },
 {
 "_id": "zh-2026-12-31-die-dreigroschenoper-silvestervorstellung",
-"_t": 1797137571553,
+"_t": 1797396767914,
 "datum": "2026-12-31",
 "kategorie": "Show & Bühne",
 "link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Mit englischen Übertiteln. Laut Spielplan mit Einführung um 19 Uhr und Champagner-Empfang nach der Vorstellung.",
+"notiz": "Mit englischen Übertiteln. Laut Spielplan mit Einführung um 19 Uhr und Champagner-Empfang nach der Vorstellung.\nBitte prüfen: Im aktuellen Spielplan sind für den 31.12. keine englischen Übertitel vermerkt, beim Schauspielhaus prüfen.",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Die Dreigroschenoper: Silvestervorstellung",
@@ -2473,6 +2684,6 @@
 "zeit": "19:45"
 }
 ],
-"quelle_stand": "2026-12-15T05:43:15+01:00",
-"stand": "2026-12-15T04:52:49Z"
+"quelle_stand": "2026-12-16T05:43:27+01:00",
+"stand": "2026-12-16T04:52:47Z"
 }

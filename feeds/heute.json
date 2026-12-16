@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-16",
+"_t": 1797396767773,
+"datum": "2026-12-16",
+"inhalt": "Wetter: Bedeckt und trocken, 0 bis 7 °C, Regen 0.0 mm, Wind 3 km/h.\n\nFür den Desk:\n• Trocken und windstill: guter Abend für einen Marktbummel oder das ILLUMINARIUM im Landesmuseum (ab 17 Uhr).\n• Letzte Elektra im Opernhaus (19:30) ausverkauft, Restkarten nur an der Abendkasse. Alternativen: Der Geist der Weihnacht im Theater 11 (18:30, heute Zürcher Premiere) oder Das grosse Heft im Pfauen mit englischen Übertiteln (20 Uhr).\n• Tramhaltestelle Bahnhofquai/HB seit 13.12. wieder in Betrieb. Mittwoch: Kunsthaus-Sammlung gratis, Haus Konstruktiv bis 20 Uhr offen.\n\nProgramm heute:\n17:30 Musikalischer Adventskalender, Opernhaus Zürich, Eingangsfoyer\n18:30 Der Geist der Weihnacht (Musical), Theater 11, Thurgauerstrasse 7 (Tipp)\n18:30 Swiss Tenors: Gesang und Viergangmenü, Storchen Zürich, La Rôtisserie, Weinplatz 2 (Tipp)\n19:00 Archives of Feelings (Gisèle Vienne), Schauspielhaus Zürich, Schiffbau Halle\n19:30 Elektra (Richard Strauss), Opernhaus Zürich, Hauptbühne\n19:30 Weihnachtsanlass mit Martin Suter und Takis Würger, Museumsgesellschaft und Literaturhaus Zürich\n20:00 Das grosse Heft, Schauspielhaus Zürich, Pfauen (Tipp)\n20:00 Hecht: Weihnachtsshow, Limmathaus (X-TRA)\n20:00 No Mercy: An Improv Comedy Show, ComedyHaus\n20:00 Pater Brown: Das Live-Hörspiel, Volkshaus Zürich, Stauffacherstrasse 60",
+"titel": "Bedeckt, 0 bis 7 °C · Elektra ausverkauft, Alternativen bereit"
+},
+{
 "_id": "2026-12-15",
 "_t": 1797310368794,
 "datum": "2026-12-15",
@@ -36,5 +43,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-15T04:52:48Z"
+"stand": "2026-12-16T04:52:47Z"
 }

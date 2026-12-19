@@ -776,6 +776,9 @@ const S={
  urlaub:{t:'Urlaubsplanung',g:'Tagesgeschäft',d:'Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.',view:'urlaub',sort:'von',ovr:1,
   auto:'Aus der Excel „Urlaubsplanung Team 2027“ (final) übernommen, Markierung „auto“. Neue Abwesenheit mit „+ Neu“, Änderung per Klick auf einen Eintrag. Gestrichene Ferien auf Art „Gestrichen“ setzen.',
   f:[['person','Person','select',['Moritz','Nataliya','Jens']],['art','Art','select',['Ferien','Frei','Freiwunsch','Gestrichen','Anspruch']],['von','Von','date'],['bis','Bis','date'],['beschreibung','Beschreibung'],['wochenende','Sa/So in diesen Ferien','select',['frei (wie Excel)','Urlaub (zählt)']],['tage','Tage (leer lassen = automatisch Mo–Fr)']],filt:['person','art']},
+ gaeste:{t:'Gästekartei',g:'Gäste',d:'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird; Restaurantbestätigungen landen zusätzlich in den Reservierungen. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.',sort:'_t',desc:1,view:'gast',
+  f:[['name','Nachname'],['vorname','Vorname'],['anrede','Anrede','select',['Mr. / Herr','Mrs. / Frau','Ms. / Frau','Dr. / Herr Dr.','Dr. / Frau Dr.','Prof. Dr.','Mr. & Mrs. / Herr & Frau','Family / Familie','Ohne Anrede (Vor- und Nachname)']],['email','E-Mail'],['vorlieben','Vorlieben (Lieblingstisch, Allergien, Wünsche)','textarea'],['notiz','Notiz','textarea']],
+  cols:['name','vorname','email','vorlieben'],filt:[]},
  anfragen:{t:'Gäste-Anfragen',g:'Gäste',d:'Die Aufgabenliste für Gästewünsche: wer wollte was, bis wann, wer übernimmt. Mit dem Haken ist es erledigt.',sort:'frist',
   view:'aufg',
   f:[['anfrage','Was wünscht der Gast?','textarea'],['gast','Gast'],['zimmer','Zimmer'],['kategorie','Art','select',['Restaurant','Limousine','Tickets','Spa','Ausflug','Shopping','Reise','Transfer','Geschenk','Anderes']],['frist','Bis wann','date'],['fzeit','Uhrzeit','time'],['prio','Priorität','select',['Hoch','Normal','Niedrig']],['status','Status','select',['Offen','In Arbeit','Gebucht','Bestätigt','Erledigt','Storniert']],['bearbeiter','Wer übernimmt'],['datum','Eingang','date'],['notiz','Notiz','textarea']],
@@ -785,9 +788,6 @@ const S={
  vips:{t:'VIPs',g:'Gäste',d:'Ankommende und anwesende VIP-Gäste mit Vorlieben.',lock:1,auto:'Vertraulich: nur für das Concierge-Team.',sort:'anreise',
   f:[['anreise','Anreise','date'],['abreise','Abreise','date'],['name','Name'],['zimmer','Zimmer'],['stufe','Stufe','select',['VIP 1','VIP 2','VIP 3','Stammgast','Presse','Andere']],['vorlieben','Vorlieben','textarea'],['notiz','Notiz','textarea'],['datei','Datei (Liste)','file']],
   cols:['anreise','abreise','name','zimmer','stufe','vorlieben'],filt:['stufe']},
- gaeste:{t:'Gästekartei',g:'Gäste',d:'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.',sort:'_t',desc:1,view:'gast',
-  f:[['name','Nachname'],['vorname','Vorname'],['anrede','Anrede','select',['Mr. / Herr','Mrs. / Frau','Ms. / Frau','Dr. / Herr Dr.','Dr. / Frau Dr.','Prof. Dr.','Mr. & Mrs. / Herr & Frau','Family / Familie','Ohne Anrede (Vor- und Nachname)']],['email','E-Mail'],['vorlieben','Vorlieben (Lieblingstisch, Allergien, Wünsche)','textarea'],['notiz','Notiz','textarea']],
-  cols:['name','vorname','email','vorlieben'],filt:[]},
  tickets:{t:'Tickets & Kontingente',g:'Gäste',d:'Was gibt es noch in Oper, Schauspielhaus, Tonhalle und Hallenstadion? Dazu eure eigenen Kontingente. Vergangene werden ausgeblendet.',sort:'datum',hidePast:1,
   auto:'Opernhaus und Schauspielhaus werden jeden Morgen automatisch geprüft (Spalte „Geprüft“). Tonhalle und Hallenstadion zeigen online keinen Status: über „Tickets“ direkt im Shop schauen. Eigene Kontingente mit + Neu und Status „Kontingent“.',
   f:[['datum','Datum','date'],['zeit','Zeit','time'],['haus','Haus','select',['Opernhaus','Schauspielhaus','Tonhalle','Hallenstadion','Kongresshaus','Theater 11','Andere']],['titel','Vorstellung'],['ort','Bühne / Ort'],['status','Status','select',['Tickets','Wenige Tickets','Ausverkauft','Restkarten Abendkasse','Im Shop prüfen','Kontingent','Abo-Vorstellung','Eintritt frei','Anmeldung']],['kontingent','Kontingent (Anzahl)'],['vergeben','Vergeben an'],['frist','Rückgabe bis','date'],['geprueft','Geprüft'],['link','Tickets','url'],['notiz','Notiz','textarea']],
@@ -2430,7 +2430,7 @@ function renderBaukasten(){
   const inp=(k,l,ph,ty)=>ty==='time'?`<label>${esc(l)}<input data-bk="${k}" data-zeit="1" inputmode="numeric" autocomplete="off" value="${esc(BK[k]||'')}" placeholder="${esc(ph||'z. B. 14:30')}"></label>`:`<label>${esc(l)}<input data-bk="${k}"${ty?` type="${ty}"`:''} value="${esc(BK[k]||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
   const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
-  let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
+  let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="hint" style="margin:.2rem 0 0"><a href="#gaeste">Gästekartei öffnen</a> · <a href="#reservierungen">Reservierungen</a></p><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
   <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['taxi','Taxibestätigung'],['stylist','Stylist & Co.'],['tour','Tour (Swiss Epic)'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
    <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
@@ -2494,7 +2494,7 @@ function renderBaukasten(){
   if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
    <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
   else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='tour'?'Erscheint nach den Details, z. B. Kindersitz im Fahrzeug':m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
-  if(m!=='mail')h+=`<label class="chk"><input type="checkbox" data-bk="merken"${BK.merken?' checked':''}> In der Gästekartei merken (beim Drucken, Kopieren oder Öffnen in Outlook)</label>`;
+  if(m!=='mail')h+=`<label class="chk"><input type="checkbox" data-bk="merken"${BK.merken?' checked':''}> In der Gästekartei merken (beim Drucken, Kopieren oder Öffnen in Outlook)</label>${m==='restaurant'&&!ns?'<p class="hint" style="margin:-8px 0 0">Restaurantbestätigungen kommen dabei auch automatisch in die <a href="#reservierungen">Reservierungen</a>.</p>':''}`;
   h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
    ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
    <p class="hint" style="margin:0"><a href="#" id="bkReset">Felder leeren</a></p>
@@ -2624,21 +2624,29 @@ function gkOrt(m,d){return m==='restaurant'?(d.rname||d.restaurant):m==='transfe
 async function gkMerken(){
   try{
     const m=BK.modus,name=String(BK.name||'').trim();
-    if(!BK.merken||!GK_F[m]||!name||!BK.datum||!db||!canW||!user)return;
+    if(!GK_F[m]||!name||!BK.datum||!db||!canW||!user)return;
     const d={};for(const f of GK_F[m]){const v=BK[f];d[f]=typeof v==='boolean'?v:typeof v==='number'?v:String(v??'')}
     const ort=nmKey(gkOrt(m,d));if(!ort&&m!=='transfer')return;
     const vn=String(BK.vorname||'').trim(),mail=String(BK.email||'').trim(),now=Date.now();
     const g=gkFind(name,vn,mail),gid=g?g._id:('g-'+nmKey(name)+(vn?'-'+nmKey(vn):'')).slice(0,120);
     const bid=(m+'_'+String(BK.datum).replace(/-/g,'')+'_'+ort).slice(0,140);
-    const b={m,datum:String(BK.datum||''),zeit:String(BK.zeit||''),titel:gkTitel(m,d),d,nz:String(BK.notiz||'').trim(),von:user.email||'',_t:now};
-    if(m==='transfer'){b.flug=String(BK.flug||BK.zug||'').trim()}
-    const doc={name:g&&g.name?g.name:name,anrede:gkAnrLabel(BK.anrede)||(g&&g.anrede)||'',sprache:BK.sprache||'en',_t:now,_ed:user.email||'',buchungen:{[bid]:b}};
-    if(vn)doc.vorname=vn;if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))doc.email=mail;
-    if(!g&&!(D.gaeste||[]).some(x=>x._id===gid)){doc._c=now;doc._by=user.email||''}
-    await db.collection('gaeste').doc(gid).set(doc,{merge:true});
-    setTimeout(()=>{const gb=document.getElementById('bkGast');if(gb)gb.innerHTML=gkBkBox()},900);
-    if(!GK_TOLD.has(gid+bid)){GK_TOLD.add(gid+bid);setTimeout(()=>toast('In der Gästekartei gemerkt: '+gkVoll({...doc,anrede:doc.anrede})),1600)}
-  }catch(e){if(e&&e.code==='permission-denied')toast('Gästekartei: keine Berechtigung')}
+    const voll=gkVoll({name,vorname:vn,anrede:gkAnrLabel(BK.anrede)}),told=[];
+    // Restaurantbestätigung → auch in „Reservierungen“ (Wunsch Moritz 19.12.2026), Status nur beim ersten Mal.
+    if(m==='restaurant'&&d.rart!=='noshow'){
+      const rid=('bk-'+gid+'-'+bid).slice(0,150),alt=(D.reservierungen||[]).find(x=>x._id===rid);
+      const r={datum:String(BK.datum),zeit:String(BK.zeit||''),restaurant:d.rname||d.restaurant,gast:voll,personen:String(d.personen||''),reserviert_auf:name,quelle:'Antwort-Baukasten',_t:now,_ed:user.email||''};
+      if(!alt){r.status='Bestätigt';r.bearbeiter=cuName(user.email);r.notiz=String(BK.notiz||'').trim();r._c=now;r._by=user.email||''}
+      await db.collection('reservierungen').doc(rid).set(r,{merge:true});told.push('Reservierungen')}
+    if(BK.merken){
+      const b={m,datum:String(BK.datum||''),zeit:String(BK.zeit||''),titel:gkTitel(m,d),d,nz:String(BK.notiz||'').trim(),von:user.email||'',_t:now};
+      if(m==='transfer'){b.flug=String(BK.flug||BK.zug||'').trim()}
+      const doc={name:g&&g.name?g.name:name,anrede:gkAnrLabel(BK.anrede)||(g&&g.anrede)||'',sprache:BK.sprache||'en',_t:now,_ed:user.email||'',buchungen:{[bid]:b}};
+      if(vn)doc.vorname=vn;if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))doc.email=mail;
+      if(!g&&!(D.gaeste||[]).some(x=>x._id===gid)){doc._c=now;doc._by=user.email||''}
+      await db.collection('gaeste').doc(gid).set(doc,{merge:true});told.unshift('Gästekartei');
+      setTimeout(()=>{const gb=document.getElementById('bkGast');if(gb)gb.innerHTML=gkBkBox()},900)}
+    if(told.length&&!GK_TOLD.has(gid+bid)){GK_TOLD.add(gid+bid);setTimeout(()=>toast(voll+': gemerkt in '+told.join(' und ')),1600)}
+  }catch(e){if(e&&e.code==='permission-denied')toast('Gemerkt: keine Berechtigung')}
 }
 // „Wiederholen“: alles wie beim letzten Mal, nur Datum und Uhrzeit leer.
 function gkRepeat(gid,bid){
@@ -2747,6 +2755,7 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
+'Gästekartei öffnen':'Open guest file','Restaurantbestätigungen kommen dabei auch automatisch in die':'Restaurant confirmations also go automatically into',
 'Gästekartei':'Guest file',
 'Wiederholen':'Repeat',
 'Neue Bestätigung':'New confirmation',
@@ -2755,7 +2764,7 @@ const I18N={
 'Noch keine Buchungen gemerkt.':'No bookings remembered yet.',
 'Vorlieben:':'Preferences:',
 'Vorlieben (Lieblingstisch, Allergien, Wünsche)':'Preferences (favourite table, allergies, wishes)',
-'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.':'Who has booked what with us. Fills itself whenever a confirmation is printed, copied or opened in Outlook in the reply builder. “Repeat” takes over everything, only date and time are new. Confidential: team only.',
+'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird; Restaurantbestätigungen landen zusätzlich in den Reservierungen. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.':'Who has booked what with us. Fills itself whenever a confirmation is printed, copied or opened in Outlook in the reply builder; restaurant confirmations also go into Reservations. “Repeat” takes over everything, only date and time are new. Confidential: team only.',
 '„Titel kopieren“ und in Outlook beim neuen Termin einfügen (Name, Uhrzeit, Restaurant, Personen). „Im Outlook-Kalender öffnen“ legt den Termin (2 Std.) mit Adresse und Details vor, dort nur noch den Kalender wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'“Copy title” and paste it into a new Outlook event (name, time, restaurant, guests). “Open in Outlook calendar” prepares the event (2 h) with address and details, just pick the calendar and save. The .ics file opens in Outlook on the PC with a double-click.',
 'Alles durchsuchen …':'Search everything …','Suchen …':'Search …','Suche':'Search','Bereiche':'Sections','Hinweise':'Notifications','Alle gelesen':'Mark all read','Schliessen':'Close',
 'Browser-Hinweise einschalten':'Turn on browser notifications','Ausschalten':'Turn off','Einschalten':'Turn on','Browser-Hinweise an':'Browser notifications on','Browser-Hinweise aus':'Browser notifications off',

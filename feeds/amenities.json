@@ -9,7 +9,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Check-in & Check-out",
 "nr": 1,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": "Check-in ab 15:00 · Check-out bis 12:00"
 },
@@ -22,7 +22,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Lage & Transfers",
 "nr": 2,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": ""
 },
@@ -35,7 +35,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Parking & E-Laden",
 "nr": 3,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": "Tiefgarage"
 },
@@ -48,7 +48,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Velos & Mietwagen",
 "nr": 4,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": "Velos gratis"
 },
@@ -56,27 +56,27 @@
 "_id": "florea",
 "bereich": "Essen & Trinken",
 "email": "florea@hyatt.com",
-"info": "Saisonale Küche mit Schweizer Produzenten, eigene Vorratskammer (Eingemachtes, Fermentiertes), à la carte und zum Teilen. Küchenchef Simon Bantle. Eröffnet am 18.11.2026; Florea-Terrasse folgt im Frühling 2027.\nDresscode smart casual. Abends reservieren.",
-"kurz": "",
+"info": "Saisonale Küche mit Schweizer Produzenten, eigene Vorratskammer (Eingemachtes, Fermentiertes), à la carte und zum Teilen. Küchenchef Simon Bantle. Eröffnet am 18.11.2026 (Lunch seit 23.11.); Florea-Terrasse folgt im Frühling 2027.\nLast Order Lunch 13:45, Dinner 21:45. Sonntag geschlossen.\nDresscode smart casual, kein Fine Dining. Abends reservieren.\nGruppen: bis 8 Personen ganze Karte, 9–12 Personen reduzierte Karte, ab 13 Personen nur Gruppenmenü über das Events-Team.",
+"kurz": "Lunch Mo–Fr · Dinner Mo–Sa",
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/dining",
 "name": "Florea Restaurant",
 "nr": 5,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 10 75",
-"zeiten": "Mo–Sa 18:00–22:00"
+"zeiten": "Lunch Mo–Fr 12:00–14:00 · Dinner Mo–Sa 18:00–22:00"
 },
 {
 "_id": "florea-bar",
 "bereich": "Essen & Trinken",
 "email": "florea@hyatt.com",
-"info": "Signature-Cocktails, je einer pro Schweizer Kanton.\nMittwoch und Sonntag nennt die Website keine Zeiten (intern prüfen).",
+"info": "Nur Walk-ins, keine Reservation. Schweizer Cocktails (je einer pro Kanton), zeitlose Klassiker und Premium-Cocktails; Weinkonzept „Generation Wine“ mit Produzenten aus der Schweiz und den Nachbarländern. Sonntag geschlossen.",
 "kurz": "",
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/dining",
 "name": "Florea Bar",
 "nr": 6,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 10 75",
-"zeiten": "Mo, Di, Do 17:00–24:00 · Fr, Sa 17:00–01:00"
+"zeiten": "Mo–Do 17:00–24:00 · Fr, Sa 17:00–01:00"
 },
 {
 "_id": "living-room",
@@ -87,7 +87,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/dining",
 "name": "The Living Room (Lobby-Lounge)",
 "nr": 7,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 12 34",
 "zeiten": "Mo–Fr 10:30–24:00 · Sa, So 11:00–24:00"
 },
@@ -100,7 +100,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/dining",
 "name": "Afternoon Tea",
 "nr": 8,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 12 34",
 "zeiten": "Mo–Sa 13:00–18:00"
 },
@@ -113,7 +113,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Frühstück",
 "nr": 9,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 12 34",
 "zeiten": ""
 },
@@ -126,7 +126,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/dining",
 "name": "In-Room Dining",
 "nr": 10,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 12 34",
 "zeiten": "über den ganzen Tag"
 },
@@ -139,7 +139,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich",
 "name": "Spa",
 "nr": 11,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 12 34",
 "zeiten": "auf Reservation"
 },
@@ -152,7 +152,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich",
 "name": "Fitness (Club Olympus)",
 "nr": 12,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": ""
 },
@@ -165,7 +165,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "WLAN",
 "nr": 13,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": "gratis"
 },
@@ -178,7 +178,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich",
 "name": "Zimmer & Suiten",
 "nr": 14,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": "138 Zimmer, davon 24 Suiten"
 },
@@ -191,7 +191,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Wäsche & Reinigung",
 "nr": 15,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": ""
 },
@@ -204,7 +204,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Barrierefrei",
 "nr": 16,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": ""
 },
@@ -217,7 +217,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Kinder & Babys",
 "nr": 17,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": ""
 },
@@ -230,7 +230,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Haustiere",
 "nr": 18,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "",
 "zeiten": "willkommen"
 },
@@ -243,7 +243,7 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
 "name": "Kontakt & Reservation",
 "nr": 19,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 12 34",
 "zeiten": ""
 },
@@ -256,11 +256,11 @@
 "link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich",
 "name": "Events & Hochzeiten",
 "nr": 20,
-"stand": "2026-12-13",
+"stand": "2026-12-19",
 "telefon": "+41 43 883 12 34",
 "zeiten": ""
 }
 ],
 "quelle": "hyatt.com",
-"stand": "2026-12-13T23:46:23Z"
+"stand": "2026-12-19T10:36:07Z"
 }

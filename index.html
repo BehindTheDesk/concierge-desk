@@ -714,6 +714,10 @@ dialog.abd{width:min(760px,96vw)}
 .gkbk{border:1px solid var(--blue);border-radius:4px;padding:10px 12px;background:var(--soft);margin:4px 0}
 .gkhin{margin:4px 0;padding:8px 12px;border-left:3px solid var(--blue);background:var(--soft)}
 @media (max-width:560px){.gku>li.gkb{grid-template-columns:minmax(0,1fr) max-content}.gkm{grid-column:1/-1}}
+.wrRes{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-family:'Cormorant Garamond',Georgia,serif}
+.wrRes span{font-size:1.25rem;opacity:.75}.wrRes b{font-size:2.1rem;font-weight:600}
+.wrTab{width:100%;border-collapse:collapse}.wrTab th{text-align:left;font-weight:500;opacity:.7;padding:4px 0}
+.wrTab td{padding:6px 0;border-top:1px solid var(--line)}.wrTab td:last-child{text-align:right;white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -894,7 +898,7 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive','eingang','arrival'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner'],['waehrung','Währungsrechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','waehrung','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive','eingang','arrival'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
@@ -1612,10 +1616,11 @@ function render(){
   if(k==='standards'&&m.dataset.view==='standards'&&$('#tqRoot')&&m.dataset.trn===trnSig())return;
   if(k==='infoblatt'&&m.dataset.view==='infoblatt'&&$('#ibF')&&m.dataset.ibn===ibN())return;
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
+  if(k==='waehrung'&&m.dataset.view==='waehrung'&&$('#wrF'))return;
   if(k==='arrival'&&m.dataset.view==='arrival'&&$('#asF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='arrival'?renderArrival():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='waehrung'?renderWaehrung():k==='arrival'?renderArrival():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
@@ -1629,6 +1634,7 @@ function render(){
   if(k==='karte'){bindKarte();return}
   if(k==='paket'){bindPaket();return}
   if(k==='taxi'){bindTaxi();return}
+  if(k==='waehrung'){bindWaehrung();return}
   if(k==='arrival'){bindArrival();return}
   if(k==='baukasten'){const a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.bk:null;m.dataset.bkn=bkN();bindBaukasten();if(a){const e=$(`[data-bk="${a}"]`);if(e)e.focus()}return}
   if(k==='verkehr'&&curTab()==='hb'&&!HB.t&&!HB.busy)setTimeout(()=>loadHB(),0);
@@ -2669,6 +2675,76 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gkrep],[da
   if(b.dataset.gkuse){const g=(D.gaeste||[]).find(x=>x._id===b.dataset.gkuse);if(g){gkGast(g);if(location.hash==='#baukasten')gkBkNeu()}return}
   if(b.dataset.gkweg){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich?';b.classList.add('pri');return}const[g,i]=b.dataset.gkweg.split('|');gkWeg(g,i)}},true);
 
+// ---- Währungsrechner (Wunsch Moritz 19.12.2026): Tageskurse live im Browser, kein Login-Datenbankzugriff ----
+// Quelle 1: open.er-api.com (ExchangeRate-API, frei, ohne Schlüssel, täglich, ~160 Währungen inkl. AED/SAR/QAR).
+// Quelle 2 (Ersatz): api.frankfurter.dev (Referenzkurse der EZB, ~30 Währungen, werktags).
+// Letzte Kurse bleiben im Browser (localStorage wrKurse), damit der Rechner auch ohne Netz rechnet.
+const WR={betrag:'100',von:'CHF',nach:'EUR',auf:'0',k:null,busy:0,err:''};
+const WR_W=[['CHF','Schweizer Franken','Swiss franc'],['EUR','Euro','Euro'],['USD','US-Dollar','US dollar'],['GBP','Britisches Pfund','British pound'],
+ ['AED','VAE-Dirham','UAE dirham'],['SAR','Saudi-Riyal','Saudi riyal'],['QAR','Katar-Riyal','Qatari riyal'],['KWD','Kuwait-Dinar','Kuwaiti dinar'],['BHD','Bahrain-Dinar','Bahraini dinar'],['OMR','Oman-Rial','Omani rial'],
+ ['CNY','Chinesischer Yuan','Chinese yuan'],['HKD','Hongkong-Dollar','Hong Kong dollar'],['TWD','Taiwan-Dollar','Taiwan dollar'],['JPY','Japanischer Yen','Japanese yen'],['KRW','Südkoreanischer Won','South Korean won'],
+ ['SGD','Singapur-Dollar','Singapore dollar'],['THB','Thailändischer Baht','Thai baht'],['INR','Indische Rupie','Indian rupee'],['AUD','Australischer Dollar','Australian dollar'],['NZD','Neuseeland-Dollar','New Zealand dollar'],
+ ['CAD','Kanadischer Dollar','Canadian dollar'],['MXN','Mexikanischer Peso','Mexican peso'],['BRL','Brasilianischer Real','Brazilian real'],['ZAR','Südafrikanischer Rand','South African rand'],
+ ['ILS','Israelischer Schekel','Israeli shekel'],['TRY','Türkische Lira','Turkish lira'],['EGP','Ägyptisches Pfund','Egyptian pound'],
+ ['SEK','Schwedische Krone','Swedish krona'],['NOK','Norwegische Krone','Norwegian krone'],['DKK','Dänische Krone','Danish krone'],['PLN','Polnischer Złoty','Polish złoty'],['CZK','Tschechische Krone','Czech koruna'],['HUF','Ungarischer Forint','Hungarian forint']];
+const WR_TAB=['EUR','USD','GBP','AED','SAR','CNY','JPY','INR'];
+const WR_0=['JPY','KRW','HUF','TWD'];
+function wrName(c){const w=WR_W.find(x=>x[0]===c);return w?(LANG==='en'?w[2]:w[1]):c}
+function wrNum(v){const s=String(v||'').replace(/['’\s]/g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:NaN}
+function wrFmt(n,c){const d=WR_0.includes(c)&&Math.abs(n)>=100?0:Math.abs(n)<1?4:2;return n.toLocaleString(LANG==='en'?'en-GB':'de-CH',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function wrLaden(force){
+  if(!WR.k){try{const c=JSON.parse(localStorage.getItem('wrKurse')||'null');if(c&&c.r&&c.r.CHF)WR.k=c}catch(e){}}
+  if(WR.busy||(!force&&WR.k&&Date.now()-WR.k.geholt<6*3600e3))return;
+  WR.busy=1;WR.err='';
+  const fertig=k=>{WR.busy=0;if(k){WR.k=k;try{localStorage.setItem('wrKurse',JSON.stringify(k))}catch(e){}}
+    else WR.err=WR.k?L2('Neue Kurse konnten nicht geladen werden, es gelten die zuletzt geladenen.','New rates could not be loaded, the last loaded rates are used.'):L2('Kurse konnten nicht geladen werden. Bitte Internet prüfen und neu laden.','Rates could not be loaded. Please check the connection and reload.');
+    if($('#main').dataset.view==='waehrung'&&$('#wrF'))wrZeigen()};
+  fetch('https://open.er-api.com/v6/latest/CHF',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(j.result!=='success'||!j.rates||!j.rates.EUR)throw 0;
+    fertig({r:j.rates,stand:j.time_last_update_unix*1000,q:'ExchangeRate-API',geholt:Date.now()})
+  }).catch(()=>fetch('https://api.frankfurter.dev/v1/latest?base=CHF',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(!j.rates||!j.rates.EUR)throw 0;const r={...j.rates,CHF:1};
+    fertig({r,stand:new Date(j.date+'T16:00:00Z').getTime(),q:L2('Referenzkurse EZB','ECB reference rates'),geholt:Date.now()})
+  })).catch(()=>fertig(null))}
+// Kurs „1 a = x b“, über CHF als Basis
+function wrKurs(a,b){const r=WR.k&&WR.k.r;if(!r||!r[a]||!r[b])return NaN;return r[b]/r[a]}
+function wrRechne(betrag,a,b){const auf=Math.max(0,wrNum(WR.auf)||0);return betrag*wrKurs(a,b)*(1-auf/100)}
+function wrErgebnis(){
+  const n=wrNum(WR.betrag),a=WR.von,b=WR.nach;
+  if(!WR.k)return `<p class="hint">${WR.err?esc(WR.err):L2('Kurse werden geladen …','Loading rates …')}</p>`;
+  if(!isFinite(wrKurs(a,b)))return `<p class="hint">${L2('Für diese Währung gibt es gerade keinen Kurs.','No rate available for this currency right now.')}</p>`;
+  if(!isFinite(n))return `<p class="hint">${L2('Bitte einen Betrag eingeben.','Please enter an amount.')}</p>`;
+  const x=wrRechne(n,a,b),auf=wrNum(WR.auf)||0;
+  WR._txt=`${wrFmt(n,a)} ${a} = ${L2('ca.','approx.')} ${wrFmt(x,b)} ${b}`;
+  const st=new Date(WR.k.stand);
+  return `<div class="wrRes" data-notr><span>${esc(wrFmt(n,a))} ${a} =</span><b>${esc(wrFmt(x,b))} ${b}</b></div>
+   <p class="hint" style="margin:4px 0 10px">1 ${a} = ${esc(wrFmt(wrKurs(a,b),b))} ${b} · 1 ${b} = ${esc(wrFmt(wrKurs(b,a),a))} ${a}${auf>0?` · ${L2('inkl.','incl.')} ${esc(String(auf))} % ${L2('Abzug','margin')}`:''}</p>
+   <div class="bar" style="margin:0 0 14px"><button class="btn sm" type="button" id="wrCopy">${L2('Ergebnis kopieren','Copy result')}</button></div>
+   <table class="wrTab"><thead><tr><th>${esc(wrFmt(n,a))} ${a}</th><th></th></tr></thead><tbody>${['CHF',...WR_TAB].filter(c=>c!==a&&c!==b).slice(0,7).map(c=>{const y=wrRechne(n,a,c);return isFinite(y)?`<tr><td>${esc(wrName(c))}</td><td data-notr><b>${esc(wrFmt(y,c))}</b> ${c}</td></tr>`:''}).join('')}</tbody></table>
+   <p class="hint" style="margin-top:10px">${L2('Kurse vom','Rates of')} ${st.toLocaleDateString(LANG==='en'?'en-GB':'de-CH')} ${st.toLocaleTimeString(LANG==='en'?'en-GB':'de-CH',{hour:'2-digit',minute:'2-digit'})} · ${esc(WR.k.q)}${WR.err?` · ${esc(WR.err)}`:''}</p>`}
+function wrZeigen(){const o=$('#wrOut');if(o)o.innerHTML=wrErgebnis();const c=$('#wrCopy');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(WR._txt||'');toast(L2('Kopiert','Copied'))}catch(e){toast(L2('Kopieren nicht erlaubt','Copying not allowed'))}}}
+function renderWaehrung(){
+  wrLaden();
+  const o=cur=>WR_W.map(w=>`<option value="${w[0]}"${cur===w[0]?' selected':''}>${w[0]} · ${esc(LANG==='en'?w[2]:w[1])}</option>`).join('');
+  return `<div class="head"><div><h2>${L2('Währungsrechner','Currency converter')}</h2><p class="lead">${L2('Beträge schnell umrechnen, zum Beispiel für Gäste aus dem Ausland. Tageskurse, ohne Bankgebühren.','Convert amounts quickly, for example for international guests. Daily rates, without bank fees.')}</p></div></div>
+  <div class="auto"><i>${L2('Hinweis','Note')}</i><span>${L2('Die Kurse sind Mittelkurse (Mitte zwischen Kauf und Verkauf). Banken, Wechselstuben und Kreditkarten rechnen meist 1–3 % schlechter. Wer das zeigen will, trägt unten einen Abzug in % ein.','These are mid-market rates. Banks, exchange offices and credit cards usually charge 1–3% more. To show that, enter a margin in % below.')}</span></div>
+  <div class="pkwrap"><form class="box pkf" id="wrF" onsubmit="return false">
+   <label>${L2('Betrag','Amount')}<input data-wr="betrag" inputmode="decimal" value="${esc(WR.betrag)}" placeholder="100" autocomplete="off"></label>
+   <label>${L2('Von','From')}<select data-wr="von">${o(WR.von)}</select></label>
+   <div class="bar" style="margin:0"><button class="btn sm" type="button" id="wrSwap" aria-label="${L2('Währungen tauschen','Swap currencies')}">⇅ ${L2('Tauschen','Swap')}</button></div>
+   <label>${L2('Nach','To')}<select data-wr="nach">${o(WR.nach)}</select></label>
+   <label>${L2('Abzug wie Bank oder Wechselstube (%, freiwillig)','Margin like a bank or exchange office (%, optional)')}<input data-wr="auf" inputmode="decimal" value="${esc(WR.auf==='0'?'':WR.auf)}" placeholder="0"></label>
+   <div class="bar" style="margin:0"><button class="btn sm" type="button" id="wrNeu">${L2('Kurse neu laden','Reload rates')}</button></div>
+  </form>
+  <section class="box pkr"><h3>${L2('Ergebnis','Result')}</h3><div id="wrOut">${wrErgebnis()}</div></section></div>`}
+function bindWaehrung(){
+  const f=$('#wrF');if(!f)return;
+  f.querySelectorAll('[data-wr]').forEach(el=>{const k=el.dataset.wr;const h=()=>{WR[k]=el.value||(k==='auf'?'0':'');wrZeigen()};
+    if(el.tagName==='SELECT')el.onchange=h;else el.oninput=h});
+  $('#wrSwap').onclick=()=>{[WR.von,WR.nach]=[WR.nach,WR.von];f.querySelector('[data-wr="von"]').value=WR.von;f.querySelector('[data-wr="nach"]').value=WR.nach;wrZeigen()};
+  $('#wrNeu').onclick=()=>{wrLaden(true);wrZeigen()};
+  wrZeigen()}
+
 // ---- Taxi-Rechner: ungefähre Preise Taxi, Uber und Limousine ab/zum Hotel ----
 // Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. Die meisten Taxameter laufen weiter mit dem früheren
 // Stadtzürcher Tarif CHF 8 + 5.00/km + Warten 1.33/Min. (≈ CHF 80/h). Kontrolle: Flughafen nennt ca. CHF 65 Flughafen → Innenstadt.
@@ -2732,6 +2808,7 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
+'Währungsrechner':'Currency converter',
 'Gästekartei':'Guest file',
 'Wiederholen':'Repeat',
 'Neue Bestätigung':'New confirmation',
@@ -3275,7 +3352,7 @@ document.addEventListener('change',e=>{
 // Ein Feld oben in der Seitenleiste durchsucht alle Bereiche gleichzeitig, auch die im Browser entschlüsselten Feeds.
 const GS={q:'',back:'start'};
 const gsN=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
-const GS_PAGES=[['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
+const GS_PAGES=[['waehrung','Währungsrechner','Währung Währungsrechner Wechselkurs Kurs Devisen Geld wechseln umrechnen Euro Dollar Pfund Dirham Yuan Yen Currency exchange'],['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
 function gsTitle(k,x){
   if(k==='gaeste')return gkVoll(x);
   if(k==='limousinen')return [x.gast||'Fahrt',x.service].filter(Boolean).join(' · ');

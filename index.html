@@ -155,6 +155,7 @@ td.nw{white-space:nowrap}
 .box li:first-child{border-top:0}
 .box li .t{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .box .dh{margin:12px 0 2px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}.box h3+.dh{margin-top:0}
+h3.grph{margin:26px 0 10px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}h3.grph:first-of-type{margin-top:8px}
 .box li.on .t{color:var(--ok)}
 .box .none{color:var(--mute);font-size:15px}
 .today{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--blue);margin-top:6px}
@@ -779,6 +780,9 @@ const S={
  urlaub:{t:'Urlaubsplanung',g:'Tagesgeschäft',d:'Wer wann frei hat und wie viele Ferientage übrig bleiben, mit Jahreskalender und Überschneidungen.',view:'urlaub',sort:'von',ovr:1,
   auto:'Aus der Excel „Urlaubsplanung Team 2027“ (final) übernommen, Markierung „auto“. Neue Abwesenheit mit „+ Neu“, Änderung per Klick auf einen Eintrag. Gestrichene Ferien auf Art „Gestrichen“ setzen.',
   f:[['person','Person','select',['Moritz','Nataliya','Jens']],['art','Art','select',['Ferien','Frei','Freiwunsch','Gestrichen','Anspruch']],['von','Von','date'],['bis','Bis','date'],['beschreibung','Beschreibung'],['wochenende','Sa/So in diesen Ferien','select',['frei (wie Excel)','Urlaub (zählt)']],['tage','Tage (leer lassen = automatisch Mo–Fr)']],filt:['person','art']},
+ gaeste:{t:'Gästekartei',g:'Gäste',d:'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird; Restaurantbestätigungen landen zusätzlich in den Reservierungen. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.',sort:'_t',desc:1,view:'gast',
+  f:[['name','Nachname'],['vorname','Vorname'],['anrede','Anrede','select',['Mr. / Herr','Mrs. / Frau','Ms. / Frau','Dr. / Herr Dr.','Dr. / Frau Dr.','Prof. Dr.','Mr. & Mrs. / Herr & Frau','Family / Familie','Ohne Anrede (Vor- und Nachname)']],['email','E-Mail'],['vorlieben','Vorlieben (Lieblingstisch, Allergien, Wünsche)','textarea'],['notiz','Notiz','textarea']],
+  cols:['name','vorname','email','vorlieben'],filt:[]},
  anfragen:{t:'Gäste-Anfragen',g:'Gäste',d:'Die Aufgabenliste für Gästewünsche: wer wollte was, bis wann, wer übernimmt. Mit dem Haken ist es erledigt.',sort:'frist',
   view:'aufg',
   f:[['anfrage','Was wünscht der Gast?','textarea'],['gast','Gast'],['zimmer','Zimmer'],['kategorie','Art','select',['Restaurant','Limousine','Tickets','Spa','Ausflug','Shopping','Reise','Transfer','Geschenk','Anderes']],['frist','Bis wann','date'],['fzeit','Uhrzeit','time'],['prio','Priorität','select',['Hoch','Normal','Niedrig']],['status','Status','select',['Offen','In Arbeit','Gebucht','Bestätigt','Erledigt','Storniert']],['bearbeiter','Wer übernimmt'],['datum','Eingang','date'],['notiz','Notiz','textarea']],
@@ -788,9 +792,6 @@ const S={
  vips:{t:'VIPs',g:'Gäste',d:'Ankommende und anwesende VIP-Gäste mit Vorlieben.',lock:1,auto:'Vertraulich: nur für das Concierge-Team.',sort:'anreise',
   f:[['anreise','Anreise','date'],['abreise','Abreise','date'],['name','Name'],['zimmer','Zimmer'],['stufe','Stufe','select',['VIP 1','VIP 2','VIP 3','Stammgast','Presse','Andere']],['vorlieben','Vorlieben','textarea'],['notiz','Notiz','textarea'],['datei','Datei (Liste)','file']],
   cols:['anreise','abreise','name','zimmer','stufe','vorlieben'],filt:['stufe']},
- gaeste:{t:'Gästekartei',g:'Gäste',d:'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.',sort:'_t',desc:1,view:'gast',
-  f:[['name','Nachname'],['vorname','Vorname'],['anrede','Anrede','select',['Mr. / Herr','Mrs. / Frau','Ms. / Frau','Dr. / Herr Dr.','Dr. / Frau Dr.','Prof. Dr.','Mr. & Mrs. / Herr & Frau','Family / Familie','Ohne Anrede (Vor- und Nachname)']],['email','E-Mail'],['vorlieben','Vorlieben (Lieblingstisch, Allergien, Wünsche)','textarea'],['notiz','Notiz','textarea']],
-  cols:['name','vorname','email','vorlieben'],filt:[]},
  tickets:{t:'Tickets & Kontingente',g:'Gäste',d:'Was gibt es noch in Oper, Schauspielhaus, Tonhalle und Hallenstadion? Dazu eure eigenen Kontingente. Vergangene werden ausgeblendet.',sort:'datum',hidePast:1,
   auto:'Opernhaus und Schauspielhaus werden jeden Morgen automatisch geprüft (Spalte „Geprüft“). Tonhalle und Hallenstadion zeigen online keinen Status: über „Tickets“ direkt im Shop schauen. Eigene Kontingente mit + Neu und Status „Kontingent“.',
   f:[['datum','Datum','date'],['zeit','Zeit','time'],['haus','Haus','select',['Opernhaus','Schauspielhaus','Tonhalle','Hallenstadion','Kongresshaus','Theater 11','Andere']],['titel','Vorstellung'],['ort','Bühne / Ort'],['status','Status','select',['Tickets','Wenige Tickets','Ausverkauft','Restkarten Abendkasse','Im Shop prüfen','Kontingent','Abo-Vorstellung','Eintritt frei','Anmeldung']],['kontingent','Kontingent (Anzahl)'],['vergeben','Vergeben an'],['frist','Rückgabe bis','date'],['geprueft','Geprüft'],['link','Tickets','url'],['notiz','Notiz','textarea']],
@@ -838,7 +839,7 @@ const S={
  signaturen:{t:'Signaturen',g:'Vorlagen',d:'Signaturen des Concierge-Teams für Briefe und Mails aus dem Antwort-Baukasten.',view:'cards',sort:'name',ovr:1,
   auto:'Unsere drei Signaturen aus den Word-Vorlagen sind automatisch drin. Wer eine ändert und speichert, macht sie zur eigenen Version.',
   f:[['name','Name'],['funktion','Funktion'],['zusatz','Zweite Zeile (z. B. Les Clefs d’Or)'],['gruss','Grussformel (Englisch)','select',['Kind regards','Best regards,','Kind regards,','Best regards','Warm regards,']],['clefs','Les Clefs d’Or-Logo im Brief','select',['Nein','Ja']],['telefon','Telefon'],['email','E-Mail'],['text','Signatur frei (ersetzt Name, Funktion und zweite Zeile)','textarea']]},
- amenities:{t:'Unser Haus',g:'Info',d:'Amenities des Hotels: Check-in, Restaurants und Bars, Spa, Parking, Haustiere und mehr. Kurzfassung auf der Übersicht.',view:'cards',sort:'name',full:1,ovr:1,
+ amenities:{t:'Unser Haus',g:'Info',d:'Amenities des Hotels: Check-in, Restaurants und Bars, Spa, Parking, Haustiere und mehr. Kurzfassung auf der Übersicht.',view:'cards',sort:'name',grp:'bereich',full:1,ovr:1,
   tabs:['bereich',[['','Alle'],['Ankunft & Abreise','Ankunft'],['Essen & Trinken','Essen & Trinken'],['Wellness & Fitness','Wellness'],['Zimmer & Service','Zimmer & Service'],['Familie & Haustiere','Familie & Tiere'],['Kontakt & Buchung','Kontakt']]],
   auto:'Vorschläge von der offiziellen Hotel-Website (Markierung „auto“). Was dort fehlt, steht als „intern prüfen“. Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen; „Zurücksetzen“ holt den Vorschlag zurück.',
   f:[['name','Name'],['bereich','Bereich','select',['Ankunft & Abreise','Essen & Trinken','Wellness & Fitness','Zimmer & Service','Familie & Haustiere','Kontakt & Buchung','Andere']],['zeiten','Zeiten (z. B. Mo–Fr 10:30–24:00 · Sa, So 11:00–24:00)'],['kurz','Kurz auf der Übersicht (freiwillig)'],['info','Details','textarea'],['telefon','Telefon'],['email','E-Mail'],['link','Webseite','url']]},
@@ -1546,7 +1547,7 @@ function renderStart(){
    ${imp.length?`<section class="box"><h3>Wichtige Notizen <a href="#notizen">Alle</a></h3><ul>${imp.map(x=>`<li><span class="t" style="color:var(--red)">!</span><span><b>${esc(x.titel||'')}</b><br><span class="hint">${esc(String(x.text||'').slice(0,160))}</span></span></li>`).join('')}</ul></section>`:''}
   </div>${statusLine()}`;
 }
-function rgPdfBtns(){return `<div class="rgpdf" data-notr><span class="hint">Für Gäste zum Ausdrucken und Mitgeben, alle Ziele mit Anreise und Höhepunkten:</span><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/reiseziele-gaeste-de.enc" data-was="Gäste-PDF" data-pdfname="Ausfluege ab Zuerich.pdf">Gäste-PDF Deutsch</button><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/reiseziele-gaeste-en.enc" data-was="Guest PDF" data-pdfname="Day Trips from Zurich.pdf">Guest PDF English</button></div>`}
+function rgPdfBtns(){return `<div class="rgpdf"><span class="hint">Für Gäste zum Ausdrucken und Mitgeben, alle Ziele mit Anreise und Höhepunkten:</span><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/reiseziele-gaeste-de.enc" data-was="Gäste-PDF" data-pdfname="Ausfluege ab Zuerich.pdf">Gäste-PDF Deutsch</button><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/reiseziele-gaeste-en.enc" data-was="Guest PDF" data-pdfname="Day Trips from Zurich.pdf">Guest PDF English</button></div>`}
 function renderSec(k){
   const s=S[k],st=ST[k],r=rows(k);
   const w=canW&&db;
@@ -1566,6 +1567,12 @@ function renderSec(k){
   if(w)h+=`<button class="btn" id="csv">CSV einfügen</button><button class="btn pri" id="add">+ Neu</button>`;
   h+='</div>';
   if(!r.length)h+=`<div class="empty">${k==='heute'?'Noch keine eigenen Ergänzungen. '+(w?'Mit „+ Neu“ etwas für heute ergänzen.':''):D[k].length?((k==='cuebergabe'||k==='anfragen')&&!st.q&&!Object.values(st.fl).some(Boolean)&&!st.mine?'Alles erledigt, nichts mehr offen.':k==='anfragen'&&st.mine?'Dir ist gerade nichts zugeteilt.':'Keine Treffer für diese Suche.'):(loaded.has(k)?'Noch keine Einträge. '+(w?'Mit „+ Neu“ den ersten anlegen.':''):'Lädt …')}</div>`;
+  else if(s.view==='cards'&&s.grp&&!st.q){ // Gruppen mit Überschrift (z. B. Unser Haus nach Bereich), innerhalb nach Reihenfolge
+    const ord=s.tabs&&s.tabs[0]===s.grp?s.tabs[1].map(t=>t[0]).filter(Boolean):[],G={};
+    r.forEach(x=>(G[x[s.grp]||'Andere']=G[x[s.grp]||'Andere']||[]).push(x));
+    const ks=Object.keys(G).sort((a,b)=>(ord.indexOf(a)<0?99:ord.indexOf(a))-(ord.indexOf(b)<0?99:ord.indexOf(b)));
+    const nr=(a,b)=>(+a.nr||999)-(+b.nr||999);
+    h+=ks.map(g=>`${ks.length>1?`<h3 class="dh grph">${esc(g)} <span class="hint">${G[g].length}</span></h3>`:''}<div class="cards">${G[g].sort(nr).map(x=>card(k,x)).join('')}</div>`).join('')}
   else if(s.view==='cards')h+='<div class="cards">'+r.map(x=>card(k,x)).join('')+'</div>';
   else if(s.view==='agenda'){let last='';h+='<div class="dash" style="grid-template-columns:1fr">';
     const groups={};r.forEach(x=>(groups[x.datum||'']??=[]).push(x));
@@ -1734,12 +1741,20 @@ let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
 const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
 const NMF={amenities:'name',restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name',signaturen:'name',touren:'name',outlook:'titel'};
-function mergeD(k){const f=NMF[k],ids=new Set(FS[k].map(x=>x._id)),nm=new Set(f?FS[k].map(x=>nmKey(x[f])).filter(Boolean):[]);
-  D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
+function mergeD(k){const f=NMF[k],vr={};for(const x of FEED[k])if(x.vorrang)vr[x._id]=Date.parse(x.vorrang)||0;
+  // Feed-Eintrag mit „vorrang“ (Korrektur von Moritz) schlägt ältere eigene Versionen des Teams
+  const L=FS[k].filter(x=>!(vr[x._id]&&(+x._t||0)<vr[x._id])),ids=new Set(L.map(x=>x._id)),nm=new Set(f?L.map(x=>nmKey(x[f])).filter(Boolean):[]);
+  D[k]=L.concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
 async function loadFeeds(){fxBusy(1);try{await loadFeeds0()}finally{fxBusy(-1);NF.feeds=(user&&user.email)||'';nfSoon()}}
 async function loadFeeds0(){
   if(!user)return;
+  await enLoad();
+  await enLoad();
+  await enLoad();
+  await enLoad();
+  await enLoad();
+  await enLoad();
   await enLoad();
   await enLoad();
   await enLoad();
@@ -2194,7 +2209,7 @@ function bkKalEintraege(){
 function bkKalHtml(){const E=bkKalEintraege();
   return E.map((x,i)=>`<div class="bkk1"><div class="hint">${x.start?esc(bkDatumBrief(x.d)+', '+x.z+' ('+x.dauer+' Min.)'):trC('Datum und Uhrzeit fehlen')}</div><div style="font-weight:600;word-break:break-word">${esc(x.titel)}</div>
    <div class="bka" style="margin-top:6px"><button class="btn sm" type="button" data-kal="titel" data-i="${i}">${trC('Titel kopieren')}</button><button class="btn sm" type="button" data-kal="ol" data-i="${i}">${trC('Im Outlook-Kalender öffnen')}</button></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:10px 0">')
-   +`<div class="bka"><button class="btn" type="button" data-kal="ics">${trC(trC(trC(trC(trC(trC(E.length>1?'Beide Termine als .ics':'Termin als .ics'))))))}</button></div>`}
+   +`<div class="bka"><button class="btn" type="button" data-kal="ics">${trC(trC(trC(trC(trC(trC(trC(trC(trC(trC(trC(trC(E.length>1?'Beide Termine als .ics':'Termin als .ics'))))))))))))}</button></div>`}
 function bkIcs(E){const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),e=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
   const fold=l=>{const o=[];while(l.length>73){o.push(l.slice(0,73));l=' '+l.slice(73)}o.push(l);return o.join('\r\n')};
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chez Moritz//Concierge//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
@@ -2421,7 +2436,7 @@ function renderBaukasten(){
   const inp=(k,l,ph,ty)=>ty==='time'?`<label>${esc(l)}<input data-bk="${k}" data-zeit="1" inputmode="numeric" autocomplete="off" value="${esc(BK[k]||'')}" placeholder="${esc(ph||'z. B. 14:30')}"></label>`:`<label>${esc(l)}<input data-bk="${k}"${ty?` type="${ty}"`:''} value="${esc(BK[k]||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
   const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
-  let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
+  let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="hint" style="margin:.2rem 0 0"><a href="#gaeste">Gästekartei öffnen</a> · <a href="#reservierungen">Reservierungen</a></p><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
   <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['taxi','Taxibestätigung'],['stylist','Stylist & Co.'],['tour','Tour (Swiss Epic)'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
    <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
@@ -2485,7 +2500,7 @@ function renderBaukasten(){
   if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
    <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
   else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='tour'?'Erscheint nach den Details, z. B. Kindersitz im Fahrzeug':m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
-  if(m!=='mail')h+=`<label class="chk"><input type="checkbox" data-bk="merken"${BK.merken?' checked':''}> In der Gästekartei merken (beim Drucken, Kopieren oder Öffnen in Outlook)</label>`;
+  if(m!=='mail')h+=`<label class="chk"><input type="checkbox" data-bk="merken"${BK.merken?' checked':''}> In der Gästekartei merken (beim Drucken, Kopieren oder Öffnen in Outlook)</label>${m==='restaurant'&&!ns?'<p class="hint" style="margin:-8px 0 0">Restaurantbestätigungen kommen dabei auch automatisch in die <a href="#reservierungen">Reservierungen</a>.</p>':''}`;
   h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
    ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
    <p class="hint" style="margin:0"><a href="#" id="bkReset">Felder leeren</a></p>
@@ -2615,21 +2630,29 @@ function gkOrt(m,d){return m==='restaurant'?(d.rname||d.restaurant):m==='transfe
 async function gkMerken(){
   try{
     const m=BK.modus,name=String(BK.name||'').trim();
-    if(!BK.merken||!GK_F[m]||!name||!BK.datum||!db||!canW||!user)return;
+    if(!GK_F[m]||!name||!BK.datum||!db||!canW||!user)return;
     const d={};for(const f of GK_F[m]){const v=BK[f];d[f]=typeof v==='boolean'?v:typeof v==='number'?v:String(v??'')}
     const ort=nmKey(gkOrt(m,d));if(!ort&&m!=='transfer')return;
     const vn=String(BK.vorname||'').trim(),mail=String(BK.email||'').trim(),now=Date.now();
     const g=gkFind(name,vn,mail),gid=g?g._id:('g-'+nmKey(name)+(vn?'-'+nmKey(vn):'')).slice(0,120);
     const bid=(m+'_'+String(BK.datum).replace(/-/g,'')+'_'+ort).slice(0,140);
-    const b={m,datum:String(BK.datum||''),zeit:String(BK.zeit||''),titel:gkTitel(m,d),d,nz:String(BK.notiz||'').trim(),von:user.email||'',_t:now};
-    if(m==='transfer'){b.flug=String(BK.flug||BK.zug||'').trim()}
-    const doc={name:g&&g.name?g.name:name,anrede:gkAnrLabel(BK.anrede)||(g&&g.anrede)||'',sprache:BK.sprache||'en',_t:now,_ed:user.email||'',buchungen:{[bid]:b}};
-    if(vn)doc.vorname=vn;if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))doc.email=mail;
-    if(!g&&!(D.gaeste||[]).some(x=>x._id===gid)){doc._c=now;doc._by=user.email||''}
-    await db.collection('gaeste').doc(gid).set(doc,{merge:true});
-    setTimeout(()=>{const gb=document.getElementById('bkGast');if(gb)gb.innerHTML=gkBkBox()},900);
-    if(!GK_TOLD.has(gid+bid)){GK_TOLD.add(gid+bid);setTimeout(()=>toast('In der Gästekartei gemerkt: '+gkVoll({...doc,anrede:doc.anrede})),1600)}
-  }catch(e){if(e&&e.code==='permission-denied')toast('Gästekartei: keine Berechtigung')}
+    const voll=gkVoll({name,vorname:vn,anrede:gkAnrLabel(BK.anrede)}),told=[];
+    // Restaurantbestätigung → auch in „Reservierungen“ (Wunsch Moritz 19.12.2026), Status nur beim ersten Mal.
+    if(m==='restaurant'&&d.rart!=='noshow'){
+      const rid=('bk-'+gid+'-'+bid).slice(0,150),alt=(D.reservierungen||[]).find(x=>x._id===rid);
+      const r={datum:String(BK.datum),zeit:String(BK.zeit||''),restaurant:d.rname||d.restaurant,gast:voll,personen:String(d.personen||''),reserviert_auf:name,quelle:'Antwort-Baukasten',_t:now,_ed:user.email||''};
+      if(!alt){r.status='Bestätigt';r.bearbeiter=cuName(user.email);r.notiz=String(BK.notiz||'').trim();r._c=now;r._by=user.email||''}
+      await db.collection('reservierungen').doc(rid).set(r,{merge:true});told.push('Reservierungen')}
+    if(BK.merken){
+      const b={m,datum:String(BK.datum||''),zeit:String(BK.zeit||''),titel:gkTitel(m,d),d,nz:String(BK.notiz||'').trim(),von:user.email||'',_t:now};
+      if(m==='transfer'){b.flug=String(BK.flug||BK.zug||'').trim()}
+      const doc={name:g&&g.name?g.name:name,anrede:gkAnrLabel(BK.anrede)||(g&&g.anrede)||'',sprache:BK.sprache||'en',_t:now,_ed:user.email||'',buchungen:{[bid]:b}};
+      if(vn)doc.vorname=vn;if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))doc.email=mail;
+      if(!g&&!(D.gaeste||[]).some(x=>x._id===gid)){doc._c=now;doc._by=user.email||''}
+      await db.collection('gaeste').doc(gid).set(doc,{merge:true});told.unshift('Gästekartei');
+      setTimeout(()=>{const gb=document.getElementById('bkGast');if(gb)gb.innerHTML=gkBkBox()},900)}
+    if(told.length&&!GK_TOLD.has(gid+bid)){GK_TOLD.add(gid+bid);setTimeout(()=>toast(voll+': gemerkt in '+told.join(' und ')),1600)}
+  }catch(e){if(e&&e.code==='permission-denied')toast('Gemerkt: keine Berechtigung')}
 }
 // „Wiederholen“: alles wie beim letzten Mal, nur Datum und Uhrzeit leer.
 function gkRepeat(gid,bid){
@@ -2809,6 +2832,7 @@ function bindTaxi(){
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
 'Währungsrechner':'Currency converter',
+'Gästekartei öffnen':'Open guest file','Restaurantbestätigungen kommen dabei auch automatisch in die':'Restaurant confirmations also go automatically into',
 'Gästekartei':'Guest file',
 'Wiederholen':'Repeat',
 'Neue Bestätigung':'New confirmation',
@@ -2817,7 +2841,7 @@ const I18N={
 'Noch keine Buchungen gemerkt.':'No bookings remembered yet.',
 'Vorlieben:':'Preferences:',
 'Vorlieben (Lieblingstisch, Allergien, Wünsche)':'Preferences (favourite table, allergies, wishes)',
-'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.':'Who has booked what with us. Fills itself whenever a confirmation is printed, copied or opened in Outlook in the reply builder. “Repeat” takes over everything, only date and time are new. Confidential: team only.',
+'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird; Restaurantbestätigungen landen zusätzlich in den Reservierungen. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.':'Who has booked what with us. Fills itself whenever a confirmation is printed, copied or opened in Outlook in the reply builder; restaurant confirmations also go into Reservations. “Repeat” takes over everything, only date and time are new. Confidential: team only.',
 '„Titel kopieren“ und in Outlook beim neuen Termin einfügen (Name, Uhrzeit, Restaurant, Personen). „Im Outlook-Kalender öffnen“ legt den Termin (2 Std.) mit Adresse und Details vor, dort nur noch den Kalender wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'“Copy title” and paste it into a new Outlook event (name, time, restaurant, guests). “Open in Outlook calendar” prepares the event (2 h) with address and details, just pick the calendar and save. The .ics file opens in Outlook on the PC with a double-click.',
 'Alles durchsuchen …':'Search everything …','Suchen …':'Search …','Suche':'Search','Bereiche':'Sections','Hinweise':'Notifications','Alle gelesen':'Mark all read','Schliessen':'Close',
 'Browser-Hinweise einschalten':'Turn on browser notifications','Ausschalten':'Turn off','Einschalten':'Turn on','Browser-Hinweise an':'Browser notifications on','Browser-Hinweise aus':'Browser notifications off',
@@ -3031,7 +3055,7 @@ Object.assign(I18N,{
 'Schnee, Neuschnee und Wetter auf rund 2000 m in den Skigebieten rund um Zürich, mit den nächsten drei Tagen. Offene Anlagen und Webcams mit einem Klick.':'Snow, fresh snow and weather at around 2000 m in the ski areas around Zurich, with the next three days. Open lifts and webcams with one click.',
 'Schneehöhe und Prognose: Wettermodell von Open-Meteo für die Höhe der Pisten (kein offizieller Pistenbericht). Offene Anlagen und Pisten melden die Bergbahnen selbst, die Links führen direkt dorthin (search.ch / MySwitzerland). Bahn-Tipp: Snow\'n\'Rail-Angebote der SBB.':'Snow depth and forecast: Open-Meteo weather model for the altitude of the slopes (not an official slope report). Open lifts and slopes are reported by the mountain railways themselves, the links go straight there (search.ch / MySwitzerland). Train tip: SBB Snow\'n\'Rail offers.',
 'Wie sieht es gerade aus? Praktisch für Gäste, die wissen wollen, ob der Uetliberg über dem Nebel liegt oder ob man die Alpen sieht.':'What does it look like right now? Handy for guests who want to know whether the Uetliberg is above the fog or whether the Alps are visible.',
-'Gross öffnen ↗':'Open large ↗','360°-Livebilder von Roundshot (Zürich Tourismus, NZZ, Rigi, Pilatus), Rheinfall von rheinfall.ch. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Webcams der Skigebiete: Bereich „Ski & Bergbahnen“.':'360° live images from Roundshot (Zurich Tourism, NZZ, Rigi, Pilatus), Rhine Falls from rheinfall.ch. Drag in the image to rotate, timeline for earlier shots. Webcams of the ski areas: section “Ski & mountain railways”.','360°-Livebilder von Roundshot, Hoch-Ybrig von Feratel, Rheinfall als Livestream auf YouTube. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Schnee und offene Anlagen: Bereich „Ski & Bergbahnen“.':'360° live images from Roundshot, Hoch-Ybrig from Feratel, Rhine Falls as a YouTube live stream. Drag in the image to rotate, timeline for earlier shots. Snow and open lifts: section “Ski & mountain railways”.','Zürich & Ausflüge':'Zurich & excursions','Skigebiete':'Ski areas',
+'Gross öffnen ↗':'Open large ↗','360°-Livebilder von Roundshot (Zürich Tourismus, NZZ, Rigi, Pilatus), Rheinfall von rheinfall.ch. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Webcams der Skigebiete: Bereich „Ski & Bergbahnen“.':'360° live images from Roundshot (Zurich Tourism, NZZ, Rigi, Pilatus), Rhine Falls from rheinfall.ch. Drag in the image to rotate, timeline for earlier shots. Webcams of the ski areas: section “Ski & mountain railways”.','360°-Livebilder von Roundshot, Rheinfall als Livestream auf YouTube. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Schnee und offene Anlagen: Bereich „Ski & Bergbahnen“.':'360° live images from Roundshot, Rhine Falls as a YouTube live stream. Drag in the image to rotate, timeline for earlier shots. Snow and open lifts: section “Ski & mountain railways”.','Zürich & Ausflüge':'Zurich & excursions','Skigebiete':'Ski areas','Weitere (neues Fenster)':'More (new window)',
 'Blick über Stadt, See und Alpen ·':'View over city, lake and Alps ·','Opernhaus, Bellevue und See ·':'Opera house, Bellevue and lake ·','Limmat, Fraumünster, Grossmünster ·':'Limmat, Fraumünster, Grossmünster ·','Prime Tower und Kreis 5 ·':'Prime Tower and Kreis 5 ·','Rigi Kulm, 1797 m, Blick über Vierwaldstättersee und Alpen ·':'Rigi Kulm, 1797 m, view over Lake Lucerne and the Alps ·','Pilatus Kulm, 2132 m, über Luzern ·':'Pilatus Kulm, 2132 m, above Lucerne ·','Webcam Zürich West':'Webcam Zurich West',
 // Limousinen, Zürich heute, Übergabe, Arrival, Urlaub, Anfragen
 'TBA - keine Information erhalten':'TBA - no information received','Flughafen ZRH':'Zurich Airport (ZRH)','S-Klasse':'S-Class','V-Klasse':'V-Class',
@@ -3116,6 +3140,22 @@ Object.assign(I18N,{'Afghanisch':'Afghan','Asiatisch':'Asian','Australisch':'Aus
 I18R.push([/^24\s*h geöffnet$/,'Open 24 h'],[/^(.+) \(Englisch\)$/,'$1 (English)'],[/^(.+) \(Deutsch\)$/,'$1 (German)'],[/^Ferien \((.+)\)$/,(m,a)=>'Holiday ('+(trOne(a)||a)+')'],[/^\[(\w+)\] (.+)$/,(m,a,b)=>{const r=trOne(b);return r!=null&&r!==b?'['+a+'] '+r:m}],[/^(\d+) Sekunden$/,'$1 seconds'],[/^(\d+) Minuten$/,'$1 minutes']);
 I18N['Package Family Getaway']='Package Family Getaway';
 I18R.push([/^Pauschal laut unserer Vorlage: (.+)$/,'Flat rate as per our template: $1'],[/^(.+) Restaurant im oberen Stock\.$/,'$1 restaurant upstairs.']);
+// Unser Haus (19.12.2026 abends)
+Object.assign(I18N,{'Familie & Tiere':'Family & pets','Familie & Haustiere':'Family & pets','Kontakt':'Contact','Kontakt & Buchung':'Contact & booking','Ankunft & Abreise':'Arrival & departure','Essen & Trinken':'Food & drinks','Wellness & Fitness':'Wellness & fitness','Zimmer & Service':'Rooms & service','Andere':'Other','Bereich':'Section',
+'Barrierefrei':'Accessibility','Events & Hochzeiten':'Events & weddings','Kinder & Babys':'Children & babies','Haustiere':'Pets','Kontakt & Reservation':'Contact & reservations','Lage & Transfers':'Location & transfers','Parking & E-Laden':'Parking & EV charging','Velos & Mietwagen':'Bikes & rental cars','Wäsche & Reinigung':'Laundry & dry cleaning','Zimmer & Suiten':'Rooms & suites','WLAN':'Wi-Fi','The Living Room (Lobby-Lounge)':'The Living Room (lobby lounge)','Spa':'Spa'});
+// Ski-Wetter, Webcams, Wochentage, Reste aus Moritz' Screenshots (19.12.2026 abends)
+Object.assign(I18N,{'Sonnig':'Sunny','Überwiegend sonnig':'Mostly sunny','Teils bewölkt':'Partly cloudy','Bedeckt':'Overcast','Nebel':'Fog','Nebel mit Reif':'Freezing fog','Leichter Nieselregen':'Light drizzle','Nieselregen':'Drizzle','Gefrierender Niesel':'Freezing drizzle','Leichter Regen':'Light rain','Regen':'Rain','Starker Regen':'Heavy rain','Gefrierender Regen':'Freezing rain','Leichter Schneefall':'Light snow','Schneefall':'Snow','Starker Schneefall':'Heavy snow','Schneegriesel':'Snow grains','Regenschauer':'Rain showers','Heftige Schauer':'Heavy showers','Schneeschauer':'Snow showers','Gewitter':'Thunderstorm','Gewitter mit Hagel':'Thunderstorm with hail',
+'Mo':'Mon','Di':'Tue','Mi':'Wed','Do':'Thu','Fr':'Fri','Sa':'Sat','So':'Sun',
+'Blick über Stadt, See und Alpen':'View over city, lake and Alps','Opernhaus, Bellevue und See':'Opera house, Bellevue and lake','Prime Tower und Kreis 5':'Prime Tower and Kreis 5','Rigi Kulm, 1797 m, Blick über Vierwaldstättersee und Alpen':'Rigi Kulm, 1797 m, view over Lake Lucerne and the Alps','Pilatus Kulm, 2132 m, über Luzern':'Pilatus Kulm, 2132 m, above Lucerne','Neuhausen, Livestream von Schaffhauserland Tourismus':'Neuhausen, live stream by Schaffhauserland Tourism','Prodkamm, 1940 m, Blick über Walensee und Churfirsten':'Prodkamm, 1940 m, view over Lake Walen and the Churfirsten','Sternen, 1825 m (Livebild von Feratel)':'Sternen, 1825 m (live image by Feratel)','360° vom Stoos, Fronalpstock und Klingenstock':'360° from Stoos, Fronalpstock and Klingenstock','Talstation Flims':'Valley station Flims',
+'Flugnummer, z. B. LX 318':'Flight number, e.g. LX 318','So geht’s':'How it works','Muster, Anna, Mrs [GB]':'Smith, Anna, Mrs [GB]','Meeting in einer Stunde':'Meeting in one hour','Namen diskret nutzen, Titel beachten, bekannte Vorlieben aufgreifen.':'Use names discreetly, mind titles, pick up on known preferences.',
+'Musikalischer Adventskalender':'Musical Advent calendar','GC gegen FC Luzern':'GC vs FC Luzern','Weihnachtsbeleuchtung «Lucy»':'Christmas lights «Lucy»','Lunch Mo–Fr · Dinner Mo–Sa':'Lunch Mon–Fri · Dinner Mon–Sat'});
+// Wochentage in Öffnungszeiten (Mo–Fr 10:30–24:00 · Sa, So 11:00–24:00)
+const EN_WD={Mo:'Mon',Di:'Tue',Mi:'Wed',Do:'Thu',Fr:'Fri',Sa:'Sat',So:'Sun'};
+I18R.push([/^(?=.*(?:\d{1,2}[:.]\d{2}|\b(?:Mo|Di|Mi|Do|Fr|Sa|So)[–-](?:Mo|Di|Mi|Do|Fr|Sa|So)\b)).*\b(?:Mo|Di|Mi|Do|Fr|Sa|So)\b(?=[–\-,]| \d| ·|$).*$/,m=>m.replace(/\b(Mo|Di|Mi|Do|Fr|Sa|So)\b(?=[–\-,]| \d| ·|$)/g,(x,a)=>EN_WD[a])],[/^(\d+) Std\.$/,'$1 h']);
+Object.assign(I18N,{'360°-Livebilder von Roundshot, Hoch-Ybrig von Feratel, Rheinfall als Livestream auf YouTube. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Schnee und offene Anlagen: Bereich „Ski & Bergbahnen“.':'360° live images from Roundshot, Hoch-Ybrig from Feratel, Rhine Falls as a live stream on YouTube. Drag in the image to rotate, timeline for earlier shots. Snow and open lifts: section “Ski & mountain railways”.','Alp Stätz, Lenzerheide':'Alp Stätz, Lenzerheide','Jatzhütte am Jakobshorn':'Jatzhütte on the Jakobshorn',
+'Für Gäste zum Ausdrucken und Mitgeben, alle Ziele mit Anreise und Höhepunkten:':'To print and hand to guests, all destinations with how to get there and highlights:','Gäste-PDF Deutsch':'Guest PDF German','Guest PDF English':'Guest PDF English',
+'Fertiger Guide 2026 als PDF zum Ausdrucken oder Mitschicken.':'Finished 2026 guide as a PDF to print or send.','Für 2027 überarbeitet (Stand Dez. 2026). Word-Datei zum Bearbeiten und Drucken; das PDF ist eine Vorschau (die Hausschrift ist nur auf den Hotel-PCs installiert).':'Revised for 2027 (as of Dec. 2026). Word file to edit and print; the PDF is a preview (the house font is only installed on the hotel PCs).'});
+I18R.push([/^(.+) \(Gäste-Guide, Englisch\)$/,'$1 (guest guide, English)'],[/^(.+) \(Gäste-Guide, Deutsch\)$/,'$1 (guest guide, German)'],[/^Gäste-Guides (\d{4})$/,'Guest guides $1'],[/^Antippen für Details, Telefon und Link\. Ändern und speichern macht den Eintrag zu eurem eigenen\. (.*)$/,(m,a)=>'Tap for details, phone and link. Editing and saving makes the entry your own. '+a.replace(/^Quelle /,'Source ').replace(/, Stand /,', as of ')],[/^\(leer\)$/,'(empty)']);
 
 // ---- Englisch für alles: Wörterbuch (I18N), Inhalte (EN_C aus feeds/en.enc + feeds/en-tag.json), Regeln (I18R). 19.12.2026 ----
 // Text wird pro Zeile übersetzt; Zeilen mit „ · “ teilweise, „Label: a, b“ teilweise. Eingabefelder (Formulare) bleiben im Original.
@@ -3146,15 +3186,15 @@ async function enLoad(){if(LANG!=='en'||EN_CL===2||(EN_CL===1&&!FKEY))return;EN_
 function trEN(s){if(!s)return s;const l=LANG;LANG='en';try{return trC(s)}finally{LANG=l}}
 /*EN-END*/
 const TR_SKIP=/^(SCRIPT|STYLE|TEXTAREA|PRE|CODE|INPUT)$/;
-function trEl(el){for(const a of ['placeholder','aria-label','title','data-l','label']){const v=el.getAttribute(a);if(v){const r=trStr(v);if(r!=null)el.setAttribute(a,r)}}}
+function trEl(el){for(const a of ['placeholder','aria-label','title','data-l','label']){const v=el.getAttribute(a);if(v){let r=null;try{r=trStr(v)}catch(e){}if(r!=null)el.setAttribute(a,r)}}}
 function trTree(root){if(LANG!=='en'||!root)return;
   if(root.nodeType===3){const p=root.parentElement;if(p&&!TR_SKIP.test(p.tagName)&&!p.closest('[data-notr]'))trText(root);return}
   if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.tagName)||root.closest('[data-notr]'))return;
   trEl(root);if(/^(TEXTAREA|PRE|CODE)$/.test(root.tagName))return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(n.nodeType===1){if(n.hasAttribute('data-notr')||/^(SCRIPT|STYLE)$/.test(n.tagName))return NodeFilter.FILTER_REJECT;if(/^(TEXTAREA|PRE|CODE)$/.test(n.tagName)){trEl(n);return NodeFilter.FILTER_REJECT}}return NodeFilter.FILTER_ACCEPT}});
   let n;while(n=w.nextNode()){if(n.nodeType===1)trEl(n);else trText(n)}}
-function trText(n){const r=trStr(n.data);if(r==null||r===n.data)return;const p=n.parentElement;if(p&&p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);n.data=r}
-new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms)for(const n of m.addedNodes)trTree(n)}).observe(document.body,{childList:true,subtree:true});
+function trText(n){let r;try{r=trStr(n.data)}catch(e){return}if(r==null||r===n.data)return;const p=n.parentElement;if(p&&p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);n.data=r}
+new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms)for(const n of m.addedNodes){try{trTree(n)}catch(e){}}}).observe(document.body,{childList:true,subtree:true});
 function loadLang(){let l='de';try{l=localStorage.getItem('lang:'+((user&&user.email)||''))||localStorage.getItem('lang')||'de'}catch(e){}LANG=l==='en'?'en':'de';document.documentElement.lang=LANG}
 function setLang(l){LANG=l==='en'?'en':'de';try{localStorage.setItem('lang:'+((user&&user.email)||''),LANG);localStorage.setItem('lang',LANG)}catch(e){}document.documentElement.lang=LANG;const m=$('#main');if(m)m.dataset.view='';render();trTree(document.body);enLoad()}
 function langBtns(){return `<div class="lng" role="group" aria-label="Sprache / Language">${[['de','DE'],['en','EN']].map(([v,t])=>`<button type="button" data-lang="${v}" aria-pressed="${LANG===v}"${LANG===v?' class="on"':''}>${t}</button>`).join('')}</div>`}
@@ -3823,7 +3863,7 @@ function renderWebcams(){
   const c=CAMS[camOn]||CAMS[0];
   return `<div class="head" id="lvRoot"><div><h2>Webcams</h2><p class="lead">Wie sieht es gerade aus? Praktisch für Gäste, die wissen wollen, ob der Uetliberg über dem Nebel liegt oder ob man die Alpen sieht.</p></div></div>
   ${camBar('zh','Zürich & Ausflüge')}${camBar('ski','Skigebiete')}
-  <section class="box" style="margin-top:6px"><h3><span data-notr>${esc(c.n)}</span> <span class="hint"><span data-notr>${esc(c.d)}</span> · ${lvLink('Gross öffnen',c.o||c.u)}</span></h3>
+  <section class="box" style="margin-top:6px"><h3><span data-notr>${esc(c.n)}</span> <span class="hint"><span data-notr>${esc(trC(c.d))}</span> · ${lvLink('Gross öffnen',c.o||c.u)}</span></h3>
    <iframe class="camf" src="${esc(c.u)}" title="Webcam ${esc(c.n)}" loading="lazy" referrerpolicy="${c.yt?'strict-origin-when-cross-origin':'no-referrer'}"${c.yt?' allow="autoplay; encrypted-media; picture-in-picture; fullscreen"':''} allowfullscreen></iframe>
    <p class="hint" style="margin:8px 0 0">360°-Livebilder von Roundshot, Hoch-Ybrig von Feratel, Rheinfall als Livestream auf YouTube. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Schnee und offene Anlagen: Bereich „Ski & Bergbahnen“.</p></section>${statusLine()}`;
 }

@@ -1728,8 +1728,10 @@ let TMSG='';function setTm(t){TMSG=t;const e=$('#tmI');if(e)e.textContent=t}
 function setIm(t){IMSG=t;const e=$('#imI');if(e)e.textContent=t}
 const nmKey=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
 const NMF={amenities:'name',restaurants:'name',reiseziele:'ziel',shopping:'name',familie:'name',gepaeck:'name',signaturen:'name',touren:'name',outlook:'titel'};
-function mergeD(k){const f=NMF[k],ids=new Set(FS[k].map(x=>x._id)),nm=new Set(f?FS[k].map(x=>nmKey(x[f])).filter(Boolean):[]);
-  D[k]=FS[k].concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
+function mergeD(k){const f=NMF[k],vr={};for(const x of FEED[k])if(x.vorrang)vr[x._id]=Date.parse(x.vorrang)||0;
+  // Feed-Eintrag mit „vorrang“ (Korrektur von Moritz) schlägt ältere eigene Versionen des Teams
+  const L=FS[k].filter(x=>!(vr[x._id]&&(+x._t||0)<vr[x._id])),ids=new Set(L.map(x=>x._id)),nm=new Set(f?L.map(x=>nmKey(x[f])).filter(Boolean):[]);
+  D[k]=L.concat(FEED[k].filter(x=>!ids.has(x._id)&&!(f&&nm.has(nmKey(x[f])))))}
 async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B64(key),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:B64(j.iv)},ck,B64(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
 async function loadFeeds(){fxBusy(1);try{await loadFeeds0()}finally{fxBusy(-1);NF.feeds=(user&&user.email)||'';nfSoon()}}
 async function loadFeeds0(){

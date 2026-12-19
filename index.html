@@ -719,7 +719,15 @@ dialog.abd{width:min(760px,96vw)}
 .wrRes span{font-size:1.25rem;opacity:.75}.wrRes b{font-size:2.1rem;font-weight:600}
 .wrTab{width:100%;border-collapse:collapse}.wrTab th{text-align:left;font-weight:500;opacity:.7;padding:4px 0}
 .wrTab td{padding:6px 0;border-top:1px solid var(--line)}.wrTab td:last-child{text-align:right;white-space:nowrap}
-</style>
+/*ZBC-START*/.zbFa{position:relative}.zbX{position:absolute;right:10px;top:4px;font-size:1.3rem}
+.zbQ{font-size:.85rem;margin:-2px 0 8px}
+.zbList{display:grid;gap:6px;margin-top:10px}
+label.zbOpt{display:flex;flex-direction:row;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:3px;cursor:pointer;margin:0}
+.zbOpt.on{border-color:var(--gold,#c9a66b);background:rgba(201,166,107,.08)}
+.zbOpt input[type=radio]{width:16px;height:16px;min-height:0;margin:4px 0 0;padding:0;flex:none;box-shadow:none}
+.zbZ{flex:1}
+.zbMore{font-size:.85rem;text-align:center}.zbErr{color:#a33}
+/*ZBC-END*/</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -899,7 +907,7 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner'],['waehrung','Währungsrechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','waehrung','suche','tram','flug','ski','webcams','notfall','infoblatt','standards','wetterlive','eingang','arrival'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner'],['waehrung','Währungsrechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt'],['zugblatt','Zugverbindung (Gäste)']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','waehrung','suche','tram','flug','ski','webcams','notfall','infoblatt','zugblatt','standards','wetterlive','eingang','arrival'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
@@ -1626,10 +1634,11 @@ function render(){
   if(k==='infoblatt'&&m.dataset.view==='infoblatt'&&$('#ibF')&&m.dataset.ibn===ibN())return;
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
   if(k==='waehrung'&&m.dataset.view==='waehrung'&&$('#wrF'))return;
+  if(k==='zugblatt'&&m.dataset.view==='zugblatt'&&$('#zbF'))return;
   if(k==='arrival'&&m.dataset.view==='arrival'&&$('#asF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='waehrung'?renderWaehrung():k==='arrival'?renderArrival():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='waehrung'?renderWaehrung():k==='zugblatt'?zbRender():k==='arrival'?renderArrival():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
@@ -1638,6 +1647,7 @@ function render(){
   if(k==='notfall'){ntBind(m);return}
   if(k==='standards'){trnBind(m);return}
   if(k==='infoblatt'){ibBind(m);return}
+  if(k==='zugblatt'){zbBind(m);return}
   if(k==='daten'){bindDaten();return}
   if(k==='eingang'){bindEingang(m);return}
   if(k==='karte'){bindKarte();return}
@@ -2770,6 +2780,237 @@ function bindWaehrung(){
   $('#wrNeu').onclick=()=>{wrLaden(true);wrZeigen()};
   wrZeigen()}
 
+/*ZB-START*/
+// ---- Zugverbindung für Gäste (Wunsch Moritz 19.12.2026): Verbindung aus dem SBB-Fahrplan (transport.opendata.ch) als A4-Blatt ----
+// Kein Speichern in der Datenbank. Gastname und Notiz bleiben nur in diesem Fenster. Sprache des Blatts und Häkchen im Browser (localStorage zb:opt).
+// Umsteige-Plan = schematische Zeichnung der Gleise (Ankunft/Abfahrt), keine echte Bahnhofkarte. Für Zürich HB und Flughafen feste Hinweise, wo die Gleise liegen.
+const ZB={lang:'en',karte:true,logo:true,name:'',note:'',fahrten:[],k:1,np:1,timer:0,ac:0,acq:''};
+(function(){try{const o=JSON.parse(localStorage.getItem('zb:opt')||'{}');if(o.lang)ZB.lang=o.lang;if(o.karte!=null)ZB.karte=!!o.karte;if(o.logo!=null)ZB.logo=!!o.logo}catch(e){}})();
+function zbOptSave(){try{localStorage.setItem('zb:opt',JSON.stringify({lang:ZB.lang,karte:ZB.karte,logo:ZB.logo}))}catch(e){}}
+const ZB_HOTEL_HALT='Zürich, Stockerstrasse';
+function zbNow(){const d=new Date(Date.now()+15*60e3);return pad(d.getHours())+':'+pad(Math.floor(d.getMinutes()/5)*5)}
+function zbNeu(v,n,d,z){return {von:v||'Zürich HB',nach:n||'',datum:d||todayStr(),zeit:z||zbNow(),an:false,res:null,busy:0,err:'',sel:0}}
+if(!ZB.fahrten.length)ZB.fahrten.push(zbNeu());
+const zbT=s=>{const m=/T(\d\d):(\d\d)/.exec(s||'');return m?m[1]+':'+m[2]:''};
+const zbTs=s=>s?new Date(String(s).replace(/([+-]\d\d)(\d\d)$/,'$1:$2')).getTime():NaN;
+function zbDauer(s){const m=/(\d+)d(\d\d):(\d\d)/.exec(s||'');if(!m)return 0;return (+m[1])*1440+(+m[2])*60+(+m[3])}
+function zbDauerTxt(min,en){const h=Math.floor(min/60),m=min%60;return h?(h+' h'+(m?' '+m+' min':'')):m+(en?' min':' Min.')}
+function zbZug(j){if(!j)return '';const c=(j.category||'').trim(),n=String(j.number||'').replace(/^0+/,'');
+  if(c==='T')return 'Tram '+n;if(c==='B'||c==='BUS')return 'Bus '+n;if(c==='BAT'||c==='BAV')return (ZB.lang==='en'?'Boat ':'Schiff ')+n;
+  if(/^(S|SN|R|RE|IR|IC|EC|ICE|TGV|RJX|NJ|PE|EXT)$/.test(c)&&n.length<=3)return c==='S'||c==='SN'?c+n:c+' '+n;return c||n}
+function zbLegs(c){const out=[];(c.sections||[]).forEach(s=>{const a=s.departure||{},b=s.arrival||{};
+  const ort=x=>(x.station&&x.station.name)||(x.location&&x.location.name)||'';
+  const gl=x=>String((x.prognosis&&x.prognosis.platform)||x.platform||'').replace(/!$/,'');
+  if(s.journey)out.push({typ:'fahrt',zug:zbZug(s.journey),cat:s.journey.category,richtung:s.journey.to||'',op:s.journey.operator||'',
+    ab:{ort:ort(a),zeit:zbT(a.departure),ts:zbTs(a.departure),gleis:gl(a)},an:{ort:ort(b),zeit:zbT(b.arrival),ts:zbTs(b.arrival),gleis:gl(b)}});
+  else if(s.walk)out.push({typ:'fuss',min:Math.max(1,Math.round((s.walk.duration||0)/60)),von:ort(a),nach:ort(b),ab:zbT(a.departure),an:zbT(b.arrival)})});
+  return out}
+function zbInfo(c){const L=zbLegs(c),f=L.filter(x=>x.typ==='fahrt');const first=L[0],last=L[L.length-1];
+  const ab=first?(first.typ==='fahrt'?first.ab.zeit:first.ab):'',an=last?(last.typ==='fahrt'?last.an.zeit:last.an):'';
+  return {legs:L,ab,an,dauer:zbDauer(c.duration),umst:Math.max(0,f.length-1),zuege:f.map(x=>x.zug).join(', '),gleis:f[0]?f[0].ab.gleis:''}}
+async function zbSuche(i,richtung){const f=ZB.fahrten[i];if(!f||!f.von.trim()||!f.nach.trim()){f.err=L2('Bitte Von und Nach ausfüllen.','Please fill in From and To.');zbDraw();return}
+  let datum=f.datum,zeit=(typeof bkZeitNorm==='function'&&bkZeitNorm(f.zeit))||String(f.zeit||'').trim().replace('.',':'),an=f.an;
+  if(richtung&&f.res&&f.res.length){const x=richtung>0?f.res[f.res.length-1]:f.res[0];const t=richtung>0?zbTs(x.from.departure)+60e3:zbTs(x.from.departure)-60*60e3;
+    const d=new Date(t);datum=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());zeit=pad(d.getHours())+':'+pad(d.getMinutes());an=false}
+  if(!/^\d{1,2}:\d\d$/.test(zeit)){f.err=L2('Uhrzeit bitte als HH:MM eingeben.','Please enter the time as HH:MM.');zbDraw();return}
+  f.busy=1;f.err='';zbDraw();
+  const q=new URLSearchParams({from:f.von.trim(),to:f.nach.trim(),date:datum,time:zeit,limit:'6'});if(an)q.set('isArrivalTime','1');
+  try{const r=await fetch('https://transport.opendata.ch/v1/connections?'+q);if(!r.ok)throw new Error('http');const j=await r.json();
+    const cs=(j.connections||[]).filter(c=>c.sections&&c.sections.length);
+    if(!cs.length)f.err=L2('Keine Verbindung gefunden. Ort genau so wählen, wie er in der Liste vorgeschlagen wird (z. B. „Interlaken Ost“).','No connection found. Pick the place exactly as suggested in the list (e.g. "Interlaken Ost").');
+    f.res=cs;f.sel=0;if(cs.length&&!richtung&&an){f.sel=cs.length-1}
+    if(cs.length){const n=j.from&&j.from.name,m=j.to&&j.to.name;if(n)f.von=n;if(m)f.nach=m}}
+  catch(e){f.err=L2('Fahrplan nicht erreichbar. Internet prüfen und nochmals suchen.','Timetable not reachable. Check the connection and search again.')}
+  f.busy=0;zbDraw()}
+async function zbVorschlag(v){v=v.trim();if(v.length<2||v===ZB.acq)return;ZB.acq=v;
+  try{const r=await fetch('https://transport.opendata.ch/v1/locations?type=station&query='+encodeURIComponent(v));const j=await r.json();
+    const dl=$('#zbDl');if(dl)dl.innerHTML=(j.stations||[]).filter(s=>s.name).slice(0,10).map(s=>`<option value="${esc(s.name)}">`).join('')}catch(e){}}
+// Feste Hinweise zu grossen Bahnhöfen (nur wo die Lage der Gleise sicher ist)
+function zbOrtHinweis(ort,gleis,en){const n=parseInt(gleis,10);if(!ort)return '';
+  if(/^Zürich HB$/.test(ort)&&n){
+    if(n>=3&&n<=18)return en?'Platforms 3–18 are at street level in the main hall – no stairs.':'Gleise 3–18 liegen ebenerdig in der grossen Halle – ohne Treppen.';
+    if(n>=21&&n<=22)return en?'Platforms 21–22 (Sihltal-Uetliberg line, SZU) are one level below ground. Follow the signs “SZU”.':'Gleise 21–22 (SZU, Sihltal-Uetliberg) liegen ein Stockwerk unter dem Boden. Den Schildern „SZU“ folgen.';
+    if(n>=31&&n<=34)return en?'Platforms 31–34 (Löwenstrasse station) are underground, below the shopping level. Take the escalators down from the main hall.':'Gleise 31–34 (Bahnhof Löwenstrasse) liegen unterirdisch, unter dem Shopville. Mit der Rolltreppe aus der Halle hinunter.';
+    if(n>=41&&n<=44)return en?'Platforms 41–44 (Museumstrasse station) are underground. Take the escalators down from the main hall.':'Gleise 41–44 (Bahnhof Museumstrasse) liegen unterirdisch. Mit der Rolltreppe aus der Halle hinunter.'}
+  if(/^Zürich Flughafen$/.test(ort))return en?'The airport station is below the Airport Centre, between Check-in 1 and 2. Take the escalators down.':'Der Bahnhof liegt unter dem Airport Center zwischen Check-in 1 und 2. Mit der Rolltreppe hinunter.';
+  return ''}
+const zbNum=g=>{const m=/^(\d+)/.exec(g||'');return m?+m[1]:NaN};
+// Schematischer Umsteige-Plan: Gleise von oben, Ankunft dunkel, Abfahrt gold, Pfeil dazwischen
+function zbPlan(u,en){const a=u.an,b=u.ab,na=zbNum(a.gleis),nb=zbNum(b.gleis),W=640;
+  const L={arr:en?'Arrive':'Ankunft',dep:en?'Depart':'Abfahrt',pl:en?'Platform':'Gleis',same:en?'Same platform':'Gleiches Gleis',chg:en?'change':'Umsteigen'};
+  const ga=a.gleis||'?',gb=b.gleis||'?';let rows;
+  if(ga===gb)rows=[{A:1,B:1,lab:ga}];
+  else if(isFinite(na)&&isFinite(nb)&&na!==nb&&Math.abs(na-nb)<=8){const lo=Math.max(1,Math.min(na,nb)-1),hi=Math.max(na,nb)+1;rows=[];
+    for(let k=lo;k<=hi;k++)rows.push({A:k===na,B:k===nb,lab:k===na?ga:k===nb?gb:String(k)})}
+  else rows=[{A:1,lab:ga},{gap:1},{B:1,lab:gb}];
+  const isA=r=>!!r.A,isB=r=>!!r.B;
+  const rh=22,top=10,H=top*2+rows.length*rh;let s=`<svg class="pl" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">`;
+  let ya=null,yb=null;
+  rows.forEach((r,k)=>{const y=top+k*rh+rh/2;
+    if(r.gap){s+=`<text x="${W/2}" y="${y+5}" text-anchor="middle" font-size="16" fill="#b9ad98">· · ·</text>`;return}
+    const A=isA(r),B=isB(r),col=A&&B?'#8a6a3e':B?'#c9a66b':A?'#1f2a44':'#d9d2c5';
+    s+=`<text x="8" y="${y+4}" font-size="11" fill="${A||B?'#22201c':'#9b9284'}" font-weight="${A||B?600:400}">${esc(L.pl)} ${esc(r.lab)}</text>`;
+    s+=`<line x1="96" y1="${y}" x2="${W-8}" y2="${y}" stroke="${col}" stroke-width="${A||B?5:2}" stroke-linecap="round"/>`;
+    if(A){ya=y;s+=`<rect x="120" y="${y-9}" width="150" height="18" rx="9" fill="#1f2a44"/><text x="195" y="${y+4}" text-anchor="middle" font-size="11" fill="#fff">${esc(L.arr)} ${esc(a.zeit)} · ${esc(u.zugA)}</text>`}
+    if(B){yb=y;s+=`<rect x="${W-280}" y="${y-9}" width="160" height="18" rx="9" fill="#c9a66b"/><text x="${W-200}" y="${y+4}" text-anchor="middle" font-size="11" fill="#22201c">${esc(L.dep)} ${esc(b.zeit)} · ${esc(u.zugB)}</text>`}});
+  if(ya!=null&&yb!=null&&ya!==yb){const x=W/2+10;s+=`<path d="M${x} ${ya+10} L${x} ${yb-(yb>ya?12:-12)}" stroke="#8a6a3e" stroke-width="2" stroke-dasharray="4 3" fill="none"/>`;
+    const ty=yb>ya?yb-11:yb+11,dir=yb>ya?1:-1;s+=`<path d="M${x-5} ${ty-5*dir} L${x} ${ty} L${x+5} ${ty-5*dir}" stroke="#8a6a3e" stroke-width="2" fill="none"/>`}
+  return s+'</svg>'}
+function zbUmstiege(legs){const out=[];for(let i=0;i<legs.length-1;i++){const a=legs[i];if(a.typ!=='fahrt')continue;let j=i+1,fuss=null;
+    if(legs[j]&&legs[j].typ==='fuss'){fuss=legs[j];j++}const b=legs[j];if(!b||b.typ!=='fahrt')continue;
+    out.push({ort:a.an.ort,ort2:b.ab.ort,an:a.an,ab:b.ab,zugA:a.zug,zugB:b.zug,min:Math.round((b.ab.ts-a.an.ts)/60e3),fuss})}return out}
+function zbTitel(i,en){if(i===0)return ZB.fahrten.filter(f=>f.res&&f.res.length).length>1?(en?'Outward journey':'Hinfahrt'):'';
+  const f=ZB.fahrten[i],g=ZB.fahrten[0];return f.von===g.nach&&f.nach===g.von?(en?'Return journey':'Rückfahrt'):(en?'Journey '+(i+1):'Fahrt '+(i+1))}
+function zbSheet(){const en=ZB.lang==='en',loc=en?'en-GB':'de-CH';
+  const T={kick:en?'Your train journey':'Ihre Zugreise',for:en?'Prepared for':'Für',dep:en?'Departure':'Abfahrt',arr:en?'Arrival':'Ankunft',dur:en?'Duration':'Reisezeit',chg:en?'Changes':'Umsteigen',
+    direct:en?'direct':'direkt',pl:en?'Platform':'Gleis',to:en?'to':'Richtung',walk:en?'Walk':'Fussweg',chgAt:en?'Change at':'Umsteigen in',min:en?'min':'Min.',time:en?'to change':'Zeit zum Umsteigen',
+    plan:en?'Changing trains':'Umsteigen – von Gleis zu Gleis',schem:en?'Simplified view. Follow the yellow signs to your platform.':'Vereinfachte Darstellung. Den gelben Schildern zum Gleis folgen.',
+    same:en?'Same platform – simply wait on the platform.':'Gleiches Gleis – einfach auf dem Perron warten.',start:en?'Getting to your platform':'Zum Abfahrtsgleis',
+    good:en?'Good to know':'Gut zu wissen',note:en?'Note from the Concierge':'Notiz vom Concierge',
+    k1:en?'Platforms can change at short notice – please check the departure boards at the station.':'Gleise können kurzfristig ändern – bitte die Anzeigetafeln im Bahnhof beachten.',
+    k2:en?'Live times and delays: SBB Mobile app or sbb.ch.':'Aktuelle Zeiten und Verspätungen: App SBB Mobile oder sbb.ch.',
+    k3:en?'Please have a valid ticket before boarding – tickets are sold in the SBB app and at ticket machines.':'Bitte vor dem Einsteigen ein gültiges Billett lösen – in der App SBB Mobile oder am Automaten.',
+    k4:en?'Timetable as of':'Fahrplan Stand',foot:en?'We wish you a pleasant journey.':'Wir wünschen Ihnen eine angenehme Reise.'};
+  const logo=ZB.logo&&typeof BKV!=='undefined'&&BKV&&BKV.logo?`<img class="lg" src="${BKV.logo}" alt="${esc(BK_HOTEL)}">`:`<div class="lt">${esc(BK_HOTEL.toUpperCase())}</div>`;
+  const gew=ZB.fahrten.map((f,i)=>({f,i,c:f.res&&f.res[f.sel]})).filter(x=>x.c);
+  const blocks=gew.map(({f,i,c})=>{const I=zbInfo(c),dt=new Date((c.from.departure||'').slice(0,10)+'T12:00');
+    const dLab=isNaN(dt)?'':dt.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const tit=zbTitel(i,en),von=c.from.station?c.from.station.name:f.von,nach=c.to.station?c.to.station.name:f.nach;
+    let rows='';I.legs.forEach((l,k)=>{const prev=I.legs[k-1];
+      if(l.typ==='fuss'){rows+=`<li class="wk"><span class="t"></span><span class="dot w"></span><span>${esc(T.walk)} ${l.min} ${esc(T.min)}${l.nach&&l.nach!==l.von?' → '+esc(l.nach):''}</span><span></span></li>`;return}
+      if(prev&&prev.typ==='fahrt'){const m=Math.round((l.ab.ts-prev.an.ts)/60e3);rows+=`<li class="ch"><span class="t"></span><span class="dot c">⇄</span><span>${esc(T.chgAt)} ${esc(l.ab.ort)}${isFinite(m)?' · '+m+' '+esc(T.min)+' '+esc(T.time):''}</span><span></span></li>`}
+      rows+=`<li class="st"><span class="t">${esc(l.ab.zeit)}</span><span class="dot"></span><span><b>${esc(l.ab.ort)}</b></span><span class="g">${l.ab.gleis?esc(T.pl)+' <b>'+esc(l.ab.gleis)+'</b>':''}</span></li>`;
+      rows+=`<li class="ride"><span class="t"></span><span class="bar"></span><span><b class="zg">${esc(l.zug)}</b> ${esc(T.to)} ${esc(l.richtung)}${l.op&&!/^SBB$/.test(l.op)?' <span class="sm">('+esc(l.op)+')</span>':''}</span><span></span></li>`;
+      rows+=`<li class="st"><span class="t">${esc(l.an.zeit)}</span><span class="dot"></span><span><b>${esc(l.an.ort)}</b></span><span class="g">${l.an.gleis?esc(T.pl)+' <b>'+esc(l.an.gleis)+'</b>':''}</span></li>`});
+    let plan='';if(ZB.karte){const us=zbUmstiege(I.legs),f0=I.legs.find(x=>x.typ==='fahrt'),h0=f0?zbOrtHinweis(f0.ab.ort,f0.ab.gleis,en):'';
+      const parts=[];if(h0)parts.push(`<div class="pc"><h4>${esc(T.start)}: ${esc(f0.ab.ort)}, ${esc(T.pl)} ${esc(f0.ab.gleis)}</h4><p>${esc(h0)}</p></div>`);
+      us.forEach(u=>{const h=u.ort===u.ort2?zbOrtHinweis(u.ort,u.ab.gleis,en):'';const same=u.an.gleis&&u.an.gleis===u.ab.gleis;
+        parts.push(`<div class="pc"><h4>${esc(T.chgAt)} ${esc(u.ort)}${u.ort2!==u.ort?' → '+esc(u.ort2):''} <span>· ${isFinite(u.min)?u.min+' '+esc(T.min)+' '+esc(T.time):''}</span></h4>
+        <p class="pt">${esc(T.pl)} <b>${esc(u.an.gleis||'?')}</b> → ${esc(T.pl)} <b>${esc(u.ab.gleis||'?')}</b>${u.fuss?' · '+esc(T.walk)+' '+u.fuss.min+' '+esc(T.min):''}</p>
+        ${u.ort===u.ort2?zbPlan(u,en):''}${same?`<p>${esc(T.same)}</p>`:''}${h?`<p>${esc(h)}</p>`:''}</div>`)});
+      if(parts.length)plan=`<h2>${esc(T.plan)}</h2>${parts.join('')}<p class="sm">${esc(T.schem)}</p>`}
+    return `<section class="trip">${tit?`<div class="kick2">${esc(tit)}</div>`:''}<h3>${esc(von)} <span>→</span> ${esc(nach)}</h3><div class="dt">${esc(dLab)}</div>
+    <div class="sum"><div><span>${esc(T.dep)}</span><b>${esc(I.ab)}</b></div><div><span>${esc(T.arr)}</span><b>${esc(I.an)}</b></div><div><span>${esc(T.dur)}</span><b>${esc(zbDauerTxt(I.dauer,en))}</b></div><div><span>${esc(T.chg)}</span><b>${I.umst?I.umst:esc(T.direct)}</b></div></div>
+    <ul class="tl">${rows}</ul>${plan}</section>`}).join('');
+  const st=new Date().toLocaleString(loc,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  return `<!DOCTYPE html><html lang="${ZB.lang}"><head><meta charset="utf-8"><title>${esc(T.kick)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:12mm 14mm}
+*{box-sizing:border-box}
+html{font-size:calc(var(--k,1) * 14px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#fff;color:#22201c;font:300 1rem/1.4 Jost,system-ui,sans-serif}
+@media screen{body{padding:12mm 14mm}}
+header{text-align:center;margin-bottom:.8rem}
+.lg{max-height:18mm;max-width:66mm}.lt{font:500 1rem/1 Jost,sans-serif;letter-spacing:.32em;color:#8a6a3e;padding-top:2mm}
+.kick,.kick2{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#8a6a3e;margin:.8rem 0 .2rem}.kick2{margin:0 0 .15rem}
+h1{font:400 2.4rem/1.05 'Cormorant Garamond',Georgia,serif;margin:0}
+.for{font:italic 400 1.2rem 'Cormorant Garamond',Georgia,serif;color:#6b655c;margin-top:.2rem}
+.rule{width:44px;height:1px;background:#c9a66b;margin:.7rem auto 0}
+.trip{margin-top:1rem;break-inside:auto}.trip+.trip{border-top:1px solid #e8e0d2;padding-top:1rem}
+h3{font:500 1.75rem/1.1 'Cormorant Garamond',Georgia,serif;margin:0}h3 span{color:#c9a66b}
+.dt{font:italic 400 1.1rem 'Cormorant Garamond',Georgia,serif;color:#6b655c}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e3d6bf;margin:.6rem 0 .7rem;break-inside:avoid}
+.sum div{padding:.35rem .6rem}.sum div+div{border-left:1px solid #e3d6bf}.sum span{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#8a6a3e}.sum b{font:500 1.35rem 'Cormorant Garamond',Georgia,serif}
+ul{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:3.2rem 1.4rem 1fr auto;align-items:center;break-inside:avoid}
+.tl .t{font-variant-numeric:tabular-nums;font-weight:500;font-size:1.05rem}
+.tl .st{padding:.12rem 0}.tl .st b{font-weight:500}.tl .g{font-size:.9rem;white-space:nowrap}.tl .g b{font-size:1.15rem;font-weight:500;color:#1f2a44}
+.dot{width:.7rem;height:.7rem;border-radius:50%;border:2px solid #1f2a44;background:#fff;justify-self:center}
+.dot.c,.dot.w{border:0;width:auto;height:auto;color:#8a6a3e;font-size:.9rem;background:none}.dot.w::before{content:"•••";letter-spacing:-.1em}
+.bar{width:3px;height:100%;min-height:1.7rem;background:#1f2a44;justify-self:center}
+.ride{font-size:.92rem}.zg{font-weight:500;background:#f3ede3;padding:0 .35rem;border-radius:2px}
+.ch,.wk{color:#8a6a3e;font-size:.88rem;font-style:italic;padding:.25rem 0}
+h2{font:500 1.25rem/1.1 'Cormorant Garamond',Georgia,serif;color:#8a6a3e;margin:.9rem 0 .4rem;padding-bottom:.2rem;border-bottom:1px solid #e8e0d2}
+h4{font:500 1.05rem/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 .15rem}h4 span{color:#6b655c;font-weight:400}
+.pc{margin-bottom:.7rem;break-inside:avoid}.pc p{margin:.1rem 0;font-size:.88rem}.pt b{font-weight:500;color:#1f2a44}
+svg.pl{width:80%;height:auto;display:block;margin:.2rem 0 .2rem 1rem;font-family:Jost,system-ui,sans-serif}
+.sm{font-size:.8rem;color:#6b655c}
+.note{font:italic 400 1.1rem/1.35 'Cormorant Garamond',Georgia,serif;border-left:2px solid #c9a66b;padding:.1rem 0 .1rem .8rem;margin:0}
+.know{break-inside:avoid}.know li{font-size:.84rem;padding:.15rem 0 .15rem 1rem;position:relative}.know li::before{content:"◆";position:absolute;left:0;top:.25rem;font-size:.55rem;color:#c9a66b}
+footer{text-align:center;margin-top:1rem;padding-top:.6rem;border-top:1px solid #e8e0d2;break-inside:avoid}footer p{margin:0}
+.ft1{font:italic 400 1.1rem 'Cormorant Garamond',Georgia,serif}.ft2{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6a3e;margin-top:.25rem!important}
+.leer{text-align:center;color:#6b655c;font-style:italic;margin-top:3rem}
+</style></head><body>
+<header>${logo}<div class="kick">${esc(T.kick)}</div>${ZB.name.trim()?`<div class="for">${esc(T.for)} ${esc(ZB.name.trim())}</div>`:''}<div class="rule"></div></header>
+${blocks||`<p class="leer">${esc(en?'Please search and choose a connection.':'Bitte eine Verbindung suchen und auswählen.')}</p>`}
+${ZB.note.trim()?`<h2>${esc(T.note)}</h2><p class="note">${esc(ZB.note.trim())}</p>`:''}
+<div class="know"><h2>${esc(T.good)}</h2><ul><li>${esc(T.k1)}</li><li>${esc(T.k2)}</li><li>${esc(T.k3)}</li></ul><p class="sm">${esc(T.k4)} ${esc(st)} · SBB</p></div>
+<footer><p class="ft1">${esc(T.foot)}</p><p class="ft2">${esc(BK_HOTEL)} · Beethovenstrasse 21 · 8002 ${en?'Zurich':'Zürich'}</p></footer>
+</body></html>`}
+function zbFit(fr){try{const doc=fr.contentDocument;if(!doc||!doc.body)return;const ph=(297-24)*3.7795,pad=24*3.7795;let k=1;doc.documentElement.style.setProperty('--k',k);
+  const h=()=>doc.body.scrollHeight-pad;while(h()>ph&&h()<ph*1.35&&k>.8){k=Math.round((k-.03)*100)/100;doc.documentElement.style.setProperty('--k',k)}
+  ZB.k=k;ZB.np=Math.max(1,Math.ceil((h()-2)/ph));fr.style.height=Math.max(1123,doc.body.scrollHeight+4)+'px';zbScale();
+  const w=$('#zbFit');if(w)w.textContent=ZB.np>1?L2('Das Blatt hat etwa '+ZB.np+' Seiten. Ohne Umsteige-Plan oder mit weniger Fahrten wird es kürzer.','The sheet has about '+ZB.np+' pages. Without the transfer plan or with fewer journeys it gets shorter.'):k<1?L2('Schrift leicht verkleinert, damit alles auf eine A4-Seite passt.','Font slightly reduced so everything fits on one A4 page.'):L2('Passt auf eine A4-Seite.','Fits on one A4 page.')}catch(e){}}
+function zbScale(){const w=$('#zbPv'),fr=$('#zbFr');if(!w||!fr)return;const s=w.clientWidth/794,h=parseFloat(fr.style.height)||1123;fr.style.transform='scale('+s+')';w.style.height=(h*s)+'px'}
+function zbPaint(){const fr=$('#zbFr');if(!fr)return;fr.onload=()=>{const d=fr.contentDocument;zbFit(fr);if(d&&d.fonts&&d.fonts.ready)d.fonts.ready.then(()=>zbFit(fr))};fr.srcdoc=zbSheet()}
+function zbPaintSoon(){clearTimeout(ZB.timer);ZB.timer=setTimeout(zbPaint,250)}
+function zbResHtml(f,i){if(f.busy)return `<p class="hint">${L2('Fahrplan wird abgefragt …','Searching timetable …')}</p>`;
+  if(f.err)return `<p class="hint zbErr">${esc(f.err)}</p>`;if(!f.res)return '';if(!f.res.length)return '';
+  return `<div class="zbList" role="radiogroup">${f.res.map((c,k)=>{const I=zbInfo(c);return `<label class="zbOpt${k===f.sel?' on':''}"><input type="radio" name="zbS${i}" data-zbsel="${i}:${k}"${k===f.sel?' checked':''}>
+    <span class="zbZ"><b>${esc(I.ab)} – ${esc(I.an)}</b> <span class="hint">${esc(zbDauerTxt(I.dauer,LANG==='en'))} · ${I.umst?I.umst+'× '+L2('umsteigen','change'+(I.umst>1?'s':'')):L2('direkt','direct')}</span><br><span data-notr>${esc(I.zuege)}</span>${I.gleis?` <span class="hint">· ${L2('Gleis','Platform')} ${esc(I.gleis)}</span>`:''}</span></label>`}).join('')}
+    <div class="zbMore"><button type="button" class="lnk" data-zbmore="${i}:-1">${L2('Früher','Earlier')}</button> · <button type="button" class="lnk" data-zbmore="${i}:1">${L2('Später','Later')}</button></div></div>`}
+function zbRender(){const multi=ZB.fahrten.length>1;
+  return `<div class="head" id="zbRoot"><div><h2>${L2('Zugverbindung für Gäste','Train journey for guests')}</h2><p class="lead">${L2('Verbindung aus dem SBB-Fahrplan suchen, passende auswählen und als schönes A4-Blatt drucken: alle Züge, Zeiten und Gleise. Auf Wunsch mit Umsteige-Plan von Gleis zu Gleis. Nichts wird gespeichert.','Search the SBB timetable, pick a connection and print it as a neat A4 sheet: all trains, times and platforms. Optionally with a transfer plan from platform to platform. Nothing is saved.')}</p></div></div>
+  <div class="bkwrap ibwrap"><form class="bkf" id="zbF" onsubmit="return false">
+   <datalist id="zbDl"></datalist>
+   ${ZB.fahrten.map((f,i)=>`<fieldset class="pkd zbFa"><legend>${esc(multi?(zbTitel(i,LANG==='en')||L2('Hinfahrt','Outward journey')):L2('Verbindung','Connection'))}</legend>${multi?`<button type="button" class="lnk zbX" data-zbdel="${i}" aria-label="${L2('Fahrt entfernen','Remove journey')}">×</button>`:''}
+    <div class="row2"><label>${L2('Von','From')}<input data-zbf="${i}:von" list="zbDl" value="${esc(f.von)}" autocomplete="off" placeholder="Zürich HB"></label>
+     <label>${L2('Nach','To')}<input data-zbf="${i}:nach" list="zbDl" value="${esc(f.nach)}" autocomplete="off" placeholder="${L2('z. B. Interlaken Ost','e.g. Interlaken Ost')}"></label></div>
+    <div class="zbQ"><button type="button" class="lnk" data-zbq="${i}:hb">Zürich HB</button> · <button type="button" class="lnk" data-zbq="${i}:hotel">${L2('Ab Hotel (Tram Stockerstrasse)','From hotel (tram Stockerstrasse)')}</button> · <button type="button" class="lnk" data-zbq="${i}:zrh">${L2('Flughafen','Airport')}</button> · <button type="button" class="lnk" data-zbq="${i}:tausch">⇄ ${L2('Tauschen','Swap')}</button></div>
+    <div class="row2"><label>${L2('Datum','Date')}<input type="date" data-zbf="${i}:datum" value="${esc(f.datum)}"></label>
+     <label>${L2('Uhrzeit','Time')}<span class="seg"><input data-zbf="${i}:zeit" value="${esc(f.zeit)}" placeholder="HH:MM" inputmode="numeric" style="max-width:6.5em"><button type="button" class="btn${!f.an?' pri':''}" data-zban="${i}:0" aria-pressed="${!f.an}">${L2('Abfahrt','Depart')}</button><button type="button" class="btn${f.an?' pri':''}" data-zban="${i}:1" aria-pressed="${f.an}">${L2('Ankunft','Arrive')}</button></span></label></div>
+    <div class="bka"><button type="button" class="btn pri" data-zbgo="${i}">${L2('Verbindungen suchen','Search connections')}</button></div>
+    <div id="zbR${i}">${zbResHtml(f,i)}</div></fieldset>`).join('')}
+   ${ZB.fahrten.length<4?`<div><button type="button" class="btn" id="zbAdd">+ ${L2('Rückfahrt / weitere Fahrt','Return / another journey')}</button></div>`:''}
+   <div class="row2"><label>${L2('Sprache auf dem Blatt','Language on the sheet')}<span class="seg"><button type="button" class="btn${ZB.lang==='en'?' pri':''}" data-zblang="en" aria-pressed="${ZB.lang==='en'}">English</button><button type="button" class="btn${ZB.lang==='de'?' pri':''}" data-zblang="de" aria-pressed="${ZB.lang==='de'}">Deutsch</button></span></label>
+    <label>${L2('Name des Gastes (freiwillig)','Guest name (optional)')}<input id="zbName" value="${esc(ZB.name)}" placeholder="${L2('z. B. Mr. & Mrs. Smith','e.g. Mr. & Mrs. Smith')}" data-notr></label></div>
+   <fieldset class="pkd"><legend>${L2('Umsteige-Plan','Transfer plan')}</legend>
+    <label class="chk"><input type="checkbox" id="zbKarte"${ZB.karte?' checked':''}> ${L2('Plan „von Gleis zu Gleis“ mitdrucken (bei jedem Umsteigen, dazu Hinweise für Zürich HB und Flughafen)','Print the “platform to platform” plan (for every change, plus tips for Zurich HB and the airport)')}</label>
+    <p class="hint">${L2('Vereinfachte Zeichnung der Gleise mit Ankunft und Abfahrt, keine Bahnhofkarte. Ohne Häkchen stehen nur die Züge auf dem Blatt.','Simplified drawing of the platforms with arrival and departure, not a station map. Unticked, the sheet only lists the trains.')}</p></fieldset>
+   ${typeof BKV!=='undefined'&&BKV&&BKV.logo?`<label class="chk"><input type="checkbox" id="zbLogo"${ZB.logo?' checked':''}> ${L2('Logo aus dem Briefkopf oben zeigen','Show the letterhead logo at the top')}</label>`:''}
+   <label>${L2('Notiz für den Gast (freiwillig)','Note for the guest (optional)')}<textarea id="zbNote" placeholder="${ZB.lang==='en'?'e.g. Your 1st class tickets are in the envelope. Swiss Travel Pass is valid on all trains.':'z. B. Ihre Billette 1. Klasse liegen im Umschlag.'}" data-notr>${esc(ZB.note)}</textarea></label>
+   <div class="bka"><button type="button" class="btn pri" id="zbPrint">${L2('Drucken','Print')}</button><button type="button" class="btn" id="zbWin">${L2('In neuem Fenster öffnen (PDF)','Open in new window (PDF)')}</button></div>
+   <p class="hint">${L2('Quelle: SBB-Fahrplan über transport.opendata.ch. Gleise laut Fahrplan, kurzfristige Änderungen sind möglich.','Source: SBB timetable via transport.opendata.ch. Platforms as per timetable, short-notice changes are possible.')}</p>
+  </form>
+  <div class="ibside"><div class="ibpv" id="zbPv"><iframe id="zbFr" title="${L2('Vorschau Zugblatt','Preview train sheet')}" tabindex="-1"></iframe></div><p class="hint" id="zbFit" aria-live="polite"></p></div></div>`}
+function zbDraw(){const m=$('#main');if(!m||m.dataset.view!=='zugblatt')return;
+  ZB.fahrten.forEach((f,i)=>{const r=$('#zbR'+i);if(r){r.innerHTML=zbResHtml(f,i);zbBindRes(r)}
+    m.querySelectorAll(`[data-zbf^="${i}:"]`).forEach(inp=>{const k=inp.dataset.zbf.split(':')[1];if(document.activeElement!==inp&&inp.value!==f[k])inp.value=f[k]})});
+  zbPaint()}
+function zbBindRes(r){r.querySelectorAll('[data-zbsel]').forEach(x=>x.onchange=()=>{const[i,k]=x.dataset.zbsel.split(':').map(Number);ZB.fahrten[i].sel=k;
+    r.querySelectorAll('.zbOpt').forEach((o,j)=>o.classList.toggle('on',j===k));zbPaint()});
+  r.querySelectorAll('[data-zbmore]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.zbmore.split(':').map(Number);zbSuche(i,d)})}
+function zbRe(){const m=$('#main');m.innerHTML=zbRender();zbBind(m)}
+function zbBind(m){
+  m.querySelectorAll('[data-zbf]').forEach(inp=>{const[i,k]=inp.dataset.zbf.split(':');
+    inp.oninput=()=>{ZB.fahrten[+i][k]=inp.value;if((k==='von'||k==='nach')){clearTimeout(ZB.ac);ZB.ac=setTimeout(()=>zbVorschlag(inp.value),250)}};
+    inp.onchange=()=>{ZB.fahrten[+i][k]=inp.value};
+    if(k==='von'||k==='nach'||k==='zeit')inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ZB.fahrten[+i][k]=inp.value;zbSuche(+i)}}});
+  m.querySelectorAll('[data-zbq]').forEach(b=>b.onclick=()=>{const[i,q]=b.dataset.zbq.split(':'),f=ZB.fahrten[+i];
+    if(q==='tausch'){const v=f.von;f.von=f.nach;f.nach=v}else f.von=q==='hb'?'Zürich HB':q==='zrh'?'Zürich Flughafen':ZB_HOTEL_HALT;
+    f.res=null;zbRe();if(f.von&&f.nach)zbSuche(+i)});
+  m.querySelectorAll('[data-zban]').forEach(b=>b.onclick=()=>{const[i,v]=b.dataset.zban.split(':');ZB.fahrten[+i].an=v==='1';zbRe()});
+  m.querySelectorAll('[data-zbgo]').forEach(b=>b.onclick=()=>zbSuche(+b.dataset.zbgo));
+  m.querySelectorAll('[data-zbdel]').forEach(b=>b.onclick=()=>{ZB.fahrten.splice(+b.dataset.zbdel,1);if(!ZB.fahrten.length)ZB.fahrten.push(zbNeu());zbRe()});
+  const add=$('#zbAdd');if(add)add.onclick=()=>{const g=ZB.fahrten[ZB.fahrten.length-1],n=zbNeu(g.nach&&g.nach!==ZB_HOTEL_HALT?g.nach:'',g.von===ZB_HOTEL_HALT?'Zürich HB':g.von,g.datum,'17:00');ZB.fahrten.push(n);zbRe();
+    const x=m.querySelector(`[data-zbf="${ZB.fahrten.length-1}:datum"]`);if(x)x.focus()};
+  m.querySelectorAll('[data-zblang]').forEach(b=>b.onclick=()=>{ZB.lang=b.dataset.zblang;zbOptSave();zbRe()});
+  const nm=$('#zbName');nm.oninput=()=>{ZB.name=nm.value;zbPaintSoon()};
+  const nt=$('#zbNote');nt.oninput=()=>{ZB.note=nt.value;zbPaintSoon()};
+  const ka=$('#zbKarte');ka.onchange=()=>{ZB.karte=ka.checked;zbOptSave();zbPaint()};
+  const lg=$('#zbLogo');if(lg)lg.onchange=()=>{ZB.logo=lg.checked;zbOptSave();zbPaint()};
+  $('#zbPrint').onclick=()=>{const fr=$('#zbFr');try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){zbWin()}};
+  $('#zbWin').onclick=zbWin;
+  ZB.fahrten.forEach((f,i)=>{const r=$('#zbR'+i);if(r)zbBindRes(r)});
+  if(!ZB.ro&&window.ResizeObserver)ZB.ro=new ResizeObserver(()=>zbScale());if(ZB.ro){ZB.ro.disconnect();ZB.ro.observe($('#zbPv'))}
+  zbPaint()}
+function zbWin(){const h=zbSheet().replace('<html ','<html style="--k:'+ZB.k+'" ').replace('</body>','<script>window.onload=function(){var im=[].slice.call(document.images).map(function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r})});Promise.all(im.concat([document.fonts?document.fonts.ready:0])).then(function(){setTimeout(function(){window.print()},200)})}<\/script></body>');
+  const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const w=window.open(u,'_blank');
+  if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(u),60000)}
+
+/*ZB-END*/
 // ---- Taxi-Rechner: ungefähre Preise Taxi, Uber und Limousine ab/zum Hotel ----
 // Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. Die meisten Taxameter laufen weiter mit dem früheren
 // Stadtzürcher Tarif CHF 8 + 5.00/km + Warten 1.33/Min. (≈ CHF 80/h). Kontrolle: Flughafen nennt ca. CHF 65 Flughafen → Innenstadt.
@@ -2833,6 +3074,7 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
+'Zugverbindung (Gäste)':'Train journey (guests)',
 'Währungsrechner':'Currency converter',
 'Gästekartei öffnen':'Open guest file','Restaurantbestätigungen kommen dabei auch automatisch in die':'Restaurant confirmations also go automatically into',
 'Gästekartei':'Guest file',
@@ -3394,7 +3636,7 @@ document.addEventListener('change',e=>{
 // Ein Feld oben in der Seitenleiste durchsucht alle Bereiche gleichzeitig, auch die im Browser entschlüsselten Feeds.
 const GS={q:'',back:'start'};
 const gsN=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
-const GS_PAGES=[['waehrung','Währungsrechner','Währung Währungsrechner Wechselkurs Kurs Devisen Geld wechseln umrechnen Euro Dollar Pfund Dirham Yuan Yen Currency exchange'],['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
+const GS_PAGES=[['zugblatt','Zugverbindung (Gäste)','Zug Zugverbindung SBB Fahrplan Gleis Umsteigen drucken Blatt Bahn Reise Train connection platform print sheet'],['waehrung','Währungsrechner','Währung Währungsrechner Wechselkurs Kurs Devisen Geld wechseln umrechnen Euro Dollar Pfund Dirham Yuan Yen Currency exchange'],['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
 function gsTitle(k,x){
   if(k==='gaeste')return gkVoll(x);
   if(k==='limousinen')return [x.gast||'Fahrt',x.service].filter(Boolean).join(' · ');

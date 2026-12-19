@@ -852,7 +852,7 @@ function cell(k,fd,v){
   if(fd[0]==='telefon'&&v){const t=String(v).replace(/[^+\d]/g,'');return `<a href="tel:${esc(t)}" onclick="event.stopPropagation()" class="nw">${esc(v)}</a>`}
   if(fd[0]==='flug'&&v)return flightLink(v);
   if(fd[0]==='status'){const c={Bestätigt:'g',Erledigt:'g',Storniert:'r',Unterwegs:'b',Anfrage:'y',Offen:'y',Angefragt:'y',Gebucht:'b',Warteliste:'y',Tickets:'g','Wenige Tickets':'y',Ausverkauft:'r','Restkarten Abendkasse':'y',Kontingent:'b','Eintritt frei':'g'}[v]||'';return v?`<span class="pill ${c}">${esc(v)}</span>`:''}
-  if(ty==='textarea'){const s=String(v||'');return esc(s.length>90?s.slice(0,90)+' …':s)}
+  if(ty==='textarea'){const s=trC(String(v||''));return esc(s.length>90?s.slice(0,90)+' …':s)}
   return esc(v);
 }
 function rows(k){
@@ -1214,7 +1214,7 @@ function wxStage(big){
       <div class="wxtx">${esc(wxTxt(code,day))}</div>
       ${dm?'':`<div class="wxsub">${wxL('Gefühlt','Feels like')} ${wxDeg(c.feel)} · ${wxL('Heute','Today')} ${wxDeg(t0.min)} ${wxL('bis','to')} ${wxDeg(t0.max)}</div>`}</div>
       ${nc?`<div class="wxnc">${nc}</div>`:''}`}
-  else{const o=wxOld();inner=`<div class="wxnow"><div class="wxk">Zürich</div><div class="wxtx">${WX.err?esc(WX.err):wxL('Lädt das Live-Wetter …','Loading live weather …')}</div>${o.line?`<div class="wxsub">${esc(o.line)}</div>`:''}</div>`}
+  else{const o=wxOld();inner=`<div class="wxnow"><div class="wxk">Zürich</div><div class="wxtx">${WX.err?esc(WX.err):wxL('Lädt das Live-Wetter …','Loading live weather …')}</div>${o.line?`<div class="wxsub">${esc(trC(o.line))}</div>`:''}</div>`}
   return `<div class="wxst${pal.dk?' wxdk':''}${big?' wxlg':''}" data-notr><div class="wxsc" aria-hidden="true"></div><div class="wxveil"></div>${inner}</div>`}
 function wxFacts(d,full){
   const c=d.cur,t0=d.days[0]||{};
@@ -1713,6 +1713,12 @@ async function decryptJson(j,key){const ck=await crypto.subtle.importKey('raw',B
 async function loadFeeds(){fxBusy(1);try{await loadFeeds0()}finally{fxBusy(-1);NF.feeds=(user&&user.email)||'';nfSoon()}}
 async function loadFeeds0(){
   if(!user)return;
+  await enLoad();
+  await enLoad();
+  await enLoad();
+  await enLoad();
+  await enLoad();
+  await enLoad();
   const put=(k,o)=>{FEED[k]=(o&&Array.isArray(o.eintraege)?o.eintraege:[]).map(x=>({...x,_feed:1,_id:'feed-'+(x._id||Math.random().toString(36).slice(2))}));if(o&&o.stand&&(!FEED_STAND||o.stand>FEED_STAND))FEED_STAND=o.stand;mergeD(k)};
   for(const k of FEEDS_PLAIN){try{const r=await fetch('feeds/'+k+'.json?t='+Date.now(),{cache:'no-store'});if(r.ok)put(k,await r.json())}catch(e){}}
   if(FKEY)for(const k of FEEDS_ENC){try{const r=await fetch('feeds/'+k+'.enc?t='+Date.now(),{cache:'no-store'});if(r.ok)put(k,await decryptJson(await r.json(),FKEY))}catch(e){}}
@@ -2159,9 +2165,9 @@ function bkKalEintraege(){
     if(rk){const info=hb?zug(BK.zug2,BK.gleis2):BK.flug2.trim();E.push(mk('Anreise',info||ort2,BK.datum2,BK.zeit2,ort2,HOT,30,info?[(hb?'Train: ':'Flight: ')+info]:[]))}}
   return E}
 function bkKalHtml(){const E=bkKalEintraege();
-  return E.map((x,i)=>`<div class="bkk1"><div class="hint">${x.start?esc(bkDatumBrief(x.d)+', '+x.z+' ('+x.dauer+' Min.)'):'Datum und Uhrzeit fehlen'}</div><div style="font-weight:600;word-break:break-word">${esc(x.titel)}</div>
-   <div class="bka" style="margin-top:6px"><button class="btn sm" type="button" data-kal="titel" data-i="${i}">Titel kopieren</button><button class="btn sm" type="button" data-kal="ol" data-i="${i}">Im Outlook-Kalender öffnen</button></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:10px 0">')
-   +`<div class="bka"><button class="btn" type="button" data-kal="ics">${E.length>1?'Beide Termine als .ics':'Termin als .ics'}</button></div>`}
+  return E.map((x,i)=>`<div class="bkk1"><div class="hint">${x.start?esc(bkDatumBrief(x.d)+', '+x.z+' ('+x.dauer+' Min.)'):trC('Datum und Uhrzeit fehlen')}</div><div style="font-weight:600;word-break:break-word">${esc(x.titel)}</div>
+   <div class="bka" style="margin-top:6px"><button class="btn sm" type="button" data-kal="titel" data-i="${i}">${trC('Titel kopieren')}</button><button class="btn sm" type="button" data-kal="ol" data-i="${i}">${trC('Im Outlook-Kalender öffnen')}</button></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:10px 0">')
+   +`<div class="bka"><button class="btn" type="button" data-kal="ics">${trC(trC(trC(trC(trC(trC(E.length>1?'Beide Termine als .ics':'Termin als .ics'))))))}</button></div>`}
 function bkIcs(E){const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),e=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
   const fold=l=>{const o=[];while(l.length>73){o.push(l.slice(0,73));l=' '+l.slice(73)}o.push(l);return o.join('\r\n')};
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chez Moritz//Concierge//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
@@ -2774,10 +2780,158 @@ const PK_EN=[['Über 1 kg geht nicht als Brief. Bitte „Paket“ wählen.','Ove
  ['(günstiger für kleine Waren)','(cheaper for small goods)'],['(Brief bis 2 cm)','(letter up to 2 cm)'],['Standardbrief International','International standard letter'],['Grossbrief International','International large letter'],['Maxibrief International','International maxi letter'],['Kleinwaren International','International small goods'],['Standardbrief','Standard letter'],['Midibrief','Midi letter'],['Grossbrief','Large letter'],['Volumenbrief','Bulky letter'],['Einschreiben','Registered'],['Sperrgut','bulky goods'],['Samstagzustellung','Saturday delivery'],['Signatur','Signature'],['nächster Werktag, mit Unterschrift','next working day, with signature'],['nächster Werktag','next working day'],['innert 3 Werktagen','within 3 working days'],['2 Werktage','2 working days'],['Expresszustellung über Nacht','overnight express'],['je nach Land','depends on the country'],['mit Sendungsnummer','with tracking number'],['mit Unterschrift','with signature'],['bis ','up to '],[' g)',' g)']];
 function TP(s){if(LANG!=='en'||!s)return s;let r=s;for(const[a,b]of PK_EN)r=r.split(a).join(b);return r}
 function T(s){if(LANG!=='en')return s;const t=String(s).trim();if(Object.prototype.hasOwnProperty.call(I18N,t))return I18N[t];return t}
-function trStr(s){if(LANG!=='en')return null;const t=s.replace(/\s+/g,' ').trim();if(!t||t.length>420||!/[A-Za-zÄÖÜäöü]/.test(t))return null;
-  if(Object.prototype.hasOwnProperty.call(I18N,t)){const r=I18N[t];return r===t?null:s.replace(s.trim(),r)}
-  for(const[re,f]of I18R)if(re.test(t)){const r=t.replace(re,f);return r===t?null:s.replace(s.trim(),r)}
+/*EN-START*/
+// Zusätzliche englische Texte der Oberfläche (19.12.2026). Ergänzt I18N/I18R aus i18n_block.js.
+Object.assign(I18N,{
+// Restaurants: Ambiente / Stark bei
+'Ambiente':'Ambience','Stark bei':'Known for','Tipp':'Tip','Achtung':'Note',
+'Angesagt':'Trendy','Zwanglos':'Casual','Gehoben':'Upscale','Historisch':'Historic','Romantisch':'Romantic','Ruhig':'Quiet','Gemütlich':'Cosy',
+'Bierauswahl':'Beer selection','Dachterrasse':'Roof terrace','Kaffee':'Coffee','Kamin':'Fireplace','Live-Musik':'Live music','Privater Raum':'Private room','Sport am TV':'Sports on TV','Tee':'Tea','Weinkarte':'Wine list',
+'Abends besser reservieren.':'Better to book for the evening.','Mittags besser reservieren.':'Better to book for lunch.','Terrasse / See':'Terrace / lake',
+// Filter und Labels
+'Sort':'Sort','Priority':'Priority','Responsible':'Responsible','Name':'Name','alle':'all','Fahrzeit from Zürich':'Travel time from Zurich','Fahrzeit ab Zürich':'Travel time from Zurich',
+'Kurz auf der Übersicht (freiwillig)':'Short text on the overview (optional)','und':'and','oder':'or','Gast:':'Guest:','Zürich':'Zurich','Park Hyatt Zürich':'Park Hyatt Zurich',
+// Übersicht
+'ÖV-Meldungen':'Public transport alerts','ÖV Zürich':'Public transport Zurich','Störungsmeldungen gerade nicht abrufbar. ZVV und SBB direkt prüfen.':'Disruption alerts not available right now. Check ZVV and SBB directly.','Weihnachtsmütze':'Christmas hat',
+'Antippen für Details, Telefon und Link. Ändern und speichern macht den Eintrag zu eurem eigenen. Quelle hyatt.com, Stand 13.12.2026.':'Tap for details, phone and link. Editing and saving makes the entry your own. Source hyatt.com, as of 13.12.2026.',
+// Notfall
+'Notrufnummern, Ärzte, Apotheken, Spitäler und Botschaften auf einen Blick. Auf dem Handy direkt antippen zum Anrufen.':'Emergency numbers, doctors, pharmacies, hospitals and embassies at a glance. Tap directly on a mobile phone to call.',
+'Sanität / Ambulanz':'Ambulance','Diebstahl mit Gefahr, Gewalt, Verkehrsunfall':'Theft with danger, violence, traffic accident','Europäischer Notruf':'European emergency number','Funktioniert von jedem Handy, auch ausländische SIM':'Works from any mobile phone, including foreign SIM cards','Luftrettung, Unfall in den Bergen':'Air rescue, accident in the mountains',
+'Wenn es nicht lebensbedrohlich ist, zuerst Ärztefon anrufen: Die Fachleute sagen, wohin der Gast gehen soll, und vermitteln auch Zahnärzte und Hausbesuche.':'If it is not life-threatening, call Ärztefon first: the specialists say where the guest should go and also arrange dentists and home visits.',
+'Ärztliche Beratung und Vermittlung von Notfallärzten, kostenlos':'Medical advice and referral to emergency doctors, free of charge','Gleiche Nummer wie Ärztefon, vermittelt den diensthabenden Zahnarzt':'Same number as Ärztefon, refers to the dentist on duty','Notfallpraxis ohne Termin, im HB':'Walk-in emergency practice, at the main station',
+'Täglich 7–21 Uhr, auch an Feiertagen':'Daily 7–21, also on public holidays','Zahn-Notfall ohne Termin für Erwachsene (Unfall, Blutung, Schwellung)':'Dental emergencies without appointment for adults (accident, bleeding, swelling)','Mo–Fr 8–16 Uhr, sonst Ärztefon':'Mon–Fri 8–16, otherwise Ärztefon','Nachts über USZ-Notfall':'At night via the USZ emergency department',
+'Rund um die Uhr offen ist die Bellevue Apotheke. Die Apotheke im HB hat lange, aber nicht durchgehend offen.':'The Bellevue pharmacy is open around the clock. The pharmacy at the main station has long but not continuous opening hours.',
+'Notfallapotheke am Bellevue, Tram 2/4/5/8/9/11/15':'Emergency pharmacy at Bellevue, tram 2/4/5/8/9/11/15','24 Stunden, 365 Tage':'24 hours, 365 days','Täglich 7–23 Uhr':'Daily 7–23','Beratung und diensthabende Apotheke in der Region (CHF 1.50/Min.)':'Advice and pharmacy on duty in the region (CHF 1.50/min.)',
+'Am nächsten beim Hotel ist die Klinik Im Park (Seestrasse). Für Kinder immer ins Kinderspital. Privatkliniken verlangen bei ausländischen Gästen oft eine Kreditkarte oder Anzahlung.':'Closest to the hotel is the Klinik Im Park (Seestrasse). For children always go to the Children’s Hospital. Private clinics often ask foreign guests for a credit card or deposit.',
+'Privatklinik, Notfall ab 16 Jahren, am nächsten beim Hotel':'Private clinic, emergency from age 16, closest to the hotel','Grösste Notfallstation, Eingang Notfall Schmelzbergstrasse 8':'Largest emergency department, emergency entrance Schmelzbergstrasse 8','Notfall für Kinder und Jugendliche (seit 2024 im Neubau Lengg)':'Emergency for children and young people (in the new Lengg building since 2024)',
+'Privatklinik mit Notfallzentrum':'Private clinic with emergency centre','Gespräch in Krisen, anonym':'Someone to talk to in a crisis, anonymous','Für Kinder und Jugendliche':'For children and young people','Psychiatrische Universitätsklinik':'Psychiatric University Hospital','Verlorene Gegenstände':'Lost items',
+'Botschaften sind in Bern, einige Länder haben zusätzlich ein Generalkonsulat in Zürich. Bei verlorenem Pass zuerst die Polizei (Verlustanzeige), dann die Vertretung anrufen. Die Hauptnummern verweisen ausserhalb der Bürozeiten meist auf den Notdienst des Landes.':'Embassies are in Bern, some countries also have a consulate general in Zurich. For a lost passport first the police (loss report), then call the embassy or consulate. Outside office hours the main numbers usually refer to the country’s emergency service.',
+'Stand der Nummern: Dezember 2026. Quellen: Kanton Zürich, Zürich Tourismus, Spitäler, EDA (Liste des diplomatischen Korps). Vor einer Fahrt zur Vertretung die Öffnungszeiten telefonisch prüfen.':'Numbers as of December 2026. Sources: Canton of Zurich, Zurich Tourism, hospitals, FDFA (list of the diplomatic corps). Check opening hours by phone before going to an embassy or consulate.',
+'Ärztefon (Kanton Zürich)':'Ärztefon (Canton of Zurich)','Zahnärztlicher Notfalldienst':'Dental emergency service','Zahnmedizin Universität Zürich (ZZM)':'Dental Medicine University of Zurich (ZZM)','Augenklinik Universitätsspital':'Eye Clinic, University Hospital','Apotheken-Notdienst Zürich':'Pharmacy emergency service Zurich',
+'Universitätsspital Zürich (USZ)':'University Hospital Zurich (USZ)','Universitäts-Kinderspital Zürich':'University Children’s Hospital Zurich','Fundbüro Stadt Zürich':'Lost property office City of Zurich','Österreich':'Austria','Türkei':'Turkey','Südkorea':'South Korea','Deutschland':'Germany','Frankreich':'France','Italien':'Italy','Spanien':'Spain','Schweiz':'Switzerland','Vereinigte Staaten':'United States','Grossbritannien':'United Kingdom','China':'China','Japan':'Japan','Indien':'India','Russland':'Russia','Saudi-Arabien':'Saudi Arabia','Vereinigte Arabische Emirate':'United Arab Emirates','Katar':'Qatar','Kuwait':'Kuwait','Brasilien':'Brazil','Kanada':'Canada','Australien':'Australia','Niederlande':'Netherlands','Belgien':'Belgium','Israel':'Israel','Ägypten':'Egypt','Griechenland':'Greece','Polen':'Poland','Schweden':'Sweden','Norwegen':'Norway','Dänemark':'Denmark','Finnland':'Finland','Portugal':'Portugal','Mexiko':'Mexico','Singapur':'Singapore','Thailand':'Thailand','Ukraine':'Ukraine','Tschechien':'Czechia','Ungarn':'Hungary','Irland':'Ireland','Luxemburg':'Luxembourg','Liechtenstein':'Liechtenstein',
+// Tram, Flug, Ski, Webcams
+'Live-Abfahrten ab der Haltestelle Stockerstrasse, gleich vor dem Haus. Wartezeit, Linie und Verspätung auf einen Blick, alle 60 Sekunden neu.':'Live departures from the Stockerstrasse stop, right in front of the hotel. Waiting time, line and delay at a glance, refreshed every 60 seconds.',
+'From Zürich, Stockerstrasse':'From Zurich, Stockerstrasse','Echtzeit, sofern die VBZ sie melden; sonst Fahrplanzeit. Quelle: ZVV/SBB-Fahrplan über transport.opendata.ch. Störungen stehen im Laufband oben.':'Real time where VBZ provides it; otherwise timetable time. Source: ZVV/SBB timetable via transport.opendata.ch. Disruptions are shown in the ticker at the top.','Gäste mit Zürich Card fahren mit Tram und Bus gratis.':'Guests with the Zurich Card travel free by tram and bus.',
+'Flugnummer eingeben, z. B. LX 318. Du siehst, ob der Flug in der Luft ist, wie weit er von Zürich entfernt ist und eine grobe Landezeit. Verspätung und Gate kommen mit einem Klick von der Flughafen-Tafel.':'Enter a flight number, e.g. LX 318. You see whether the flight is in the air, how far it is from Zurich and a rough landing time. Delay and gate come from the airport board with one click.',
+'Noch keine Flüge gemerkt. Die Liste bleibt in diesem Browser gespeichert.':'No flights saved yet. The list stays saved in this browser.','Flüge unserer Limousinen-Gäste (heute und morgen)':'Flights of our limousine guests (today and tomorrow)',
+'Live-Position: adsb.lol und adsbdb (frei, ohne Gewähr). Gate, Terminal und offizielle Verspätung gibt es kostenlos nur auf den Tafeln (avionio, Flughafen Zürich). Die Landezeit ist eine Schätzung aus Entfernung und Geschwindigkeit.':'Live position: adsb.lol and adsbdb (free, no guarantee). Gate, terminal and official delay are only available free of charge on the boards (avionio, Zurich Airport). The landing time is an estimate from distance and speed.',
+'Schnee, Neuschnee und Wetter auf rund 2000 m in den Skigebieten rund um Zürich, mit den nächsten drei Tagen. Offene Anlagen und Webcams mit einem Klick.':'Snow, fresh snow and weather at around 2000 m in the ski areas around Zurich, with the next three days. Open lifts and webcams with one click.',
+'Schneehöhe und Prognose: Wettermodell von Open-Meteo für die Höhe der Pisten (kein offizieller Pistenbericht). Offene Anlagen und Pisten melden die Bergbahnen selbst, die Links führen direkt dorthin (search.ch / MySwitzerland). Bahn-Tipp: Snow\'n\'Rail-Angebote der SBB.':'Snow depth and forecast: Open-Meteo weather model for the altitude of the slopes (not an official slope report). Open lifts and slopes are reported by the mountain railways themselves, the links go straight there (search.ch / MySwitzerland). Train tip: SBB Snow\'n\'Rail offers.',
+'Wie sieht es gerade aus? Praktisch für Gäste, die wissen wollen, ob der Uetliberg über dem Nebel liegt oder ob man die Alpen sieht.':'What does it look like right now? Handy for guests who want to know whether the Uetliberg is above the fog or whether the Alps are visible.',
+'Gross öffnen ↗':'Open large ↗','360°-Livebilder von Roundshot (Zürich Tourismus, NZZ, Rigi, Pilatus), Rheinfall von rheinfall.ch. Im Bild ziehen zum Drehen, Zeitleiste für frühere Aufnahmen. Webcams der Skigebiete: Bereich „Ski & Bergbahnen“.':'360° live images from Roundshot (Zurich Tourism, NZZ, Rigi, Pilatus), Rhine Falls from rheinfall.ch. Drag in the image to rotate, timeline for earlier shots. Webcams of the ski areas: section “Ski & mountain railways”.',
+'Blick über Stadt, See und Alpen ·':'View over city, lake and Alps ·','Opernhaus, Bellevue und See ·':'Opera house, Bellevue and lake ·','Limmat, Fraumünster, Grossmünster ·':'Limmat, Fraumünster, Grossmünster ·','Prime Tower und Kreis 5 ·':'Prime Tower and Kreis 5 ·','Rigi Kulm, 1797 m, Blick über Vierwaldstättersee und Alpen ·':'Rigi Kulm, 1797 m, view over Lake Lucerne and the Alps ·','Pilatus Kulm, 2132 m, über Luzern ·':'Pilatus Kulm, 2132 m, above Lucerne ·','Webcam Zürich West':'Webcam Zurich West',
+// Limousinen, Zürich heute, Übergabe, Arrival, Urlaub, Anfragen
+'TBA - keine Information erhalten':'TBA - no information received','Flughafen ZRH':'Zurich Airport (ZRH)','S-Klasse':'S-Class','V-Klasse':'V-Class',
+'Noch keine eigenen Ergänzungen. Mit „+ Neu“ etwas für heute ergänzen.':'No team additions yet. Add something for today with “+ New”.',
+'Anreiseliste hochladen, die Seite zieht nur die Gästenamen heraus. Daraus wird eine Seite für die Tasche der Bellboys, damit sie jeden Gast mit Namen begrüssen können.':'Upload the arrivals list, the page only extracts the guest names. It becomes a page for the bellboys’ pocket so they can greet every guest by name.',
+'wählen und die Datei hier hochladen (PDF geht nur, wenn es Text enthält). Die Liste bleibt nur in diesem Browserfenster und wird nirgends gespeichert.':'and upload the file here (PDF only works if it contains text). The list stays only in this browser window and is not saved anywhere.',
+'Datei wählen':'Choose file','oder hierher ziehen':'or drag it here','Namen (eine Zeile pro Gast: Nachname, Vorname, Anrede [VIP])':'Names (one line per guest: last name, first name, title [VIP])',
+'Städtetrip (Dublin)':'City trip (Dublin)','Freiwunsch, kein Urlaubstag':'Day-off request, not a holiday day',
+'Die Aufgabenliste für Gästewünsche: wer wollte was, bis wann, wer übernimmt. Mit dem Haken ist es erledigt.':'The task list for guest requests: who wanted what, by when, who takes it. Tick it and it is done.',
+// Shopping, Kontakte, Gepäck, Öffnungszeiten, Amenities, Taxi
+'24 h geöffnet':'Open 24 h',
+'Amenities des Hotels: Check-in, Restaurants und Bars, Spa, Parking, Haustiere und mehr. Kurzfassung auf der Übersicht.':'Hotel amenities: check-in, restaurants and bars, spa, parking, pets and more. Short version on the overview.',
+'Vorschläge von der offiziellen Hotel-Website (Markierung „auto“). Was dort fehlt, steht als „intern prüfen“. Wer einen Eintrag ändert und speichert, macht ihn zu unserem eigenen; „Zurücksetzen“ holt den Vorschlag zurück.':'Suggestions from the official hotel website (marked “auto”). What is missing there is marked “check internally”. Whoever edits and saves an entry makes it our own; “Reset” brings back the suggestion.',
+'Hotel ↔ Flughafen Zürich':'Hotel ↔ Zurich Airport','Flughafen Zürich':'Zurich Airport','Hauptbahnhof':'Main station',
+// Baukasten
+'„Titel kopieren“ und in Outlook beim neuen Termin einfügen. „Im Outlook-Kalender öffnen“ legt den Termin mit Titel, Zeit und Details vor, dort nur noch den Kalender „Limousinen and Taxis“ wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'“Copy title” and paste it into a new Outlook event. “Open in Outlook calendar” prepares the event with title, time and details, just pick the calendar “Limousinen and Taxis” and save. The .ics file opens in Outlook on the PC with a double-click.',
+'e.g. Taxi Zürich AG':'e.g. Taxi Zurich AG',
+// Infoblatt
+'Ein schönes A4-Blatt für Lobby oder Zimmer: Wetter, aktuelle Hinweise und Programm von „Zürich heute“, Concierge-Zeiten aus dem Dienstplan, Tipps und die City Map. Auswählen, Text anpassen, drucken. Events im Haus erscheinen nie auf dem Blatt.':'A nice A4 sheet for the lobby or rooms: weather, current notes and programme from “Zurich Today”, concierge hours from the roster, tips and the City Map. Select, adjust the text, print. In-house events never appear on the sheet.',
+'„Zürich heute“ wird geladen … bis dahin Events aus dem Bereich Events.':'Loading “Zurich Today” … until then events from the Events section.','Logo aus dem Briefkopf der Vorlagen oben zeigen':'Show the logo from the template letterhead at the top',
+'Concierge-Desk besetzt (aus dem Dienstplan, änderbar; leer = nicht aufs Blatt)':'Concierge desk staffed (from the roster, editable; empty = not on the sheet)','Concierge-Durchwahl auf dem Blatt (freiwillig, bleibt in diesem Browser gespeichert)':'Concierge extension on the sheet (optional, stays saved in this browser)',
+'Park Hyatt City Map als Seite 2 (Sehenswürdigkeiten)':'Park Hyatt City Map as page 2 (sights)','Rückseite mit ZVV-Netz als Seite 3':'Back with the ZVV network as page 3','City Map wird geladen …':'Loading City Map …','Vorschau Gäste-Infoblatt':'Preview guest information sheet','Wetter wird geladen (Open-Meteo) …':'Loading weather (Open-Meteo) …',
+// Standards & Training
+'Die offiziellen Forbes-Standards 2026 für Concierge und Bell & Door, mit Übersetzung und Tipps fürs Haus, dazu Selbst-Audit, Lernmodule, Rollenspiele, Checklisten und Quiz.':'The official Forbes standards 2026 for Concierge and Bell & Door, with translation and tips for our hotel, plus self-audit, learning modules, role plays, checklists and quiz.',
+'Forbes Travel Guide prüft anonym mit Audit-Bögen. Hier stehen die':'Forbes Travel Guide inspects anonymously with audit forms. Here are the','der drei Audits, die unser Team betreffen:':'of the three audits that concern our team:',
+'. Jeder Punkt hat den englischen Originaltext, eine Übersetzung und einen Tipp, wie wir ihn im Haus umsetzen.':'. Every item has the original English text, a translation and a tip on how we put it into practice in our hotel.',
+'Confidential: Die Forbes-Unterlagen sind nur für unser Team. Nicht an Gäste oder Externe weitergeben.':'Confidential: the Forbes documents are for our team only. Do not pass them on to guests or outsiders.','noch nicht gemacht':'not done yet',
+'As of: Forbes Travel Guide 2026 (Audit-Bögen Service Energizers). Übersetzungen und Tipps sind unsere eigenen. Öffentliche Quellen:':'As of: Forbes Travel Guide 2026 (audit forms Service Energizers). Translations and tips are our own. Public sources:',
+'Diese 16 Punkte stehen in den Audits für Concierge, Vorfahrt & Valet und Ankunft (Nummern unter jedem Punkt). Sie gelten für jede Person im Team, am Desk, an der Tür und am Telefon.':'These 16 items appear in the audits for Concierge, Front Drive & Valet and Arrival (numbers under each item). They apply to everyone in the team, at the desk, at the door and on the phone.',
+'Concierge: Punkte aus dem Audit „Guest Service (Concierge)“':'Concierge: items from the audit “Guest Service (Concierge)”','Dazu kommen immer die':'Always add the','. Hier stehen die Punkte, die nur für den Concierge gelten.':'. Here are the items that only apply to the concierge.',
+'Bell & Door: Punkte aus „Front Drive & Valet“ und „Arrival“':'Bell & Door: items from “Front Drive & Valet” and “Arrival”','. Hier stehen die Punkte, die nur für Tür, Gepäck und Ankunft gelten.':'. Here are the items that only apply to door, luggage and arrival.',
+'Wie der Forbes-Inspektor: jeden Punkt mit Ja, Nein oder N/A bewerten, bei Nein kurz notieren, was fehlte. Gut zum gegenseitigen Beobachten im Team. Gespeichert nur in diesem Browser.':'Like the Forbes inspector: rate every item Yes, No or N/A, for No briefly note what was missing. Good for observing each other in the team. Saved only in this browser.',
+'Was wurde geprüft? (Situation, Ort, Zeit)':'What was checked? (situation, place, time)','1. So prüft Forbes':'1. How Forbes inspects','2. Basis-Standards: Haltung und Sprache':'2. Basic standards: attitude and language','3. Ankunft am Eingang':'3. Arrival at the entrance','4. Empfang und Registrierung':'4. Reception and registration','5. Gepäck und Zimmerbegleitung':'5. Luggage and room escort','6. Concierge: Anfragen und Reaktionszeit':'6. Concierge: requests and response time','7. Concierge: Lokalwissen und Erlebnisse':'7. Concierge: local knowledge and experiences','8. Telefon und Teamarbeit':'8. Telephone and teamwork',
+'Zu dritt üben: eine Person spielt den Gast, eine das Team, eine beobachtet mit dem Selbst-Audit und gibt danach Rückmeldung. Die Sätze sind Englisch, wie am Desk.':'Practise in threes: one person plays the guest, one the team, one observes with the self-audit and gives feedback afterwards. The sentences are in English, as at the desk.',
+'Abhaken während der Schicht. Gespeichert nur in diesem Browser.':'Tick off during the shift. Saved only in this browser.',
+// Eingang, Daten, Suche
+'Vorlagen, Word-Dateien, PDFs, Fotos oder Text hier hineinlegen. Sie werden regelmässig abgeholt, aufbereitet (Gästenamen werden durch Platzhalter ersetzt) und auf die Seite gestellt. Den Stand siehst du unten. Nur für dich sichtbar.':'Drop templates, Word files, PDFs, photos or text here. They are collected regularly, prepared (guest names are replaced by placeholders) and put on the site. You can see the status below. Only visible to you.',
+'Dateien auswählen':'Choose files','auswählen':'choose','Mehrere auf einmal möglich, bis 25 MB pro Datei. Auch Strg+V für Bilder.':'Several at once possible, up to 25 MB per file. Also Ctrl+V for images.','Wohin gehört es?':'Where does it belong?','Antwort-Baukasten (Bestätigung, Brief)':'Reply builder (confirmation, letter)','PDF-Vorlage / Broschüre':'PDF template / brochure','Gäste-Infoblatt / Map':'Guest information sheet / map',
+'z. B. „Neue Bestätigung für Kronenhalle, alte ersetzen“':'e.g. “New confirmation for Kronenhalle, replace the old one”','Stattdessen Text einfügen':'Paste text instead','Text der Vorlage':'Template text','Vorlage hier einfügen':'Paste template here','z. B. Spa-Bestätigung':'e.g. spa confirmation','Rückfragen':'Questions','Der Eingang ist leer.':'The inbox is empty.',
+'Kolleginnen und Kollegen freischalten, Daten sichern und die Erstbefüllung importieren.':'Activate colleagues, back up data and import the initial data.','Freischalten und Einladung senden':'Activate and send invitation','Die Person bekommt eine E-Mail, um ihr Passwort selbst zu setzen (auch im Spam-Ordner schauen).':'The person gets an email to set their own password (also check the spam folder).','Lädt alle gemeinsamen Einträge als Datei herunter.':'Downloads all shared entries as a file.',
+'Für die Erstbefüllung: die Datei concierge-import.json auswählen. Bestehende Einträge mit gleicher Nummer werden überschrieben.':'For the initial data: choose the file concierge-import.json. Existing entries with the same number are overwritten.',
+'Oben links ins Suchfeld tippen. Gesucht wird gleichzeitig in Restaurants, Vorlagen, Touren, Kontakten, Events, Limousinen, Anfragen und allen anderen Bereichen.':'Type into the search field at the top left. It searches restaurants, templates, tours, contacts, events, limousines, requests and all other sections at once.',
+'springt von überall ins Suchfeld. Mehrere Wörter grenzen ein, z. B. „italienisch kreis 1“.':'jumps to the search field from anywhere. Several words narrow it down, e.g. “italian kreis 1”.',
+});
+const EN_MON={Januar:'January',Februar:'February','März':'March',April:'April',Mai:'May',Juni:'June',Juli:'July',August:'August',September:'September',Oktober:'October',November:'November',Dezember:'December'};
+I18R.push(
+[/^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) (\d{4})$/,(m,a,b)=>EN_MON[a]+' '+b],
+[/^(.+) \((\d+)\)$/,(m,a,n)=>{const r=trOne(a);return r!=null&&r!==a?r+' ('+n+')':m}],
+[/^(\d+) Orte, nach Entfernung zum Hotel$/,'$1 places, by distance from the hotel'],
+[/^ca\. (\d+) Min\. zu Fuss$/,'approx. $1 min. on foot'],[/^(\d+) Min\. zu Fuss$/,'$1 min. on foot'],[/^(\d+) Min\.$/,'$1 min.'],
+[/^([\d¼½¾]+) Std\. \(Auto\/Bahn\) from Zürich$/,'$1 h (car/train) from Zurich'],[/^([\d¼½¾]+) Std\. from Zürich$/,'$1 h from Zurich'],[/^ca\. ([\d.,]+) Std\.$/,'approx. $1 h'],[/^([\d.,]+) Std\.$/,'$1 h'],
+[/^(\d+) von (\d+) Ferientagen geplant$/,'$1 of $2 holiday days planned'],[/^OFF, zurück am (.+)$/,'OFF, back on $1'],
+[/^heute (\d{1,2}:\d{2})$/,'today $1'],[/^morgen (\d{1,2}:\d{2})$/,'tomorrow $1'],
+[/^(.+), Zi\. (\S+) · noch niemand$/,'$1, room $2 · nobody yet'],[/^(.+), Zi\. (\S+)$/,'$1, room $2'],
+[/^(.+) · für (.+) · (\d+) P\.$/,'$1 · for $2 · $3 pax'],
+[/^(.*\b(?:[A-Z0-9]{2}\d{1,4}|EC|IC|ICE|IR|TGV|RJX?|NJ)) aus (.+)$/,'$1 from $2'],[/^(.*\b(?:[A-Z0-9]{2}\d{1,4}|EC|IC|ICE|IR|TGV|RJX?|NJ)) nach (.+)$/,'$1 to $2'],
+[/^((?:Mr|Mrs|Ms|Dr)\.? )?([A-Z][a-zé]+(?: [A-Z][\w.'-]+)+) und ([A-Z][a-zé]+(?: [A-Z][\w.'-]+)+)$/,'$1$2 and $3'],
+[/^(\d+) Pers\.$/,'$1 pax'],[/^(\d+) grosse Koffer$/,'$1 large suitcases'],[/^(\d+) Handgepäck$/,'$1 hand luggage'],[/^(\d+) gemischtes Gepäck$/,'$1 mixed luggage'],[/^(\d+) Kindersitz\(e\)$/,'$1 child seat(s)'],[/^(\d+) Fahrzeuge$/,'$1 vehicles'],
+[/^Namensschild: (.+)$/,'Name sign: $1'],[/^Fahrer: (.+)$/,'Driver: $1'],[/^gebucht von (.+)$/,'booked by $1'],[/^Stopps: (.+)$/,'Stops: $1'],
+[/^(\d+) von (\d+) Modulen erledigt\. Der Haken wird nur in diesem Browser gespeichert\.$/,'$1 of $2 modules done. The tick is only saved in this browser.'],[/^(\d+) von (\d+)$/,'$1 of $2'],
+[/^Laut Dienstplan: (.+)\. Auf dem Blatt stehen nur die Zeiten, keine Namen\.$/,'According to the roster: $1. Only the times are on the sheet, no names.'],
+[/^Schrift für eine Seite verkleinert \((\d+) %\)\. Weniger Events oder Hinweise wählen für grössere Schrift\.$/,'Font reduced to fit one page ($1 %). Choose fewer events or notes for a larger font.'],
+[/^Follow-up: (.+)$/,(m,a)=>{const r=trOne(a);return 'Follow-up: '+(r!=null?r:a)}],
+);
+Object.assign(I18N,{'frei (Wochenende im Urlaub, zählt nicht)':'off (weekend during holiday, does not count)','Transfer vom Flughafen':'Transfer from the airport','Transfer zum Flughafen':'Transfer to the airport','Transfer vom HB':'Transfer from the main station','Transfer zum HB':'Transfer to the main station','Datum und Uhrzeit fehlen':'Date and time missing','Im Outlook-Kalender öffnen':'Open in Outlook calendar','Live from the “Zürich heute” page, updates itself.':'Live from the “Zurich Today” page, updates itself.'});
+Object.assign(I18N,{'Vertraulich: Die Forbes-Unterlagen sind nur für unser Team. Nicht an Gäste oder Externe weitergeben.':'Confidential: the Forbes documents are for our team only. Do not pass them on to guests or outsiders.','offiziellen Punkte 2026':'official items 2026','Forbes-Vertreter zu Gewichtung und Schwelle':'Forbes representative on weighting and threshold','Titel kopieren':'Copy title','Beide Termine als .ics':'Both events as .ics','Termin als .ics':'Event as .ics','Advent':'Advent','Kulinarik':'Food & drink','Show & Bühne':'Show & stage','Klassik & Oper':'Classical & opera'});
+I18R.push([/^bis (\d{1,2}\.\d{1,2}\.\d{4})$/,'until $1'],[/^ab (\d{1,2}\.\d{1,2}\.\d{4})$/,'from $1']);
+I18N['Antworten in mehreren Sprachen zum Kopieren. [Name], [Zeit] usw. vor dem Senden ersetzen.']='Replies in several languages to copy. Replace [Name], [Time] etc. before sending.';
+// Küchen (Karte/Restaurants)
+Object.assign(I18N,{'Grillrestaurant':'Grill restaurant','Sportsbar':'Sports bar','Café':'Café','Café-Bar':'Café bar','Wein':'Wine','Degustationsmenü':'Tasting menu','Bistro':'Bistro','Europäisches Bistro':'European bistro','Tatar':'Tartare','Traditionell schweizerisch':'Traditional Swiss','Balkan / Schweiz':'Balkan / Swiss','Holzofen':'Wood-fired oven','Bündner Küche':'Graubünden cuisine','Weihnachts-Pop-up':'Christmas pop-up','Shabu-Shabu':'Shabu-shabu','regional':'regional','Naturwein':'Natural wine','Peruanisch':'Peruvian','am See':'by the lake','Japanisch-nordische Fusion':'Japanese-Nordic fusion','Holzkohlegrill':'Charcoal grill','Klassiker':'Classics','Italienische Osteria':'Italian osteria','Fermentation':'Fermentation','Österreichisch':'Austrian','Schnitzel':'Schnitzel','vegetarisch':'vegetarian','Katsu':'Katsu','Sharing':'Sharing','Schweizer Brasserie':'Swiss brasserie','Dinner-Theater':'Dinner theatre','Sandwich':'Sandwich','Brunch':'Brunch','Patisserie':'Pâtisserie'});
+// Notfall-Seite: Kurztexte und Namen
+Object.assign(I18N,{'Lebensgefahr, Unfall, Bewusstlosigkeit':'Danger to life, accident, unconsciousness','Polizei':'Police','Feuerwehr':'Fire brigade','Brand, Rauch, Gas':'Fire, smoke, gas','Vergiftung, Medikamente verwechselt':'Poisoning, medication mix-up','Permanence Hauptbahnhof (Medbase)':'Permanence Main Station (Medbase)','Augen-Notfall':'Eye emergency','Psychiatrischer Notfall (USZ)':'Psychiatric emergency (USZ)','Psychische Krise, Suizidgefahr':'Mental health crisis, risk of suicide','Bellevue Apotheke':'Bellevue Pharmacy','Amavita Bahnhof Apotheke':'Amavita Station Pharmacy','Im Hauptbahnhof (Shopville)':'In the main station (Shopville)','Klinik Im Park (Hirslanden)':'Klinik Im Park (Hirslanden)','Stadtspital Zürich Triemli':'City Hospital Zurich Triemli','Stadtspital Zürich Waid':'City Hospital Zurich Waid','Notfallzentrum':'Emergency centre','Die Dargebotene Hand':'Die Dargebotene Hand (helpline 143)','Kriseninterventionszentrum (KIZ)':'Crisis Intervention Centre (KIZ)','Tox Info Suisse (Beratung)':'Tox Info Suisse (advice)','Nicht dringende Fragen zu Giften':'Non-urgent questions about poisons','Zahnmedizin Universität Zürich (ZZM)':'Dental Medicine University of Zurich (ZZM)'});
+// Letzter Durchgang 19.12.2026: kurze Texte
+Object.assign(I18N,{'Afghanisch':'Afghan','Asiatisch':'Asian','Australisch':'Australian','Georgisch':'Georgian','Indisch':'Indian','Japanisch':'Japanese','Klassisch':'Classic','Koreanisch':'Korean','Libanesisch':'Lebanese','Mexikanisch':'Mexican','Modern asiatisch':'Modern Asian','Modern japanisch':'Modern Japanese','Persisch':'Persian','Peruanisch-asiatisch':'Peruvian-Asian','Peruanisch-japanisch':'Peruvian-Japanese','Ramen':'Ramen','Schweizerisch':'Swiss','Syrisch':'Syrian','Vegetarisch':'Vegetarian','Vietnamesisch':'Vietnamese','Thailändisch':'Thai','Chinesisch':'Chinese','Italienisch':'Italian','Französisch':'French','Spanisch':'Spanish','Griechisch':'Greek','Türkisch':'Turkish','Amerikanisch':'American','Mediterran':'Mediterranean','International':'International',
+'Alles durchsuchen':'Search everything','willkommen':'welcome','Hunde willkommen':'Dogs welcome','Laufband ausblenden':'Hide ticker','138 Zimmer, davon 24 Suiten':'138 rooms, including 24 suites','Zeiten (z. B. Mo–Fr 10:30–24:00 · Sa, So 11:00–24:00)':'Hours (e.g. Mon–Fri 10:30–24:00 · Sat, Sun 11:00–24:00)',
+'Leeren':'Clear','VIP-Code mitdrucken':'Print VIP code','Lindt-Tickets anfragen':'Request Lindt tickets','Daten importieren':'Import data','Sicherung':'Backup','Sicherung herunterladen':'Download backup','Abschicken':'Send','Bitte einordnen (ich entscheide)':'Please sort it (decide for me)','Dateien hierher ziehen':'Drag files here','Touren':'Tours',
+'Bei Sonne schöner Blick, Mützen und Handschuhe mitnehmen.':'Lovely view in sunshine, bring hats and gloves.','Tram 3 bis „Römerhof“, dann mit der Dolderbahn hinauf.':'Tram 3 to “Römerhof”, then up with the Dolderbahn.','Anderer Tag':'Another day','Empfehlungen (je Absatz: erste Zeile Titel, darunter Text)':'Recommendations (per paragraph: first line title, text below)',
+'Dargebotene Hand (Krisen)':'Dargebotene Hand (crises)','SGS Swiss General Services (Limousinen)':'SGS Swiss General Services (limousines)','Tox Info (Vergiftungen)':'Tox Info (poisoning)','Land suchen':'Search country','Springen zu':'Jump to',
+'IC 8 bis Spiez, Zug nach Frutigen, Bus nach Adelboden (ca. 2 Std. 20).':'IC 8 to Spiez, train to Frutigen, bus to Adelboden (approx. 2 h 20).','Öffnungszeiten der Märkte vor der Buchung prüfen':'Check the markets’ opening hours before booking','Offene Anlagen ↗':'Open lifts ↗',
+'10 Sekunden':'10 seconds','30 Sekunden':'30 seconds','Andere Abteilungen informiert':'Other departments informed','Anfragen & Reaktionszeit':'Requests & response time','Auftreten & Sprache':'Appearance & language','Begleitung aufs Zimmer angeboten':'Escort to the room offered','Bewertung':'Rating','Empfang & Registrierung':'Reception & registration','GoAudits: Forbes Standards (Branchen-Blog)':'GoAudits: Forbes Standards (industry blog)','Lokalwissen & Erlebnisse':'Local knowledge & experiences','Regen, sechs Koffer, volle Lobby':'Rain, six suitcases, full lobby','Wurden Alternativen angeboten?':'Were alternatives offered?','Wurden gezielte Fragen gestellt (Anlass, Stil, Budget)?':'Were targeted questions asked (occasion, style, budget)?','Wurden mehrere Transportwege genannt?':'Were several transport options mentioned?',
+'Ferien':'Holiday','Urlaubswunsch':'holiday request','Zürich West':'Zurich West','Aussicht geniessen':'Enjoy the view'});
+I18R.push([/^24\s*h geöffnet$/,'Open 24 h'],[/^(.+) \(Englisch\)$/,'$1 (English)'],[/^(.+) \(Deutsch\)$/,'$1 (German)'],[/^Ferien \((.+)\)$/,(m,a)=>'Holiday ('+(trOne(a)||a)+')'],[/^\[(\w+)\] (.+)$/,(m,a,b)=>{const r=trOne(b);return r!=null&&r!==b?'['+a+'] '+r:m}],[/^(\d+) Sekunden$/,'$1 seconds'],[/^(\d+) Minuten$/,'$1 minutes']);
+I18N['Package Family Getaway']='Package Family Getaway';
+I18R.push([/^Pauschal laut unserer Vorlage: (.+)$/,'Flat rate as per our template: $1'],[/^(.+) Restaurant im oberen Stock\.$/,'$1 restaurant upstairs.']);
+
+// ---- Englisch für alles: Wörterbuch (I18N), Inhalte (EN_C aus feeds/en.enc + feeds/en-tag.json), Regeln (I18R). 19.12.2026 ----
+// Text wird pro Zeile übersetzt; Zeilen mit „ · “ teilweise, „Label: a, b“ teilweise. Eingabefelder (Formulare) bleiben im Original.
+let EN_C={},EN_CL=0;
+const trHas=(o,t)=>Object.prototype.hasOwnProperty.call(o,t);
+function trOne(t){if(trHas(I18N,t))return I18N[t];if(trHas(EN_C,t))return EN_C[t];
+  for(const[re,f]of I18R)if(re.test(t)){const r=t.replace(re,f);if(r!==t)return r}
   return null}
+function trPart(p,d){const pt=p.trim();if(!pt)return null;const q=trOne(pt);if(q!=null&&q!==pt)return q;return trParts(pt,d)}
+function trParts(t,d){d=(d||0)+1;if(d>4)return null;
+  const m=t.match(/^([^:]{2,30}): (.+)$/);if(m){const l=trOne(m[1]);if(l!=null){const w=trPart(m[2],d);return l+': '+(w!=null?w:m[2].split(', ').map(p=>{const q=trOne(p);return q==null?p:q}).join(', '))}}
+  for(const sp of [' · ',' | ',' – ',' → ']){if(!t.includes(sp))continue;let ch=0;const o=t.split(sp).map(p=>{const q=trPart(p,d);if(q!=null&&q!==p.trim()){ch=1;return q}return p});if(ch)return o.join(sp)}
+  if(t.includes(', ')){const a=t.split(', '),o=a.map(p=>trOne(p.trim()));if(o.some(q=>q!=null)&&o.every((q,i)=>q!=null||/^[\d\W]*$/.test(a[i])))return o.map((q,i)=>q!=null?q:a[i]).join(', ')}
+  return null}
+function trLine(t){let r=trOne(t);if(r==null||r===t){r=trParts(t);if(r==null)return null}
+  for(let k=0;k<3;k++){const r1=trOne(r);if(r1==null||r1===r)break;r=r1}
+  const r2=trParts(r);return r2!=null?r2:r}
+function trStr(s){if(LANG!=='en'||!s)return null;
+  if(s.trim().includes('\n')){let ch=0;const o=s.split('\n').map(l=>{const t=l.replace(/\s+/g,' ').trim();if(!t||!/[A-Za-zÄÖÜäöü]/.test(t))return l;const r=trLine(t);if(r!=null&&r!==t){ch=1;return l.replace(l.trim(),r)}return l});return ch?o.join('\n'):null}
+  const t=s.replace(/\s+/g,' ').trim();if(!t||!/[A-Za-zÄÖÜäöü]/.test(t))return null;
+  if(t.length>420&&!trHas(EN_C,t))return null;
+  const r=trLine(t);return r==null||r===t?null:s.replace(s.trim(),r)}
+function trC(s){if(LANG!=='en'||!s)return s;const r=trStr(String(s));return r==null?s:r}
+async function enLoad(){if(LANG!=='en'||EN_CL===2||(EN_CL===1&&!FKEY))return;EN_CL=FKEY?2:1;const m={};
+  try{const r=await fetch('feeds/en-tag.json?t='+Date.now(),{cache:'no-store'});if(r.ok)Object.assign(m,(await r.json()).map||{})}catch(e){}
+  if(FKEY)try{const r=await fetch('feeds/en.enc?t='+Date.now(),{cache:'no-store'});if(r.ok)Object.assign(m,(await decryptJson(await r.json(),FKEY)).map||{})}catch(e){}
+  Object.assign(EN_C,m);if(LANG==='en')trTree(document.body)}
+function trEN(s){if(!s)return s;const l=LANG;LANG='en';try{return trC(s)}finally{LANG=l}}
+/*EN-END*/
 const TR_SKIP=/^(SCRIPT|STYLE|TEXTAREA|PRE|CODE|INPUT)$/;
 function trEl(el){for(const a of ['placeholder','aria-label','title','data-l','label']){const v=el.getAttribute(a);if(v){const r=trStr(v);if(r!=null)el.setAttribute(a,r)}}}
 function trTree(root){if(LANG!=='en'||!root)return;
@@ -2789,7 +2943,7 @@ function trTree(root){if(LANG!=='en'||!root)return;
 function trText(n){const r=trStr(n.data);if(r==null||r===n.data)return;const p=n.parentElement;if(p&&p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);n.data=r}
 new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms)for(const n of m.addedNodes)trTree(n)}).observe(document.body,{childList:true,subtree:true});
 function loadLang(){let l='de';try{l=localStorage.getItem('lang:'+((user&&user.email)||''))||localStorage.getItem('lang')||'de'}catch(e){}LANG=l==='en'?'en':'de';document.documentElement.lang=LANG}
-function setLang(l){LANG=l==='en'?'en':'de';try{localStorage.setItem('lang:'+((user&&user.email)||''),LANG);localStorage.setItem('lang',LANG)}catch(e){}document.documentElement.lang=LANG;const m=$('#main');if(m)m.dataset.view='';render();trTree(document.body)}
+function setLang(l){LANG=l==='en'?'en':'de';try{localStorage.setItem('lang:'+((user&&user.email)||''),LANG);localStorage.setItem('lang',LANG)}catch(e){}document.documentElement.lang=LANG;const m=$('#main');if(m)m.dataset.view='';render();trTree(document.body);enLoad()}
 function langBtns(){return `<div class="lng" role="group" aria-label="Sprache / Language">${[['de','DE'],['en','EN']].map(([v,t])=>`<button type="button" data-lang="${v}" aria-pressed="${LANG===v}"${LANG===v?' class="on"':''}>${t}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.preventDefault();setLang(b.dataset.lang)});
 try{LANG=localStorage.getItem('lang')==='en'?'en':'de';document.documentElement.lang=LANG}catch(e){}
@@ -3624,13 +3778,13 @@ const ntTel=t=>{t=String(t||'').replace(/\s+/g,'');return /^0\d{8,}$/.test(t)?'+
 const ntMap=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 function ntTelA(t,big){return t?`<a class="ntt${big?' big':''}" href="tel:${esc(ntTel(t))}" data-notr>${esc(t)}</a>`:''}
 function ntRow(x){const[n,d,a,t,h,imp]=x;
-  return `<li class="ntr${imp?' imp':''}"><div class="ntn"><b data-notr>${esc(n)}</b><span class="hint">${esc(d)}</span>${a?`<a class="hint nta" href="${esc(ntMap(a))}" target="_blank" rel="noopener" data-notr>${esc(a)} ↗</a>`:''}</div><div class="ntc">${ntTelA(t)}${h?`<span class="hint">${esc(h)}</span>`:''}</div></li>`}
+  return `<li class="ntr${imp?' imp':''}"><div class="ntn"><b data-notr>${esc(trC(n))}</b><span class="hint">${esc(d)}</span>${a?`<a class="hint nta" href="${esc(ntMap(a))}" target="_blank" rel="noopener" data-notr>${esc(a)} ↗</a>`:''}</div><div class="ntc">${ntTelA(t)}${h?`<span class="hint">${esc(h)}</span>`:''}</div></li>`}
 function ntRender(){
   const ruf=NT_RUF.map(([n,t,d])=>`<a class="ntk" href="tel:${n}"><b data-notr>${n}</b><span>${esc(t)}</span><small>${esc(d)}</small></a>`).join('');
   const sek=NT_SEK.map(s=>`<section class="box nts" id="nt-${s.id}"><h3>${esc(s.t)}</h3>${s.d?`<p class="hint ntd">${esc(s.d)}</p>`:''}<ul class="ntl">${s.L.map(ntRow).join('')}</ul></section>`).join('');
   const bot=`<section class="box nts ntbw" id="nt-bot"><h3>Botschaften & Konsulate</h3><p class="hint ntd">Botschaften sind in Bern, einige Länder haben zusätzlich ein Generalkonsulat in Zürich. Bei verlorenem Pass zuerst die Polizei (Verlustanzeige), dann die Vertretung anrufen. Die Hauptnummern verweisen ausserhalb der Bürozeiten meist auf den Notdienst des Landes.</p>
    <div class="bar" style="margin:0 0 10px"><input id="ntq" type="search" placeholder="Land suchen …" aria-label="Land suchen" autocomplete="off"></div>
-   <div class="scroll"><table class="ntb"><thead><tr><th>Land</th><th>Ort</th><th>Adresse</th><th>Telefon</th></tr></thead><tbody>${NT_BOT.map(([l,e,o,a,t])=>`<tr data-nt="${esc((l+' '+e+' '+o).toLowerCase())}"><td><b data-notr>${esc(l)}</b>${e!==l?` <span class="hint" data-notr>${esc(e)}</span>`:''}</td><td>${o==='Zürich'?'<span class="pill evh">Zürich</span>':'<span class="pill">Bern</span>'}</td><td><a class="nta" href="${esc(ntMap(a))}" target="_blank" rel="noopener" data-notr>${esc(a)}</a></td><td class="nw">${ntTelA(t)}</td></tr>`).join('')}</tbody></table></div></section>`;
+   <div class="scroll"><table class="ntb"><thead><tr><th>Land</th><th>Ort</th><th>Adresse</th><th>Telefon</th></tr></thead><tbody>${NT_BOT.map(([l,e,o,a,t])=>`<tr data-nt="${esc((l+' '+e+' '+o).toLowerCase())}"><td><b data-notr>${esc(LANG==='en'&&e?e:l)}</b>${e!==l&&LANG!=='en'?` <span class="hint" data-notr>${esc(e)}</span>`:''}</td><td>${o==='Zürich'?'<span class="pill evh">Zürich</span>':'<span class="pill">Bern</span>'}</td><td><a class="nta" href="${esc(ntMap(a))}" target="_blank" rel="noopener" data-notr>${esc(a)}</a></td><td class="nw">${ntTelA(t)}</td></tr>`).join('')}</tbody></table></div></section>`;
   return `<div class="head" id="ntRoot"><div><h2>Notfall</h2><p class="lead">Notrufnummern, Ärzte, Apotheken, Spitäler und Botschaften auf einen Blick. Auf dem Handy direkt antippen zum Anrufen.</p></div></div>
   <div class="ntk-w">${ruf}</div>
   <nav class="ntj" aria-label="Springen zu">${NT_SEK.map(s=>`<a href="#nt-${s.id}" data-ntj>${esc(s.t)}</a>`).join('')}<a href="#nt-bot" data-ntj>Botschaften & Konsulate</a></nav>
@@ -3785,8 +3939,8 @@ function ibSheet(){
   const bisL=x=>{const b=new Date(x.bis+'T12:00');return L.until+' '+b.toLocaleDateString(en?'en-GB':'de-CH',{day:'numeric',month:'long'})};
   const logo=IB.logo&&BKV&&BKV.logo?`<img class="lg" src="${BKV.logo}" alt="${esc(BK_HOTEL)}">`:`<div class="lt">${esc(BK_HOTEL.toUpperCase())}</div>`;
   const wxH=w?`<div class="wx">${w.min!=null&&w.max!=null?`<div class="tmp">${w.min}° <span>/</span> ${w.max}°</div>`:''}<div><b>${esc(w.sum)}</b><div class="sm">${[w.pp!=null?esc(L.rain)+' '+w.pp+'%':'',w.rise?esc(L.sunrise)+' '+esc(w.rise):'',w.set?esc(L.sunset)+' '+esc(w.set):''].filter(Boolean).join(' · ')}</div>${(()=>{const c=ibConds(d),a=[];if(c.has('regen'))a.push(L.umb);if(c.has('schnee'))a.push(L.snow);else if(w.max!=null&&w.max<=3)a.push(L.cold);return a.length?`<div class="sm em">${esc(a.join(' '))}</div>`:''})()}</div></div>`:'';
-  const evRow=x=>`<li><span class="t">${esc(x.zeit&&/^\d/.test(x.zeit)?x.zeit:'')}</span><span><b>${esc(x.titel)}</b>${x._tip?` <i class="pk">◆ ${esc(L.pick)}</i>`:''}<br><span class="sm">${esc([x.ort,kat(x)].filter(Boolean).join(' · '))}</span></span></li>`;
-  const onRow=x=>`<li><b>${esc(x.titel)}</b><br><span class="sm">${esc((x._txt!=null?[x.ort,x._txt]:[x.ort,x.zeit&&/^\d/.test(x.zeit)?L.daily+' '+x.zeit:'',x.bis?bisL(x):'']).filter(Boolean).join(' · '))}</span></li>`;
+  const evRow=x=>`<li><span class="t">${esc(x.zeit&&/^\d/.test(x.zeit)?x.zeit:'')}</span><span><b>${esc(en?trEN(x.titel):x.titel)}</b>${x._tip?` <i class="pk">◆ ${esc(L.pick)}</i>`:''}<br><span class="sm">${esc((en?trEN:String)([x.ort,kat(x)].filter(Boolean).join(' · ')))}</span></span></li>`;
+  const onRow=x=>`<li><b>${esc(en?trEN(x.titel):x.titel)}</b><br><span class="sm">${esc((x._txt!=null?[x.ort,x._txt]:[x.ort,x.zeit&&/^\d/.test(x.zeit)?L.daily+' '+x.zeit:'',x.bis?bisL(x):'']).filter(Boolean).join(' · '))}</span></li>`;
   const tips=ibTipsText().split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{const[a,...r]=p.split('\n');return `<div class="tip"><h4>${esc(a)}</h4>${r.length?`<p>${esc(r.join(' '))}</p>`:''}</div>`}).join('');
   const know=[L.tram,dt.getDay()===0?L.sun:'',L.sos].filter(Boolean);
   const cmp=ibCmPages();
@@ -3859,7 +4013,7 @@ function ibPaint(){const fr=$('#ibFr');if(!fr)return;
 function ibPaintSoon(){clearTimeout(IB.timer);IB.timer=setTimeout(ibPaint,250)}
 function ibFormTips(){const t=$('#ibTips');if(t&&document.activeElement!==t)t.value=ibTipsText()}
 function ibEvList(list,s,on){if(!list.length)return `<p class="none">${on?'Keine laufenden Veranstaltungen.':'Für diesen Tag sind keine Events eingetragen.'}</p>`;
-  return `<div class="ibev">${list.map(x=>`<label class="chk"><input type="checkbox" data-ibev="${esc(x._id)}"${s.has(x._id)?' checked':''}><span><span class="t">${esc(x.zeit||'')}</span> <b data-notr>${esc(x.titel)}</b>${x._tip?' <span class="pill auto">Tipp</span>':''}<br><span class="hint" data-notr>${esc((x._txt!=null?[x.ort,x._txt]:[x.ort,x.kategorie]).filter(Boolean).join(' · '))}${on&&x.bis?' · bis '+esc(fmtD(x.bis)):''}</span></span></label>`).join('')}</div>`}
+  return `<div class="ibev">${list.map(x=>`<label class="chk"><input type="checkbox" data-ibev="${esc(x._id)}"${s.has(x._id)?' checked':''}><span><span class="t">${esc(x.zeit||'')}</span> <b>${esc(x.titel)}</b>${x._tip?' <span class="pill auto">Tipp</span>':''}<br><span class="hint">${esc((x._txt!=null?[x.ort,x._txt]:[x.ort,x.kategorie]).filter(Boolean).join(' · '))}${on&&x.bis?' · bis '+esc(fmtD(x.bis)):''}</span></span></label>`).join('')}</div>`}
 function ibRender(){
   const d=ibD(),rel=ibRel(),{day,on,zh}=ibEvents(d),s=ibSel(d),hl=ibHints(d),hs=ibHSel(d),auto=ibDeskAuto(d),segs=ibDeskSegs(d);
   if(!ibZ())ibZLoad();
@@ -3871,7 +4025,7 @@ function ibRender(){
    ${BKV&&BKV.logo?`<label class="chk"><input type="checkbox" id="ibLogo"${IB.logo?' checked':''}> Logo aus dem Briefkopf der Vorlagen oben zeigen</label>`:''}
    <label>Concierge-Desk besetzt (aus dem Dienstplan, änderbar; leer = nicht aufs Blatt)<input id="ibDesk" value="${esc(IB.desk[d]!=null?IB.desk[d]:auto)}" placeholder="z. B. 07:30 – 22:00"></label>
    <p class="hint" id="ibDeskH">${segs==null?'Für diesen Tag ist kein Concierge-Dienstplan eingetragen.':!segs.length?'Laut Dienstplan ist an diesem Tag kein Concierge im Dienst.':'Laut Dienstplan: '+esc(auto)+'. Auf dem Blatt stehen nur die Zeiten, keine Namen.'}${IB.desk[d]!=null?' <button type="button" class="lnk" id="ibDeskR">Wieder aus dem Dienstplan</button>':''}</p>
-   ${hl.length?`<fieldset class="pkd"><legend>Aktuelle Hinweise (${hl.length})</legend><div class="ibev">${hl.map(h=>`<label class="chk"><input type="checkbox" data-ibh="${h.i}"${hs.has(h.i)?' checked':''}><span data-notr>${esc(h.txt)}${h.wx?' <span class="hint">(steht schon beim Wetter)</span>':''}</span></label>`).join('')}</div></fieldset>`:''}
+   ${hl.length?`<fieldset class="pkd"><legend>Aktuelle Hinweise (${hl.length})</legend><div class="ibev">${hl.map(h=>`<label class="chk"><input type="checkbox" data-ibh="${h.i}"${hs.has(h.i)?' checked':''}><span>${esc(h.txt)}${h.wx?' <span class="hint">(steht schon beim Wetter)</span>':''}</span></label>`).join('')}</div></fieldset>`:''}
    <fieldset class="pkd"><legend>Programm (${day.length})</legend>${ibEvList(day,s)}</fieldset>
    <fieldset class="pkd"><legend>Laufende Veranstaltungen (${on.length})</legend>${ibEvList(on,s,1)}</fieldset>
    <label>Empfehlungen (je Absatz: erste Zeile Titel, darunter Text)<textarea id="ibTips" class="big" data-notr>${esc(ibTipsText())}</textarea></label>
@@ -4129,7 +4283,7 @@ function trnSave(){try{localStorage.setItem('trn:'+TRN.u,JSON.stringify(TRN.st))
 function trnSig(){return TRN_D?String(TRN_D.stand)+'·'+TRN_D.v:'0'}
 const trnEN=()=>typeof LANG!=='undefined'&&LANG==='en';
 function trnArt(a){const A=(TRN_D&&TRN_D.art&&TRN_D.art[a])||[a,''];return `<span class="tqa tqa-${esc(a)}" title="${esc(A[1])}">${esc(A[0])}</span>`}
-function trnSrc(q){return (q||[]).map(k=>{const Q=TRN_D.quellen[k];return Q?`<a href="${esc(Q[1])}" target="_blank" rel="noopener" title="${esc(Q[0])}" data-notr>[${esc(k.toUpperCase())}]</a>`:''}).join(' ')}
+function trnSrc(q){return (q||[]).map(k=>{const Q=TRN_D.quellen[k];return Q?`<a href="${esc(Q[1])}" target="_blank" rel="noopener" title="${esc(trC(Q[0]))}" data-notr>[${esc(k.toUpperCase())}]</a>`:''}).join(' ')}
 function trnLegend(){return `<div class="tqleg">${['o','p','b','h'].map(a=>`<span>${trnArt(a)} ${esc(TRN_D.art[a][1])}</span>`).join('')}</div>`}
 function trnGroup(L,row){const g={};L.forEach(x=>(g[x.g]=g[x.g]||[]).push(x));return Object.keys(g).map(k=>`<div class="dh">${esc(k)}</div><ul class="tql">${g[k].map(row).join('')}</ul>`).join('')}
 // Offizieller Punkt: Deutsch, Original englisch, Tipp fürs Haus, wo er im Audit steht
@@ -4183,7 +4337,7 @@ function trnRender(){trnLoad();
    body=`<section class="box"><h3><span>Quiz: Forbes-Standards 2026</span><span class="hint">${TRN.st.best==null?'':'Bestes Ergebnis '+TRN.st.best+' von '+D.qz.length}</span></h3><ol class="tqq">${D.qz.map(([f,A,r,e,h],i)=>{const g=a[i];return `<li><p><b>${esc(f)}</b></p><div class="tqo">${A.map((x,j)=>`<button class="btn sm${g==null?'':j===r?' ok':j===g?' no':''}" type="button" data-tqq="${i}:${j}"${g!=null?' disabled':''}>${esc(x)}</button>`).join('')}</div>${g!=null?`<p class="hint tqe">${g===r?'Richtig. ':'Nicht ganz. '}${esc(e)} ${trnArt(h)}</p>`:''}</li>`}).join('')}</ol>
    ${done?`<p class="tqr"><b>${ok} von ${D.qz.length} richtig.</b> ${ok>=D.qz.length-1?'Hervorragend, Five-Star-reif!':ok>=Math.ceil(D.qz.length*.7)?'Gut. Die falschen Fragen in den Standards nachlesen.':'Am besten die Lernmodule durchgehen und nochmals versuchen.'}</p>`:''}
    <div class="bka"><button class="btn sm" type="button" id="tqRe">Neu beginnen</button></div></section>`}
-  return head+tabs+`<div class="tqbody">${body}</div><p class="hint tqsrc">Stand: ${esc(D.stand)} (Audit-Bögen Service Energizers). Übersetzungen und Tipps sind unsere eigenen. Öffentliche Quellen: ${Object.keys(D.quellen).map(k=>`<a href="${esc(D.quellen[k][1])}" target="_blank" rel="noopener" data-notr>[${esc(k.toUpperCase())}] ${esc(D.quellen[k][0])}</a>`).join(' · ')}</p>`}
+  return head+tabs+`<div class="tqbody">${body}</div><p class="hint tqsrc">Stand: ${esc(D.stand)} (Audit-Bögen Service Energizers). Übersetzungen und Tipps sind unsere eigenen. Öffentliche Quellen: ${Object.keys(D.quellen).map(k=>`<a href="${esc(D.quellen[k][1])}" target="_blank" rel="noopener" data-notr>[${esc(k.toUpperCase())}] ${esc(trC(D.quellen[k][0]))}</a>`).join(' · ')}</p>`}
 function trnRe(m){m.innerHTML=trnRender();trnBind(m);if(typeof trTree==='function')try{trTree(m)}catch(_){}}
 function trnBind(m){m.dataset.trn=trnSig();
   m.querySelectorAll('[data-tqt]').forEach(b=>b.onclick=e=>{e.preventDefault();TRN.tab=b.dataset.tqt;trnRe(m);const r=$('#tqRoot');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start'})});
@@ -4249,7 +4403,7 @@ function zhStartBox(){
   const day=zhDay(),head=`<h3>${zhL('Zürich Heute','Zurich Today')} <a href="#heute">${zhL('Ganze Seite','Full page')}</a></h3>`;
   if(!day){
     const zh=[...(D.heute||[])].sort((a,b)=>String(b.datum||'').localeCompare(String(a.datum||'')))[0];
-    const body=zh?`<p style="margin:0"><b>${esc(zh.titel||'')}</b> <span class="hint">${fmtD(zh.datum)}</span></p><p style="white-space:pre-wrap;margin:6px 0 0;font-size:15px">${esc(String(zh.inhalt||'').slice(0,600))}</p>`
+    const body=zh?`<p style="margin:0"><b>${esc(trC(zh.titel||''))}</b> <span class="hint">${fmtD(zh.datum)}</span></p><p style="white-space:pre-wrap;margin:6px 0 0;font-size:15px">${esc(trC(String(zh.inhalt||'').slice(0,600)))}</p>`
       :`<p class="none">${ZH.err?zhL('Seite gerade nicht erreichbar.','Page not reachable right now.'):zhL('Lädt …','Loading …')}</p>`;
     return `<section class="box zhb" id="zhBox" data-notr>${head}${body}</section>`}
   const ev=day.events||[],max=7,hints=day.hints||[];
@@ -4260,7 +4414,7 @@ function zhStartBox(){
    <p class="hint zhft">${zhStand()?zhL('Stand ','As of ')+esc(zhStand()):''}</p></section>`}
 // Rahmen oben auf #heute
 function zhFrame(){zhLang();
-  return `<section class="box zhfr" data-notr><div class="zhbar"><span class="hint">${zhL('Live von der Seite „Zürich heute“, aktualisiert sich selbst.','Live from the “Zürich heute” page, updates itself.')}</span>
+  return `<section class="box zhfr" data-notr><div class="zhbar"><span class="hint">${zhL('Live von der Seite „Zürich heute“, aktualisiert sich selbst.','Live from the “Zurich Today” page, updates itself.')}</span>
    <span class="sp"></span><button class="btn sm" type="button" id="zhRel">${zhL('Neu laden','Reload')}</button><a class="btn sm" href="${ZH_URL}" target="_blank" rel="noopener">${zhL('In neuem Tab öffnen ↗','Open in new tab ↗')}</a></div>
    <iframe id="zhIf" class="zhif" src="${ZH_URL}" title="${zhL('Zürich heute','Zurich today')}" loading="eager"></iframe></section>
    <h3 class="zhown">${zhL('Eigene Ergänzungen des Teams','Team additions')}</h3>`}

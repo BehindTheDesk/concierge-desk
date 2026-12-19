@@ -1543,6 +1543,7 @@ function renderStart(){
   </div>${statusLine()}`;
 }
 function rgPdfBtns(){return `<div class="rgpdf" data-notr><span class="hint">Für Gäste zum Ausdrucken und Mitgeben, alle Ziele mit Anreise und Höhepunkten:</span><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/reiseziele-gaeste-de.enc" data-was="Gäste-PDF" data-pdfname="Ausfluege ab Zuerich.pdf">Gäste-PDF Deutsch</button><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/reiseziele-gaeste-en.enc" data-was="Guest PDF" data-pdfname="Day Trips from Zurich.pdf">Guest PDF English</button></div>`}
+function fgPdfBtns(){return `<div class="rgpdf" data-notr><span class="hint">Für Gäste zum Ausdrucken und Mitgeben, alle Familien-Ausflüge mit Anreise und Tipps:</span><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/familie-gaeste-de.enc" data-was="Gäste-PDF" data-pdfname="Kinder und Familie.pdf">Gäste-PDF Deutsch</button><button class="btn sm" type="button" data-encpdf="feeds/vorlagen/familie-gaeste-en.enc" data-was="Guest PDF" data-pdfname="Kids and Family.pdf">Guest PDF English</button></div>`}
 function renderSec(k){
   const s=S[k],st=ST[k],r=rows(k);
   const w=canW&&db;
@@ -1550,6 +1551,7 @@ function renderSec(k){
   if(k==='limousinen')h+=sgsPanel();
   if(k==='heute')h+=zhFrame();
   if(k==='reiseziele')h+=rgPdfBtns();
+  if(k==='familie')h+=fgPdfBtns();
   if(s.auto)h+=`<div class="auto ${s.lock?'lock':''}"><i>${s.lock?'Vertraulich':'Automatisierung'}</i><span>${esc(s.auto)}${s.link?` <a href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>`:''}</span></div>`;
   if(s.tabs){const[tf,tv]=s.tabs;h+=`<div class="bar">${tv.map(([v,t])=>`<button class="btn${(st.fl[tf]||'')===v?' pri':''}" type="button" data-rtab="${esc(v)}" aria-pressed="${(st.fl[tf]||'')===v}">${esc(t)} <span class="hint">${D[k].filter(x=>(!v||fv(x,tf)===v)&&!((s.view==='agenda'||s.hidePast)&&!st.past&&x.datum&&(x.bis&&x.bis>x.datum?x.bis:x.datum)<todayStr())).length}</span></button>`).join('')}</div>`}
   h+=`<div class="bar"><input type="search" id="q" placeholder="Suchen …" value="${esc(st.q)}" aria-label="Suchen">`;

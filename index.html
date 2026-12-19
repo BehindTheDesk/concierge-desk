@@ -2799,10 +2799,10 @@ function zbZug(j){if(!j)return '';const c=(j.category||'').trim(),n=String(j.num
   if(c==='T')return 'Tram '+n;if(c==='B'||c==='BUS')return 'Bus '+n;if(c==='BAT'||c==='BAV')return (ZB.lang==='en'?'Boat ':'Schiff ')+n;
   if(/^(S|SN|R|RE|IR|IC|EC|ICE|TGV|RJX|NJ|PE|EXT)$/.test(c)&&n.length<=3)return c==='S'||c==='SN'?c+n:c+' '+n;return c||n}
 function zbLegs(c){const out=[];(c.sections||[]).forEach(s=>{const a=s.departure||{},b=s.arrival||{};
-  const ort=x=>(x.station&&x.station.name)||(x.location&&x.location.name)||'';
+  const ort=x=>(x.station&&x.station.name)||(x.location&&x.location.name)||'',sid=x=>String((x.station&&x.station.id)||'');
   const gl=x=>String((x.prognosis&&x.prognosis.platform)||x.platform||'').replace(/!$/,'');
   if(s.journey)out.push({typ:'fahrt',zug:zbZug(s.journey),cat:s.journey.category,richtung:s.journey.to||'',op:s.journey.operator||'',
-    ab:{ort:ort(a),zeit:zbT(a.departure),ts:zbTs(a.departure),gleis:gl(a)},an:{ort:ort(b),zeit:zbT(b.arrival),ts:zbTs(b.arrival),gleis:gl(b)}});
+    ab:{ort:ort(a),id:sid(a),zeit:zbT(a.departure),ts:zbTs(a.departure),gleis:gl(a)},an:{ort:ort(b),id:sid(b),zeit:zbT(b.arrival),ts:zbTs(b.arrival),gleis:gl(b)}});
   else if(s.walk)out.push({typ:'fuss',min:Math.max(1,Math.round((s.walk.duration||0)/60)),von:ort(a),nach:ort(b),ab:zbT(a.departure),an:zbT(b.arrival)})});
   return out}
 function zbInfo(c){const L=zbLegs(c),f=L.filter(x=>x.typ==='fahrt');const first=L[0],last=L[L.length-1];
@@ -2856,6 +2856,59 @@ function zbPlan(u,en){const a=u.an,b=u.ab,na=zbNum(a.gleis),nb=zbNum(b.gleis),W=
   if(ya!=null&&yb!=null&&ya!==yb){const x=W/2+10;s+=`<path d="M${x} ${ya+10} L${x} ${yb-(yb>ya?12:-12)}" stroke="#8a6a3e" stroke-width="2" stroke-dasharray="4 3" fill="none"/>`;
     const ty=yb>ya?yb-11:yb+11,dir=yb>ya?1:-1;s+=`<path d="M${x-5} ${ty-5*dir} L${x} ${ty} L${x+5} ${ty-5*dir}" stroke="#8a6a3e" stroke-width="2" fill="none"/>`}
   return s+'</svg>'}
+// ---- Echter Gleisplan aus SBB-Open-Data (data.sbb.ch): Datensätze „perron“ (Lage + Länge je Perron) und „sektortafel“ (Sektor-Tafeln je Gleis) ----
+// Nur SBB-Bahnhöfe; unterirdische Gleise (z. B. Zürich HB 31–34, 41–44) und Privatbahnen fehlen dort → dann schematische Zeichnung.
+ZB.geo={};
+async function zbGeoLoad(id){if(!/^85\d{5}$/.test(id)||ZB.geo[id])return;ZB.geo[id]={st:'busy'};
+  const q=(ds,off)=>fetch('https://data.sbb.ch/api/explore/v2.1/catalog/datasets/'+ds+'/records?where='+encodeURIComponent('bpuic="'+id+'"')+'&limit=100&offset='+off).then(r=>{if(!r.ok)throw 0;return r.json()});
+  try{const p=await q('perron',0);let s=[],off=0,tot=1;while(off<tot&&off<400){const j=await q('sektortafel',off);tot=j.total_count||0;s=s.concat(j.results||[]);off+=100}
+    ZB.geo[id]={st:(p.results||[]).length?'ok':'none',p:p.results||[],s}}catch(e){ZB.geo[id]={st:'err'}}
+  zbPaintSoon()}
+function zbGeoNeed(){ZB.fahrten.forEach(f=>{const c=f.res&&f.res[f.sel];if(!c||!ZB.karte)return;const L=zbLegs(c),fa=L.filter(x=>x.typ==='fahrt');
+  if(fa[0])zbGeoLoad(fa[0].ab.id);zbUmstiege(L).forEach(u=>{if(u.ort===u.ort2)zbGeoLoad(u.an.id)})})}
+function zbGeoPlan(id,hl,en){const g=ZB.geo[id];if(!g||g.st!=='ok')return '';
+  const tn=t=>String(t||'').trim(),num=t=>parseInt(tn(t),10);
+  const P=g.p.map(r=>({tr:String(r.p_nr||'').split('/').map(tn).filter(Boolean),L:+r.p_lange||300,mid:r.perrontyp==='Mittelperron',lat:r.geopos&&r.geopos.lat,lon:r.geopos&&r.geopos.lon})).filter(x=>x.tr.length&&isFinite(x.lat));
+  const find=gl=>P.find(p=>p.tr.some(t=>t===tn(gl)))||P.find(p=>p.tr.some(t=>isFinite(num(t))&&num(t)===num(gl)));
+  if(!hl.length||!hl.every(h=>find(h.gleis)))return '';
+  const S=g.s.filter(r=>r.geopos&&isFinite(r.geopos.lat));
+  const lat0=P.reduce((a,p)=>a+p.lat,0)/P.length,lon0=P.reduce((a,p)=>a+p.lon,0)/P.length,kx=111320*Math.cos(lat0*Math.PI/180),ky=110540;
+  const xy=(la,lo)=>[(lo-lon0)*kx,(la-lat0)*ky];
+  const pts=(S.length>=3?S.map(r=>xy(r.geopos.lat,r.geopos.lon)):P.map(p=>xy(p.lat,p.lon)));
+  let mx=0,my=0;pts.forEach(q=>{mx+=q[0];my+=q[1]});mx/=pts.length;my/=pts.length;let sxx=0,syy=0,sxy=0;pts.forEach(q=>{const a=q[0]-mx,b=q[1]-my;sxx+=a*a;syy+=b*b;sxy+=a*b});
+  const th=.5*Math.atan2(2*sxy,sxx-syy),c=Math.cos(th),sn=Math.sin(th),uv=q=>[q[0]*c+q[1]*sn,-q[0]*sn+q[1]*c];
+  P.forEach(p=>{[p.u,p.v]=uv(xy(p.lat,p.lon))});
+  // Richtung: steigende Gleisnummern nach unten
+  const nn=P.map(p=>[num(p.tr[0]),p.v]).filter(x=>isFinite(x[0]));let cor=0;const an=nn.reduce((a,x)=>a+x[0],0)/(nn.length||1),av=nn.reduce((a,x)=>a+x[1],0)/(nn.length||1);nn.forEach(x=>cor+=(x[0]-an)*(x[1]-av));
+  const sv=cor<0?-1:1;P.forEach(p=>p.v*=sv);
+  // Sektoren je Gleis (Mittel der Tafeln je Buchstabe)
+  const sek={};S.forEach(r=>{const t=tn(r.kundengleisnummer);if(!t)return;const[u]=uv(xy(r.geopos.lat,r.geopos.lon));[r.sektor_vorderseite,r.sektor_ruckseiter].forEach(l=>{l=tn(l);if(!/^[A-Z]$/.test(l))return;const k=t+'|'+l;(sek[k]=sek[k]||[]).push(u)})});
+  // Sektor A links
+  const ua=[],uz=[];Object.keys(sek).forEach(k=>{const l=k.split('|')[1],m=sek[k].reduce((a,b)=>a+b,0)/sek[k].length;(l<='B'?ua:l>='D'?uz:[]).push(m)});
+  const su=ua.length&&uz.length&&ua.reduce((a,b)=>a+b,0)/ua.length>uz.reduce((a,b)=>a+b,0)/uz.length?-1:1;P.forEach(p=>p.u*=su);Object.keys(sek).forEach(k=>sek[k]=sek[k].map(x=>x*su));
+  P.sort((a,b)=>a.v-b.v);
+  const allT=[].concat(...P.map(p=>p.tr.map(num))).filter(isFinite).sort((a,b)=>a-b),med=allT[Math.floor(allT.length/2)]||0;
+  const trk={};P.forEach(p=>{if(p.tr.length>=2){const t=p.tr.slice().sort((a,b)=>(num(a)||0)-(num(b)||0));trk[t[0]]={p,d:-1};trk[t[t.length-1]]={p,d:1}}else{const t=p.tr[0];trk[t]={p,d:(num(t)||0)<=med?1:-1}}});
+  const tk=gl=>{const p=find(gl);const t=p.tr.find(x=>x===tn(gl))||p.tr.find(x=>num(x)===num(gl));return trk[t]?{t,...trk[t]}:null};
+  // Reihen: echte Länge und Lage entlang der Gleise, quer aber feste Abstände (sonst unlesbar flach). Viele Perrons → nur der Bereich um die markierten.
+  let rows=P;const hi=hl.map(h=>P.indexOf(find(h.gleis)));if(P.length>6){const a=Math.max(0,Math.min(...hi)-1),b=Math.min(P.length-1,Math.max(...hi)+1);rows=P.slice(a,b+1)}
+  rows.forEach((p,i)=>{p.r=i;p._sek=null});
+  let u0=Infinity,u1=-Infinity;rows.forEach(p=>{u0=Math.min(u0,p.u-p.L/2-8);u1=Math.max(u1,p.u+p.L/2+8)});
+  const W=640,ml=30,mr=12,mt=14,R=48,sc=(W-ml-mr)/(u1-u0),H=mt*2+rows.length*R;
+  const X=u=>ml+(u-u0)*sc,Yp=p=>mt+p.r*R+R/2,Yt=k=>Yp(k.p)+k.d*12;
+  const col={an:'#1f2a44',ab:'#c9a66b'};const hit={};hl.forEach(h=>{const k=tk(h.gleis);if(k)(hit[k.t]=hit[k.t]||[]).push({...h,k})});
+  let s=`<svg class="pl geo" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">`;
+  rows.forEach(p=>{const on=p.tr.some(t=>hit[t]);s+=`<rect x="${X(p.u-p.L/2).toFixed(1)}" y="${(Yp(p)-6).toFixed(1)}" width="${(p.L*sc).toFixed(1)}" height="12" rx="2" fill="${on?'#efe6d6':'#f4f1ec'}" stroke="${on?'#c9a66b':'#ddd5c7'}" stroke-width=".8"/>`});
+  Object.keys(trk).forEach(t=>{const k=trk[t];if(k.p.r==null||!rows.includes(k.p))return;const h=hit[t],x0=X(k.p.u-k.p.L/2-8),x1=X(k.p.u+k.p.L/2+8),y=Yt(k).toFixed(1),cl=h?col[h[h.length-1].role]:'#cfc6b6';
+    s+=`<line x1="${x0.toFixed(1)}" y1="${y}" x2="${x1.toFixed(1)}" y2="${y}" stroke="${cl}" stroke-width="${h?4:1.2}" stroke-linecap="round"/>`;
+    s+=`<text x="${(x0-4).toFixed(1)}" y="${(+y+3.5).toFixed(1)}" text-anchor="end" font-size="${h?11:8.5}" font-weight="${h?600:400}" fill="${h?'#22201c':'#9b9284'}">${esc(t)}</text>`;
+    if(h)Object.keys(sek).filter(x=>x.split('|')[0]===t).forEach(x=>{const l=x.split('|')[1],m=sek[x].reduce((a,b)=>a+b,0)/sek[x].length;
+      if(!k.p._sek)k.p._sek={};const o=k.p._sek[l];if(o==null||Math.abs(o-m)>6){k.p._sek[l]=m;s+=`<text x="${X(m).toFixed(1)}" y="${(Yp(k.p)+3).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="500" fill="#8a6a3e">${esc(l)}</text>`}})});
+  const lab=[];Object.keys(hit).forEach(t=>hit[t].forEach((h,i)=>{const k=h.k,um=k.p.u+(h.role==='an'?-k.p.L*.18:k.p.L*.18),x=X(um),y=Yt(k);lab.push({x,y,h});
+    const w=Math.max(118,h.label.length*5.6+18);s+=`<rect x="${(x-w/2).toFixed(1)}" y="${(y-8).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="8" fill="${col[h.role]}"/><text x="${x.toFixed(1)}" y="${(y+3.6).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="${h.role==='an'?'#fff':'#22201c'}">${esc(h.label)}</text>`}));
+  const A=lab.find(l=>l.h.role==='an'),B=lab.find(l=>l.h.role==='ab');
+  if(A&&B&&Math.abs(A.y-B.y)>14){const x=(A.x+B.x)/2,d=B.y>A.y?1:-1,y0=A.y+9*d,y1=B.y-10*d;s+=`<path d="M${x.toFixed(1)} ${y0.toFixed(1)} L${x.toFixed(1)} ${y1.toFixed(1)}" stroke="#8a6a3e" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/><path d="M${(x-4.5).toFixed(1)} ${(y1-5*d).toFixed(1)} L${x.toFixed(1)} ${y1.toFixed(1)} L${(x+4.5).toFixed(1)} ${(y1-5*d).toFixed(1)}" stroke="#8a6a3e" stroke-width="1.8" fill="none"/>`}
+  return s+'</svg>'}
 function zbUmstiege(legs){const out=[];for(let i=0;i<legs.length-1;i++){const a=legs[i];if(a.typ!=='fahrt')continue;let j=i+1,fuss=null;
     if(legs[j]&&legs[j].typ==='fuss'){fuss=legs[j];j++}const b=legs[j];if(!b||b.typ!=='fahrt')continue;
     out.push({ort:a.an.ort,ort2:b.ab.ort,an:a.an,ab:b.ab,zugA:a.zug,zugB:b.zug,min:Math.round((b.ab.ts-a.an.ts)/60e3),fuss})}return out}
@@ -2865,6 +2918,8 @@ function zbSheet(){const en=ZB.lang==='en',loc=en?'en-GB':'de-CH';
   const T={kick:en?'Your train journey':'Ihre Zugreise',for:en?'Prepared for':'Für',dep:en?'Departure':'Abfahrt',arr:en?'Arrival':'Ankunft',dur:en?'Duration':'Reisezeit',chg:en?'Changes':'Umsteigen',
     direct:en?'direct':'direkt',pl:en?'Platform':'Gleis',to:en?'to':'Richtung',walk:en?'Walk':'Fussweg',chgAt:en?'Change at':'Umsteigen in',min:en?'min':'Min.',time:en?'to change':'Zeit zum Umsteigen',
     plan:en?'Changing trains':'Umsteigen – von Gleis zu Gleis',schem:en?'Simplified view. Follow the yellow signs to your platform.':'Vereinfachte Darstellung. Den gelben Schildern zum Gleis folgen.',
+    dep2:en?'Depart':'Abfahrt',arr2:en?'Arrive':'Ankunft',geo:en?'Platform plan from SBB data: platform lengths and sectors (letters on the platform) as on site, distances between platforms simplified.':'Gleisplan nach SBB-Daten: Perronlängen und Sektoren (Buchstaben auf dem Perron) wie vor Ort, Abstände zwischen den Perrons vereinfacht.',
+    signs:en?'Follow the signs to your platform.':'Den Schildern zum Gleis folgen.',
     same:en?'Same platform – simply wait on the platform.':'Gleiches Gleis – einfach auf dem Perron warten.',start:en?'Getting to your platform':'Zum Abfahrtsgleis',
     good:en?'Good to know':'Gut zu wissen',note:en?'Note from the Concierge':'Notiz vom Concierge',
     k1:en?'Platforms can change at short notice – please check the departure boards at the station.':'Gleise können kurzfristig ändern – bitte die Anzeigetafeln im Bahnhof beachten.',
@@ -2883,12 +2938,14 @@ function zbSheet(){const en=ZB.lang==='en',loc=en?'en-GB':'de-CH';
       rows+=`<li class="ride"><span class="t"></span><span class="bar"></span><span><b class="zg">${esc(l.zug)}</b> ${esc(T.to)} ${esc(l.richtung)}${l.op&&!/^SBB$/.test(l.op)?' <span class="sm">('+esc(l.op)+')</span>':''}</span><span></span></li>`;
       rows+=`<li class="st"><span class="t">${esc(l.an.zeit)}</span><span class="dot"></span><span><b>${esc(l.an.ort)}</b></span><span class="g">${l.an.gleis?esc(T.pl)+' <b>'+esc(l.an.gleis)+'</b>':''}</span></li>`});
     let plan='';if(ZB.karte){const us=zbUmstiege(I.legs),f0=I.legs.find(x=>x.typ==='fahrt'),h0=f0?zbOrtHinweis(f0.ab.ort,f0.ab.gleis,en):'';
-      const parts=[];if(h0)parts.push(`<div class="pc"><h4>${esc(T.start)}: ${esc(f0.ab.ort)}, ${esc(T.pl)} ${esc(f0.ab.gleis)}</h4><p>${esc(h0)}</p></div>`);
+      const g0=f0&&f0.ab.gleis?zbGeoPlan(f0.ab.id,[{gleis:f0.ab.gleis,role:'ab',label:T.dep2+' '+f0.ab.zeit+' · '+f0.zug}],en):'';
+      const parts=[];if(h0||g0)parts.push(`<div class="pc"><h4>${esc(T.start)}: ${esc(f0.ab.ort)}, ${esc(T.pl)} ${esc(f0.ab.gleis)}</h4>${g0}${h0?`<p>${esc(h0)}</p>`:''}</div>`);
       us.forEach(u=>{const h=u.ort===u.ort2?zbOrtHinweis(u.ort,u.ab.gleis,en):'';const same=u.an.gleis&&u.an.gleis===u.ab.gleis;
         parts.push(`<div class="pc"><h4>${esc(T.chgAt)} ${esc(u.ort)}${u.ort2!==u.ort?' → '+esc(u.ort2):''} <span>· ${isFinite(u.min)?u.min+' '+esc(T.min)+' '+esc(T.time):''}</span></h4>
         <p class="pt">${esc(T.pl)} <b>${esc(u.an.gleis||'?')}</b> → ${esc(T.pl)} <b>${esc(u.ab.gleis||'?')}</b>${u.fuss?' · '+esc(T.walk)+' '+u.fuss.min+' '+esc(T.min):''}</p>
-        ${u.ort===u.ort2?zbPlan(u,en):''}${same?`<p>${esc(T.same)}</p>`:''}${h?`<p>${esc(h)}</p>`:''}</div>`)});
-      if(parts.length)plan=`<h2>${esc(T.plan)}</h2>${parts.join('')}<p class="sm">${esc(T.schem)}</p>`}
+        ${u.ort===u.ort2?(zbGeoPlan(u.an.id,[{gleis:u.an.gleis,role:'an',label:T.arr2+' '+u.an.zeit+' · '+u.zugA},{gleis:u.ab.gleis,role:'ab',label:T.dep2+' '+u.ab.zeit+' · '+u.zugB}],en)||zbPlan(u,en)):''}${same?`<p>${esc(T.same)}</p>`:''}${h?`<p>${esc(h)}</p>`:''}</div>`)});
+      if(parts.length){const geo=parts.some(x=>x.includes('pl geo')),sch=parts.some(x=>x.includes('class="pl"'));
+        plan=`<h2>${esc(T.plan)}</h2>${parts.join('')}<p class="sm">${esc([geo?T.geo:'',sch?T.schem:T.signs].filter(Boolean).join(' '))}</p>`}}
     return `<section class="trip">${tit?`<div class="kick2">${esc(tit)}</div>`:''}<h3>${esc(von)} <span>→</span> ${esc(nach)}</h3><div class="dt">${esc(dLab)}</div>
     <div class="sum"><div><span>${esc(T.dep)}</span><b>${esc(I.ab)}</b></div><div><span>${esc(T.arr)}</span><b>${esc(I.an)}</b></div><div><span>${esc(T.dur)}</span><b>${esc(zbDauerTxt(I.dauer,en))}</b></div><div><span>${esc(T.chg)}</span><b>${I.umst?I.umst:esc(T.direct)}</b></div></div>
     <ul class="tl">${rows}</ul>${plan}</section>`}).join('');
@@ -2943,7 +3000,7 @@ function zbFit(fr){try{const doc=fr.contentDocument;if(!doc||!doc.body)return;co
   ZB.k=k;ZB.np=Math.max(1,Math.ceil((h()-2)/ph));fr.style.height=Math.max(1123,doc.body.scrollHeight+4)+'px';zbScale();
   const w=$('#zbFit');if(w)w.textContent=ZB.np>1?L2('Das Blatt hat etwa '+ZB.np+' Seiten. Ohne Umsteige-Plan oder mit weniger Fahrten wird es kürzer.','The sheet has about '+ZB.np+' pages. Without the transfer plan or with fewer journeys it gets shorter.'):k<1?L2('Schrift leicht verkleinert, damit alles auf eine A4-Seite passt.','Font slightly reduced so everything fits on one A4 page.'):L2('Passt auf eine A4-Seite.','Fits on one A4 page.')}catch(e){}}
 function zbScale(){const w=$('#zbPv'),fr=$('#zbFr');if(!w||!fr)return;const s=w.clientWidth/794,h=parseFloat(fr.style.height)||1123;fr.style.transform='scale('+s+')';w.style.height=(h*s)+'px'}
-function zbPaint(){const fr=$('#zbFr');if(!fr)return;fr.onload=()=>{const d=fr.contentDocument;zbFit(fr);if(d&&d.fonts&&d.fonts.ready)d.fonts.ready.then(()=>zbFit(fr))};fr.srcdoc=zbSheet()}
+function zbPaint(){const fr=$('#zbFr');if(!fr)return;try{zbGeoNeed()}catch(e){}fr.onload=()=>{const d=fr.contentDocument;zbFit(fr);if(d&&d.fonts&&d.fonts.ready)d.fonts.ready.then(()=>zbFit(fr))};fr.srcdoc=zbSheet()}
 function zbPaintSoon(){clearTimeout(ZB.timer);ZB.timer=setTimeout(zbPaint,250)}
 function zbResHtml(f,i){if(f.busy)return `<p class="hint">${L2('Fahrplan wird abgefragt …','Searching timetable …')}</p>`;
   if(f.err)return `<p class="hint zbErr">${esc(f.err)}</p>`;if(!f.res)return '';if(!f.res.length)return '';

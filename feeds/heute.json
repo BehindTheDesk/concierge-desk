@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-19",
+"_t": 1797655984091,
+"datum": "2026-12-19",
+"inhalt": "Wetter: Leichter Nieselregen, 1 bis 6 °C, rund 1.3 mm Regen, Wind um 12 km/h.\n\nFür den Desk:\n• Schirm und warme Kleidung für Märkte und Stadion empfehlen. Polarzauber im HB heute bis 22 Uhr.\n• Abends GC gegen FC Luzern im Letzigrund (18 Uhr) und ab 21 Uhr VERKNIPT Stadion im Hallenstadion (Indoor-Rave, ca. 15'000 Gäste): Taxis und Rückfahrten Richtung Altstetten und Oerlikon früh einplanen.\n• Romeo und Julia im Opernhaus (19 Uhr) ausverkauft, Restkarten an der Abendkasse. Alternativen: Zürcher Sängerknaben im Fraumünster (18:30), Lea Desandre und Thomas Dunford (19 Uhr), Archives of Feelings im Schiffbau mit englischen Übertiteln (19 Uhr).\n\nProgramm heute:\n14:30 Der Geist der Weihnacht (Musical), Theater 11, Thurgauerstrasse 7\n17:30 Musikalischer Adventskalender, Opernhaus Zürich, Eingangsfoyer\n18:00 GC gegen FC Luzern, Stadion Letzigrund, Badenerstrasse 500 (Tipp)\n18:30 Weihnachtskonzert der Zürcher Sängerknaben, Fraumünster (Tipp)\n19:00 Romeo und Julia (Ballett), Opernhaus Zürich, Hauptbühne\n19:00 Archives of Feelings (Gisèle Vienne), Schauspielhaus Zürich, Schiffbau Halle\n19:00 Lea Desandre und Thomas Dunford, Alterszentrum Klus Park, Theatersaal, Asylstrasse 130 (Tipp)\n19:00 Das Kriminal Dinner, Zunfthaus zur Schmiden\n20:00 R'n'B Christmas mit der Ludwig Seuss Band, Club Silbando\nabends Tracey Jane Campbell und Soul Sanctuary Gospel Choir, Neues Theater Spirgarten, Lindenplatz 5",
+"titel": "Leichter Nieselregen, 1 bis 6 °C · GC im Letzigrund und Rave im Hallenstadion"
+},
+{
 "_id": "2026-12-16",
 "_t": 1797396767773,
 "datum": "2026-12-16",
@@ -43,5 +50,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-16T04:52:47Z"
+"stand": "2026-12-19T04:53:04Z"
 }

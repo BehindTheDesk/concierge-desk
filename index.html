@@ -3077,7 +3077,47 @@ function zbWin(){const h=zbSheet().replace('<html ','<html style="--k:'+ZB.k+'" 
 // Stadtzürcher Tarif CHF 8 + 5.00/km + Warten 1.33/Min. (≈ CHF 80/h). Kontrolle: Flughafen nennt ca. CHF 65 Flughafen → Innenstadt.
 // Niedriger Wert = normaler Verkehr, höherer Wert = Stossverkehr (Taxameter zählt im Stau Zeit statt km).
 // Uber: keine aktuellen Tarife veröffentlicht; Schätzung aus der letzten öffentlichen Preisliste (UberX 3 + 1.80/km + 0.30/Min., Black 6 + 3.60/km + 0.60/Min.) mit Aufschlag.
-const TX={ziel:'zrh',km:'',min:'',pers:'1'};
+const TX={ziel:'zrh',km:'',min:'',pers:'1',q:'',adr:null,route:null,hits:null,busy:'',err:''};
+// Beliebige Adresse: Suche über geo.admin.ch (Schweizer Adressen, Orte) + OpenStreetMap Nominatim (Hotels, Lokale, Ausland),
+// Strassenroute über OSRM (OpenStreetMap). Ohne Netz: Luftlinie × 1.35. Google-Maps-Link zum Gegenprüfen.
+const TX_HOTEL=()=>KA.hotel&&isFinite(KA.hotel.lat)?KA.hotel:{lat:47.366321,lng:8.536055};
+const txStrip=t=>String(t||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+function txKoord(q){let m=q.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||q.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||q.match(/^\s*(-?\d{1,2}\.\d+)\s*[,;]\s*(-?\d{1,3}\.\d+)\s*$/)||q.match(/[?&](?:q|query|destination|daddr)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/i);
+  return m?{lat:+m[1],lng:+m[2]}:null}
+async function txFetch(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);try{const r=await fetch(u,{signal:c.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+async function txSuche(){
+  const q=TX.q.trim();if(q.length<3){TX.err=L2('Bitte mindestens 3 Zeichen eingeben.','Please enter at least 3 characters.');txZeige();return}
+  const k=txKoord(q);if(k){txWahl({name:L2('Punkt aus Google Maps','Point from Google Maps')+' ('+k.lat.toFixed(4)+', '+k.lng.toFixed(4)+')',lat:k.lat,lng:k.lng});return}
+  TX.busy='suche';TX.err='';TX.hits=null;txZeige();
+  const ql=q.toLowerCase(),hits=[];
+  (KA.list||[]).filter(x=>String(x.name||'').toLowerCase().includes(ql)).slice(0,4).forEach(x=>hits.push({name:x.name,sub:L2('Karte','Map'),lat:x.lat,lng:x.lng}));
+  const e=encodeURIComponent(q);
+  const [ga,no]=await Promise.allSettled([
+    txFetch('https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&origins=address,gazetteer,gg25,zipcode&limit=6&sr=4326&searchText='+e),
+    txFetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language='+(LANG==='en'?'en':'de')+'&q='+e)]);
+  if(ga.status==='fulfilled')(ga.value.results||[]).forEach(r=>{const a=r.attrs||{};if(isFinite(a.lat)&&isFinite(a.lon))hits.push({name:txStrip(a.label),sub:'Schweiz',lat:+a.lat,lng:+a.lon})});
+  if(no.status==='fulfilled')(no.value||[]).forEach(r=>{const p=String(r.display_name||'').split(', ');hits.push({name:p.slice(0,3).join(', '),sub:p.slice(-1)[0]||'',lat:+r.lat,lng:+r.lon})});
+  const seen=new Set();TX.hits=hits.filter(h=>isFinite(h.lat)&&isFinite(h.lng)&&h.name&&!seen.has(h.name.toLowerCase())&&seen.add(h.name.toLowerCase())).slice(0,10);
+  TX.busy='';
+  if(!TX.hits.length)TX.err=ga.status==='rejected'&&no.status==='rejected'?L2('Adresssuche gerade nicht erreichbar. Bitte unten „Andere Strecke“ wählen und die km aus Google Maps eintragen.','Address search not reachable right now. Please choose “Other route” below and enter the km from Google Maps.'):L2('Nichts gefunden. Mit Ort versuchen, z. B. „Seestrasse 10 Küsnacht“.','Nothing found. Try adding the town, e.g. “Seestrasse 10 Küsnacht”.');
+  txZeige()}
+async function txWahl(h){
+  TX.adr=h;TX.ziel='adr';TX.hits=null;TX.err='';TX.route=null;TX.busy='route';txZeige();
+  const o=TX_HOTEL();let r=null;
+  try{const d=await txFetch(`https://router.project-osrm.org/route/v1/driving/${o.lng},${o.lat};${h.lng},${h.lat}?overview=false`,10000);const x=d&&d.routes&&d.routes[0];
+    if(x&&x.distance>0)r={km:Math.max(0.5,Math.round(x.distance/100)/10),mi:Math.max(3,Math.round(x.duration/60*1.2+2)),src:'strasse'}}catch(err){}
+  if(!r){const R=6371,g=Math.PI/180,dl=(h.lat-o.lat)*g,dn=(h.lng-o.lng)*g,a=Math.sin(dl/2)**2+Math.cos(o.lat*g)*Math.cos(h.lat*g)*Math.sin(dn/2)**2,d=2*R*Math.asin(Math.sqrt(a));
+    const km=Math.max(0.6,Math.round(d*1.35*10)/10);r={km,mi:Math.round(km*(km>15?1.1:2.6)+3),src:'luft'}}
+  if(TX.adr===h){TX.route=r;TX.busy='';txZeige()}}
+function txGmaps(s){const d=TX.ziel==='adr'&&TX.adr?TX.adr.lat+','+TX.adr.lng:(s&&s.name||'')+' Zürich';
+  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Park Hyatt Zurich')+'&destination='+encodeURIComponent(d)+'&travelmode=driving'}
+function txSucheHtml(){
+  if(TX.busy==='suche')return `<p class="hint" style="margin:0">${esc(L2('Suche …','Searching …'))}</p>`;
+  let h=TX.err?`<p class="hint" style="margin:0;color:var(--warn,#b45309)">${esc(TX.err)}</p>`:'';
+  if(TX.hits&&TX.hits.length)h+=`<ul class="txh" data-notr>${TX.hits.map((x,i)=>`<li><button type="button" class="btn sm" data-txh="${i}"><b>${esc(x.name)}</b>${x.sub?` <span class="hint">${esc(x.sub)}</span>`:''}</button></li>`).join('')}</ul>`;
+  return h}
+function txZeige(){const a=$('#txS');if(a)a.innerHTML=txSucheHtml();const z=$('#txZ');if(z&&TX.ziel==='adr'&&TX.adr){let op=z.querySelector('option[value="adr"]');if(!op){op=document.createElement('option');op.value='adr';z.insertBefore(op,z.firstChild)}op.textContent=TX.adr.name;z.value='adr'}
+  const m=$('#txM');if(m)m.style.display=TX.ziel==='manuell'?'':'none';const o=$('#txOut');if(o)o.innerHTML=txOut()}
 const TX_ZIELE=[
  ['zrh','Flughafen Zürich',12,22],['hb','Zürich HB',2.4,10],['enge','Bahnhof Enge',0.8,4],['oper','Opernhaus',1.5,6],['kunsthaus','Kunsthaus',2.5,9],
  ['dolder','The Dolder Grand',4.5,13],['zoo','Zoo Zürich',6,18],['messe','Messe Zürich / Hallenstadion',7,18],['letzigrund','Letzigrund',4,12],
@@ -3086,7 +3126,8 @@ const TX_ZIELE=[
 const L2=(de,en)=>LANG==='en'?en:de;
 const r5=n=>Math.max(5,Math.round(n/5)*5);
 function txStrecke(){
-  if(TX.ziel==='manuell'){const km=pkNum(TX.km),mi=pkNum(TX.min)||Math.round(km*2+4);return km?{km,mi,name:L2('Eigene Strecke','Custom route')}:null}
+  if(TX.ziel==='adr'){if(!TX.adr||!TX.route)return null;return{km:TX.route.km,mi:TX.route.mi,name:TX.adr.name,karte:TX.route.src==='luft',strasse:TX.route.src==='strasse'}}
+  if(TX.ziel==='manuell'){const km=pkNum(TX.km),mi=pkNum(TX.min)||Math.round(km>15?km*1.1+10:km*2+4);return km?{km,mi,name:L2('Eigene Strecke','Custom route')}:null}
   const z=TX_ZIELE.find(x=>x[0]===TX.ziel);if(z)return{km:z[2],mi:z[3],name:z[1]};
   const id=TX.ziel.startsWith('k:')?TX.ziel.slice(2):'';const x=(KA.list||[]).find(y=>y._id===id);
   if(x&&KA.hotel){const d=kDist(x);if(d==null)return null;const km=Math.max(0.6,Math.round(d*1.35*10)/10);return{km,mi:Math.round(km*2.6+3),name:x.name,karte:1}}
@@ -3107,27 +3148,34 @@ function txCalc(){
   else if(km>=15)rows.push({t:L2('Limousine SGS (S-Klasse)','Limousine SGS (S-Class)'),lo:r5(km*8),hi:r5(km*8),h:L2('CHF 8 pro km laut Preisliste 2027, exkl. MWST. Feste Preise für Winterthur, Zug, Luzern, Basel, Bern siehe Limousinen.','CHF 8 per km per 2027 price list, excl. VAT. Fixed prices for Winterthur, Zug, Lucerne, Basel, Bern: see Limousines.')});
   return{s,rows}}
 function txOut(){
-  const c=txCalc();if(!c)return `<p class="none">${esc(L2('Bitte Ziel wählen oder Kilometer eintragen.','Please choose a destination or enter kilometres.'))}</p>`;
+  if(TX.busy==='route')return `<p class="none">${esc(L2('Strecke wird berechnet …','Calculating route …'))}</p>`;
+  const c=txCalc();if(!c)return `<p class="none">${esc(L2('Bitte Adresse suchen, Ziel wählen oder Kilometer eintragen.','Please search an address, choose a destination or enter kilometres.'))}</p>`;
   const{s,rows}=c,fmt=r=>r.lo===r.hi?'CHF '+r.lo:'CHF '+r.lo+'–'+r.hi;
   TX._rows=rows;TX._s=s;
-  return `<p class="hint" style="margin:0 0 10px">${esc(L2('Hotel','Hotel'))} ↔ ${esc(s.name)} · ${L2('ca.','approx.')} ${String(s.km).replace('.',LANG==='en'?'.':',')} km · ${L2('ca.','approx.')} ${s.mi} ${L2('Min.','min')}${s.karte?' '+esc(L2('(Luftlinie mal Umwegfaktor)','(straight line × detour factor)')):''}</p>
+  return `<p class="hint" style="margin:0 0 10px">${esc(L2('Hotel','Hotel'))} ↔ ${esc(s.name)} · ${L2('ca.','approx.')} ${String(s.km).replace('.',LANG==='en'?'.':',')} km · ${L2('ca.','approx.')} ${s.mi} ${L2('Min.','min')}${s.karte?' '+esc(L2('(Luftlinie mal Umwegfaktor)','(straight line × detour factor)')):''}${s.strasse?' '+esc(L2('(Strassenroute)','(road route)')):''}${TX.ziel==='manuell'?'':` · <a href="${esc(txGmaps(s))}" target="_blank" rel="noopener">${esc(L2('In Google Maps prüfen','Check in Google Maps'))}</a>`}</p>
   <ul class="pkl" data-notr>${rows.map((r,i)=>`<li><div class="pkn"><b>${esc(r.t)}</b><span class="hint">${esc(r.h)}</span></div><div class="pkp">${esc(fmt(r))}</div><button class="btn sm" type="button" data-txc="${i}">${esc(L2('Kopieren','Copy'))}</button></li>`).join('')}</ul>`}
 function renderTaxi(){
   if(!KA.t&&!KA.busy)loadKarte().then(()=>{const sel=$('#txZ');if(sel&&$('#main').dataset.view==='taxi'){const v=TX.ziel;$('#main').innerHTML=renderTaxi();bindTaxi()}});
   const o=(v,t,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(t)}</option>`;
   const kl=[...(KA.list||[])].sort((a,b)=>String(a.name).localeCompare(String(b.name),'de'));
   return `<div class="head"><div><h2>Taxi-Rechner</h2><p class="lead">Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.</p></div></div>
-  <div class="auto"><i>Stand</i><span>Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Die meisten Taxameter rechnen CHF 8 Grundtaxe, CHF 5 pro km und CHF 1.33 pro Minute Wartezeit (auch im Stau). Richtwert Flughafen → Hotel ca. CHF 70–80. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.</span></div>
+  <div class="auto"><i>Stand</i><span>Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Die meisten Taxameter rechnen CHF 8 Grundtaxe, CHF 5 pro km und CHF 1.33 pro Minute Wartezeit (auch im Stau). Richtwert Flughafen → Hotel ca. CHF 70–80. Strecken zu beliebigen Adressen rechnet die Seite über OpenStreetMap; die genaue Fahrzeit mit Verkehr zeigt Google Maps. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.</span></div>
   <div class="pkwrap"><form class="box pkf" id="txF" onsubmit="return false">
-   <label>Ziel ab Hotel (oder zum Hotel)<select id="txZ" data-tx="ziel"><optgroup label="Häufige Ziele">${TX_ZIELE.map(z=>o(z[0],z[1],TX.ziel)).join('')}</optgroup>${kl.length?`<optgroup label="Restaurants und Bars (Karte)">${kl.map(x=>o('k:'+x._id,x.name,TX.ziel)).join('')}</optgroup>`:''}<option value="manuell"${TX.ziel==='manuell'?' selected':''}>Andere Strecke (km eingeben)</option></select></label>
-   ${TX.ziel==='manuell'?`<div class="row2"><label>Kilometer<input data-tx="km" inputmode="decimal" value="${esc(TX.km)}" placeholder="z. B. 8"></label><label>Minuten (freiwillig)<input data-tx="min" inputmode="numeric" value="${esc(TX.min)}" placeholder="z. B. 20"></label></div>`:''}
+   <label>Adresse, Ort oder Lokal suchen<span class="txq"><input id="txQ" type="search" value="${esc(TX.q)}" placeholder="z. B. Seestrasse 18 Küsnacht" autocomplete="off" enterkeyhint="search"><button class="btn" type="button" id="txGo">Suchen</button></span></label>
+   <p class="hint" style="margin:-8px 0 0">Jede Adresse in der Schweiz und im Ausland, auch Hotels und Restaurants. Ein Google-Maps-Link oder Koordinaten gehen auch.</p>
+   <div id="txS">${txSucheHtml()}</div>
+   <label>Oder Ziel aus der Liste<select id="txZ" data-tx="ziel">${TX.ziel==='adr'&&TX.adr?o('adr',TX.adr.name,TX.ziel):''}<optgroup label="Häufige Ziele">${TX_ZIELE.map(z=>o(z[0],z[1],TX.ziel)).join('')}</optgroup>${kl.length?`<optgroup label="Restaurants und Bars (Karte)">${kl.map(x=>o('k:'+x._id,x.name,TX.ziel)).join('')}</optgroup>`:''}<option value="manuell"${TX.ziel==='manuell'?' selected':''}>Andere Strecke (km eingeben)</option></select></label>
+   <div id="txM"${TX.ziel==='manuell'?'':' style="display:none"'}><div class="row2"><label>Kilometer<input data-tx="km" inputmode="decimal" value="${esc(TX.km)}" placeholder="z. B. 8"></label><label>Minuten (freiwillig)<input data-tx="min" inputmode="numeric" value="${esc(TX.min)}" placeholder="z. B. 20"></label></div></div>
    <label>Personen<select data-tx="pers">${['1','2','3','4','5','6'].map(v=>o(v,v,TX.pers)).join('')}</select></label>
    <p class="hint" style="margin:0">Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.</p>
   </form>
   <section class="box pkr"><h3>Ungefährer Preis</h3><div id="txOut">${txOut()}</div></section></div>`}
 function bindTaxi(){
+  if(!document.getElementById('txCss')){const st=document.createElement('style');st.id='txCss';st.textContent='.txq{display:flex;gap:8px}.txq input{flex:1}.txh{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.txh .btn{width:100%;text-align:start;justify-content:flex-start;white-space:normal;height:auto;padding:8px 12px;line-height:1.35}';document.head.appendChild(st)}
   const f=$('#txF');if(!f)return;
-  f.querySelectorAll('[data-tx]').forEach(el=>{const k=el.dataset.tx;const h=()=>{TX[k]=el.value;if(k==='ziel'){$('#main').innerHTML=renderTaxi();bindTaxi();const z=$('#txZ');if(z)z.focus();return}$('#txOut').innerHTML=txOut()};
+  const q=$('#txQ');q.oninput=()=>{TX.q=q.value};q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();txSuche()}};$('#txGo').onclick=()=>txSuche();
+  $('#txS').onclick=e=>{const b=e.target.closest('[data-txh]');if(b&&TX.hits)txWahl(TX.hits[+b.dataset.txh])};
+  f.querySelectorAll('[data-tx]').forEach(el=>{const k=el.dataset.tx;const h=()=>{TX[k]=el.value;if(k==='ziel'){if(el.value!=='adr'){const op=el.querySelector('option[value="adr"]');if(op)op.remove();TX.adr=null;TX.route=null;TX.busy=''}txZeige();return}$('#txOut').innerHTML=txOut()};
     if(el.tagName==='SELECT')el.onchange=h;else el.oninput=h});
   $('#main').querySelector('.pkr').onclick=async e=>{const b=e.target.closest('[data-txc]');if(!b)return;const r=(TX._rows||[])[+b.dataset.txc],s=TX._s;if(!r||!s)return;
     const t=`${r.t} ${L2('Hotel','hotel')} ↔ ${s.name}: ${L2('ca.','approx.')} CHF ${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} (${L2('ca.','approx.')} ${s.mi} ${L2('Min.','min')})`;
@@ -3281,7 +3329,7 @@ const I18N={
 'Ferientage = Montag bis Freitag innerhalb der Ferien. Wochenenden, OFF-Tage und Freiwünsche zählen nicht.':'Holidays = Monday to Friday within a holiday. Weekends, days off and day-off requests do not count.',
 'geändert':'changed','Auf der Seite geändert, weicht von der Excel ab':'Changed on the site, differs from the Excel','(zählt)':'(counts)','(OFF oder Wochenende im Urlaub, zählt nicht)':'(day off or weekend during a holiday, does not count)','Urlaubstag':'Holiday','Sa/So in diesen Ferien':'Sat/Sun in this holiday','frei (wie Excel)':'off (as in the Excel)','Urlaub (zählt)':'holiday (counts)','Wie in der Excel: In den Ferien sind Montag bis Freitag Urlaubstage (U), Samstag und Sonntag frei (F). Hat jemand auch am Wochenende Urlaub, im Eintrag „Sa/So in diesen Ferien“ auf „Urlaub“ stellen, dann sind es U und sie zählen mit. OFF-Tage und Freiwünsche zählen nicht.':'As in the Excel: during a holiday Monday to Friday are holiday days (U), Saturday and Sunday are off (F). If someone is also on holiday at the weekend, set “Sat/Sun in this holiday” to “holiday” in the entry; then they show as U and count. Days off and day-off requests do not count.','Sprache / Language':'Language',
 // Taxi-Rechner
-'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Die meisten Taxameter rechnen CHF 8 Grundtaxe, CHF 5 pro km und CHF 1.33 pro Minute Wartezeit (auch im Stau). Richtwert Flughafen → Hotel ca. CHF 70–80. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Most meters charge CHF 8 base fare, CHF 5 per km and CHF 1.33 per minute of waiting (also in traffic jams). Guide price airport → hotel approx. CHF 70–80. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
+'Taxi-Rechner':'Taxi calculator','Ungefährer Preis für Taxi, Uber und Limousine ab dem Hotel. Zum schnellen Einschätzen für den Gast, kein Fixpreis.':'Approximate price for taxi, Uber and limousine from the hotel. For a quick estimate for the guest, not a fixed price.','Taxis haben in Zürich seit 2024 keinen Höchsttarif mehr. Die meisten Taxameter rechnen CHF 8 Grundtaxe, CHF 5 pro km und CHF 1.33 pro Minute Wartezeit (auch im Stau). Richtwert Flughafen → Hotel ca. CHF 70–80. Strecken zu beliebigen Adressen rechnet die Seite über OpenStreetMap; die genaue Fahrzeit mit Verkehr zeigt Google Maps. Uber veröffentlicht keine Tarife: die Werte sind Schätzungen. Für Gäste am besten Taxi 444 oder unsere Limousine.':'Since 2024 Zurich taxis no longer have a maximum tariff. Most meters charge CHF 8 base fare, CHF 5 per km and CHF 1.33 per minute of waiting (also in traffic jams). Guide price airport → hotel approx. CHF 70–80. Routes to any address are calculated via OpenStreetMap; Google Maps shows the exact travel time with traffic. Uber publishes no tariffs: the figures are estimates. For guests, Taxi 444 or our limousine is best.','Ziel ab Hotel (oder zum Hotel)':'Destination from the hotel (or to the hotel)','Häufige Ziele':'Common destinations','Restaurants und Bars (Karte)':'Restaurants and bars (map)','Andere Strecke (km eingeben)':'Other route (enter km)','Adresse, Ort oder Lokal suchen':'Search address, place or venue','z. B. Seestrasse 18 Küsnacht':'e.g. Seestrasse 18 Küsnacht','Jede Adresse in der Schweiz und im Ausland, auch Hotels und Restaurants. Ein Google-Maps-Link oder Koordinaten gehen auch.':'Any address in Switzerland or abroad, including hotels and restaurants. A Google Maps link or coordinates work too.','Oder Ziel aus der Liste':'Or pick a destination from the list','Kilometer':'Kilometres','Minuten (freiwillig)':'Minutes (optional)','z. B. 8':'e.g. 8','z. B. 20':'e.g. 20','Fahrzeit bei normalem Verkehr. Im Stossverkehr kostet das Taxi mehr, weil das Taxameter auch im Stau läuft.':'Travel time in normal traffic. In rush hour a taxi costs more because the meter keeps running in traffic jams.','Ungefährer Preis':'Approximate price','Im Haus':'In house','Zürich':'Zurich','Keine Events im Haus.':'No in-house events.','Zürich HB':'Zurich HB','Bahnhof Enge':'Enge station','Messe Zürich / Hallenstadion':'Messe Zurich / Hallenstadion','Luzern':'Lucerne'
 };
 const I18R=[
 [/^Noch (\d+) Tage bis Heiligabend$/,'$1 days until Christmas Eve'],[/^Noch (\d+) Tage bis Silvester$/,'$1 days until New Year’s Eve'],[/^(\d+) Min$/,'$1 min'],[/^Live · Stand (.+)$/,'Live · as of $1'],[/^Geprüft (.+)$/,'Checked $1'],[/^(.+) ab Zürich$/,'$1 from Zürich'],

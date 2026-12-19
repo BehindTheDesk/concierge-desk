@@ -700,6 +700,19 @@ dialog.abd{width:min(760px,96vw)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .sgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 20px;border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:16px;background:light-dark(#fff,#1a1816)}.sgs .comp{display:flex;gap:14px;align-items:center}.sgs .big{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1;color:var(--blue)}.sgs .rules{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}.sgs .rules b{font-weight:600}.sgs details{grid-column:1/-1}.sgs summary{cursor:pointer;color:var(--blue);min-height:32px}.sgs td,.sgs th{cursor:default}.sgs td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:700px){.sgs{grid-template-columns:1fr}}
 .toast{transition:none}}
+/* Gästekartei (gaeste_block.js) */
+.gkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.gk{cursor:pointer}
+.gkh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.gkv{margin:.4rem 0 0}
+.gku{list-style:none;margin:.6rem 0 0;padding:0}
+.gku>li.gkb{display:grid;grid-template-columns:96px minmax(0,1fr) max-content;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.gkm{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);overflow-wrap:anywhere}
+.gka{display:flex;gap:6px;align-items:center;white-space:nowrap;min-width:max-content}
+.gkx{min-width:2.2em}
+.gkbk{border:1px solid var(--blue);border-radius:4px;padding:10px 12px;background:var(--soft);margin:4px 0}
+.gkhin{margin:4px 0;padding:8px 12px;border-left:3px solid var(--blue);background:var(--soft)}
+@media (max-width:560px){.gku>li.gkb{grid-template-columns:minmax(0,1fr) max-content}.gkm{grid-column:1/-1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -770,6 +783,9 @@ const S={
  vips:{t:'VIPs',g:'Gäste',d:'Ankommende und anwesende VIP-Gäste mit Vorlieben.',lock:1,auto:'Vertraulich: nur für das Concierge-Team.',sort:'anreise',
   f:[['anreise','Anreise','date'],['abreise','Abreise','date'],['name','Name'],['zimmer','Zimmer'],['stufe','Stufe','select',['VIP 1','VIP 2','VIP 3','Stammgast','Presse','Andere']],['vorlieben','Vorlieben','textarea'],['notiz','Notiz','textarea'],['datei','Datei (Liste)','file']],
   cols:['anreise','abreise','name','zimmer','stufe','vorlieben'],filt:['stufe']},
+ gaeste:{t:'Gästekartei',g:'Gäste',d:'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.',sort:'_t',desc:1,view:'gast',
+  f:[['name','Nachname'],['vorname','Vorname'],['anrede','Anrede','select',['Mr. / Herr','Mrs. / Frau','Ms. / Frau','Dr. / Herr Dr.','Dr. / Frau Dr.','Prof. Dr.','Mr. & Mrs. / Herr & Frau','Family / Familie','Ohne Anrede (Vor- und Nachname)']],['email','E-Mail'],['vorlieben','Vorlieben (Lieblingstisch, Allergien, Wünsche)','textarea'],['notiz','Notiz','textarea']],
+  cols:['name','vorname','email','vorlieben'],filt:[]},
  tickets:{t:'Tickets & Kontingente',g:'Gäste',d:'Was gibt es noch in Oper, Schauspielhaus, Tonhalle und Hallenstadion? Dazu eure eigenen Kontingente. Vergangene werden ausgeblendet.',sort:'datum',hidePast:1,
   auto:'Opernhaus und Schauspielhaus werden jeden Morgen automatisch geprüft (Spalte „Geprüft“). Tonhalle und Hallenstadion zeigen online keinen Status: über „Tickets“ direkt im Shop schauen. Eigene Kontingente mit + Neu und Status „Kontingent“.',
   f:[['datum','Datum','date'],['zeit','Zeit','time'],['haus','Haus','select',['Opernhaus','Schauspielhaus','Tonhalle','Hallenstadion','Kongresshaus','Theater 11','Andere']],['titel','Vorstellung'],['ort','Bühne / Ort'],['status','Status','select',['Tickets','Wenige Tickets','Ausverkauft','Restkarten Abendkasse','Im Shop prüfen','Kontingent','Abo-Vorstellung','Eintritt frei','Anmeldung']],['kontingent','Kontingent (Anzahl)'],['vergeben','Vergeben an'],['frist','Rückgabe bis','date'],['geprueft','Geprüft'],['link','Tickets','url'],['notiz','Notiz','textarea']],
@@ -863,6 +879,7 @@ function rows(k){
     if(past&&x.datum&&(x.bis&&x.bis>x.datum?x.bis:x.datum)<td)return false;
     for(const[f,v]of Object.entries(st.fl))if(v&&String(fv(x,f)??'')!==v)return false;
     if(!q)return true;
+    if(k==='gaeste'&&gkSuch(x).includes(q))return true;
     return s.f.some(fd=>String(fd[2]==='file'?(x[fd[0]]?.name||''):(x[fd[0]]??'')).toLowerCase().includes(q));
   });
   const key=st.sort,dir=st.desc?-1:1;
@@ -1550,6 +1567,7 @@ function renderSec(k){
   else if(s.view==='todo')h+=cuHtml(k,r);
   else if(s.view==='urlaub')h+=ulHtml(k,r);
   else if(s.view==='aufg')h+=agHtml(k,r);
+  else if(s.view==='gast')h+=gkHtml(k,r);
   else{const cols=s.cols.map(c=>s.f.find(x=>x[0]===c));
     h+=`<div class="scroll"><table class="stack"><thead><tr>${cols.map(c=>`<th data-s="${c[0]}" class="${st.sort===c[0]?'s'+(st.desc?' d':''):''}">${esc(c[1])}</th>`).join('')}${k==='neu'&&w?'<th></th>':''}</tr></thead><tbody>${r.map(x=>`<tr data-id="${esc(x._id)}"${k==='events'&&EVH(x)?' class="evh"':''}>${cols.map((c,ci)=>`<td class="${['date','time'].includes(c[2])||c[0]==='preis'?'nw':''}">${ci===0&&x._feed?'<span class="pill auto">auto</span> ':''}${k==='events'&&c[0]==='titel'?(EVH(x)?'<span class="pill evh">Im Haus</span> ':'<span class="pill evs">Zürich</span> '):''}${cell(k,c,x[c[0]])}</td>`).join('')}${k==='neu'&&w?`<td><button class="btn sm" data-take="${esc(x._id)}">Übernehmen</button></td>`:''}</tr>`).join('')}</tbody></table></div>`}
   h+=`<p class="status">${r.length} von ${D[k].length} Einträgen</p>`+statusLine();
@@ -2118,8 +2136,8 @@ const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'
   tour:'',ttitel:'',tdauer:'',tpax:'2',tpreis:'',ttreff:'',tstorno:false,tvorlage:0,
   stn:'',sname:'',sadresse:'',stelefon:'',shinweis:'',ssh:'24',slabel:'Treatment',skosten:'treatment',leistung:'',svorlage:0,
   rart:'best',restaurant:'',rname:'',adresse:'',telefon:'',attire:'Smart Casual',sh:'6',schf:'100',swort:'',prepaid:false,rvorlage:0,
-  notiz:'',betreff:'',text:''};
-try{const s=localStorage.getItem('bkSig');if(s)BK.sig=s}catch(e){}
+  notiz:'',betreff:'',text:'',merken:true,gkHinweis:''};
+try{const s=localStorage.getItem('bkSig');if(s)BK.sig=s;if(localStorage.getItem('bkMerk')==='0')BK.merken=false}catch(e){}
 const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['prof','Prof. Dr.'],['mrmrs','Mr. & Mrs. / Herr & Frau'],['fam','Family / Familie'],['none','Ohne Anrede (Vor- und Nachname)']];
 const BK_FZ={S:['Mercedes-Benz S Class (for up to 2 people and 2 check-in size suitcases)','Mercedes-Benz S-Klasse (für bis zu 2 Personen und 2 Aufgabegepäckstücke)'],V:['Mercedes-Benz V Class (for up to 6 people and 6 check-in size suitcases)','Mercedes-Benz V-Klasse (für bis zu 6 Personen und 6 Gepäckstücke)'],Sprinter:['Mercedes-Benz Sprinter (for up to 15 people)','Mercedes-Benz Sprinter (für bis zu 15 Personen)']};
 // Taxi: Kontakt laut taxi444.ch und 7x7.ch (Dez. 2026). Tarife stehen dort nicht, darum Taximeter oder Fixpreis von Hand.
@@ -2394,7 +2412,8 @@ function renderBaukasten(){
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
   if(m==='restaurant')h+=`<div class="seg" role="group" aria-label="Art">${[['best','Bestätigung'],['noshow','No-Show-Gebühr']].map(([v,t])=>`<button class="btn sm${BK.rart===v?' pri':''}" type="button" data-bkr="${v}" aria-pressed="${BK.rart===v}">${esc(t)}</button>`).join('')}</div>`;
   h+=`<div class="row2"><label>Anrede<select data-bk="anrede">${BK_ANR.map(([v,t])=>o(v,t,BK.anrede)).join('')}</select></label>${inp('name','Nachname','z. B. Smith')}</div>
-   ${BK.anrede==='none'?inp('vorname','Vorname'):m==='transfer'||(m==='restaurant'&&BK.rart!=='noshow')?inp('vorname','Vorname (für den Kalendereintrag)','z. B. Margaret'):''}`;
+   ${BK.anrede==='none'?inp('vorname','Vorname'):m==='transfer'||(m==='restaurant'&&BK.rart!=='noshow')?inp('vorname','Vorname (für den Kalendereintrag)','z. B. Margaret'):''}
+   <div id="bkGast">${typeof gkBkBox==='function'?gkBkBox():''}</div>`;
   if(m==='restaurant'){
     const rl=bkRListe(),hint=BK.rvorlage===1?'Aus unserer Vorlage: Adresse, Telefon, Dresscode und Storno übernommen.':BK.rvorlage===2?'Nicht in den Vorlagen: Adresse aus den Empfehlungen, Storno 6 Std. / CHF 100 als Standard. Bitte prüfen.':(BK.restaurant.trim()?'Unbekanntes Restaurant: Felder bitte selbst ausfüllen.':(BKV.restaurants||[]).length+' Restaurants aus unseren Vorlagen. Name eintippen und auswählen.');
     h+=`<label>Restaurant<input data-bk="restaurant" list="bkRl" value="${esc(BK.restaurant)}" placeholder="Name eintippen und auswählen" autocomplete="off"></label><datalist id="bkRl">${rl.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
@@ -2451,6 +2470,7 @@ function renderBaukasten(){
   if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
    <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
   else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='tour'?'Erscheint nach den Details, z. B. Kindersitz im Fahrzeug':m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
+  if(m!=='mail')h+=`<label class="chk"><input type="checkbox" data-bk="merken"${BK.merken?' checked':''}> In der Gästekartei merken (beim Drucken, Kopieren oder Öffnen in Outlook)</label>`;
   h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
    ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
    <p class="hint" style="margin:0"><a href="#" id="bkReset">Felder leeren</a></p>
@@ -2469,6 +2489,9 @@ function bindBaukasten(){
   f.querySelectorAll('[data-bk]').forEach(el=>{const k=el.dataset.bk;
     const h=()=>{BK[k]=el.type==='checkbox'?el.checked:el.dataset.zeit?bkZeitNorm(el.value):el.value;
       if(k==='sig'){try{localStorage.setItem('bkSig',BK.sig)}catch(e){}}
+      if(k==='merken'){try{localStorage.setItem('bkMerk',BK.merken?'1':'0')}catch(e){}return}
+      if(k==='datum'&&BK.gkHinweis)BK.gkHinweis='';
+      if(k==='name'||k==='vorname'||k==='email'||k==='datum'){const gb=$('#bkGast');if(gb&&typeof gkBkBox==='function')gb.innerHTML=gkBkBox()}
       if(k==='restaurant'){const r=bkRFind(BK.restaurant);if(r){Object.assign(BK,r);full();return}if(BK.rvorlage){BK.rvorlage=0;BK.rname=''}}
       if(k==='tour'){const r=bkTFind(BK.tour);if(r){Object.assign(BK,r);full();return}if(BK.tvorlage){BK.tvorlage=0}}
       if(k==='tpax'){const t=f.querySelector('[data-bk="tpreis"]');if(t){const tp=bkTPreis();t.placeholder=tp?'Standard: '+tp:'Betrag oder Text'}}
@@ -2486,7 +2509,13 @@ function bindBaukasten(){
   main.querySelectorAll('[data-bkx]').forEach(b=>b.onclick=()=>{BK.taxi=b.dataset.bkx;full()});
   main.querySelectorAll('[data-bkt]').forEach(b=>b.onclick=()=>{BK.tort=b.dataset.bkt;full()});
   main.querySelectorAll('[data-bkj]').forEach(b=>b.onclick=()=>{BK.jet=b.dataset.bkj;full()});
-  $('#bkReset').onclick=e=>{e.preventDefault();for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','flug2','zug2','gleis2','pax','gep','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','schildtxt','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','xname','xtel','xnr','xpreis','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,total:false,jet:'nord',anz:'1',comp:false,tpax:'2',tstorno:false,tvorlage:0,xfz:'std',schild:'std',xzahl:'fahrer'});full()};
+  $('#bkReset').onclick=e=>{e.preventDefault();bkLeeren();full()};
+  const gkm=()=>{if(typeof gkMerken==='function')gkMerken()};
+  $('#bkCopy').addEventListener('click',gkm);$('#bkOl').addEventListener('click',gkm);
+  const kal0=$('#bkKal');if(kal0)kal0.addEventListener('click',e=>{if(e.target.closest('button[data-kal]')&&BK.datum)gkm()});
+  return bindBaukasten2(f,main,full)}
+function bkLeeren(){for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','flug2','zug2','gleis2','pax','gep','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','schildtxt','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','xname','xtel','xnr','xpreis','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',prepaid:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,total:false,jet:'nord',anz:'1',comp:false,tpax:'2',tstorno:false,tvorlage:0,xfz:'std',schild:'std',xzahl:'fahrer',gkHinweis:''})}
+function bindBaukasten2(f,main,full){
   $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
   const kal=$('#bkKal');if(kal)kal.onclick=async e=>{const b=e.target.closest('button[data-kal]');if(!b)return;const E=bkKalEintraege(),i=+b.dataset.i,x=E[i],a=b.dataset.kal;
     if(a==='ics'){if(!E.some(y=>y.start)){toast('Bitte Datum und Uhrzeit eintragen');return}const bl=new Blob([bkIcs(E)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=(BK.modus==='restaurant'?'Restaurant':'Transfer')+(BK.name.trim()?' '+BK.name.trim():'')+(BK.datum?' '+BK.datum:'')+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
@@ -2496,7 +2525,7 @@ function bindBaukasten(){
   $('#bkSub').onclick=async()=>{try{await navigator.clipboard.writeText(bkInhalt().betreff||'');toast('Betreff kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
   $('#bkOl').onclick=()=>{const c=bkInhalt(),to=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BK.email.trim())?BK.email.trim():'';location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(c.betreff||'')+'&body='+encodeURIComponent(bkText())};
   f.querySelectorAll('[data-bk="flug"],[data-bk="flug2"]').forEach(el=>el.addEventListener('change',()=>bkFlugAuto(el.dataset.bk,full)));
-  const pdf=$('#bkPdf');if(pdf)pdf.onclick=bkDruck;
+  const pdf=$('#bkPdf');if(pdf)pdf.onclick=()=>{bkDruck();if(typeof gkMerken==='function')gkMerken()};
 }
 // ---- Transfer aus „Limousinen“ und Flug-Herkunft automatisch (15.12.2026) ----
 // Flugnummer → „LX 565 from Nice (NCE)“ über adsbdb (frei, ohne Gewähr; Route des Rufzeichens).
@@ -2535,6 +2564,101 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bklimo]');
   const dlg=document.getElementById('dlg');if(dlg&&dlg.open)dlg.close();
   if(location.hash==='#baukasten')render();else location.hash='#baukasten';
   if(BK.flug)bkFlugAuto('flug',()=>{if(location.hash==='#baukasten')render()})},true);
+
+// ---- Gästekartei: was ein Gast schon gebucht hat, mit „Wiederholen“ (Wunsch Moritz 19.12.2026) ----
+// Collection „gaeste“ (Firestore, nur Team hinter dem Login; nie ins Repo oder in einen Feed).
+// Ein Dokument pro Gast: name, vorname, anrede (Text wie in der Auswahl), email, sprache, vorlieben, notiz,
+// buchungen = Map {<schlüssel>: {m, datum, zeit, titel, d:{Felder des Baukastens}, nz, von, _t}}.
+// Gefüllt wird sie automatisch, wenn im Antwort-Baukasten gedruckt, kopiert oder Outlook geöffnet wird.
+const GK_F={restaurant:['rart','restaurant','rname','adresse','telefon','attire','sh','schf','swort','prepaid','rvorlage','personen'],
+  transfer:['art','tort','jet','schild','schildtxt','rueck','total','pax','gep','anz','abholung','ziel','ziel2','stops','fz','fzfrei','preis','comp','kontakt'],
+  taxi:['taxi','xname','xtel','xfz','xpreis','xzahl','abholung','ziel','personen'],
+  stylist:['stn','sname','sadresse','stelefon','shinweis','ssh','slabel','skosten','leistung','svorlage'],
+  tour:['tour','ttitel','tdauer','tpax','tpreis','ttreff','tstorno','tvorlage']};
+const GK_M={restaurant:'Restaurant',transfer:'Transfer',taxi:'Taxi',stylist:'Stylist & Co.',tour:'Tour'};
+const GK_TOLD=new Set();
+function gkAnrLabel(c){const a=BK_ANR.find(x=>x[0]===c);return a?a[1]:''}
+function gkAnrCode(l){const a=BK_ANR.find(x=>x[1]===l||x[0]===l);return a?a[0]:''}
+function gkVoll(g){const a=gkAnrCode(g.anrede),p={mr:'Mr.',mrs:'Mrs.',ms:'Ms.',drm:'Dr.',drf:'Dr.',prof:'Prof. Dr.',mrmrs:'Mr. & Mrs.',fam:'Family'}[a]||'';
+  return [p,g.vorname,g.name].filter(Boolean).join(' ')||'Ohne Namen'}
+// Gast suchen: gleicher Nachname; Vorname und E-Mail dürfen fehlen, widersprechen aber nicht.
+function gkPassend(name,vn,mail){const k=nmKey(name);if(!k)return [];vn=nmKey(vn);mail=String(mail||'').trim().toLowerCase();
+  return (D.gaeste||[]).filter(g=>nmKey(g.name)===k&&(!vn||!g.vorname||nmKey(g.vorname)===vn||nmKey(g.vorname).startsWith(vn)||vn.startsWith(nmKey(g.vorname)))&&(!mail||!g.email||String(g.email).toLowerCase()===mail||!!vn))}
+function gkFind(name,vn,mail){const L=gkPassend(name,vn,mail);if(!L.length)return null;
+  const m=String(mail||'').trim().toLowerCase();return (m&&L.find(g=>String(g.email||'').toLowerCase()===m))||(vn&&L.find(g=>nmKey(g.vorname)===nmKey(vn)))||(L.length===1||vn?L[0]:null)}
+function gkListe(g){return Object.entries(g.buchungen||{}).map(([id,b])=>({...b,_bid:id})).sort((a,b)=>String(b.datum||'').localeCompare(String(a.datum||''))||(b._t||0)-(a._t||0))}
+function gkTitel(m,d){
+  if(m==='restaurant')return (d.rart==='noshow'?'No-Show-Gebühr · ':'')+(d.rname||d.restaurant||'Restaurant');
+  if(m==='transfer'){const ort={ap:'Flughafen',hb:'Hauptbahnhof',jet:'Privatjet'}[d.tort]||'',art=d.art==='Dispo'?'Dispo':d.art==='Anreise'&&d.rueck?'Anreise & Abreise':d.art==='Abreise'&&d.rueck?'Abreise mit Rückkehr':d.art;
+    const fz=d.fz==='Andere'?d.fzfrei:((BK_FZN.find(x=>x[0]===d.fz)||[])[1]||'');return [art,d.art==='Dispo'?'':ort,fz].filter(Boolean).join(' · ')}
+  if(m==='taxi'){const T=BK_TAXI[d.taxi];return [(T?T.n:d.xname)||'Taxi',d.ziel&&'nach '+d.ziel].filter(Boolean).join(' · ')}
+  if(m==='stylist')return [d.sname||d.stn,d.leistung].filter(Boolean).join(' · ')||'Termin';
+  if(m==='tour')return d.ttitel||d.tour||'Tour';
+  return GK_M[m]||m}
+function gkOrt(m,d){return m==='restaurant'?(d.rname||d.restaurant):m==='transfer'?d.art+d.tort:m==='taxi'?d.ziel:m==='stylist'?(d.sname||d.stn):m==='tour'?d.tour:''}
+// Aus dem Baukasten merken (aufgerufen bei Drucken, Mail kopieren, Outlook, Kalender).
+async function gkMerken(){
+  try{
+    const m=BK.modus,name=String(BK.name||'').trim();
+    if(!BK.merken||!GK_F[m]||!name||!BK.datum||!db||!canW||!user)return;
+    const d={};for(const f of GK_F[m]){const v=BK[f];d[f]=typeof v==='boolean'?v:typeof v==='number'?v:String(v??'')}
+    const ort=nmKey(gkOrt(m,d));if(!ort&&m!=='transfer')return;
+    const vn=String(BK.vorname||'').trim(),mail=String(BK.email||'').trim(),now=Date.now();
+    const g=gkFind(name,vn,mail),gid=g?g._id:('g-'+nmKey(name)+(vn?'-'+nmKey(vn):'')).slice(0,120);
+    const bid=(m+'_'+String(BK.datum).replace(/-/g,'')+'_'+ort).slice(0,140);
+    const b={m,datum:String(BK.datum||''),zeit:String(BK.zeit||''),titel:gkTitel(m,d),d,nz:String(BK.notiz||'').trim(),von:user.email||'',_t:now};
+    if(m==='transfer'){b.flug=String(BK.flug||BK.zug||'').trim()}
+    const doc={name:g&&g.name?g.name:name,anrede:gkAnrLabel(BK.anrede)||(g&&g.anrede)||'',sprache:BK.sprache||'en',_t:now,_ed:user.email||'',buchungen:{[bid]:b}};
+    if(vn)doc.vorname=vn;if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))doc.email=mail;
+    if(!g&&!(D.gaeste||[]).some(x=>x._id===gid)){doc._c=now;doc._by=user.email||''}
+    await db.collection('gaeste').doc(gid).set(doc,{merge:true});
+    setTimeout(()=>{const gb=document.getElementById('bkGast');if(gb)gb.innerHTML=gkBkBox()},900);
+    if(!GK_TOLD.has(gid+bid)){GK_TOLD.add(gid+bid);setTimeout(()=>toast('In der Gästekartei gemerkt: '+gkVoll({...doc,anrede:doc.anrede})),1600)}
+  }catch(e){if(e&&e.code==='permission-denied')toast('Gästekartei: keine Berechtigung')}
+}
+// „Wiederholen“: alles wie beim letzten Mal, nur Datum und Uhrzeit leer.
+function gkRepeat(gid,bid){
+  const g=(D.gaeste||[]).find(x=>x._id===gid);if(!g)return;const b=(g.buchungen||{})[bid];if(!b||!GK_F[b.m])return;
+  bkLeeren();BK.modus=b.m;gkGast(g);
+  for(const[k,v]of Object.entries(b.d||{}))if(k in BK)BK[k]=v;
+  if(b.m==='restaurant')BK.rart='best';
+  BK.gkHinweis=`Wie am ${fmtD(b.datum)}: ${b.titel}. Bitte Datum und Uhrzeit eintragen${b.m==='restaurant'||b.m==='taxi'?', Personen prüfen':b.m==='tour'?', Personen prüfen':''}.`;
+  gkZum('datum')}
+function gkGast(g){BK.name=g.name||'';BK.vorname=g.vorname||'';BK.email=g.email||'';const a=gkAnrCode(g.anrede);if(a)BK.anrede=a;if(g.sprache==='de'||g.sprache==='en')BK.sprache=g.sprache}
+function gkNeu(gid){const g=(D.gaeste||[]).find(x=>x._id===gid);if(!g)return;bkLeeren();BK.modus='restaurant';gkGast(g);BK.gkHinweis='';gkZum('restaurant')}
+function gkBkNeu(){const m=document.getElementById('main');if(m)m.dataset.bkn='';render()}
+function gkZum(feld){const dlg=document.getElementById('dlg');if(dlg&&dlg.open)dlg.close();
+  if(location.hash==='#baukasten')gkBkNeu();else location.hash='#baukasten';
+  setTimeout(()=>{const e=document.querySelector(`[data-bk="${feld}"]`);if(e){e.focus();e.scrollIntoView({block:'center',behavior:'smooth'})}},120)}
+async function gkWeg(gid,bid){try{await db.collection('gaeste').doc(gid).update({['buchungen.'+bid]:firebase.firestore.FieldValue.delete(),_t:Date.now()});toast('Eintrag entfernt')}catch(e){toast('Löschen fehlgeschlagen')}}
+function gkTag(d){const a=bkYmd(d);return a?new Date(a[0],a[1]-1,a[2]).toLocaleDateString(LANG==='en'?'en-GB':'de-CH',{weekday:'short'}):''}
+function gkZeile(g,b,w){const dt=[b.datum?gkTag(b.datum)+' '+fmtD(b.datum):'',b.zeit].filter(Boolean).join(', ');
+  const px=b.m==='transfer'?(b.d&&b.d.pax?b.d.pax+' Pax':''):b.m==='tour'?(b.d&&b.d.tpax?b.d.tpax+' Pers.':''):(b.d&&b.d.personen&&b.m!=='stylist'?b.d.personen+' Pers.':'');
+  const sub=[dt,px,b.flug,b.nz&&'Zusatz: '+b.nz,b.von&&'von '+cuName(b.von)].filter(Boolean).join(' · ');
+  return `<li class="gkb"><span class="gkm">${esc(GK_M[b.m]||b.m)}</span><span class="gkt"><b>${esc(b.titel||'')}</b><br><span class="hint">${esc(sub)}</span></span>
+   <span class="gka"><button type="button" class="btn sm pri" data-gkrep="${esc(g._id)}|${esc(b._bid)}" title="Gleiche Buchung, nur Datum und Uhrzeit neu">Wiederholen</button>${w?`<button type="button" class="btn sm gkx" data-gkweg="${esc(g._id)}|${esc(b._bid)}" title="Diesen Eintrag entfernen" aria-label="Eintrag entfernen">×</button>`:''}</span></li>`}
+function gkHtml(k,r){const w=canW&&db;
+  if(!r.length)return '';
+  return '<div class="gkl">'+r.map(g=>{const L=gkListe(g),zuletzt=L[0];
+    const kopf=[g.email,L.length?L.length+(L.length===1?' Buchung':' Buchungen'):'',zuletzt&&zuletzt.datum?'zuletzt '+fmtD(zuletzt.datum):''].filter(Boolean).join(' · ');
+    return `<article class="box gk" data-id="${esc(g._id)}"><div class="gkh"><div><h3>${esc(gkVoll(g))}</h3><span class="hint">${esc(kopf)}</span></div><button type="button" class="btn sm" data-gkneu="${esc(g._id)}">Neue Bestätigung</button></div>
+     ${g.vorlieben?`<p class="gkv"><b>Vorlieben:</b> ${esc(g.vorlieben)}</p>`:''}${g.notiz?`<p class="gkv hint">${esc(g.notiz)}</p>`:''}
+     ${L.length?`<ul class="gku">${L.slice(0,12).map(b=>gkZeile(g,b,w)).join('')}</ul>${L.length>12?`<p class="hint">… und ${L.length-12} ältere</p>`:''}`:'<p class="hint">Noch keine Buchungen gemerkt.</p>'}</article>`}).join('')+'</div>'}
+function gkSuch(x){return Object.values(x.buchungen||{}).map(b=>[b.titel,b.d&&(b.d.restaurant||b.d.stn||b.d.tour||b.d.ziel),b.nz].join(' ')).join(' ').toLowerCase()}
+// Hinweis im Baukasten, sobald der Nachname einem bekannten Gast entspricht.
+function gkBkBox(){
+  let h=BK.gkHinweis?`<p class="gkhin">${esc(BK.gkHinweis)}</p>`:'';
+  const name=String(BK.name||'').trim();if(nmKey(name).length<2)return h;
+  const L=gkPassend(name,BK.vorname,BK.email).slice(0,3);if(!L.length)return h;
+  return h+L.map(g=>{const B=gkListe(g),gl=nmKey(g.name)===nmKey(BK.name)&&(!g.vorname||nmKey(g.vorname)===nmKey(BK.vorname))&&(!g.email||g.email===BK.email.trim())&&gkAnrCode(g.anrede)===BK.anrede;
+    return `<div class="gkbk"><div class="gkh"><div><b>Bekannter Gast: ${esc(gkVoll(g))}</b>${g.email?` <span class="hint">${esc(g.email)}</span>`:''}</div>${gl?'':`<button type="button" class="btn sm" data-gkuse="${esc(g._id)}">Name und E-Mail übernehmen</button>`}</div>
+     ${g.vorlieben?`<p class="gkv"><b>Vorlieben:</b> ${esc(g.vorlieben)}</p>`:''}
+     ${B.length?`<ul class="gku">${B.slice(0,4).map(b=>gkZeile(g,b,false)).join('')}</ul>${B.length>4?`<p class="hint"><a href="#gaeste">Alle ${B.length} in der Gästekartei</a></p>`:''}`:''}</div>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gkrep],[data-gkweg],[data-gkneu],[data-gkuse]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.gkrep){const[g,i]=b.dataset.gkrep.split('|');gkRepeat(g,i);return}
+  if(b.dataset.gkneu){gkNeu(b.dataset.gkneu);return}
+  if(b.dataset.gkuse){const g=(D.gaeste||[]).find(x=>x._id===b.dataset.gkuse);if(g){gkGast(g);if(location.hash==='#baukasten')gkBkNeu()}return}
+  if(b.dataset.gkweg){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich?';b.classList.add('pri');return}const[g,i]=b.dataset.gkweg.split('|');gkWeg(g,i)}},true);
 
 // ---- Taxi-Rechner: ungefähre Preise Taxi, Uber und Limousine ab/zum Hotel ----
 // Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. Die meisten Taxameter laufen weiter mit dem früheren
@@ -2599,6 +2723,15 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
+'Gästekartei':'Guest file',
+'Wiederholen':'Repeat',
+'Neue Bestätigung':'New confirmation',
+'Name und E-Mail übernehmen':'Use name and e-mail',
+'In der Gästekartei merken (beim Drucken, Kopieren oder Öffnen in Outlook)':'Remember in the guest file (when printing, copying or opening in Outlook)',
+'Noch keine Buchungen gemerkt.':'No bookings remembered yet.',
+'Vorlieben:':'Preferences:',
+'Vorlieben (Lieblingstisch, Allergien, Wünsche)':'Preferences (favourite table, allergies, wishes)',
+'Wer schon was bei uns gebucht hat. Füllt sich von selbst, sobald im Antwort-Baukasten eine Bestätigung gedruckt, kopiert oder in Outlook geöffnet wird. „Wiederholen“ übernimmt alles, nur Datum und Uhrzeit sind neu. Vertraulich: nur für das Team.':'Who has booked what with us. Fills itself whenever a confirmation is printed, copied or opened in Outlook in the reply builder. “Repeat” takes over everything, only date and time are new. Confidential: team only.',
 '„Titel kopieren“ und in Outlook beim neuen Termin einfügen (Name, Uhrzeit, Restaurant, Personen). „Im Outlook-Kalender öffnen“ legt den Termin (2 Std.) mit Adresse und Details vor, dort nur noch den Kalender wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'“Copy title” and paste it into a new Outlook event (name, time, restaurant, guests). “Open in Outlook calendar” prepares the event (2 h) with address and details, just pick the calendar and save. The .ics file opens in Outlook on the PC with a double-click.',
 'Alles durchsuchen …':'Search everything …','Suchen …':'Search …','Suche':'Search','Bereiche':'Sections','Hinweise':'Notifications','Alle gelesen':'Mark all read','Schliessen':'Close',
 'Browser-Hinweise einschalten':'Turn on browser notifications','Ausschalten':'Turn off','Einschalten':'Turn on','Browser-Hinweise an':'Browser notifications on','Browser-Hinweise aus':'Browser notifications off',
@@ -2987,6 +3120,7 @@ const GS={q:'',back:'start'};
 const gsN=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
 const GS_PAGES=[['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
 function gsTitle(k,x){
+  if(k==='gaeste')return gkVoll(x);
   if(k==='limousinen')return [x.gast||'Fahrt',x.service].filter(Boolean).join(' · ');
   if(k==='uebergabe')return 'Übergabe '+[fmtD(x.datum),x.schicht].filter(Boolean).join(' · ');
   if(k==='dienstplaene')return [x.name,x.schicht].filter(Boolean).join(' · ');

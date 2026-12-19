@@ -108,14 +108,14 @@
 "_id": "fruehstueck",
 "bereich": "Essen & Trinken",
 "email": "",
-"info": "Je nach Rate inbegriffen oder dazubuchbar. Ort und Zeiten nennt die Website seit der Florea-Eröffnung nicht mehr eindeutig (intern prüfen und hier eintragen).",
-"kurz": "",
-"link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
-"name": "Frühstück",
+"info": "Im Florea, mit Blick durch die raumhohen Fenster. Je nach Rate inbegriffen oder dazubuchbar.",
+"kurz": "Frühstück im Florea",
+"link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/dining",
+"name": "Frühstück (Florea Breakfast)",
 "nr": 9,
 "stand": "2026-12-19",
-"telefon": "+41 43 883 12 34",
-"zeiten": ""
+"telefon": "+41 43 883 10 75",
+"zeiten": "Mo–Fr 06:30–10:30 · Sa, So 06:30–11:00"
 },
 {
 "_id": "room-service",
@@ -262,5 +262,5 @@
 }
 ],
 "quelle": "hyatt.com",
-"stand": "2026-12-19T10:36:07Z"
+"stand": "2026-12-19T10:50:14Z"
 }

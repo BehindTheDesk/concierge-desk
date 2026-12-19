@@ -30,14 +30,14 @@
 "_id": "parking",
 "bereich": "Ankunft & Abreise",
 "email": "",
-"info": "Tiefgarage unter dem Hotel, begrenzte Plätze für Gäste, kostenpflichtig (Tarif intern prüfen und hier eintragen).\nMehrere Ladeplätze für Elektroautos: Ladekosten zusätzlich zur Parkgebühr.",
-"kurz": "Tiefgarage mit E-Laden",
-"link": "https://www.hyatt.com/park-hyatt/en-US/zurph-park-hyatt-zurich/faqs",
+"info": "Öffentliches Parkhaus unter dem Hotel, Einfahrt Beethovenstrasse 21: 267 Plätze, rund um die Uhr offen, Einfahrtshöhe 2,10 m.\nHotelgäste CHF 45 pro Nacht.\nÖffentlich: 1 Std. CHF 4, 2 Std. CHF 10, 3 Std. CHF 17, 4 Std. CHF 24, Tagespauschale CHF 45, Nacht 22–06 Uhr CHF 2 pro Std., Ticket verloren CHF 55.\nFreie Plätze live: Link öffnen (parking.ch zeigt die aktuelle Zahl).\nLadeplätze für Elektroautos, Behindertenparkplätze, Lift.",
+"kurz": "Parkhaus 267 Plätze · Gäste CHF 45/Nacht",
+"link": "https://www.parking.ch/de/parkings/zuerich/parkhaus-park-hyatt",
 "name": "Parking & E-Laden",
 "nr": 3,
 "stand": "2026-12-19",
-"telefon": "",
-"zeiten": "Tiefgarage"
+"telefon": "+41 43 883 12 34",
+"zeiten": "Parkhaus Park Hyatt · 24 h offen"
 },
 {
 "_id": "velo",
@@ -262,5 +262,5 @@
 }
 ],
 "quelle": "hyatt.com",
-"stand": "2026-12-19T10:50:14Z"
+"stand": "2026-12-19T14:28:18Z"
 }

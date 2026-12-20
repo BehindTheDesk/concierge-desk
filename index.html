@@ -2296,7 +2296,7 @@ function bkTel(t){t=String(t||'').trim();if(!t)return '';const d=t.replace(/[^\d
 const bkNorm=v=>String(v||'').trim().toLowerCase();
 function bkRListe(){const vs=(BKV.restaurants||[]).map(x=>x.wahl||x.name),have=new Set(vs.map(bkNorm).concat((BKV.restaurants||[]).map(x=>bkNorm(x.name))));
   const rest=[...new Set((D.restaurants||[]).map(x=>x.name).filter(n=>n&&!have.has(bkNorm(n))))];
-  return [...vs,...rest].sort((a,b)=>a.localeCompare(b,'de'))}
+  return [...vs,...rest,'Fondue Igloos (Park Hyatt Zurich)'].sort((a,b)=>a.localeCompare(b,'de'))}
 function bkRFind(v){v=bkNorm(v);if(!v)return null;const L=BKV.restaurants||[];
   const t=L.find(x=>bkNorm(x.wahl)===v)||L.find(x=>bkNorm(x.name)===v);
   if(t)return{rname:t.name,adresse:(t.adresse||[]).join('\n'),telefon:t.telefon||'',attire:t.attire||'Smart Casual',sh:String(t.storno_h??6),schf:String(t.storno_chf??100),swort:t.storno_wort||'',sregeln:t.regeln||null,prepaid:!!t.vorauszahlung,nonref:false,rvorlage:1};
@@ -2586,6 +2586,7 @@ function bindBaukasten(){
       if(k==='merken'){try{localStorage.setItem('bkMerk',BK.merken?'1':'0')}catch(e){}return}
       if(k==='datum'&&BK.gkHinweis)BK.gkHinweis='';
       if(k==='name'||k==='vorname'||k==='email'||k==='datum'){const gb=$('#bkGast');if(gb&&typeof gkBkBox==='function')gb.innerHTML=gkBkBox()}
+      if(k==='restaurant'&&/ig(loo|lu)/i.test(BK.restaurant)){BK.restaurant='';BK.modus='iglu';full();return}
       if(k==='restaurant'){const r=bkRFind(BK.restaurant);if(r){Object.assign(BK,r);full();return}if(BK.rvorlage){BK.rvorlage=0;BK.rname='';BK.sregeln=null}}
       if(k==='tour'){const r=bkTFind(BK.tour);if(r){Object.assign(BK,r);full();return}if(BK.tvorlage){BK.tvorlage=0}}
       if(k==='tpax'){const t=f.querySelector('[data-bk="tpreis"]');if(t){const tp=bkTPreis();t.placeholder=tp?'Standard: '+tp:'Betrag oder Text'}}

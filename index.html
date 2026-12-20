@@ -768,7 +768,7 @@ const S={
   f:[['datum','Datum','date'],['bis','Bis (mehrtägig)','date'],['zeit','Zeit','time'],['titel','Event'],['ort','Ort'],['kategorie','Kategorie','select',['Hotel','Bankett','Klassik & Oper','Konzert','Show & Bühne','Kultur','Kulinarik','Familie','Advent','Sport','Messe','Andere']],['tipp','Tipp für Gäste','check'],['link','Link','url'],['notiz','Notiz','textarea']],
   cols:['datum','bis','zeit','titel','ort','kategorie','tipp'],filt:['kategorie','tipp']},
  uebergabe:{t:'Übergabe Belldesk',g:'Tagesgeschäft',d:'Was die nächste Schicht am Belldesk wissen muss: An- und Abreisen, VIPs, Limousinen, Events im Haus. „Drucken / PDF“ macht daraus ein A4-Blatt.',view:'cards',sort:'datum',desc:1,
-  auto:'Limousinen kommen immer automatisch aus „Limousinen“ dazu, ebenso wer an dem Tag im Dienst ist. Bleiben VIPs oder Events im Haus leer, kommen sie aus „VIPs“ und „Events“. An- und Abreisen am einfachsten als Bild (Strg+V), die VIP-Liste als PDF.',
+  auto:'Limousinen kommen immer automatisch aus „Limousinen“ dazu, ebenso wer an dem Tag im Dienst ist. Bleiben Events im Haus leer, kommen sie aus „Events“. An- und Abreisen am einfachsten als Bild (Strg+V), die VIP-Liste als PDF.',
   f:[['datum','Datum','date'],['schicht','Schicht','select',['Früh','Spät','Nacht']],['von','Von'],['an','An'],
    ['anreisen','Anreisen','textarea','Bild der Anreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl, z. B. 34'],
    ['abreisen','Abreisen','textarea','Bild der Abreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl'],
@@ -857,6 +857,7 @@ const S={
 let LANG='de',LANG_U='';
 const EVH=x=>['Hotel','Bankett'].includes(x.kategorie);
 const fv=(x,f)=>f==='_wo'?(EVH(x)?'haus':'stadt'):x[f];
+/*VP-ENTFERNT*/delete S.vips;
 const KEYS=Object.keys(S);
 const D={};KEYS.forEach(k=>D[k]=[]);
 const ST={};KEYS.forEach(k=>ST[k]={q:'',fl:{},sort:S[k].sort,desc:!!S[k].desc});
@@ -1532,7 +1533,7 @@ function renderStart(){
   const t=todayStr(),on=k=>D[k].filter(x=>x.datum===t).sort((a,b)=>String(a.zeit||a.von||'').localeCompare(String(b.zeit||b.von||'')));
   const zh=[...D.heute].sort((a,b)=>String(b.datum||'').localeCompare(String(a.datum||'')))[0];
   const ue=D.uebergabe.filter(x=>!x.erledigt).sort((a,b)=>String(b.datum||'').localeCompare(String(a.datum||''))).slice(0,4);
-  const vip=D.vips.filter(x=>x.anreise&&x.anreise<=t&&(!x.abreise||x.abreise>=t));
+  const vip=(D.vips||[]).filter(x=>x.anreise&&x.anreise<=t&&(!x.abreise||x.abreise>=t));
   const imp=D.notizen.filter(x=>x.wichtig);
   return `<div class="head"><div><h2>${fxGreet()}</h2><div class="today">${esc(wd(t))}</div>${xmLine()}</div></div>
   ${fxStats()}
@@ -1551,7 +1552,6 @@ function renderStart(){
      return `<h4 class="dh evhh">Im Haus</h4>${h.length?'<ul>'+h.map(li).join('')+'</ul>':'<p class="none">Keine Events im Haus.</p>'}<h4 class="dh">Zürich</h4>${z.length?'<ul>'+z.slice(0,6).map(li).join('')+'</ul>'+(z.length>6?`<p class="hint" style="margin:4px 0 0"><a href="#events">+ ${z.length-6} weitere</a></p>`:''):'<p class="none">Nichts für heute eingetragen.</p>'}`})()}</section>
    <section class="box"><h3>Reservierungen heute <a href="#reservierungen">Alle</a></h3>${dashList(on('reservierungen').filter(x=>x.status!=='Storniert'),x=>`<li><span class="t">${esc(x.zeit||'–')}</span><span>${esc(x.restaurant||'')}<br><span class="hint">${esc([x.gast,x.personen&&x.personen+' P.',x.zimmer&&'Zi. '+x.zimmer].filter(Boolean).join(' · '))}</span></span></li>`)}</section>
    ${agStartBox()}
-   <section class="box"><h3>VIPs im Haus <a href="#vips">Alle</a></h3>${vip.length?'<ul>'+vip.map(x=>`<li><span class="t">${esc(x.zimmer||'–')}</span><span>${esc(x.name||'')} <span class="hint">${esc(x.stufe||'')}</span></span></li>`).join('')+'</ul>':'<p class="none">Keine VIPs eingetragen.</p>'}</section>
    ${imp.length?`<section class="box"><h3>Wichtige Notizen <a href="#notizen">Alle</a></h3><ul>${imp.map(x=>`<li><span class="t" style="color:var(--red)">!</span><span><b>${esc(x.titel||'')}</b><br><span class="hint">${esc(String(x.text||'').slice(0,160))}</span></span></li>`).join('')}</ul></section>`:''}
   </div>${statusLine()}`;
 }
@@ -3299,7 +3299,7 @@ const I18N={
 'VIP-Fahrzeug':'VIP vehicle',
 'Gruppenanreisen':'Group arrivals',
 'Feedback und Beschwerden':'Feedback and complaints',
-'Limousinen kommen immer automatisch aus „Limousinen“ dazu, ebenso wer an dem Tag im Dienst ist. Bleiben VIPs oder Events im Haus leer, kommen sie aus „VIPs“ und „Events“. An- und Abreisen am einfachsten als Bild (Strg+V), die VIP-Liste als PDF.':'Limousines are always added automatically from “Limousines”, as is who is on duty that day. If VIPs or in-house events are left empty, they come from “VIPs” and “Events”. Arrivals and departures are easiest as an image (Ctrl+V), the VIP list as a PDF.',
+'Limousinen kommen immer automatisch aus „Limousinen“ dazu, ebenso wer an dem Tag im Dienst ist. Bleiben Events im Haus leer, kommen sie aus „Events“. An- und Abreisen am einfachsten als Bild (Strg+V), die VIP-Liste als PDF.':'Limousines are always added automatically from “Limousines”, as is who is on duty that day. If in-house events are left empty, they come from “Events”. Arrivals and departures are easiest as an image (Ctrl+V), the VIP list as a PDF.',
 'Bild der Anreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl, z. B. 34':'Paste the arrivals list as an image with Ctrl+V or upload it. Optionally type the number here, e.g. 34',
 'Bild der Abreiseliste mit Strg+V einfügen oder hochladen. Hier freiwillig die Anzahl':'Paste the departures list as an image with Ctrl+V or upload it. Optionally type the number here',
 'Gruppe, Anzahl Personen, Ankunft, Ansprechperson, Besonderes. Bild oder PDF geht auch':'Group, number of guests, arrival, contact person, special notes. Image or PDF also works',
@@ -4016,8 +4016,8 @@ function fxStats(){const t=todayStr(),y=cuAdd(t,-1);
   const ag=agOpen().length,agd=agOpen().filter(x=>x.frist&&x.frist<=t).length;
   const cu=cuOpen().filter(x=>!x.datum||x.datum<=t).length;
   const ev=D.events.filter(x=>EVH(x)&&x.datum&&x.datum<=t&&(x.bis&&x.bis>x.datum?x.bis:x.datum)>=t).length;
-  const vip=D.vips.filter(x=>x.anreise&&x.anreise<=t&&(!x.abreise||x.abreise>=t)).length;
-  const T=[['limousinen',lim,'Limousinen heute'],['anfragen',ag,'Anfragen offen',agd?'warn':'',agd],['cuebergabe',cu,'Concierge-Punkte'],['events',ev,'Events im Haus'],['vips',vip,'VIPs im Haus']];
+  const vip=(D.vips||[]).filter(x=>x.anreise&&x.anreise<=t&&(!x.abreise||x.abreise>=t)).length;
+  const T=[['limousinen',lim,'Limousinen heute'],['anfragen',ag,'Anfragen offen',agd?'warn':'',agd],['cuebergabe',cu,'Concierge-Punkte'],['events',ev,'Events im Haus']];
   return `<div class="fxs">${T.map(([k,n,l,c,w])=>`<a class="fxt ${c||''}" href="#${k}"><b class="fxn" data-n="${n}">${n}</b><span>${esc(l)}</span>${w?`<em class="fxw">${w} <span>fällig</span></em>`:''}</a>`).join('')}</div>`}
 function fxCount(m){if(fxCalm())return;m.querySelectorAll('.fxn[data-n]').forEach(el=>{const n=+el.dataset.n;if(!n)return;const t0=performance.now(),d=650;
   const step=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=String(Math.round(n*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)})}

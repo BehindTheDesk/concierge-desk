@@ -2181,6 +2181,10 @@ function bindPaket(){
 // Restaurantdaten (Adresse, Telefon, Dresscode, Stornofrist), Briefkopf und Signaturen kommen verschlüsselt
 // aus feeds/bkvorlagen.enc und feeds/signaturen.enc (Quelle privat, siehe bkvorlagen_build.py).
 const BK_HOTEL='Park Hyatt Zurich';
+// Fondue Igloos auf der Hotelterrasse (Saison 26.11.2026–6.1.2027, zu am 24./25./31.12.; Lunch 12–14, Dinner 17:30–22).
+// Preise laut öffentlichen Angaben Hyatt Experiences 2026/27 für 2–3 Personen pro Iglu, 4 Personen = doppelt.
+const BK_IGLU={classic:['Classic Cheese Fondue','Klassisches Käsefondue',126],truffle:['Truffle Fondue','Trüffelfondue',142],herbs:['Wild Herb Fondue','Wildkräuterfondue',130]};
+function bkIPreis(){const f=(BK_IGLU[BK.fondue]||BK_IGLU.classic)[2],n=parseInt(BK.personen,10)||0;return n>=1&&n<=3?f:n===4?2*f:null}
 let BKV={restaurants:[],stylisten:[],transfer:{},logo:'',clefs:''};
 const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'',datum:'',zeit:'',personen:'2',sig:'',
   art:'Anreise',tort:'ap',jet:'nord',schild:'std',schildtxt:'',rueck:false,total:false,datum2:'',zeit2:'',flug:'',flug2:'',zug2:'',gleis2:'',pax:'',gep:'',anz:'1',zug:'',gleis:'',abholung:'',ziel:'',ziel2:'',stops:'',fz:'S',fzfrei:'',preis:'',comp:false,kontakt:'',
@@ -2188,6 +2192,7 @@ const BK={modus:'restaurant',sprache:'en',anrede:'mr',vorname:'',name:'',email:'
   tour:'',ttitel:'',tdauer:'',tpax:'2',tpreis:'',ttreff:'',tstorno:false,tvorlage:0,
   stn:'',sname:'',sadresse:'',stelefon:'',shinweis:'',ssh:'24',slabel:'Treatment',skosten:'treatment',leistung:'',svorlage:0,
   rart:'best',restaurant:'',rname:'',adresse:'',telefon:'',attire:'Smart Casual',sh:'6',schf:'100',swort:'',sregeln:null,prepaid:false,nonref:false,rvorlage:0,
+  fondue:'classic',idauer:'2',ipreis:'',izahl:'zimmer',
   notiz:'',betreff:'',text:'',merken:true,gkHinweis:''};
 try{const s=localStorage.getItem('bkSig');if(s)BK.sig=s;if(localStorage.getItem('bkMerk')==='0')BK.merken=false}catch(e){}
 const BK_ANR=[['mr','Mr. / Herr'],['mrs','Mrs. / Frau'],['ms','Ms. / Frau'],['drm','Dr. / Herr Dr.'],['drf','Dr. / Frau Dr.'],['prof','Prof. Dr.'],['mrmrs','Mr. & Mrs. / Herr & Frau'],['fam','Family / Familie'],['none','Ohne Anrede (Vor- und Nachname)']];
@@ -2201,6 +2206,12 @@ const BK_JET={nord:['Jet Aviation Zurich FBO North, Bimenzältenstrasse 75, 8058
 function bkTrOrt(en){const t=BK.tort;return t==='hb'?(en?'Zurich Main Station (Zurich HB)':'Zürich Hauptbahnhof (Zürich HB)'):t==='jet'?(BK_JET[BK.jet]||BK_JET.nord)[en?0:1]:(en?'Zurich Airport (ZRH)':'Flughafen Zürich (ZRH)')}
 // Kalendereintrag für Outlook (Format des Teams): Art // Name // Flug oder Zug // 1x Fahrzeug // Pax & Gepäck
 const BK_KFZ={S:'Mercedes S-Class',V:'Mercedes V-Class',Sprinter:'Mercedes Sprinter'};
+// Fondue Igloo: 19:30 // Vorname Name // Fondue Igloo // 2 Pax (Dauer laut Formular, Standard 2 Std.)
+function bkKalIglu(){const nm=[BK.vorname.trim(),BK.name.trim()].filter(Boolean).join(' '),z=String(BK.zeit||'').trim(),px=String(BK.personen||'').trim(),F=BK_IGLU[BK.fondue]||BK_IGLU.classic;
+  const t=[z,nm,'Fondue Igloo',px&&px+' Pax'].filter(Boolean).join(' // ');let st=null;const min=Math.round((parseFloat(String(BK.idauer||'').replace(',','.'))||2)*60);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(BK.datum||'')&&/^\d{1,2}:\d{2}$/.test(z)){const[y,m,d]=BK.datum.split('-').map(Number),[h,mi]=z.split(':').map(Number);st=new Date(y,m-1,d,h,mi)}
+  const text=['Fondue Igloo (hotel terrace)','Fondue: '+F[0],'Guests: '+(px||'-'),...(BK.notiz.trim()?['Note: '+BK.notiz.trim()]:[])].join('\n');
+  return[{titel:t,start:st,ende:st?new Date(st.getTime()+min*60000):null,ort:'Fondue Igloos, Park Hyatt Zurich (Terrasse)',text,d:BK.datum,z,dauer:min}]}
 // Restaurant: Vorname Name // 19:30 // Restaurant // 2 Pax (2 Std.)
 function bkKalRest(){const nm=[BK.vorname.trim(),BK.name.trim()].filter(Boolean).join(' '),R=(BK.rname||BK.restaurant).trim(),z=String(BK.zeit||'').trim(),px=String(BK.personen||'').trim();
   const t=[z,nm,R,px&&px+' Pax'].filter(Boolean).join(' // ');let st=null;
@@ -2210,6 +2221,7 @@ function bkKalRest(){const nm=[BK.vorname.trim(),BK.name.trim()].filter(Boolean)
   return[{titel:t,start:st,ende:st?new Date(st.getTime()+120*60000):null,ort,text,d:BK.datum,z,dauer:120}]}
 function bkKalEintraege(){
   if(BK.modus==='restaurant')return bkKalRest();
+  if(BK.modus==='iglu')return bkKalIglu();
   const art=BK.art,an=art==='Anreise',dis=art==='Dispo',hb=!dis&&BK.tort==='hb',rk=!dis&&BK.rueck,ORT=bkTrOrt(true),HOT=BK_HOTEL;
   const nm=[BK.vorname.trim(),BK.name.trim()].filter(Boolean).join(' ');
   const n=parseInt(BK.anz,10)||1,fz=BK.fz==='Andere'?BK.fzfrei.trim():(BK_KFZ[BK.fz]?n+'x '+BK_KFZ[BK.fz]:'');
@@ -2386,6 +2398,25 @@ function bkInhalt(){
     blocks.push({p:en?`Please note, that waiting time is charged according to the taximeter. In case of any delay or change of plans, please let us know or contact ${T.n||'the taxi company'} directly${T.t?' at '+T.t:''}.`:`Bitte beachten Sie, dass Wartezeit nach Taxameter berechnet wird. Falls sich Ihre Pläne ändern oder Sie sich verspäten, geben Sie uns bitte Bescheid oder kontaktieren Sie ${T.n||'das Taxiunternehmen'} direkt${T.t?' unter '+T.t:''}.`});
     return{betreff:(en?'Taxi confirmation':'Taxibestätigung')+(d1?' – '+d1:''),titel:en?'Taxi confirmation':'Taxibestätigung',blocks,fuss:[],layout:'tr'};
   }
+  if(BK.modus==='iglu'){
+    const F=BK_IGLU[BK.fondue]||BK_IGLU.classic,d=bkDatumBrief(BK.datum),z=bkZeitBrief(BK.zeit),hh=String(BK.idauer||'').trim();
+    const pv=String(BK.ipreis||'').trim(),sp=bkIPreis(),preis=pv?(/^\d+([.,]\d+)?$/.test(pv)?'CHF '+bkChf(pv):pv):(sp!=null?'CHF '+sp:'');
+    const zahl={zimmer:en?'Charged to your room':'Wird Ihrem Zimmer belastet',online:en?'Already paid':'Bereits bezahlt',vorort:en?'On site':'Vor Ort'}[BK.izahl]||'';
+    const L=en?['Date','Time','People','Fondue','Duration','Price','Payment']:['Datum','Zeit','Personen','Fondue','Dauer','Preis','Bezahlung'];
+    const h=String(BK.sh||'').trim()||'6',chf=bkChf(BK.schf)||'100';
+    const blocks=[{p:en?'Thank you for booking a Fondue Igloo through our Concierge Desk.':'Vielen Dank für Ihre Buchung eines Fondue Igloos über unseren Concierge Desk.',l15:1},
+      {p:en?'We are delighted to confirm your Fondue Igloo at':'Gerne bestätigen wir Ihnen Ihr Fondue Igloo:',l15:1},
+      {b:['Fondue Igloos',en?'Park Hyatt Zurich, Terrace':'Park Hyatt Zürich, Terrasse','Beethovenstrasse 21',en?'8002 Zurich':'8002 Zürich']},
+      {p:en?'The reservation takes place on':'Die Reservierung findet statt am',l15:1},
+      {tab:[[L[0],d],[L[1],z],[L[2],String(BK.personen||'').trim()],[L[3],F[en?0:1]],[L[4],hh?(/^\d+([.,]\d+)?$/.test(hh)?hh+(en?' hours':' Stunden'):hh):''],[L[5],preis],[L[6],zahl]].filter(x=>String(x[1]||'').trim())}];
+    blocks.push({p:en?'Our team will welcome you at the igloos on our hotel terrace. As the igloos are set up outside, we recommend bringing a warm jacket.':'Unser Team empfängt Sie bei den Igloos auf unserer Hotelterrasse. Da die Igloos im Freien stehen, empfehlen wir Ihnen eine warme Jacke.'});
+    if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
+    blocks.push({p:en?'We wish you a wonderful fondue experience and would appreciate your feedback afterwards.':'Wir wünschen Ihnen ein gemütliches Fondue-Erlebnis und freuen uns im Anschluss über Ihr Feedback.',gap:1});
+    const fuss=[{h:en?'No Show and Last Minute Cancellation:':'No-Show und kurzfristige Stornierung:'},
+      {p:en?`We understand that your plans may change, though we would like to inform you that in case of a No-Show or a cancellation prior to ${h} hours before the reservation time a cancellation fee of CHF ${chf} per person may be issued. This may be charged to your room incl. a 5% hotel fee.`
+        :`Wir verstehen, dass sich Pläne ändern können. Bitte beachten Sie jedoch, dass bei Nichterscheinen oder einer Stornierung weniger als ${h} Stunden vor der Reservierung eine Gebühr von CHF ${chf} pro Person erhoben werden kann. Diese kann Ihrem Zimmer zuzüglich 5 % Hotelgebühr belastet werden.`,j:1}];
+    return{betreff:(en?'Fondue Igloo confirmation':'Bestätigung Fondue Igloo')+(d?' – '+d:''),titel:en?'Fondue Igloo confirmation':'Bestätigung Fondue Igloo',blocks,fuss};
+  }
   if(BK.modus==='tour'){
     const T=(BK.ttitel||BK.tour).trim(),d=bkDatumBrief(BK.datum),hh=String(BK.tdauer||'').trim();
     const pv=String(BK.tpreis||'').trim(),preis=pv?(/^\d+([.,]\d+)?$/.test(pv)?'CHF '+pv:pv):bkTPreis();
@@ -2464,12 +2495,12 @@ function renderBaukasten(){
   const m=BK.modus,sigs=bkSigs(),ns=m==='restaurant'&&BK.rart==='noshow';
   const bau=[...(D.texte||[]).map(x=>['texte',x]),...(D.outlook||[]).map(x=>['outlook',x])].filter(([,x])=>x.text);
   let h=`<div class="head"><div><h2>Antwort-Baukasten</h2><p class="hint" style="margin:.2rem 0 0"><a href="#gaeste">Gästekartei öffnen</a> · <a href="#reservierungen">Reservierungen</a></p><p class="lead">Anlass und Sprache wählen, Felder ausfüllen. Die Bestätigung entsteht rechts wie unsere Word-Vorlage und lässt sich als PDF drucken oder in Outlook kopieren.</p></div></div>
-  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['taxi','Taxibestätigung'],['stylist','Stylist & Co.'],['tour','Tour (Swiss Epic)'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
+  <div class="bar" role="group" aria-label="Anlass">${[['restaurant','Restaurantbestätigung'],['transfer','Transferbestätigung'],['taxi','Taxibestätigung'],['stylist','Stylist & Co.'],['tour','Tour (Swiss Epic)'],['iglu','Fondue Igloos'],['mail','E-Mail']].map(([v,t])=>`<button class="btn${m===v?' pri':''}" type="button" data-bkm="${v}" aria-pressed="${m===v}">${esc(t)}</button>`).join('')}
    <span class="sp"></span><div class="seg" role="group" aria-label="Sprache der Mail">${[['en','English'],['de','Deutsch']].map(([v,t])=>`<button class="btn sm${BK.sprache===v?' pri':''}" type="button" data-bkl="${v}" aria-pressed="${BK.sprache===v}">${t}</button>`).join('')}</div></div>
   <div class="bkwrap"><form class="box bkf" id="bkF" onsubmit="return false">`;
   if(m==='restaurant')h+=`<div class="seg" role="group" aria-label="Art">${[['best','Bestätigung'],['noshow','No-Show-Gebühr']].map(([v,t])=>`<button class="btn sm${BK.rart===v?' pri':''}" type="button" data-bkr="${v}" aria-pressed="${BK.rart===v}">${esc(t)}</button>`).join('')}</div>`;
   h+=`<div class="row2"><label>Anrede<select data-bk="anrede">${BK_ANR.map(([v,t])=>o(v,t,BK.anrede)).join('')}</select></label>${inp('name','Nachname','z. B. Smith')}</div>
-   ${BK.anrede==='none'?inp('vorname','Vorname'):m==='transfer'||(m==='restaurant'&&BK.rart!=='noshow')?inp('vorname','Vorname (für den Kalendereintrag)','z. B. Margaret'):''}
+   ${BK.anrede==='none'?inp('vorname','Vorname'):m==='transfer'||m==='iglu'||(m==='restaurant'&&BK.rart!=='noshow')?inp('vorname','Vorname (für den Kalendereintrag)','z. B. Margaret'):''}
    <div id="bkGast">${typeof gkBkBox==='function'?gkBkBox():''}</div>`;
   if(m==='restaurant'){
     const rl=bkRListe(),hint=BK.rvorlage===1?(BK.sregeln?'Aus unserer Vorlage: Adresse, Telefon, Dresscode und die eigenen Stornoregeln des Restaurants übernommen.':'Aus unserer Vorlage: Adresse, Telefon, Dresscode und Storno übernommen.'):BK.rvorlage===2?'Nicht in den Vorlagen: Adresse aus den Empfehlungen, Storno 6 Std. / CHF 100 als Standard. Bitte prüfen.':(BK.restaurant.trim()?'Unbekanntes Restaurant: Felder bitte selbst ausfüllen.':(BKV.restaurants||[]).length+' Restaurants aus unseren Vorlagen. Name eintippen und auswählen.');
@@ -2499,6 +2530,11 @@ function renderBaukasten(){
      <div class="row3">${inp('tdauer','Dauer (Stunden)','8')}${inp('tpax','Personen','2')}${inp('tpreis','Preis',tp?'Standard: '+tp:'Betrag oder Text')}</div>
      ${inp('ttreff','Treffpunkt','in our Lobby')}
      <label class="chk"><input type="checkbox" data-bk="tstorno"${BK.tstorno?' checked':''}> Hinweis: Stornierung nur bis 8 Std. vor Abfahrt</label>`}
+  if(m==='iglu'){const sp=bkIPreis();
+    h+=`<p class="hint" style="margin:0">Fondue Igloos auf unserer Terrasse, 26.11.–6.1. (zu am 24., 25. und 31.12.). Lunch 12:00–14:00, Dinner 17:30–22:00. Bis 3 Personen ein Iglu, 4 Personen doppelter Preis, grössere Gruppen direkt mit dem Hotel.</p>
+     <div class="row3">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}${inp('personen','Personen','2')}</div>
+     <div class="row3"><label>Fondue<select data-bk="fondue">${Object.entries(BK_IGLU).map(([v,x])=>o(v,x[1]+' (CHF '+x[2]+')',BK.fondue)).join('')}</select></label>${inp('idauer','Dauer (Stunden)','2')}${inp('ipreis','Preis (CHF)',sp!=null?'Standard: '+sp:'Betrag eintragen')}</div>
+     <div class="row3"><label>Bezahlung<select data-bk="izahl">${[['zimmer','Aufs Zimmer'],['online','Bereits bezahlt'],['vorort','Vor Ort']].map(([v,t])=>o(v,t,BK.izahl)).join('')}</select></label>${inp('sh','Storno: Stunden vorher','6')}${inp('schf','Gebühr CHF pro Person','100')}</div>`}
   if(m==='restaurant')h+=`<div class="row3">${inp('datum','Datum','','date')}${inp('zeit','Zeit','','time')}${inp('personen','Personen')}</div>`;
   if(m==='stylist'||m==='transfer')h+=`${m==='transfer'?`<div class="seg" role="group" aria-label="Art">${(a=>[['Anreise','Anreise'],['Beides','Anreise & Abreise'],['Abreise','Abreise'],['Dispo','Dispo']].map(([v,t])=>`<button class="btn sm${a===v?' pri':''}" type="button" data-bka="${v}" aria-pressed="${a===v}">${t}</button>`).join(''))(BK.art==='Anreise'&&BK.rueck?'Beides':BK.art)}</div>${BK.art!=='Dispo'?`<div class="seg" role="group" aria-label="Ort">${[['ap','Flughafen'],['hb','Hauptbahnhof'],['jet','Privatjet (Jet Aviation)']].map(([v,t])=>`<button class="btn sm${BK.tort===v?' pri':''}" type="button" data-bkt="${v}" aria-pressed="${BK.tort===v}">${t}</button>`).join('')}</div>${BK.tort==='jet'?`<div class="seg" role="group" aria-label="Terminal">${Object.entries(BK_JET).map(([v,x])=>`<button class="btn sm${BK.jet===v?' pri':''}" type="button" data-bkj="${v}" aria-pressed="${BK.jet===v}">FBO ${x[2]}</button>`).join('')}</div>`:''}`:''}`:''}
    <div class="row2">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}</div>`;
@@ -2527,7 +2563,7 @@ function renderBaukasten(){
   }
   if(m==='mail')h+=`${inp('betreff','Betreff')}${bau.length?`<label>Textbaustein einfügen<select data-bkb><option value="">– auswählen –</option>${bau.map(([c,x])=>`<option value="${c}:${esc(x._id)}">${esc((x.titel||'')+(x.sprache?' · '+x.sprache:''))}</option>`).join('')}</select></label>`:''}
    <label>Text<textarea data-bk="text" class="big" placeholder="Ihre Nachricht. Anrede und Gruss kommen automatisch dazu.">${esc(BK.text)}</textarea></label>`;
-  else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='tour'?'Erscheint nach den Details, z. B. Kindersitz im Fahrzeug':m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
+  else if(!ns)h+=`<label>Zusatz (freiwillig)<textarea data-bk="notiz" placeholder="${m==='iglu'?'Erscheint nach den Details, z. B. Geburtstag, Kindersitz am Tisch oder Champagner bestellt':m==='tour'?'Erscheint nach den Details, z. B. Kindersitz im Fahrzeug':m==='restaurant'?'Erscheint nach den Details, z. B. Tisch am Fenster oder Geburtstagstorte bestellt':m==='stylist'?'Erscheint nach den Details, z. B. bitte 10 Minuten früher erscheinen':'Erscheint nach den Details, z. B. Kindersitz bestellt'}">${esc(BK.notiz)}</textarea></label>`;
   if(m!=='mail')h+=`<label class="chk"><input type="checkbox" data-bk="merken"${BK.merken?' checked':''}> In der Gästekartei merken (beim Drucken, Kopieren oder Öffnen in Outlook)</label>${m==='restaurant'&&!ns?'<p class="hint" style="margin:-8px 0 0">Restaurantbestätigungen kommen dabei auch automatisch in die <a href="#reservierungen">Reservierungen</a>.</p>':''}`;
   h+=`<div class="row2"><label>Signatur<select data-bk="sig"><option value="">Concierge (allgemein)</option>${sigs.map(x=>o(x._id,x.name||'Ohne Namen',BK.sig)).join('')}</select></label>${inp('email','E-Mail des Gastes (für Outlook)','','email')}</div>
    ${sigs.length?'':'<p class="hint" style="margin:0">Signaturen unter Vorlagen → Signaturen anlegen, dann hier auswählen.</p>'}
@@ -2536,8 +2572,8 @@ function renderBaukasten(){
   <section class="box bkp"><h3>Vorschau</h3><div id="bkOut" data-notr>${bkPrev()}</div>
    <div class="acts bka">${m!=='mail'?'<button class="btn pri" type="button" id="bkPdf">Drucken / PDF</button>':''}<button class="btn${m==='mail'?' pri':''}" type="button" id="bkCopy">Mail kopieren</button><button class="btn" type="button" id="bkSub">Betreff kopieren</button><button class="btn" type="button" id="bkOl">In Outlook öffnen</button></div>
    <p class="hint">„Drucken / PDF“ ergibt den Brief wie die Word-Vorlage (mit Briefkopf). „Mail kopieren“ übernimmt die Formatierung, in Outlook einfach einfügen (Strg+V).</p></section>
-  ${m==='transfer'||(m==='restaurant'&&!ns)?`<section class="box bkp bkk"><h3>Kalendereintrag (Outlook)</h3><div id="bkKal" data-notr>${bkKalHtml()}</div>
-   <p class="hint">${m==='restaurant'?'„Titel kopieren“ und in Outlook beim neuen Termin einfügen (Uhrzeit, Name, Restaurant, Personen). „Im Outlook-Kalender öffnen“ legt den Termin (2 Std.) mit Adresse und Details vor, dort nur noch den Kalender wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'„Titel kopieren“ und in Outlook beim neuen Termin einfügen. „Im Outlook-Kalender öffnen“ legt den Termin mit Titel, Zeit und Details vor, dort nur noch den Kalender „Limousinen and Taxis“ wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.'}</p></section>`:''}</div>`;
+  ${m==='transfer'||m==='iglu'||(m==='restaurant'&&!ns)?`<section class="box bkp bkk"><h3>Kalendereintrag (Outlook)</h3><div id="bkKal" data-notr>${bkKalHtml()}</div>
+   <p class="hint">${m==='restaurant'||m==='iglu'?'„Titel kopieren“ und in Outlook beim neuen Termin einfügen (Uhrzeit, Name, Restaurant, Personen). „Im Outlook-Kalender öffnen“ legt den Termin (2 Std.) mit Adresse und Details vor, dort nur noch den Kalender wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.':'„Titel kopieren“ und in Outlook beim neuen Termin einfügen. „Im Outlook-Kalender öffnen“ legt den Termin mit Titel, Zeit und Details vor, dort nur noch den Kalender „Limousinen and Taxis“ wählen und speichern. Die .ics-Datei öffnet sich in Outlook am PC per Doppelklick.'}</p></section>`:''}</div>`;
   return h;
 }
 function bkPrev(){const c=bkInhalt();return `<div class="bks"><span class="hint">${LANG==='en'?'Subject':'Betreff'}</span><br><b>${esc(c.betreff||'')}</b></div><div class="bkm bkbrief" dir="auto">${bkHtmlMail(true)}</div>`}
@@ -2554,7 +2590,8 @@ function bindBaukasten(){
       if(k==='tour'){const r=bkTFind(BK.tour);if(r){Object.assign(BK,r);full();return}if(BK.tvorlage){BK.tvorlage=0}}
       if(k==='tpax'){const t=f.querySelector('[data-bk="tpreis"]');if(t){const tp=bkTPreis();t.placeholder=tp?'Standard: '+tp:'Betrag oder Text'}}
       if(k==='stn'){const r=bkSFind(BK.stn);if(r){Object.assign(BK,r);full();return}if(BK.svorlage){BK.svorlage=0;BK.sname=''}}
-      if(k==='fz'||k==='schild'||k==='rueck'||k==='total'||k==='slabel'){full();return}
+      if(k==='personen'&&BK.modus==='iglu'){const t=f.querySelector('[data-bk="ipreis"]');if(t){const sp=bkIPreis();t.placeholder=sp!=null?'Standard: '+sp:'Betrag eintragen'}}
+      if(k==='fondue'||k==='fz'||k==='schild'||k==='rueck'||k==='total'||k==='slabel'){full();return}
       if(k==='anrede'||(BK.rart==='noshow'&&(k==='personen'||k==='schf'))){if(k==='anrede'){full();return}const t=f.querySelector('[data-l="Total"]');if(t){const n=parseInt(BK.personen,10)||0,g=parseFloat(BK.schf)||0;t.value=n&&g?'CHF '+bkChf(n*g)+' + 5 %':''}}
       $('#bkOut').innerHTML=bkPrev();const kk=$('#bkKal');if(kk)kk.innerHTML=bkKalHtml()};
     if(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='time')el.onchange=h;else el.oninput=h;
@@ -2572,11 +2609,11 @@ function bindBaukasten(){
   $('#bkCopy').addEventListener('click',gkm);$('#bkOl').addEventListener('click',gkm);
   const kal0=$('#bkKal');if(kal0)kal0.addEventListener('click',e=>{if(e.target.closest('button[data-kal]')&&BK.datum)gkm()});
   return bindBaukasten2(f,main,full)}
-function bkLeeren(){for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','flug2','zug2','gleis2','pax','gep','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','schildtxt','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','xname','xtel','xnr','xpreis','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',sregeln:null,prepaid:false,nonref:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,total:false,jet:'nord',anz:'1',comp:false,tpax:'2',tstorno:false,tvorlage:0,xfz:'std',schild:'std',xzahl:'fahrer',gkHinweis:''})}
+function bkLeeren(){for(const k of ['vorname','name','email','datum','zeit','datum2','zeit2','flug','flug2','zug2','gleis2','pax','gep','zug','gleis','abholung','ziel','ziel2','stops','fzfrei','schildtxt','preis','kontakt','restaurant','rname','adresse','telefon','swort','stn','sname','sadresse','stelefon','shinweis','leistung','tour','ttitel','tdauer','tpreis','ttreff','xname','xtel','xnr','xpreis','ipreis','notiz','betreff','text'])BK[k]='';Object.assign(BK,{personen:'2',attire:'Smart Casual',sh:'6',schf:'100',sregeln:null,prepaid:false,nonref:false,rvorlage:0,svorlage:0,ssh:'24',slabel:'Treatment',skosten:'treatment',rueck:false,total:false,jet:'nord',anz:'1',comp:false,tpax:'2',tstorno:false,tvorlage:0,fondue:'classic',idauer:'2',izahl:'zimmer',xfz:'std',schild:'std',xzahl:'fahrer',gkHinweis:''})}
 function bindBaukasten2(f,main,full){
   $('#bkCopy').onclick=async()=>{const t=bkText();try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([bkHtmlMail()],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}else await navigator.clipboard.writeText(t);toast('Mail kopiert')}catch(e){try{await navigator.clipboard.writeText(t);toast('Mail kopiert (ohne Formatierung)')}catch(e2){toast('Kopieren nicht erlaubt: Text in der Vorschau markieren')}}};
   const kal=$('#bkKal');if(kal)kal.onclick=async e=>{const b=e.target.closest('button[data-kal]');if(!b)return;const E=bkKalEintraege(),i=+b.dataset.i,x=E[i],a=b.dataset.kal;
-    if(a==='ics'){if(!E.some(y=>y.start)){toast('Bitte Datum und Uhrzeit eintragen');return}const bl=new Blob([bkIcs(E)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=(BK.modus==='restaurant'?'Restaurant':'Transfer')+(BK.name.trim()?' '+BK.name.trim():'')+(BK.datum?' '+BK.datum:'')+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+    if(a==='ics'){if(!E.some(y=>y.start)){toast('Bitte Datum und Uhrzeit eintragen');return}const bl=new Blob([bkIcs(E)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=(BK.modus==='restaurant'?'Restaurant':BK.modus==='iglu'?'Fondue Igloo':'Transfer')+(BK.name.trim()?' '+BK.name.trim():'')+(BK.datum?' '+BK.datum:'')+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
     if(!x)return;
     if(a==='titel'){try{await navigator.clipboard.writeText(x.titel);toast('Titel kopiert')}catch(err){toast('Kopieren nicht erlaubt')}return}
     if(a==='ol'){if(!x.start){toast('Bitte Datum und Uhrzeit eintragen');return}const q=new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:x.titel,startdt:x.start.toISOString(),enddt:x.ende.toISOString(),body:x.text,location:x.ort});window.open('https://outlook.office.com/calendar/deeplink/compose?'+q.toString().replace(/\+/g,'%20'),'_blank','noopener')}};
@@ -2632,8 +2669,9 @@ const GK_F={restaurant:['rart','restaurant','rname','adresse','telefon','attire'
   transfer:['art','tort','jet','schild','schildtxt','rueck','total','pax','gep','anz','abholung','ziel','ziel2','stops','fz','fzfrei','preis','comp','kontakt'],
   taxi:['taxi','xname','xtel','xfz','xpreis','xzahl','abholung','ziel','personen'],
   stylist:['stn','sname','sadresse','stelefon','shinweis','ssh','slabel','skosten','leistung','svorlage'],
-  tour:['tour','ttitel','tdauer','tpax','tpreis','ttreff','tstorno','tvorlage']};
-const GK_M={restaurant:'Restaurant',transfer:'Transfer',taxi:'Taxi',stylist:'Stylist & Co.',tour:'Tour'};
+  tour:['tour','ttitel','tdauer','tpax','tpreis','ttreff','tstorno','tvorlage'],
+  iglu:['fondue','idauer','ipreis','izahl','sh','schf','personen']};
+const GK_M={restaurant:'Restaurant',transfer:'Transfer',taxi:'Taxi',stylist:'Stylist & Co.',tour:'Tour',iglu:'Fondue Igloos'};
 const GK_TOLD=new Set();
 function gkAnrLabel(c){const a=BK_ANR.find(x=>x[0]===c);return a?a[1]:''}
 function gkAnrCode(l){const a=BK_ANR.find(x=>x[1]===l||x[0]===l);return a?a[0]:''}
@@ -2652,8 +2690,9 @@ function gkTitel(m,d){
   if(m==='taxi'){const T=BK_TAXI[d.taxi];return [(T?T.n:d.xname)||'Taxi',d.ziel&&'nach '+d.ziel].filter(Boolean).join(' · ')}
   if(m==='stylist')return [d.sname||d.stn,d.leistung].filter(Boolean).join(' · ')||'Termin';
   if(m==='tour')return d.ttitel||d.tour||'Tour';
+  if(m==='iglu')return 'Fondue Igloo · '+((BK_IGLU[d.fondue]||BK_IGLU.classic)[1]);
   return GK_M[m]||m}
-function gkOrt(m,d){return m==='restaurant'?(d.rname||d.restaurant):m==='transfer'?d.art+d.tort:m==='taxi'?d.ziel:m==='stylist'?(d.sname||d.stn):m==='tour'?d.tour:''}
+function gkOrt(m,d){return m==='restaurant'?(d.rname||d.restaurant):m==='transfer'?d.art+d.tort:m==='taxi'?d.ziel:m==='stylist'?(d.sname||d.stn):m==='tour'?d.tour:m==='iglu'?'iglu':''}
 // Aus dem Baukasten merken (aufgerufen bei Drucken, Mail kopieren, Outlook, Kalender).
 async function gkMerken(){
   try{
@@ -3429,6 +3468,7 @@ const I18N={
 'Restaurant (Guide Michelin)':'Restaurant (Michelin Guide)',
 'Bib Gourmand':'Bib Gourmand',
 'Taxibestätigung':'Taxi confirmation',
+'Vor Ort':'On site',
 'Taxiunternehmen':'Taxi company',
 'Buchen:':'Book:',
 'z. B. Taxi Zürich AG':'e.g. Taxi Zürich AG',

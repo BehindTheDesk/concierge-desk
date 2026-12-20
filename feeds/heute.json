@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-20",
+"_t": 1797742377967,
+"datum": "2026-12-20",
+"inhalt": "Wetter: Regenschauer, 2 bis 7 °C, rund 7.6 mm Regen, Wind etwa 8 km/h.\n\nFür den Desk:\n• Regen: Schirme bereitstellen, für Märkte den überdachten Polarzauber im HB empfehlen (heute bis 21 Uhr).\n• 4. Advent: letzter Sonntagsverkauf 11 bis 18 Uhr. Uetliberg Winter Magic heute zum letzten Mal (10 bis 18 Uhr).\n• Dichter Konzertabend um 17 Uhr (Messiah Tonhalle, Sängerknaben Fraumünster, Kerzenlicht Neumünster). La traviata (18 Uhr) und Hermanos Gutiérrez im Kaufleuten ausverkauft. Taxis früh vorbestellen.\n\nProgramm heute:\n13:30 The Art of Understanding Opera: La Traviata, Utoquai 47\n15:00 Das grosse Heft, Schauspielhaus Zürich, Pfauen\n16:00 Archives of Feelings (Gisèle Vienne), Schauspielhaus Zürich, Schiffbau Halle\n17:00 Händels Messiah mit dem Schweizer Jugendchor, Tonhalle Zürich (Tipp)\n17:00 Weihnachtskonzert der Zürcher Sängerknaben, Fraumünster (Tipp)\n17:00 Weihnachtsmusik bei Kerzenlicht, Kirche Neumünster\n17:00 Christmas Classics von Tim Burton, Kulturhaus Helferei\n18:00 Premiere: La traviata (Giuseppe Verdi), Opernhaus Zürich, Hauptbühne (Tipp)\n20:00 Hermanos Gutiérrez, Kaufleuten, Klubsaal\n20:00 Hecht: festliche Weihnachtsshow, Limmathaus (X-TRA)",
+"titel": "Regenschauer, 2 bis 7 °C · 4. Advent mit dichtem Konzertabend"
+},
+{
 "_id": "2026-12-19",
 "_t": 1797655984091,
 "datum": "2026-12-19",
@@ -50,5 +57,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-19T04:53:04Z"
+"stand": "2026-12-20T04:52:57Z"
 }

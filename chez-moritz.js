@@ -31,6 +31,22 @@
 .side .cm-toggle{background:transparent;border:0;color:var(--gold);display:flex;align-items:center;width:100%;font:inherit;cursor:pointer;text-align:left;padding:0;gap:8px}
 .cm-arrow{font:15px system-ui;transition:transform .2s}.cm-toggle[aria-expanded=false] .cm-arrow{transform:rotate(-90deg)}
 .side .cm-hide{display:none!important}
+.side .cm-fav .cm-fedit{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0 4px;padding:6px 12px;background:none;border:0;color:#8d877d;font:12px system-ui;cursor:pointer;text-align:left;border-radius:9px}
+.side .cm-fav .cm-fedit:hover{color:var(--gold);background:#d4b48312}
+.cm-fdlg{position:fixed;inset:0;z-index:99998;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+.cm-fbox{background:#17181b;color:#f5f1e8;border:1px solid #ffffff1f;border-radius:16px;width:min(520px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #000a;font:14px/1.45 system-ui}
+.cm-fbox h3{margin:0;padding:18px 20px 4px;font:600 18px system-ui;color:#d4b483}
+.cm-fbox p{margin:0;padding:0 20px 10px;color:#bcb8b1;font-size:13px}
+.cm-flist{overflow:auto;padding:0 12px;flex:1}
+.cm-flist h4{margin:12px 8px 6px;font:600 11px system-ui;letter-spacing:.12em;color:#8d877d;text-transform:uppercase}
+.cm-frow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px}
+.cm-frow:hover{background:#ffffff08}.cm-frow span{flex:1;min-width:0}
+.cm-frow button,.cm-fbar button{background:#ffffff0d;border:1px solid #ffffff1f;color:#f5f1e8;border-radius:8px;min-width:32px;height:32px;cursor:pointer;font:14px system-ui}
+.cm-frow button:hover,.cm-fbar button:hover{border-color:#d4b48380}
+.cm-frow button:disabled{opacity:.3;cursor:default}
+.cm-fbar{display:flex;gap:8px;padding:14px 20px;border-top:1px solid #ffffff17;flex-wrap:wrap}
+.cm-fbar .cm-fsave{background:#d4b483;color:#101113;border-color:#d4b483;padding:0 16px;font-weight:600;margin-left:auto}
+.cm-fbar button{padding:0 12px}
 .app #main:has(.dash){width:100%;max-width:2120px!important;margin-inline:auto;box-sizing:border-box;min-width:0;padding-inline:clamp(16px,3vw,64px);container-type:inline-size}
 #main:has(.dash) .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}
 #main:has(.dash) .head h2{font-size:clamp(32px,3.2vw,54px);margin-top:0}
@@ -160,29 +176,132 @@
   };
   const links = (keys) =>
     keys.flatMap((k) => {
-      const a = $('#nav a[href="#' + k + '"]');
+      const a = $('#nav > a[href="#' + k + '"]');
       if (!a) return [];
-      const l = node("a", "", labels[k]);
+      const l = node("a", "", labels[k] || pageName(a));
       l.href = "#" + k;
       l.prepend(icon(k));
       return [l];
     });
+  const FAV_DEFAULT = ["limousinen", "anfragen", "cuebergabe", "reservierungen", "gaeste"];
+  const who = () => {
+    try { return (firebase.auth().currentUser || {}).email || ""; } catch { return ""; }
+  };
+  const favKey = () => "cm:fav:" + who().toLowerCase();
+  function favList() {
+    try {
+      const v = JSON.parse(localStorage.getItem(favKey()) || "null");
+      if (Array.isArray(v)) return v.filter((k) => typeof k === "string");
+    } catch {}
+    return FAV_DEFAULT;
+  }
+  let favLoaded = "";
+  function favSync() {
+    const mail = who();
+    if (!mail || favLoaded === mail) return;
+    favLoaded = mail;
+    try {
+      firebase.firestore().collection("favoriten").doc(mail.toLowerCase()).get().then((d) => {
+        const v = d.exists && d.data().seiten;
+        if (Array.isArray(v) && JSON.stringify(v) !== JSON.stringify(favList())) {
+          localStorage.setItem(favKey(), JSON.stringify(v));
+          favRebuild();
+        }
+      }).catch(() => {});
+    } catch {}
+  }
+  function favSave(list) {
+    localStorage.setItem(favKey(), JSON.stringify(list));
+    favRebuild();
+    const mail = who();
+    if (!mail) return;
+    try {
+      firebase.firestore().collection("favoriten").doc(mail.toLowerCase())
+        .set({ seiten: list, stand: new Date().toISOString() }).catch(() => {});
+    } catch {}
+  }
+  function favRebuild() {
+    $("#nav .cm-fav")?.remove();
+    queue();
+  }
+  const pageName = (a) => {
+    const c = a.cloneNode(true);
+    c.querySelectorAll(".n,.ntx,small,svg").forEach((e) => e.remove());
+    return c.textContent.trim();
+  };
+  function navPages() {
+    const out = [], seen = new Set();
+    all("#nav > a").forEach((a) => {
+      const k = a.hash.slice(1);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push([k, pageName(a)]);
+    });
+    return out;
+  }
+  function favDialog() {
+    if ($(".cm-fdlg")) return;
+    const pages = navPages(), names = Object.fromEntries(pages);
+    let list = favList().filter((k) => names[k]);
+    const dlg = node("div", "cm-fdlg"), box = node("div", "cm-fbox");
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Favoriten anpassen");
+    const body = node("div", "cm-flist");
+    box.append(node("h3", "", "Favoriten anpassen"),
+      node("p", "", "Deine Favoriten gelten nur für dich und sind auf all deinen Geräten gleich, sobald du angemeldet bist."),
+      body);
+    const btn = (txt, title, fn, dis) => {
+      const b = node("button", "", txt);
+      b.type = "button"; b.title = title; b.setAttribute("aria-label", title);
+      b.disabled = !!dis; b.onclick = fn; return b;
+    };
+    function draw() {
+      body.replaceChildren(node("h4", "", "Deine Favoriten (" + list.length + ")"));
+      if (!list.length) body.append(node("p", "", "Noch keine. Unten mit + hinzufügen."));
+      list.forEach((k, i) => {
+        const r = node("div", "cm-frow");
+        r.append(icon(k), node("span", "", labels[k] || names[k]),
+          btn("↑", "Nach oben", () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); }, i === 0),
+          btn("↓", "Nach unten", () => { [list[i + 1], list[i]] = [list[i], list[i + 1]]; draw(); }, i === list.length - 1),
+          btn("✕", "Entfernen", () => { list.splice(i, 1); draw(); }));
+        body.append(r);
+      });
+      body.append(node("h4", "", "Weitere Seiten"));
+      pages.filter(([k]) => !list.includes(k)).forEach(([k, n]) => {
+        const r = node("div", "cm-frow");
+        r.append(icon(k), node("span", "", n), btn("+", "Hinzufügen", () => { list.push(k); draw(); }));
+        body.append(r);
+      });
+    }
+    draw();
+    const close = () => { dlg.remove(); document.removeEventListener("keydown", esc); };
+    const esc = (e) => { if (e.key === "Escape") close(); };
+    const bar = node("div", "cm-fbar"), save = node("button", "cm-fsave", "Speichern");
+    save.type = "button";
+    save.onclick = () => { favSave(list); close(); };
+    bar.append(btn("Standard", "Auf Standard zurücksetzen", () => { list = FAV_DEFAULT.filter((k) => names[k]); draw(); }),
+      btn("Abbrechen", "Abbrechen", close), save);
+    box.append(bar);
+    dlg.append(box);
+    dlg.onclick = (e) => { if (e.target === dlg) close(); };
+    document.addEventListener("keydown", esc);
+    document.body.append(dlg);
+    save.focus();
+  }
+  const foldKey = "cm:fold";
+  const folded = () => { try { return JSON.parse(localStorage.getItem(foldKey) || "[]"); } catch { return []; } };
   function navigation() {
     const nav = $("#nav");
     if (!nav || !$("a", nav)) return;
+    favSync();
     let fav = $(".cm-fav", nav);
     if (!fav) {
       fav = node("div", "cm-fav");
-      fav.append(
-        node("div", "grp", "Favoriten"),
-        ...links([
-          "limousinen",
-          "anfragen",
-          "cuebergabe",
-          "reservierungen",
-          "gaeste",
-        ]),
-      );
+      const edit = node("button", "cm-fedit", "✎  Favoriten anpassen");
+      edit.type = "button";
+      edit.onclick = favDialog;
+      fav.append(node("div", "grp", "Favoriten"), ...links(favList()), edit);
       const first = $(":scope>.grp", nav);
       nav.insertBefore(fav, first);
     }
@@ -198,13 +317,15 @@
         b = node("button", "cm-toggle", g.textContent.trim());
         b.type = "button";
         b.append(node("span", "cm-arrow", "⌄"));
-        b.setAttribute("aria-expanded", "true");
+        const name = g.textContent.trim();
+        b.setAttribute("aria-expanded", String(!folded().includes(name)));
         g.replaceChildren(b);
         b.onclick = () => {
-          b.setAttribute(
-            "aria-expanded",
-            String(b.getAttribute("aria-expanded") !== "true"),
-          );
+          const open = b.getAttribute("aria-expanded") !== "true";
+          b.setAttribute("aria-expanded", String(open));
+          const f = folded().filter((x) => x !== name);
+          if (!open) f.push(name);
+          try { localStorage.setItem(foldKey, JSON.stringify(f)); } catch {}
           fold();
         };
       }

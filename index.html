@@ -2403,7 +2403,6 @@ function bkInhalt(){
     const pv=String(BK.ipreis||'').trim(),sp=bkIPreis(),preis=pv?(/^\d+([.,]\d+)?$/.test(pv)?'CHF '+bkChf(pv):pv):(sp!=null?'CHF '+sp:'');
     const zahl={zimmer:en?'Charged to your room':'Wird Ihrem Zimmer belastet',online:en?'Already paid':'Bereits bezahlt',vorort:en?'On site':'Vor Ort'}[BK.izahl]||'';
     const L=en?['Date','Time','People','Fondue','Duration','Price','Payment']:['Datum','Zeit','Personen','Fondue','Dauer','Preis','Bezahlung'];
-    const h=String(BK.sh||'').trim()||'6',chf=bkChf(BK.schf)||'100';
     const blocks=[{p:en?'Thank you for booking a Fondue Igloo through our Concierge Desk.':'Vielen Dank für Ihre Buchung eines Fondue Igloos über unseren Concierge Desk.',l15:1},
       {p:en?'We are delighted to confirm your Fondue Igloo at':'Gerne bestätigen wir Ihnen Ihr Fondue Igloo:',l15:1},
       {b:['Fondue Igloos',en?'Park Hyatt Zurich, Terrace':'Park Hyatt Zürich, Terrasse','Beethovenstrasse 21',en?'8002 Zurich':'8002 Zürich']},
@@ -2412,9 +2411,10 @@ function bkInhalt(){
     blocks.push({p:en?'Our team will welcome you at the igloos on our hotel terrace. As the igloos are set up outside, we recommend bringing a warm jacket.':'Unser Team empfängt Sie bei den Igloos auf unserer Hotelterrasse. Da die Igloos im Freien stehen, empfehlen wir Ihnen eine warme Jacke.'});
     if(BK.notiz.trim())blocks.push({p:BK.notiz.trim()});
     blocks.push({p:en?'We wish you a wonderful fondue experience and would appreciate your feedback afterwards.':'Wir wünschen Ihnen ein gemütliches Fondue-Erlebnis und freuen uns im Anschluss über Ihr Feedback.',gap:1});
-    const fuss=[{h:en?'No Show and Last Minute Cancellation:':'No-Show und kurzfristige Stornierung:'},
-      {p:en?`We understand that your plans may change, though we would like to inform you that in case of a No-Show or a cancellation prior to ${h} hours before the reservation time a cancellation fee of CHF ${chf} per person may be issued. This may be charged to your room incl. a 5% hotel fee.`
-        :`Wir verstehen, dass sich Pläne ändern können. Bitte beachten Sie jedoch, dass bei Nichterscheinen oder einer Stornierung weniger als ${h} Stunden vor der Reservierung eine Gebühr von CHF ${chf} pro Person erhoben werden kann. Diese kann Ihrem Zimmer zuzüglich 5 % Hotelgebühr belastet werden.`,j:1}];
+    // Wunsch Moritz 20.12.2026: Igloos sind nicht stornierbar, voller Preis wird direkt bei der Buchung bezahlt.
+    const fuss=[{h:en?'Non-Cancellable Reservation:':'Nicht stornierbare Reservierung:'},
+      {p:en?`Kindly note that this reservation cannot be cancelled. The full price${preis?' of '+preis:''} is due at the time of booking and cannot be refunded in case of a cancellation, a change or a No-Show.`
+        :`Bitte beachten Sie, dass diese Reservierung nicht storniert werden kann. Der volle Preis${preis?' von '+preis:''} ist bei der Buchung fällig und wird bei einer Stornierung, Änderung oder bei Nichterscheinen nicht zurückerstattet.`,j:1}];
     return{betreff:(en?'Fondue Igloo confirmation':'Bestätigung Fondue Igloo')+(d?' – '+d:''),titel:en?'Fondue Igloo confirmation':'Bestätigung Fondue Igloo',blocks,fuss};
   }
   if(BK.modus==='tour'){
@@ -2534,7 +2534,7 @@ function renderBaukasten(){
     h+=`<p class="hint" style="margin:0">Fondue Igloos auf unserer Terrasse, 26.11.–6.1. (zu am 24., 25. und 31.12.). Lunch 12:00–14:00, Dinner 17:30–22:00. Bis 3 Personen ein Iglu, 4 Personen doppelter Preis, grössere Gruppen direkt mit dem Hotel.</p>
      <div class="row3">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}${inp('personen','Personen','2')}</div>
      <div class="row3"><label>Fondue<select data-bk="fondue">${Object.entries(BK_IGLU).map(([v,x])=>o(v,x[1]+' (CHF '+x[2]+')',BK.fondue)).join('')}</select></label>${inp('idauer','Dauer (Stunden)','2')}${inp('ipreis','Preis (CHF)',sp!=null?'Standard: '+sp:'Betrag eintragen')}</div>
-     <div class="row3"><label>Bezahlung<select data-bk="izahl">${[['zimmer','Aufs Zimmer'],['online','Bereits bezahlt'],['vorort','Vor Ort']].map(([v,t])=>o(v,t,BK.izahl)).join('')}</select></label>${inp('sh','Storno: Stunden vorher','6')}${inp('schf','Gebühr CHF pro Person','100')}</div>`}
+     <div class="row3"><label>Bezahlung<select data-bk="izahl">${[['zimmer','Aufs Zimmer'],['online','Bereits bezahlt'],['vorort','Vor Ort']].map(([v,t])=>o(v,t,BK.izahl)).join('')}</select></label><span></span><span></span></div><p class="hint" style="margin:0">Nicht stornierbar: Der volle Preis wird bei der Buchung bezahlt (steht so im Brief).</p>`}
   if(m==='restaurant')h+=`<div class="row3">${inp('datum','Datum','','date')}${inp('zeit','Zeit','','time')}${inp('personen','Personen')}</div>`;
   if(m==='stylist'||m==='transfer')h+=`${m==='transfer'?`<div class="seg" role="group" aria-label="Art">${(a=>[['Anreise','Anreise'],['Beides','Anreise & Abreise'],['Abreise','Abreise'],['Dispo','Dispo']].map(([v,t])=>`<button class="btn sm${a===v?' pri':''}" type="button" data-bka="${v}" aria-pressed="${a===v}">${t}</button>`).join(''))(BK.art==='Anreise'&&BK.rueck?'Beides':BK.art)}</div>${BK.art!=='Dispo'?`<div class="seg" role="group" aria-label="Ort">${[['ap','Flughafen'],['hb','Hauptbahnhof'],['jet','Privatjet (Jet Aviation)']].map(([v,t])=>`<button class="btn sm${BK.tort===v?' pri':''}" type="button" data-bkt="${v}" aria-pressed="${BK.tort===v}">${t}</button>`).join('')}</div>${BK.tort==='jet'?`<div class="seg" role="group" aria-label="Terminal">${Object.entries(BK_JET).map(([v,x])=>`<button class="btn sm${BK.jet===v?' pri':''}" type="button" data-bkj="${v}" aria-pressed="${BK.jet===v}">FBO ${x[2]}</button>`).join('')}</div>`:''}`:''}`:''}
    <div class="row2">${inp('datum','Datum','','date')}${inp('zeit','Uhrzeit','','time')}</div>`;

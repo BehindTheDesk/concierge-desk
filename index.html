@@ -2227,7 +2227,11 @@ function bkKalEintraege(){
   const n=parseInt(BK.anz,10)||1,fz=BK.fz==='Andere'?BK.fzfrei.trim():(BK_KFZ[BK.fz]?n+'x '+BK_KFZ[BK.fz]:'');
   const px=String(BK.pax).trim(),gp=String(BK.gep).trim(),pg=[px&&px+' Pax',gp&&gp+(gp==='1'?' Luggage':' Luggages')].filter(Boolean).join(' & ');
   const kon=BK.kontakt.trim()||(BKV.transfer||{}).kontakt||'';
-  const mk=(typ,info,d,z,von,nach,dauer,extra)=>{const t=[typ,nm,info,fz,pg].map(x=>String(x||'').trim()).filter(Boolean).join(' // ');
+  // Kalendertitel (Wunsch Moritz 20.12.): Art // Uhrzeit // Name // Strecke kurz (PHZ – Zürich HB) // Flug/Zug // Fahrzeug // Pax
+  const kurz=o=>{o=String(o||'').trim();if(!o)return '';const k=bkNorm(o);if(k===bkNorm(HOT)||k===bkNorm('Park Hyatt Zürich'))return 'PHZ';
+    if(k===bkNorm(ORT)||k===bkNorm(bkTrOrt(false)))return BK.tort==='hb'?'Zürich HB':BK.tort==='jet'?'Jet Aviation FBO '+(BK_JET[BK.jet]||BK_JET.nord)[2]:'Flughafen ZRH';return o.split(',')[0].trim()};
+  const mk=(typ,info,d,z,von,nach,dauer,extra)=>{const st2=[kurz(von),kurz(nach)].filter(Boolean).join(' – ');
+    const t=[typ,z,nm,st2,info&&info!==von?info:'',fz,pg].map(x=>String(x||'').trim()).filter(Boolean).join(' // ');
     let st=null;if(/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&/^\d{1,2}:\d{2}$/.test(z||'')){const[y,m,t2]=d.split('-').map(Number),[h,mi]=z.split(':').map(Number);st=new Date(y,m-1,t2,h,mi)}
     const text=[...(extra||[]),'Pick up: '+von,...(nach?['Drop off: '+nach]:[]),'Vehicle: '+(fz||'-'),...(pg?['Guests: '+pg]:[]),...(kon?['Driver: '+kon]:[]),...(BK.notiz.trim()?['Note: '+BK.notiz.trim()]:[])].join('\n');
     return{titel:t,start:st,ende:st?new Date(st.getTime()+dauer*60000):null,ort:von,text,d,z,dauer}};
@@ -2236,14 +2240,15 @@ function bkKalEintraege(){
   const E=[];
   if(dis)E.push(mk('Dispo',BK.stops.trim().split('\n')[0],BK.datum,BK.zeit,von,'',60,BK.stops.trim()?['Program: '+BK.stops.trim()]:[]));
   else if(an){const info=hb?zug(BK.zug,BK.gleis):BK.flug.trim();E.push(mk('Anreise',info||von,BK.datum,BK.zeit,von,nach,30,info?[(hb?'Train: ':'Flight: ')+info]:[]));
-    if(rk)E.push(mk('Abreise','to '+ort2,BK.datum2,BK.zeit2,HOT,ort2,30))}
-  else{E.push(mk('Abreise','to '+nach,BK.datum,BK.zeit,von,nach,30));
+    if(rk)E.push(mk('Abreise','',BK.datum2,BK.zeit2,HOT,ort2,30))}
+  else{E.push(mk('Abreise','',BK.datum,BK.zeit,von,nach,30));
     if(rk){const info=hb?zug(BK.zug2,BK.gleis2):BK.flug2.trim();E.push(mk('Anreise',info||ort2,BK.datum2,BK.zeit2,ort2,HOT,30,info?[(hb?'Train: ':'Flight: ')+info]:[]))}}
   return E}
 function bkKalHtml(){const E=bkKalEintraege();
-  return E.map((x,i)=>`<div class="bkk1"><div class="hint">${x.start?esc(bkDatumBrief(x.d)+', '+x.z+' ('+x.dauer+' Min.)'):trC('Datum und Uhrzeit fehlen')}</div><div style="font-weight:600;word-break:break-word">${esc(x.titel)}</div>
+  return E.map((x,i)=>`<div class="bkk1"><div class="hint">${x.start?esc(bkKalDatum(x.d)+', '+x.z+' ('+x.dauer+' Min.)'):trC('Datum und Uhrzeit fehlen')}</div><div style="font-weight:600;word-break:break-word">${esc(x.titel)}</div>
    <div class="bka" style="margin-top:6px"><button class="btn sm" type="button" data-kal="titel" data-i="${i}">${trC('Titel kopieren')}</button><button class="btn sm" type="button" data-kal="ol" data-i="${i}">${trC('Im Outlook-Kalender öffnen')}</button></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:10px 0">')
    +`<div class="bka"><button class="btn" type="button" data-kal="ics">${trC(trC(trC(trC(trC(trC(trC(trC(trC(trC(trC(trC(E.length>1?'Beide Termine als .ics':'Termin als .ics'))))))))))))}</button></div>`}
+function bkKalDatum(d){const a=bkYmd(d);if(!a)return '';const[y,m,t]=a;return LANG==='en'?`${t} ${BK_MON_EN[m-1]} ${y}`:`${t}. ${BK_MON_DE[m-1]} ${y}`}
 function bkIcs(E){const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),e=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
   const fold=l=>{const o=[];while(l.length>73){o.push(l.slice(0,73));l=' '+l.slice(73)}o.push(l);return o.join('\r\n')};
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chez Moritz//Concierge//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'];

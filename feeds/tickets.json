@@ -1,126 +1,19 @@
 {
 "eintraege": [
 {
-"_id": "opernhaus-2026-12-19-1500-fuehrung-opernhaus",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Opernhaus",
-"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15829&language=de",
-"status": "Ausverkauft",
-"titel": "Führung Opernhaus",
-"zeit": "15:00"
-},
-{
-"_id": "opernhaus-2026-12-19-1530-musikgeschichten-der-zauberschatz-im-rhe",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Opernhaus",
-"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15595&language=de",
-"ort": "Theater im GZ Buchegg",
-"status": "Tickets",
-"titel": "Musikgeschichten «Der Zauberschatz im Rhein»",
-"zeit": "15:30"
-},
-{
-"_id": "opernhaus-2026-12-19-1615-guided-tour-opera-house",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Opernhaus",
-"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15808&language=de",
-"status": "Tickets",
-"titel": "Guided Tour Opera House",
-"zeit": "16:15"
-},
-{
-"_id": "schauspielhaus-2026-12-19-1700-tage-der-offenen-tuerchen",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Schauspielhaus",
-"link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12832&language=de",
-"ort": "Schiffbau Matchbox",
-"status": "Wenige Tickets",
-"titel": "TAGE DER OFFENEN TÜRCHEN",
-"zeit": "17:00"
-},
-{
-"_id": "opernhaus-2026-12-19-1900-romeo-und-julia",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Opernhaus",
-"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15238&language=de",
-"ort": "Hauptbühne Opernhaus",
-"status": "Ausverkauft",
-"titel": "Romeo und Julia",
-"zeit": "19:00"
-},
-{
-"_id": "schauspielhaus-2026-12-19-1900-archives-of-feelings",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Schauspielhaus",
-"link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12615&language=de",
-"ort": "Schiffbau Halle",
-"status": "Tickets",
-"titel": "ARCHIVES OF FEELINGS",
-"zeit": "19:00"
-},
-{
-"_id": "schauspielhaus-2026-12-19-2000-bewohner",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Schauspielhaus",
-"link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12848&language=de",
-"ort": "Pfauen",
-"status": "Tickets",
-"titel": "BEWOHNER",
-"zeit": "20:00"
-},
-{
-"_id": "schauspielhaus-2026-12-19-2000-magic-kingdom",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Schauspielhaus",
-"link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12816&language=de",
-"ort": "Schiffbau Box",
-"status": "Tickets",
-"titel": "MAGIC KINGDOM",
-"zeit": "20:00"
-},
-{
-"_id": "schauspielhaus-2026-12-19-2030-offene-buehne",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Schauspielhaus",
-"notiz": "Eintritt frei",
-"ort": "Schiffbau Matchbox",
-"status": "Eintritt frei",
-"titel": "OFFENE BÜHNE",
-"zeit": "20:30"
-},
-{
-"_id": "hallenstadion-2026-12-19-2100-verknipt",
-"datum": "2026-12-19",
-"geprueft": "19.12. 07:16",
-"haus": "Hallenstadion",
-"link": "https://hallenstadion.ch/events/verknipt?availability_id=41063",
-"status": "Im Shop prüfen",
-"titel": "VERKNIPT",
-"zeit": "21:00"
-},
-{
 "_id": "opernhaus-2026-12-20-1000-fuehrung-opernhaus",
 "datum": "2026-12-20",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15830&language=de",
-"status": "Tickets",
+"status": "Ausverkauft",
 "titel": "Führung Opernhaus",
 "zeit": "10:00"
 },
 {
 "_id": "opernhaus-2026-12-20-1100-musikgeschichten-der-zauberschatz-im-rhe",
 "datum": "2026-12-20",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15596&language=de",
 "ort": "Theater im GZ Buchegg",
@@ -131,20 +24,20 @@
 {
 "_id": "opernhaus-2026-12-20-1115-guided-tour-opera-house",
 "datum": "2026-12-20",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15809&language=de",
-"status": "Tickets",
+"status": "Ausverkauft",
 "titel": "Guided Tour Opera House",
 "zeit": "11:15"
 },
 {
 "_id": "schauspielhaus-2026-12-20-1500-das-grosse-heft",
 "datum": "2026-12-20",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12601&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "15:00"
@@ -152,10 +45,10 @@
 {
 "_id": "schauspielhaus-2026-12-20-1600-archives-of-feelings",
 "datum": "2026-12-20",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12622&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "ARCHIVES OF FEELINGS",
 "zeit": "16:00"
@@ -163,10 +56,10 @@
 {
 "_id": "schauspielhaus-2026-12-20-1700-tage-der-offenen-tuerchen",
 "datum": "2026-12-20",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12833&language=de",
-"ort": "Schiffbau Matchbox",
+"ort": "SCHIFFBAU MATCHBOX",
 "status": "Wenige Tickets",
 "titel": "TAGE DER OFFENEN TÜRCHEN",
 "zeit": "17:00"
@@ -174,18 +67,19 @@
 {
 "_id": "opernhaus-2026-12-20-1800-la-traviata",
 "datum": "2026-12-20",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15273&language=de",
+"notiz": "Premiere, Tickets",
 "ort": "Hauptbühne Opernhaus",
-"status": "Ausverkauft",
+"status": "Tickets",
 "titel": "La traviata",
 "zeit": "18:00"
 },
 {
 "_id": "opernhaus-2026-12-21-1900-2-la-scintilla-konzert",
 "datum": "2026-12-21",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15466&language=de",
 "ort": "Hauptbühne Opernhaus",
@@ -196,9 +90,9 @@
 {
 "_id": "schauspielhaus-2026-12-21-2000-der-zauberer-von-oz",
 "datum": "2026-12-21",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Restkarten Abendkasse",
 "titel": "DER ZAUBERER VON OZ",
 "zeit": "20:00"
@@ -206,7 +100,7 @@
 {
 "_id": "opernhaus-2026-12-22-1900-manon-lescaut",
 "datum": "2026-12-22",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15249&language=de",
 "ort": "Hauptbühne Opernhaus",
@@ -217,10 +111,10 @@
 {
 "_id": "schauspielhaus-2026-12-22-2000-die-leiden-des-jungen-werther",
 "datum": "2026-12-22",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12845&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE LEIDEN DES JUNGEN WERTHER",
 "zeit": "20:00"
@@ -228,7 +122,7 @@
 {
 "_id": "opernhaus-2026-12-23-1530-familienfuehrung-opernhaus",
 "datum": "2026-12-23",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15801&language=de",
 "status": "Ausverkauft",
@@ -238,10 +132,10 @@
 {
 "_id": "schauspielhaus-2026-12-23-1930-die-dreigroschenoper",
 "datum": "2026-12-23",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12843&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE DREIGROSCHENOPER",
 "zeit": "19:30"
@@ -249,18 +143,18 @@
 {
 "_id": "opernhaus-2026-12-23-2000-la-traviata",
 "datum": "2026-12-23",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15305&language=de",
 "ort": "Hauptbühne Opernhaus",
-"status": "Ausverkauft",
+"status": "Tickets",
 "titel": "La traviata",
 "zeit": "20:00"
 },
 {
 "_id": "opernhaus-2026-12-26-1000-fuehrung-opernhaus",
 "datum": "2026-12-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15831&language=de",
 "status": "Tickets",
@@ -270,10 +164,10 @@
 {
 "_id": "schauspielhaus-2026-12-26-1100-der-kleine-prinz",
 "datum": "2026-12-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12753&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Wenige Tickets",
 "titel": "DER KLEINE PRINZ",
 "zeit": "11:00"
@@ -281,9 +175,9 @@
 {
 "_id": "tonhalle-2026-12-26-1115-festive-matinee",
 "datum": "2026-12-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5631&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5631&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "Festive matinee",
@@ -292,9 +186,10 @@
 {
 "_id": "opernhaus-2026-12-26-1300-manon-lescaut",
 "datum": "2026-12-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15250&language=de",
+"notiz": "Zum letzten Mal, Ausverkauft",
 "ort": "Hauptbühne Opernhaus",
 "status": "Ausverkauft",
 "titel": "Manon Lescaut",
@@ -303,29 +198,28 @@
 {
 "_id": "schauspielhaus-2026-12-26-1600-der-kleine-prinz",
 "datum": "2026-12-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12722&language=de",
-"ort": "Pfauen",
-"status": "Wenige Tickets",
+"ort": "PFAUEN",
+"status": "Restkarten Abendkasse",
 "titel": "DER KLEINE PRINZ",
 "zeit": "16:00"
 },
 {
 "_id": "opernhaus-2026-12-26-1930-romeo-und-julia",
 "datum": "2026-12-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15239&language=de",
 "ort": "Hauptbühne Opernhaus",
-"status": "Ausverkauft",
+"status": "Tickets",
 "titel": "Romeo und Julia",
 "zeit": "19:30"
 },
 {
 "_id": "opernhaus-2026-12-27-1000-guided-tour-opera-house",
 "datum": "2026-12-27",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15810&language=de",
 "status": "Tickets",
@@ -335,10 +229,10 @@
 {
 "_id": "schauspielhaus-2026-12-27-1100-der-kleine-prinz",
 "datum": "2026-12-27",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12754&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Wenige Tickets",
 "titel": "DER KLEINE PRINZ",
 "zeit": "11:00"
@@ -346,9 +240,10 @@
 {
 "_id": "opernhaus-2026-12-27-1300-die-lustige-witwe",
 "datum": "2026-12-27",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15150&language=de",
+"notiz": "Zum letzten Mal, Tickets",
 "ort": "Hauptbühne Opernhaus",
 "status": "Tickets",
 "titel": "Die lustige Witwe",
@@ -357,9 +252,9 @@
 {
 "_id": "schauspielhaus-2026-12-27-1800-der-zauberer-von-oz",
 "datum": "2026-12-27",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Restkarten Abendkasse",
 "titel": "DER ZAUBERER VON OZ",
 "zeit": "18:00"
@@ -367,7 +262,7 @@
 {
 "_id": "opernhaus-2026-12-27-2000-romeo-und-julia",
 "datum": "2026-12-27",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15240&language=de",
 "ort": "Hauptbühne Opernhaus",
@@ -378,10 +273,10 @@
 {
 "_id": "schauspielhaus-2026-12-28-2000-ich-erwarte-die-ankunft-des-teufels",
 "datum": "2026-12-28",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12840&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "ICH ERWARTE DIE ANKUNFT DES TEUFELS",
 "zeit": "20:00"
@@ -389,7 +284,7 @@
 {
 "_id": "opernhaus-2026-12-29-1900-la-traviata",
 "datum": "2026-12-29",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15306&language=de",
 "ort": "Hauptbühne Opernhaus",
@@ -400,10 +295,10 @@
 {
 "_id": "schauspielhaus-2026-12-29-2000-die-leiden-des-jungen-werther",
 "datum": "2026-12-29",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12768&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE LEIDEN DES JUNGEN WERTHER",
 "zeit": "20:00"
@@ -411,10 +306,10 @@
 {
 "_id": "schauspielhaus-2026-12-29-2000-magic-kingdom",
 "datum": "2026-12-29",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12766&language=de",
-"ort": "Schiffbau Box",
+"ort": "SCHIFFBAU BOX",
 "status": "Tickets",
 "titel": "MAGIC KINGDOM",
 "zeit": "20:00"
@@ -422,9 +317,9 @@
 {
 "_id": "tonhalle-2026-12-30-1930-new-year-s-eve-concert-with-wayne-marsha",
 "datum": "2026-12-30",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5700&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5700&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "New Year's Eve concert with Wayne Marshall",
@@ -433,10 +328,10 @@
 {
 "_id": "schauspielhaus-2026-12-30-2000-das-grosse-heft",
 "datum": "2026-12-30",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12769&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
@@ -444,10 +339,10 @@
 {
 "_id": "schauspielhaus-2026-12-30-2000-magic-kingdom",
 "datum": "2026-12-30",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12767&language=de",
-"ort": "Schiffbau Box",
+"ort": "SCHIFFBAU BOX",
 "status": "Tickets",
 "titel": "MAGIC KINGDOM",
 "zeit": "20:00"
@@ -455,10 +350,10 @@
 {
 "_id": "schauspielhaus-2026-12-31-1100-der-kleine-prinz",
 "datum": "2026-12-31",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12717&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Wenige Tickets",
 "titel": "DER KLEINE PRINZ",
 "zeit": "11:00"
@@ -466,7 +361,7 @@
 {
 "_id": "opernhaus-2026-12-31-1800-die-lustige-witwe",
 "datum": "2026-12-31",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Opernhaus",
 "link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15151&language=de",
 "ort": "Hauptbühne Opernhaus",
@@ -477,9 +372,9 @@
 {
 "_id": "tonhalle-2026-12-31-1900-new-year-s-eve-concert-with-wayne-marsha",
 "datum": "2026-12-31",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5701&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5701&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "New Year's Eve concert with Wayne Marshall",
@@ -488,21 +383,74 @@
 {
 "_id": "schauspielhaus-2026-12-31-1930-die-dreigroschenoper",
 "datum": "2026-12-31",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12757&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE DREIGROSCHENOPER",
 "zeit": "19:30"
 },
 {
+"_id": "opernhaus-2027-01-01-1115-fuchs-jordan",
+"datum": "2027-01-01",
+"geprueft": "20.12. 07:15",
+"haus": "Opernhaus",
+"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15463&language=de",
+"ort": "Hauptbühne Opernhaus",
+"status": "Tickets",
+"titel": "Fuchs & Jordan",
+"zeit": "11:15"
+},
+{
+"_id": "opernhaus-2027-01-01-1900-la-traviata",
+"datum": "2027-01-01",
+"geprueft": "20.12. 07:15",
+"haus": "Opernhaus",
+"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15307&language=de",
+"ort": "Hauptbühne Opernhaus",
+"status": "Ausverkauft",
+"titel": "La traviata",
+"zeit": "19:00"
+},
+{
+"_id": "opernhaus-2027-01-02-1000-fuehrung-opernhaus",
+"datum": "2027-01-02",
+"geprueft": "20.12. 07:15",
+"haus": "Opernhaus",
+"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15832&language=de",
+"status": "Tickets",
+"titel": "Führung Opernhaus",
+"zeit": "10:00"
+},
+{
+"_id": "opernhaus-2027-01-02-1115-fuehrung-opernhaus",
+"datum": "2027-01-02",
+"geprueft": "20.12. 07:15",
+"haus": "Opernhaus",
+"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15833&language=de",
+"status": "Tickets",
+"titel": "Führung Opernhaus",
+"zeit": "11:15"
+},
+{
+"_id": "opernhaus-2027-01-02-1400-alice-im-wunderland",
+"datum": "2027-01-02",
+"geprueft": "20.12. 07:15",
+"haus": "Opernhaus",
+"link": "https://tickets.opernhaus.ch/webshop/webticket/shop?event=15179&language=de",
+"ort": "Hauptbühne Opernhaus",
+"status": "Tickets",
+"titel": "Alice im Wunderland",
+"zeit": "14:00"
+},
+{
 "_id": "schauspielhaus-2027-01-02-2000-der-zauberer-von-oz",
 "datum": "2027-01-02",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12755&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Wenige Tickets",
 "titel": "DER ZAUBERER VON OZ",
 "zeit": "20:00"
@@ -510,10 +458,10 @@
 {
 "_id": "schauspielhaus-2027-01-03-1100-der-kleine-prinz",
 "datum": "2027-01-03",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12718&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Wenige Tickets",
 "titel": "DER KLEINE PRINZ",
 "zeit": "11:00"
@@ -521,9 +469,9 @@
 {
 "_id": "schauspielhaus-2027-01-03-1600-der-kleine-prinz",
 "datum": "2027-01-03",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Restkarten Abendkasse",
 "titel": "DER KLEINE PRINZ",
 "zeit": "16:00"
@@ -531,10 +479,10 @@
 {
 "_id": "schauspielhaus-2027-01-04-2000-magic-kingdom",
 "datum": "2027-01-04",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12817&language=de",
-"ort": "Schiffbau Box",
+"ort": "SCHIFFBAU BOX",
 "status": "Tickets",
 "titel": "MAGIC KINGDOM",
 "zeit": "20:00"
@@ -542,10 +490,10 @@
 {
 "_id": "schauspielhaus-2027-01-05-2000-das-grosse-heft",
 "datum": "2027-01-05",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12598&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
@@ -553,10 +501,10 @@
 {
 "_id": "schauspielhaus-2027-01-06-2000-die-leiden-des-jungen-werther",
 "datum": "2027-01-06",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12896&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE LEIDEN DES JUNGEN WERTHER",
 "zeit": "20:00"
@@ -564,9 +512,9 @@
 {
 "_id": "tonhalle-2027-01-07-1215-chamber-music-lunch-concert",
 "datum": "2027-01-07",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5602&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5602&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "Chamber music lunch concert",
@@ -575,10 +523,10 @@
 {
 "_id": "schauspielhaus-2027-01-07-2000-das-grosse-heft",
 "datum": "2027-01-07",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12599&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
@@ -586,10 +534,10 @@
 {
 "_id": "schauspielhaus-2027-01-08-2000-die-leiden-des-jungen-werther",
 "datum": "2027-01-08",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12897&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE LEIDEN DES JUNGEN WERTHER",
 "zeit": "20:00"
@@ -597,10 +545,10 @@
 {
 "_id": "schauspielhaus-2027-01-09-1930-die-dreigroschenoper",
 "datum": "2027-01-09",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12901&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE DREIGROSCHENOPER",
 "zeit": "19:30"
@@ -608,10 +556,10 @@
 {
 "_id": "schauspielhaus-2027-01-10-1100-der-kleine-prinz",
 "datum": "2027-01-10",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12900&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DER KLEINE PRINZ",
 "zeit": "11:00"
@@ -619,9 +567,9 @@
 {
 "_id": "tonhalle-2027-01-10-1115-family-concert-pictures-at-an-exhibition",
 "datum": "2027-01-10",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5678&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5678&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "Family concert: Pictures at an exhibition - a museum thriller",
@@ -630,9 +578,9 @@
 {
 "_id": "tonhalle-2027-01-10-1415-family-concert-pictures-at-an-exhibition",
 "datum": "2027-01-10",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5679&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5679&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "Family concert: Pictures at an exhibition - a museum thriller",
@@ -641,10 +589,10 @@
 {
 "_id": "schauspielhaus-2027-01-10-1800-kunst-als-exil",
 "datum": "2027-01-10",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12902&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "KUNST ALS EXIL",
 "zeit": "18:00"
@@ -652,9 +600,9 @@
 {
 "_id": "tonhalle-2027-01-11-1930-serie-jeunes-kevin-chen",
 "datum": "2027-01-11",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5624&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5624&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "Série jeunes: Kevin Chen",
@@ -663,11 +611,11 @@
 {
 "_id": "schauspielhaus-2027-01-12-1900-infotreffen-zum-open-call",
 "datum": "2027-01-12",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://schauspielhaus.eyevip.ch/events/InfotreffenKARIZMA/",
 "notiz": "Anmeldung",
-"ort": "Schiffbau Matchbox",
+"ort": "SCHIFFBAU MATCHBOX",
 "status": "Anmeldung",
 "titel": "INFOTREFFEN ZUM OPEN CALL",
 "zeit": "19:00"
@@ -675,10 +623,10 @@
 {
 "_id": "schauspielhaus-2027-01-13-1900-16gb-tischtennisplattenpolitik",
 "datum": "2027-01-13",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12904&language=de",
-"ort": "Schiffbau Box",
+"ort": "SCHIFFBAU BOX",
 "status": "Tickets",
 "titel": "16GB: TISCHTENNISPLATTENPOLITIK",
 "zeit": "19:00"
@@ -686,9 +634,9 @@
 {
 "_id": "tonhalle-2027-01-13-1930-gianandrea-noseda-hilary-hahn",
 "datum": "2027-01-13",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5573&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5573&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "Gianandrea Noseda & Hilary Hahn",
@@ -697,10 +645,10 @@
 {
 "_id": "schauspielhaus-2027-01-13-2000-der-zauberer-von-oz",
 "datum": "2027-01-13",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12890&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DER ZAUBERER VON OZ",
 "zeit": "20:00"
@@ -708,9 +656,9 @@
 {
 "_id": "tonhalle-2027-01-14-1830-prelude-kuenstlergespraech-und-kammermus",
 "datum": "2027-01-14",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Tonhalle",
-"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Ftonhalleorchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5757&language=en",
+"link": "https://tickets.tonhallezuerich.ch/webshop/webticket/shop?entry_page=https%3A%2F%2Fwww.tonhalle-orchester.ch%2Fen%2Fconcerts%2Fkalender%2F&event=5757&language=en",
 "ort": "Tonhalle Zürich",
 "status": "Im Shop prüfen",
 "titel": "Prélude: Künstlergespräch und Kammermusik",
@@ -719,10 +667,10 @@
 {
 "_id": "schauspielhaus-2027-01-14-1900-16gb-tischtennisplattenpolitik",
 "datum": "2027-01-14",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12905&language=de",
-"ort": "Schiffbau Box",
+"ort": "SCHIFFBAU BOX",
 "status": "Tickets",
 "titel": "16GB: TISCHTENNISPLATTENPOLITIK",
 "zeit": "19:00"
@@ -730,10 +678,10 @@
 {
 "_id": "schauspielhaus-2027-01-14-2000-buehnen-der-welt",
 "datum": "2027-01-14",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12803&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "BÜHNEN DER WELT",
 "zeit": "20:00"
@@ -741,7 +689,7 @@
 {
 "_id": "hallenstadion-2027-01-15-1900-shen-yun",
 "datum": "2027-01-15",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/shen-yun?availability_id=45907",
 "status": "Im Shop prüfen",
@@ -751,10 +699,10 @@
 {
 "_id": "schauspielhaus-2027-01-15-2000-das-grosse-heft",
 "datum": "2027-01-15",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12887&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
@@ -762,7 +710,7 @@
 {
 "_id": "hallenstadion-2027-01-16-1400-shen-yun",
 "datum": "2027-01-16",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/shen-yun-2?availability_id=45913",
 "status": "Im Shop prüfen",
@@ -772,7 +720,7 @@
 {
 "_id": "hallenstadion-2027-01-16-1900-shen-yun",
 "datum": "2027-01-16",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/shen-yun-3?availability_id=45917",
 "status": "Im Shop prüfen",
@@ -782,10 +730,10 @@
 {
 "_id": "schauspielhaus-2027-01-16-2000-der-zauberer-von-oz",
 "datum": "2027-01-16",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12891&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DER ZAUBERER VON OZ",
 "zeit": "20:00"
@@ -793,10 +741,10 @@
 {
 "_id": "schauspielhaus-2027-01-16-2030-offene-buehne",
 "datum": "2027-01-16",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "notiz": "Eintritt frei",
-"ort": "Schiffbau Matchbox",
+"ort": "SCHIFFBAU MATCHBOX",
 "status": "Eintritt frei",
 "titel": "OFFENE BÜHNE",
 "zeit": "20:30"
@@ -804,10 +752,10 @@
 {
 "_id": "schauspielhaus-2027-01-17-1100-der-kleine-prinz",
 "datum": "2027-01-17",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12899&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DER KLEINE PRINZ",
 "zeit": "11:00"
@@ -815,7 +763,7 @@
 {
 "_id": "hallenstadion-2027-01-17-1400-shen-yun",
 "datum": "2027-01-17",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/shen-yun-4?availability_id=45921",
 "status": "Im Shop prüfen",
@@ -825,10 +773,10 @@
 {
 "_id": "schauspielhaus-2027-01-17-1800-abo-extra",
 "datum": "2027-01-17",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "notiz": "Eintritt frei",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Eintritt frei",
 "titel": "ABO EXTRA",
 "zeit": "18:00"
@@ -836,10 +784,10 @@
 {
 "_id": "schauspielhaus-2027-01-18-1900-il-gattopardo",
 "datum": "2027-01-18",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12795&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "IL GATTOPARDO",
 "zeit": "19:00"
@@ -847,10 +795,10 @@
 {
 "_id": "schauspielhaus-2027-01-18-2000-ich-erwarte-die-ankunft-des-teufels",
 "datum": "2027-01-18",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12893&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "ICH ERWARTE DIE ANKUNFT DES TEUFELS",
 "zeit": "20:00"
@@ -858,7 +806,7 @@
 {
 "_id": "hallenstadion-2027-01-19-2000-die-fantastischen-vier",
 "datum": "2027-01-19",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/fantastische-vier?availability_id=39512",
 "status": "Im Shop prüfen",
@@ -868,29 +816,18 @@
 {
 "_id": "schauspielhaus-2027-01-19-2000-das-grosse-heft",
 "datum": "2027-01-19",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12596&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
 },
 {
-"_id": "schauspielhaus-2027-01-20-1830-shz-buchclub",
-"datum": "2027-01-20",
-"geprueft": "19.12. 07:16",
-"haus": "Schauspielhaus",
-"link": "https://www.schauspielhaus.ch/de/spielplan/38405/shz-buchclub",
-"ort": "Schiffbau Halle",
-"status": "Tickets",
-"titel": "SHZ BUCHCLUB",
-"zeit": "18:30"
-},
-{
 "_id": "hallenstadion-2027-01-21-1845-unheilig",
 "datum": "2027-01-21",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/unheilig?availability_id=38063",
 "status": "Im Shop prüfen",
@@ -900,10 +837,10 @@
 {
 "_id": "schauspielhaus-2027-01-21-2000-maria-stuart",
 "datum": "2027-01-21",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12852&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "MARIA STUART",
 "zeit": "20:00"
@@ -911,10 +848,10 @@
 {
 "_id": "schauspielhaus-2027-01-22-2000-das-grosse-heft",
 "datum": "2027-01-22",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12600&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
@@ -922,9 +859,9 @@
 {
 "_id": "schauspielhaus-2027-01-23-1900-the-mousetrap",
 "datum": "2027-01-23",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Restkarten Abendkasse",
 "titel": "THE MOUSETRAP",
 "zeit": "19:00"
@@ -932,7 +869,7 @@
 {
 "_id": "hallenstadion-2027-01-23-1930-kaya-yanar",
 "datum": "2027-01-23",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/kaya-yanar?availability_id=40544",
 "status": "Im Shop prüfen",
@@ -942,10 +879,10 @@
 {
 "_id": "schauspielhaus-2027-01-23-2000-das-theater-im-sucher",
 "datum": "2027-01-23",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12903&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS THEATER IM SUCHER",
 "zeit": "20:00"
@@ -953,7 +890,7 @@
 {
 "_id": "hallenstadion-2027-01-24-1400-ehrlich-brothers",
 "datum": "2027-01-24",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/ehrlich-brothers-4?availability_id=42719",
 "status": "Im Shop prüfen",
@@ -963,10 +900,10 @@
 {
 "_id": "schauspielhaus-2027-01-24-1500-die-drei",
 "datum": "2027-01-24",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12906&language=de",
-"ort": "Schiffbau Matchbox",
+"ort": "SCHIFFBAU MATCHBOX",
 "status": "Wenige Tickets",
 "titel": "DIE DREI ???",
 "zeit": "15:00"
@@ -974,10 +911,10 @@
 {
 "_id": "schauspielhaus-2027-01-24-1600-der-kleine-prinz",
 "datum": "2027-01-24",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12774&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DER KLEINE PRINZ",
 "zeit": "16:00"
@@ -985,10 +922,10 @@
 {
 "_id": "schauspielhaus-2027-01-24-1600-il-gattopardo",
 "datum": "2027-01-24",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12796&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "IL GATTOPARDO",
 "zeit": "16:00"
@@ -996,7 +933,7 @@
 {
 "_id": "hallenstadion-2027-01-24-1800-ehrlich-brothers",
 "datum": "2027-01-24",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/ehrlich-brothers-5?availability_id=42723",
 "status": "Im Shop prüfen",
@@ -1006,11 +943,11 @@
 {
 "_id": "schauspielhaus-2027-01-25-1900-drama-date",
 "datum": "2027-01-25",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://schauspielhaus.eyevip.ch/events/DramaDate/",
 "notiz": "Anmeldung",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Anmeldung",
 "titel": "DRAMA DATE",
 "zeit": "19:00"
@@ -1018,10 +955,10 @@
 {
 "_id": "schauspielhaus-2027-01-25-2000-maria-stuart",
 "datum": "2027-01-25",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12892&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "MARIA STUART",
 "zeit": "20:00"
@@ -1029,7 +966,7 @@
 {
 "_id": "hallenstadion-2027-01-26-1830-bullet-for-my-valentine",
 "datum": "2027-01-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/bullet-for-my-valentine?availability_id=45969",
 "status": "Im Shop prüfen",
@@ -1039,10 +976,10 @@
 {
 "_id": "schauspielhaus-2027-01-26-2000-das-grosse-heft",
 "datum": "2027-01-26",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12888&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
@@ -1050,10 +987,10 @@
 {
 "_id": "schauspielhaus-2027-01-27-1900-il-gattopardo",
 "datum": "2027-01-27",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12797&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "IL GATTOPARDO",
 "zeit": "19:00"
@@ -1061,9 +998,9 @@
 {
 "_id": "schauspielhaus-2027-01-28-1900-the-mousetrap",
 "datum": "2027-01-28",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Restkarten Abendkasse",
 "titel": "THE MOUSETRAP",
 "zeit": "19:00"
@@ -1071,9 +1008,9 @@
 {
 "_id": "schauspielhaus-2027-01-29-1900-die-mausefalle",
 "datum": "2027-01-29",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Restkarten Abendkasse",
 "titel": "DIE MAUSEFALLE",
 "zeit": "19:00"
@@ -1081,10 +1018,10 @@
 {
 "_id": "schauspielhaus-2027-01-29-2000-der-zauberer-von-oz",
 "datum": "2027-01-29",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12889&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DER ZAUBERER VON OZ",
 "zeit": "20:00"
@@ -1092,10 +1029,10 @@
 {
 "_id": "schauspielhaus-2027-01-30-2000-die-leiden-des-jungen-werther",
 "datum": "2027-01-30",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12895&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DIE LEIDEN DES JUNGEN WERTHER",
 "zeit": "20:00"
@@ -1103,10 +1040,10 @@
 {
 "_id": "schauspielhaus-2027-01-31-1500-maria-stuart",
 "datum": "2027-01-31",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12858&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "MARIA STUART",
 "zeit": "15:00"
@@ -1114,10 +1051,10 @@
 {
 "_id": "schauspielhaus-2027-02-01-2000-ich-erwarte-die-ankunft-des-teufels",
 "datum": "2027-02-01",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12894&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "ICH ERWARTE DIE ANKUNFT DES TEUFELS",
 "zeit": "20:00"
@@ -1125,9 +1062,9 @@
 {
 "_id": "schauspielhaus-2027-02-02-1900-die-mausefalle",
 "datum": "2027-02-02",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Restkarten Abendkasse",
 "titel": "DIE MAUSEFALLE",
 "zeit": "19:00"
@@ -1135,10 +1072,10 @@
 {
 "_id": "schauspielhaus-2027-02-03-2000-maria-stuart",
 "datum": "2027-02-03",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12855&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "MARIA STUART",
 "zeit": "20:00"
@@ -1146,10 +1083,10 @@
 {
 "_id": "schauspielhaus-2027-02-04-1900-die-mausefalle",
 "datum": "2027-02-04",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12798&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Wenige Tickets",
 "titel": "DIE MAUSEFALLE",
 "zeit": "19:00"
@@ -1157,7 +1094,7 @@
 {
 "_id": "hallenstadion-2027-02-04-2000-art-on-ice",
 "datum": "2027-02-04",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Hallenstadion",
 "link": "https://hallenstadion.ch/events/art-on-ice-4?availability_id=42566",
 "status": "Im Shop prüfen",
@@ -1165,12 +1102,22 @@
 "zeit": "20:00"
 },
 {
+"_id": "hallenstadion-2027-02-05-2000-art-on-ice",
+"datum": "2027-02-05",
+"geprueft": "20.12. 07:15",
+"haus": "Hallenstadion",
+"link": "https://hallenstadion.ch/events/art-on-ice-5?availability_id=42571",
+"status": "Im Shop prüfen",
+"titel": "Art on Ice",
+"zeit": "20:00"
+},
+{
 "_id": "schauspielhaus-2027-02-05-2000-das-grosse-heft",
 "datum": "2027-02-05",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12886&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DAS GROSSE HEFT",
 "zeit": "20:00"
@@ -1178,10 +1125,10 @@
 {
 "_id": "schauspielhaus-2027-02-06-1900-die-mausefalle",
 "datum": "2027-02-06",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12913&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "DIE MAUSEFALLE",
 "zeit": "19:00"
@@ -1189,10 +1136,10 @@
 {
 "_id": "schauspielhaus-2027-02-06-2000-wer-hat-angst-vor-emilia-galotti",
 "datum": "2027-02-06",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12880&language=de",
-"ort": "Schiffbau Box",
+"ort": "SCHIFFBAU BOX",
 "status": "Wenige Tickets",
 "titel": "WER HAT ANGST VOR EMILIA GALOTTI?",
 "zeit": "20:00"
@@ -1200,9 +1147,9 @@
 {
 "_id": "schauspielhaus-2027-02-07-1600-die-mausefalle",
 "datum": "2027-02-07",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Restkarten Abendkasse",
 "titel": "DIE MAUSEFALLE",
 "zeit": "16:00"
@@ -1210,10 +1157,10 @@
 {
 "_id": "schauspielhaus-2027-02-08-1900-the-mousetrap",
 "datum": "2027-02-08",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12801&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "THE MOUSETRAP",
 "zeit": "19:00"
@@ -1221,10 +1168,10 @@
 {
 "_id": "schauspielhaus-2027-02-09-2000-maria-stuart",
 "datum": "2027-02-09",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12853&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "MARIA STUART",
 "zeit": "20:00"
@@ -1232,10 +1179,10 @@
 {
 "_id": "schauspielhaus-2027-02-10-1900-the-mousetrap",
 "datum": "2027-02-10",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12799&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "THE MOUSETRAP",
 "zeit": "19:00"
@@ -1243,10 +1190,10 @@
 {
 "_id": "schauspielhaus-2027-02-11-2000-der-geizige",
 "datum": "2027-02-11",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12859&language=de",
-"ort": "Pfauen",
+"ort": "PFAUEN",
 "status": "Tickets",
 "titel": "DER GEIZIGE",
 "zeit": "20:00"
@@ -1254,10 +1201,10 @@
 {
 "_id": "schauspielhaus-2027-02-11-2000-poetry-slam-im-schiffbau",
 "datum": "2027-02-11",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12912&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "POETRY SLAM IM SCHIFFBAU",
 "zeit": "20:00"
@@ -1265,14 +1212,14 @@
 {
 "_id": "schauspielhaus-2027-02-12-1900-die-mausefalle",
 "datum": "2027-02-12",
-"geprueft": "19.12. 07:16",
+"geprueft": "20.12. 07:15",
 "haus": "Schauspielhaus",
 "link": "https://tickets.schauspielhaus.ch/webshop/webticket/shop?event=12910&language=de",
-"ort": "Schiffbau Halle",
+"ort": "SCHIFFBAU HALLE",
 "status": "Tickets",
 "titel": "DIE MAUSEFALLE",
 "zeit": "19:00"
 }
 ],
-"stand": "2026-12-19T06:16:03Z"
+"stand": "2026-12-20T06:15:29Z"
 }

@@ -195,6 +195,7 @@
         baukasten: "pen",
         infoblatt: "doc",
         zugblatt: "train",
+        urlaubsantrag: "doc",
         vorlagen: "folder",
         outlook: "at",
         texte: "text",

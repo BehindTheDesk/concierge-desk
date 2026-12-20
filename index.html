@@ -728,7 +728,14 @@ label.zbOpt{display:flex;flex-direction:row;gap:10px;align-items:flex-start;padd
 .zbOpt input[type=radio]{width:16px;height:16px;min-height:0;margin:4px 0 0;padding:0;flex:none;box-shadow:none}
 .zbZ{flex:1}
 .zbMore{font-size:.85rem;text-align:center}.zbErr{color:#a33}
-/*ZBC-END*/</style>
+/*ZBC-END*//*UAC-START*/.uaR{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin-bottom:6px}.uaR label{flex:1 1 9em;margin:0}
+.uaR .uaN{flex:1 1 100%;margin:-2px 0 2px;min-height:0}.uaR .uaN:empty{display:none}
+.uaL{flex:1 1 100%;font-weight:600}.uaL .hint{display:block;font-weight:400}
+.uaSp{border:1px solid var(--line);border-radius:3px;padding:8px 12px}.uaSp summary{cursor:pointer;font-weight:600;margin-bottom:6px}
+.uaPl{display:grid;gap:4px}.uaPl .chk{margin:0}
+.uaChk{margin:4px 0}.uaChk p{margin:2px 0}.uaW{color:#b3261e;font-weight:600}
+@media (prefers-color-scheme:dark){.uaW{color:#ff8a80}}
+/*UAC-END*/</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>/*LG*/.side .brand.cm-signature{display:flex;align-items:center;justify-content:center;max-width:100%;margin:0 0 20px;padding:0;gap:0}.side .brand.cm-signature>.cm-wordmark{display:block;width:100%;max-width:200px;height:auto;overflow:visible}.side .brand.cm-signature>.xmhat{position:absolute;left:-7px;top:-10px}@media(max-width:900px){.side .brand.cm-signature{justify-content:flex-start;margin:0 4px 8px}.side .brand.cm-signature>.cm-wordmark{max-width:150px}}/*LG-END*/</style>
 </head>
@@ -909,7 +916,7 @@ function rows(k){
   if(k==='notizen')r.sort((a,b)=>(!!b.wichtig)-(!!a.wichtig));
   return r;
 }
-const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner'],['waehrung','Währungsrechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt'],['zugblatt','Zugverbindung (Gäste)']],Team:[['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','waehrung','suche','tram','flug','ski','webcams','notfall','infoblatt','zugblatt','standards','wetterlive','eingang','arrival'];
+const NAVX={Info:[['paket','Paketservice'],['taxi','Taxi-Rechner'],['waehrung','Währungsrechner']],Vorlagen:[['baukasten','Antwort-Baukasten'],['infoblatt','Gäste-Infoblatt'],['zugblatt','Zugverbindung (Gäste)']],Team:[['urlaubsantrag','Urlaubsantrag'],['standards','Standards & Training']]},XR=['verkehr','daten','karte','paket','baukasten','taxi','waehrung','suche','tram','flug','ski','webcams','notfall','infoblatt','zugblatt','urlaubsantrag','standards','wetterlive','eingang','arrival'];
 function bkN(){return ['signaturen','restaurants','texte','outlook','touren'].map(k=>(D[k]||[]).length).join(',')+','+((typeof BKV!=='undefined'&&BKV.restaurants)||[]).length}
 function nav(cur){
   let h='',g='';
@@ -1636,10 +1643,11 @@ function render(){
   if(k==='taxi'&&m.dataset.view==='taxi'&&$('#txF'))return;
   if(k==='waehrung'&&m.dataset.view==='waehrung'&&$('#wrF'))return;
   if(k==='zugblatt'&&m.dataset.view==='zugblatt'&&$('#zbF'))return;
+  if(k==='urlaubsantrag'&&m.dataset.view==='urlaubsantrag'&&$('#uaF')&&m.dataset.uas===uaSig())return;
   if(k==='arrival'&&m.dataset.view==='arrival'&&$('#asF'))return;
   if(k==='baukasten'&&m.dataset.view==='baukasten'&&$('#bkF')&&m.dataset.bkn===bkN())return;
   m.dataset.view=k;m.dataset.tab=k==='verkehr'?curTab():'';
-  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='waehrung'?renderWaehrung():k==='zugblatt'?zbRender():k==='arrival'?renderArrival():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
+  m.innerHTML=k==='start'?renderStart():k==='verkehr'?renderVerkehr():k==='daten'?renderDaten():k==='eingang'?renderEingang():k==='karte'?renderKarte():k==='paket'?renderPaket():k==='taxi'?renderTaxi():k==='waehrung'?renderWaehrung():k==='zugblatt'?zbRender():k==='urlaubsantrag'?uaRender():k==='arrival'?renderArrival():k==='baukasten'?renderBaukasten():k==='suche'?renderSuche():LVR.includes(k)?lvRender(k):k==='wetterlive'?wxRender():k==='notfall'?ntRender():k==='standards'?trnRender():k==='infoblatt'?ibRender():renderSec(k);
   fxAfter(m,k);
   if(k==='suche'){const gi=$('#gsq');if(gi&&gi.value!==GS.q&&document.activeElement!==gi)gi.value=GS.q;return}
   if(k!=='suche'&&GS.q&&document.activeElement!==$('#gsq')){GS.q='';const gi=$('#gsq');if(gi)gi.value=''}
@@ -1649,6 +1657,7 @@ function render(){
   if(k==='standards'){trnBind(m);return}
   if(k==='infoblatt'){ibBind(m);return}
   if(k==='zugblatt'){zbBind(m);return}
+  if(k==='urlaubsantrag'){uaBind(m);return}
   if(k==='daten'){bindDaten();return}
   if(k==='eingang'){bindEingang(m);return}
   if(k==='karte'){bindKarte();return}
@@ -3073,6 +3082,139 @@ function zbWin(){const h=zbSheet().replace('<html ','<html style="--k:'+ZB.k+'" 
   setTimeout(()=>URL.revokeObjectURL(u),60000)}
 
 /*ZB-END*/
+/*UA-START*/
+// ---- Urlaubsantrag „Request for time off“ (Wunsch Moritz 20.12.2026, Eingang) ----
+// Vorlage: Papierformular Park Hyatt Zurich (Scan im Eingang). Füllt sich aus der Urlaubsplanung (Person, Ferien, Frei-Tage)
+// oder wird von Hand ausgefüllt, dann als A4 gedruckt. Nichts in der Datenbank: Entwurf nur in diesem Browser (localStorage ua:draft).
+const UA_CAT=[['off','Days off','2 days per week max.'],['ot','Overtime reduction','Granted at manager’s discretion only. Not available at all if no overtime accumulated.'],
+  ['ph','Public/Bank holidays','6 days per year'],['hol','Holidays','25 days per year']];
+const UA_CAT_DE={off:'Freie Tage (Days off)',ot:'Überzeit-Kompensation (Overtime reduction)',ph:'Feiertage (Public/Bank holidays)',hol:'Ferien (Holidays)'};
+const UA_SP=[['birth','Birth of child','5 days paid at 100% and up to 5 days paid at 88%','Geburt eines Kindes'],['death','Death of relative','1-3 days, depending on kind of relation','Todesfall'],
+  ['wed','(Own) Wedding','3 days','Eigene Hochzeit'],['reloc','Relocation','Within same canton 1 day, otherwise 2 days','Umzug'],
+  ['sick','Sickness own child','3 days per year per child','Krankes eigenes Kind'],['prof','Professional development','Up to 3 days per year if granted by manager','Weiterbildung']];
+function uaLeer(){const r={};UA_CAT.forEach(([k])=>r[k]=[0,1,2].map(()=>({a:'',b:'',q:''})));const s={};UA_SP.forEach(([k])=>s[k]={a:'',b:''});
+  return {person:'',abt:'',von:'',bis:'',rows:r,sp:s,fwd:true,fwdD:'',grant:'',refuse:'',reason:'',plan:[]}}
+let UA=uaLeer(),UA_PRE=null,UA_T=0,UA_RO=null;
+(function(){try{const d=JSON.parse(localStorage.getItem('ua:draft')||'null');if(d&&d.rows){const L=uaLeer();UA=Object.assign(L,d,{rows:Object.assign(L.rows,d.rows),sp:Object.assign(L.sp,d.sp)})}}catch(e){}})();
+function uaSave(){try{localStorage.setItem('ua:draft',JSON.stringify(UA));localStorage.setItem('ua:opt',JSON.stringify({person:UA.person,abt:UA.abt}))}catch(e){}}
+function uaOpt(){try{return JSON.parse(localStorage.getItem('ua:opt')||'{}')}catch(e){return {}}}
+const uaD=s=>{const d=new Date(String(s||'')+'T12:00:00');return isNaN(d)?null:d};
+const uaIso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const uaF=s=>{const d=uaD(s);return d?pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear():''};
+function uaTage(a,b){const A=uaD(a),B=uaD(b||a);if(!A||!B||B<A)return [];const o=[];for(const d=new Date(A);d<=B&&o.length<400;d.setDate(d.getDate()+1))o.push(uaIso(d));return o}
+const uaWk=s=>{const d=uaD(s).getDay();return d>0&&d<6};
+// Gesetzliche Feiertage Kanton Zürich (ganze Tage)
+function uaFeiertage(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,
+  i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1,O=new Date(y,mo-1,da,12);
+  const o=n=>{const x=new Date(O);x.setDate(x.getDate()+n);return uaIso(x)};
+  return [[y+'-01-01','Neujahr'],[y+'-01-02','Berchtoldstag'],[o(-2),'Karfreitag'],[o(1),'Ostermontag'],[y+'-05-01','Tag der Arbeit'],[o(39),'Auffahrt'],[o(50),'Pfingstmontag'],
+    [y+'-08-01','Bundesfeier'],[y+'-12-25','Weihnachten'],[y+'-12-26','Stephanstag']]}
+function uaFtIn(days){const ys=[...new Set(days.map(d=>+d.slice(0,4)))],F=ys.flatMap(uaFeiertage);return F.filter(([d])=>days.includes(d))}
+// Alle eingetragenen Zeiträume
+function uaAlle(){const o=[];UA_CAT.forEach(([k])=>UA.rows[k].forEach(r=>{if(r.a)o.push([r.a,r.b||r.a,k])}));UA_SP.forEach(([k])=>{const r=UA.sp[k];if(r.a)o.push([r.a,r.b||r.a,k])});return o}
+function uaAuto(){const L=uaAlle();if(!L.length)return ['',''];return [L.map(x=>x[0]).sort()[0],L.map(x=>x[1]).sort().pop()]}
+function uaVon(){return UA.von||uaAuto()[0]}function uaBis(){return UA.bis||uaAuto()[1]}
+// Urlaubsplanung
+function uaPersonen(){try{const p=ulPersons();return p.length?p:['Moritz','Nataliya','Jens']}catch(e){return ['Moritz','Nataliya','Jens']}}
+function uaIch(){const n=typeof cuName==='function'&&typeof user!=='undefined'&&user?cuName(user.email):'';const f=n.split(' ')[0];
+  return uaPersonen().find(p=>p.toLowerCase()===f.toLowerCase())||n}
+function uaPlanListe(){if(typeof ulAll!=='function'||!UA.person)return [];const t=todayStr(),p=UA.person.split(' ')[0].toLowerCase();
+  return ulAll().filter(x=>String(x.person).toLowerCase()===p&&['Ferien','Frei','Freiwunsch'].includes(x.art)&&(x.bis||x.von)>=t).sort((a,b)=>String(a.von).localeCompare(String(b.von)))}
+function uaAusPlan(){const sel=uaPlanListe().filter(x=>UA.plan.includes(x._id));UA.warn='';
+  ['off','hol'].forEach(k=>UA.rows[k].forEach(r=>{if(r.q){r.a='';r.b='';r.q=''}}));
+  for(const x of sel){const k=x.art==='Ferien'?'hol':'off',R=UA.rows[k];const r=R.find(r=>!r.a);
+    if(!r){UA.warn=L2('Mehr als 3 Zeiträume für „'+UA_CAT_DE[k]+'“: das Formular hat nur 3 Zeilen. Bitte einen zweiten Antrag drucken.','More than 3 periods for “'+UA_CAT.find(c=>c[0]===k)[1]+'”: the form only has 3 lines. Please print a second request.');continue}
+    r.a=x.von;r.b=x.bis||x.von;r.q=x._id}
+  UA.von='';UA.bis=''}
+function uaPlanStart(){const L=uaPlanListe();if(UA_PRE){UA.plan=L.some(x=>x._id===UA_PRE)?[UA_PRE]:[];UA_PRE=null;uaAusPlan();return}
+  if(!uaAlle().length&&!UA.plan.length){const n=L.find(x=>x.art==='Ferien');if(n){UA.plan=[n._id];uaAusPlan()}}}
+// Prüfungen (nur auf dem Bildschirm, nicht auf dem Blatt)
+function uaCheck(){const h=[],w=[];const hol=UA.rows.hol.filter(r=>r.a).flatMap(r=>uaTage(r.a,r.b)),hw=hol.filter(uaWk);
+  if(hol.length){h.push(L2(`Ferien in diesem Antrag: ${hw.length} Arbeitstage (Mo–Fr).`,`Holidays in this request: ${hw.length} working days (Mon–Fri).`));
+    try{const y=hol[0].slice(0,4),p=UA.person.split(' ')[0].toLowerCase(),A=ulAll().filter(x=>String(x.person).toLowerCase()===p&&String(x.von).startsWith(y+'-'));
+      const an=A.find(x=>x.art==='Anspruch');if(an){const g=A.filter(x=>x.art==='Ferien').reduce((s,x)=>s+ulTage(x),0);
+        h.push(L2(`Urlaubsplanung ${y} für ${UA.person}: Anspruch ${an.tage}, geplant ${g}, Rest ${an.tage-g}.`,`Holiday plan ${y} for ${UA.person}: entitlement ${an.tage}, planned ${g}, left ${an.tage-g}.`));if(an.tage-g<0)w.push(L2('Mehr Ferien geplant als Anspruch.','More holidays planned than entitled.'))}}catch(e){}}
+  const ft=uaFtIn(hol);if(ft.length)h.push(L2('Feiertage in den Ferien: ','Public holidays during the holidays: ')+ft.map(([d,n])=>n+' '+uaF(d)).join(', ')+'.');
+  const off=UA.rows.off.filter(r=>r.a).flatMap(r=>uaTage(r.a,r.b)),wk={};off.forEach(d=>{const x=uaD(d),m=new Date(x);m.setDate(x.getDate()-((x.getDay()+6)%7));const k=uaIso(m);wk[k]=(wk[k]||0)+1});
+  Object.entries(wk).filter(([,n])=>n>2).forEach(([k,n])=>w.push(L2(`Woche ab ${uaF(k)}: ${n} freie Tage, erlaubt sind 2 pro Woche.`,`Week of ${uaF(k)}: ${n} days off, max. 2 per week.`)));
+  const ph=UA.rows.ph.filter(r=>r.a).flatMap(r=>uaTage(r.a,r.b));if(ph.length>6)w.push(L2(`${ph.length} Feiertage beantragt, üblich sind 6 pro Jahr.`,`${ph.length} public holidays requested, usually 6 per year.`));
+  uaAlle().forEach(([a,b])=>{if(b<a)w.push(L2(`Letzter Tag vor dem ersten Tag: ${uaF(a)} – ${uaF(b)}.`,`Last day before first day: ${uaF(a)} – ${uaF(b)}.`))});
+  if(UA.warn)w.push(UA.warn);return {h,w}}
+// Blatt (A4, wie das Original, englisch)
+function uaSheet(){const c=s=>s?esc(uaF(s)):'',v=uaVon(),b=uaBis();
+  const rows=UA_CAT.map(([k,t,n])=>UA.rows[k].map((r,i)=>`<tr><td class="l">${t}</td>${i===0?`<td class="n" rowspan="3">${esc(n)}</td>`:''}<td class="d">${c(r.a)}</td><td class="d">${c(r.a?(r.b||r.a):'')}</td></tr>`).join('')).join('');
+  const sp=UA_SP.map(([k,t,n])=>{const r=UA.sp[k];return `<tr class="sp"><td class="l">${t}</td><td class="n">${esc(n)}</td><td class="d">${c(r.a)}</td><td class="d">${c(r.a?(r.b||r.a):'')}</td></tr>`}).join('');
+  const sig=(lab,d)=>`<tr><td class="l">${lab}</td><td class="s"><span class="sd">${d?esc(uaF(d)):''}</span><span class="sh">(signature/date/month/year)</span></td></tr>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Request for time off${UA.person?' – '+esc(UA.person):''}</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Times New Roman',Times,'Liberation Serif',serif;width:210mm;height:297mm;padding:14mm 17mm 10mm;overflow:hidden}
+.hd{text-align:center;margin-bottom:9mm}.hd i{display:block;width:46mm;border-top:.6pt solid #000;margin:0 auto 4.5mm}.hd b{font-weight:400;letter-spacing:.42em;font-size:15pt}.hd sup{font-size:6pt;letter-spacing:0}
+table{width:100%;border-collapse:collapse;border:1.6pt solid #000;margin-bottom:4.2mm;table-layout:fixed}td,th{border:.6pt solid #000;padding:0 1.6mm;height:7.4mm;font-size:12pt;vertical-align:middle}
+.t1 th{font-size:16pt;height:9mm}.t1 .l{font-weight:700;width:35.5%}.dur{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font-size:11pt;gap:1mm}.dur b{font-weight:400;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;min-width:21mm;text-align:center}
+.t2 th{font-size:12.5pt;text-align:center;height:7.6mm}.t2 th:first-child{text-align:left}.t2 col.a{width:35.5%}.t2 col.b{width:22.5%}
+.n{font-style:italic;text-align:center;font-size:9.5pt;line-height:1.35}.d{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:11pt}
+.sp td{height:10.2mm}.sp .n{font-size:9pt}.fill{font-family:Arial,Helvetica,sans-serif;font-size:11pt}
+.t3 .l{width:35.5%}.s{position:relative}.sd{font-family:Arial,Helvetica,sans-serif;font-size:11pt}.sh{position:absolute;right:1.2mm;top:50%;transform:translateY(-50%)}
+.ft{font-style:italic;font-size:9.5pt;text-align:center;margin:3mm 4mm 0;line-height:1.4}
+</style></head><body><div class="hd"><i></i><b>PARK HYATT ZURICH<sup>TM</sup></b></div>
+<table class="t1"><colgroup><col style="width:35.5%"><col></colgroup><tr><th colspan="2">Request for time off</th></tr>
+<tr><td class="l">Name of employee</td><td class="fill">${esc(UA.person)}</td></tr><tr><td class="l">Department of employee</td><td class="fill">${esc(UA.abt)}</td></tr>
+<tr><td class="l">Entire duration</td><td><div class="dur"><span>from</span><b>${c(v)}</b><span>(first day) to</span><b>${c(b)}</b><span>(last day)</span></div></td></tr></table>
+<table class="t2"><colgroup><col class="a"><col class="b"><col><col></colgroup><tr><th>Request details</th><th>Notes</th><th>First day</th><th>Last day</th></tr>${rows}</table>
+<table class="t2"><colgroup><col class="a"><col class="b"><col><col></colgroup><tr><th>Special days off</th><th>Notes</th><th>First day</th><th>Last day</th></tr>${sp}</table>
+<table class="t3"><colgroup><col style="width:35.5%"><col></colgroup>${sig('Request forwarded to manager on',UA.fwd?(UA.fwdD||todayStr()):'')}${sig('Request granted by manager on','')}${sig('Request refused by manager on','')}<tr><td class="l">Reason for refusal</td><td></td></tr></table>
+<p class="ft">Once granted, the request will be entered into Kronos by the manager according to the above request. A copy of this request will be provided to the employee whilst the original stays with the manager.</p></body></html>`}
+// Formular
+function uaDat(id,v){return `<input type="date" data-ua="${id}" value="${esc(v||'')}">`}
+function uaRender(){uaPlanStart();const P=uaPersonen(),pl=uaPlanListe(),au=uaAuto(),C=uaCheck();
+  const catH=UA_CAT.map(([k,t,n])=>`<fieldset class="pkd"><legend>${esc(LANG==='en'?t:UA_CAT_DE[k])} <span class="hint">· ${esc(n)}</span></legend>${UA.rows[k].filter((r,i)=>r.a||r.b||i===0||i===UA.rows[k].findIndex(x=>!x.a&&!x.b)).map(r=>{const i=UA.rows[k].indexOf(r);const n2=r.a?uaTage(r.a,r.b||r.a):[];
+    return `<div class="uaR"><label>${L2('Erster Tag','First day')}${uaDat(k+':'+i+':a',r.a)}</label><label>${L2('Letzter Tag','Last day')}${uaDat(k+':'+i+':b',r.b)}</label><span class="hint uaN">${n2.length?n2.length+(n2.length===1?L2(' Tag',' day'):L2(' Tage',' days'))+(k==='hol'?' · '+n2.filter(uaWk).length+L2(' Mo–Fr',' Mon–Fri'):''):''}${r.q?' · <span class="pill auto">'+L2('aus Planung','from plan')+'</span>':''}${r.a?` · <button type="button" class="lnk" data-uadel="${k}:${i}">${L2('Zeile leeren','Clear line')}</button>`:''}</span></div>`}).join('')}</fieldset>`).join('');
+  const spOpen=UA_SP.some(([k])=>UA.sp[k].a);
+  const spH=`<details class="pkd uaSp"${spOpen?' open':''}><summary>${L2('Besondere freie Tage (Geburt, Todesfall, Hochzeit, Umzug, krankes Kind, Weiterbildung)','Special days off (birth, death, wedding, relocation, sick child, training)')}</summary>${UA_SP.map(([k,t,n,de])=>`<div class="uaR"><span class="uaL">${esc(LANG==='en'?t:de)}<span class="hint">${esc(n)}</span></span><label>${L2('Erster Tag','First day')}${uaDat('sp:'+k+':a',UA.sp[k].a)}</label><label>${L2('Letzter Tag','Last day')}${uaDat('sp:'+k+':b',UA.sp[k].b)}</label></div>`).join('')}</details>`;
+  const planH=typeof ulAll!=='function'?'':`<fieldset class="pkd"><legend>${L2('Aus der Urlaubsplanung übernehmen','Take over from the holiday plan')}</legend>${pl.length?`<div class="uaPl">${pl.map(x=>`<label class="chk"><input type="checkbox" data-uaplan="${esc(x._id)}"${UA.plan.includes(x._id)?' checked':''}> <b>${esc(ulFmt(x.von,x.bis))}</b> · ${esc(x.art)}${x.art==='Ferien'?' ('+ulTage(x)+L2(' Tage',' days')+')':''}${x.beschreibung?' · '+esc(x.beschreibung):''}</label>`).join('')}</div><p class="hint">${L2('Ferien kommen in „Holidays“, Frei und Freiwunsch in „Days off“. Alles lässt sich danach von Hand ändern.','Holidays go to “Holidays”, days off and requested days off to “Days off”. Everything can be changed by hand afterwards.')}</p>`:`<p class="hint">${UA.person?L2('Für '+esc(UA.person)+' ist ab heute nichts in der Urlaubsplanung eingetragen. Einfach unten von Hand ausfüllen.','Nothing planned for '+esc(UA.person)+' from today. Simply fill in below by hand.'):L2('Zuerst den Namen wählen.','Choose the name first.')}</p>`} <a href="#urlaub">${L2('Zur Urlaubsplanung','Open holiday plan')}</a></fieldset>`;
+  return `<div class="head"><div><h2>${L2('Urlaubsantrag','Time-off request')}</h2><p class="lead">${L2('Das Formular „Request for time off“ für die Personalabteilung: Name wählen, die Ferien kommen automatisch aus der Urlaubsplanung. Oder alles selbst ausfüllen. Dann drucken, unterschreiben und abgeben. Nichts wird in der Datenbank gespeichert, der Entwurf bleibt nur in diesem Browser.','The “Request for time off” form: choose the name and the holidays come straight from the holiday plan. Or fill everything in yourself. Then print, sign and hand in. Nothing is saved in the database; the draft stays in this browser only.')}</p></div></div>
+  <div class="bkwrap ibwrap"><form class="bkf" id="uaF" onsubmit="return false">
+   <div class="row2"><label>${L2('Name (Name of employee)','Name of employee')}<input data-ua="person" list="uaPl" value="${esc(UA.person)}" autocomplete="off" data-notr></label><datalist id="uaPl">${P.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+    <label>${L2('Abteilung (Department)','Department')}<input data-ua="abt" list="uaAb" value="${esc(UA.abt)}" autocomplete="off" data-notr></label><datalist id="uaAb"><option value="Concierge"><option value="Front Office – Concierge"><option value="Bell Desk"><option value="Front Office"></datalist></div>
+   ${planH}${catH}${spH}
+   <fieldset class="pkd"><legend>${L2('Ganzer Zeitraum (Entire duration)','Entire duration')}</legend><div class="uaR"><label>${L2('Von','From')}<input type="date" data-ua="von" value="${esc(UA.von)}" placeholder="${esc(au[0])}"></label><label>${L2('Bis','To')}<input type="date" data-ua="bis" value="${esc(UA.bis)}"></label>
+    <span class="hint uaN">${UA.von||UA.bis?`<button type="button" class="lnk" id="uaAutoD">${L2('Wieder automatisch','Back to automatic')}</button>`:au[0]?L2('Automatisch: ','Automatic: ')+esc(uaF(au[0]))+' – '+esc(uaF(au[1])):''}</span></div></fieldset>
+   <label class="chk"><input type="checkbox" id="uaFwd"${UA.fwd?' checked':''}> ${L2('Heutiges Datum bei „Request forwarded to manager on“ eintragen (Unterschrift von Hand)','Put today’s date at “Request forwarded to manager on” (sign by hand)')}</label>
+   <div class="box uaChk${C.w.length?' ulwarn':''}" id="uaChk">${uaChkHtml(C)}</div>
+   <div class="bka"><button type="button" class="btn pri" id="uaPrint">${L2('Drucken','Print')}</button><button type="button" class="btn" id="uaWin">${L2('In neuem Fenster öffnen (PDF)','Open in new window (PDF)')}</button><button type="button" class="btn" id="uaNeu">${L2('Neuer Antrag (leeren)','New request (clear)')}</button></div>
+  </form>
+  <div class="ibside"><div class="ibpv" id="uaPv"><iframe id="uaFr" title="${L2('Vorschau Urlaubsantrag','Preview time-off request')}" tabindex="-1"></iframe></div></div></div>`}
+function uaChkHtml(C){return C.h.length||C.w.length?`${C.w.map(x=>`<p class="uaW">⚠ ${esc(x)}</p>`).join('')}${C.h.map(x=>`<p class="hint">${esc(x)}</p>`).join('')}`:`<p class="hint">${L2('Hier stehen die Prüfungen (Tage zählen, Rest laut Urlaubsplanung, Feiertage, max. 2 freie Tage pro Woche). Sie kommen nicht aufs Blatt.','Checks appear here (day counts, balance from the holiday plan, public holidays, max. 2 days off per week). They are not printed.')}</p>`}
+function uaScale(){const w=$('#uaPv'),fr=$('#uaFr');if(!w||!fr)return;const s=w.clientWidth/794;fr.style.transform='scale('+s+')';w.style.height=(1123*s)+'px'}
+function uaPaint(){const fr=$('#uaFr');if(!fr)return;fr.srcdoc=uaSheet();uaScale();const C=uaCheck(),b=$('#uaChk');if(b){b.innerHTML=uaChkHtml(C);b.classList.toggle('ulwarn',!!C.w.length)}}
+function uaSoon(){clearTimeout(UA_T);UA_T=setTimeout(uaPaint,200)}
+function uaRe(){const m=$('#main');if(!m||m.dataset.view!=='urlaubsantrag')return;const y=window.scrollY;m.innerHTML=uaRender();uaBind(m);window.scrollTo(0,y)}
+function uaSig(){return String((typeof D!=='undefined'&&D.urlaub||[]).length)}
+function uaBind(m){m.dataset.uas=uaSig();if(!UA.person){const o=uaOpt();UA.person=o.person||uaIch();UA.abt=UA.abt||o.abt||'Concierge';if(UA.person){uaPlanStart();m.innerHTML=uaRender()}}
+  if(!UA.abt)UA.abt=uaOpt().abt||'Concierge';
+  m.querySelectorAll('[data-ua]').forEach(inp=>{const p=inp.dataset.ua.split(':');
+    const set=()=>{const v=inp.value;if(p.length===1)UA[p[0]]=v;else if(p[0]==='sp')UA.sp[p[1]][p[2]]=v;else{const r=UA.rows[p[0]][+p[1]];r[p[2]]=v;r.q='';if(p[2]==='a'&&v&&(!r.b||r.b<v))r.b=v}uaSave()};
+    inp.oninput=()=>{set();uaSoon()};
+    inp.onchange=()=>{set();if(p[0]==='person'){UA.plan=[];['off','hol'].forEach(k=>UA.rows[k].forEach(r=>{if(r.q){r.a='';r.b='';r.q=''}}));uaPlanStart();uaSave()}uaRe()}});
+  m.querySelectorAll('[data-uaplan]').forEach(x=>x.onchange=()=>{const id=x.dataset.uaplan;UA.plan=UA.plan.filter(y=>y!==id);if(x.checked)UA.plan.push(id);uaAusPlan();uaSave();uaRe()});
+  m.querySelectorAll('[data-uadel]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.uadel.split(':'),r=UA.rows[k][+i];if(r.q)UA.plan=UA.plan.filter(y=>y!==r.q);r.a='';r.b='';r.q='';uaSave();uaRe()});
+  const ad=$('#uaAutoD');if(ad)ad.onclick=()=>{UA.von='';UA.bis='';uaSave();uaRe()};
+  $('#uaFwd').onchange=e=>{UA.fwd=e.target.checked;uaSave();uaPaint()};
+  $('#uaNeu').onclick=()=>{const p=UA.person,a=UA.abt;UA=uaLeer();UA.person=p;UA.abt=a;UA.plan=['-'];uaSave();uaRe()};
+  $('#uaPrint').onclick=()=>{const fr=$('#uaFr');try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){uaWin()}};
+  $('#uaWin').onclick=uaWin;
+  if(!UA_RO&&window.ResizeObserver)UA_RO=new ResizeObserver(uaScale);if(UA_RO){UA_RO.disconnect();UA_RO.observe($('#uaPv'))}
+  uaPaint()}
+function uaWin(){const h=uaSheet().replace('</body>','<script>window.onload=function(){setTimeout(function(){window.print()},250)}<\/script></body>');
+  const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const w=window.open(u,'_blank');
+  if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(u),60000)}
+// Aus der Urlaubsplanung: Knopf „Antrag“ pro Eintrag
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-uaantrag]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const x=(D.urlaub||[]).find(y=>y._id===b.dataset.uaantrag);if(!x)return;UA=uaLeer();const o=uaOpt();UA.person=x.person;UA.abt=o.abt||'Concierge';UA_PRE=x._id;uaSave();
+  if(location.hash==='#urlaubsantrag')uaRe();else location.hash='#urlaubsantrag'},true);
+
+/*UA-END*/
 // ---- Taxi-Rechner: ungefähre Preise Taxi, Uber und Limousine ab/zum Hotel ----
 // Taxi: seit 2024 keine Höchsttarife mehr im Kanton Zürich. Die meisten Taxameter laufen weiter mit dem früheren
 // Stadtzürcher Tarif CHF 8 + 5.00/km + Warten 1.33/Min. (≈ CHF 80/h). Kontrolle: Flughafen nennt ca. CHF 65 Flughafen → Innenstadt.
@@ -3184,6 +3326,9 @@ function bindTaxi(){
 }
 // ---- Sprache der Oberfläche (Deutsch/Englisch). Inhalte des Teams bleiben, wie sie eingetragen sind. ----
 const I18N={
+'Urlaubsantrag':'Time-off request',
+'Urlaubsantrag ausfüllen und drucken':'Fill in and print time-off request',
+'Antrag':'Request',
 'Zugverbindung (Gäste)':'Train journey (guests)',
 'Währungsrechner':'Currency converter',
 'Gästekartei öffnen':'Open guest file','Restaurantbestätigungen kommen dabei auch automatisch in die':'Restaurant confirmations also go automatically into',
@@ -3679,9 +3824,9 @@ function ulHtml(k,r){const y=ulYear(),ys=ulYears(),t=todayStr(),P=ulPersons(),A=
   const calH=`<div class="box"><h3>Kalender ${y}</h3>${leg}<p class="hint ulhow">Zum Ändern auf einen farbigen Tag klicken. Ein Klick auf einen leeren Tag trägt dort etwas Neues ein.</p><div class="scroll"><table class="ulcal">${cal||'<tr><td class="none">Keine Abwesenheiten in diesem Jahr.</td></tr>'}</table></div></div>`;
   // Liste
   const list=Lr.filter(x=>inY(x)||String(x.bis||'').startsWith(y+'-')).sort((a,b)=>String(a.von).localeCompare(String(b.von))||String(a.person).localeCompare(String(b.person)));
-  const listH=`<div class="box"><h3>Alle Einträge ${y} <span class="hint">${list.length}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Art</th><th>Von</th><th>Bis</th><th>Ferientage</th><th>Beschreibung</th><th></th></tr></thead><tbody>${list.map(x=>`<tr data-id="${esc(x._id)}" class="${x.art==='Gestrichen'?'ulstr':''}${(x.bis||x.von)<t?' ulpast':''}"><td>${x._feed?'<span class="pill auto">auto</span> ':ulChg(x)?'<span class="pill y auto" title="Auf der Seite geändert, weicht von der Excel ab">geändert</span> ':''}<span class="uldot" style="background:${ulCol(x.person)}"></span>${esc(x.person)}</td><td>${esc(x.art||'')}</td><td class="nw">${esc(fmtD(x.von))}</td><td class="nw">${esc(fmtD(x.bis||x.von))}</td><td>${x.art==='Ferien'?ulTage(x):''}</td><td>${esc(x.beschreibung||'')}</td><td class="nw"><button type="button" class="btn sm" data-ulid="${esc(x._id)}">Bearbeiten</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  const listH=`<div class="box"><h3>Alle Einträge ${y} <span class="hint">${list.length}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Art</th><th>Von</th><th>Bis</th><th>Ferientage</th><th>Beschreibung</th><th></th></tr></thead><tbody>${list.map(x=>`<tr data-id="${esc(x._id)}" class="${x.art==='Gestrichen'?'ulstr':''}${(x.bis||x.von)<t?' ulpast':''}"><td>${x._feed?'<span class="pill auto">auto</span> ':ulChg(x)?'<span class="pill y auto" title="Auf der Seite geändert, weicht von der Excel ab">geändert</span> ':''}<span class="uldot" style="background:${ulCol(x.person)}"></span>${esc(x.person)}</td><td>${esc(x.art||'')}</td><td class="nw">${esc(fmtD(x.von))}</td><td class="nw">${esc(fmtD(x.bis||x.von))}</td><td>${x.art==='Ferien'?ulTage(x):''}</td><td>${esc(x.beschreibung||'')}</td><td class="nw"><button type="button" class="btn sm" data-ulid="${esc(x._id)}">Bearbeiten</button>${['Ferien','Frei','Freiwunsch'].includes(x.art)?` <button type="button" class="btn sm" data-uaantrag="${esc(x._id)}" title="Urlaubsantrag (Request for time off) damit ausfüllen">Antrag</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
   const yb=ys.length>1?`<div class="bar">${ys.map(v=>`<button type="button" class="btn${v===y?' pri':''}" data-ujahr="${v}" aria-pressed="${v===y}">${v}</button>`).join('')}</div>`:'';
-  return `${yb}<div class="ulsum">${sum}</div>${ovH}${calH}${listH}<p class="hint">Wie in der Excel: In den Ferien sind Montag bis Freitag Urlaubstage (U), Samstag und Sonntag frei (F). Hat jemand auch am Wochenende Urlaub, im Eintrag „Sa/So in diesen Ferien“ auf „Urlaub“ stellen, dann sind es U und sie zählen mit. OFF-Tage und Freiwünsche zählen nicht.</p>`}
+  return `${yb}<p class="bar"><a class="btn" href="#urlaubsantrag">Urlaubsantrag ausfüllen und drucken</a></p><div class="ulsum">${sum}</div>${ovH}${calH}${listH}<p class="hint">Wie in der Excel: In den Ferien sind Montag bis Freitag Urlaubstage (U), Samstag und Sonntag frei (F). Hat jemand auch am Wochenende Urlaub, im Eintrag „Sa/So in diesen Ferien“ auf „Urlaub“ stellen, dann sind es U und sie zählen mit. OFF-Tage und Freiwünsche zählen nicht.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ujahr]');if(b){e.preventDefault();ST.urlaub.jahr=+b.dataset.ujahr;render();return}
   const u=e.target.closest('[data-ulid]');if(u&&u.dataset.ulid){e.preventDefault();e.stopPropagation();const x=(D.urlaub||[]).find(y=>y._id===u.dataset.ulid);if(x)edit('urlaub',x);return}
   const nw=e.target.closest('[data-ulnew]');if(nw&&canW&&db){e.preventDefault();e.stopPropagation();const [p,d]=nw.dataset.ulnew.split('|');UL_PRE={person:p,von:d,bis:d,art:'Ferien'};try{edit('urlaub',null)}finally{UL_PRE=null}return}
@@ -3746,7 +3891,7 @@ document.addEventListener('change',e=>{
 // Ein Feld oben in der Seitenleiste durchsucht alle Bereiche gleichzeitig, auch die im Browser entschlüsselten Feeds.
 const GS={q:'',back:'start'};
 const gsN=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
-const GS_PAGES=[['zugblatt','Zugverbindung (Gäste)','Zug Zugverbindung SBB Fahrplan Gleis Umsteigen drucken Blatt Bahn Reise Train connection platform print sheet'],['waehrung','Währungsrechner','Währung Währungsrechner Wechselkurs Kurs Devisen Geld wechseln umrechnen Euro Dollar Pfund Dirham Yuan Yen Currency exchange'],['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
+const GS_PAGES=[['urlaubsantrag','Urlaubsantrag','Urlaub Urlaubsantrag Ferien Antrag Request for time off Formular frei Freitage Days off Holidays drucken HR Personalabteilung'],['zugblatt','Zugverbindung (Gäste)','Zug Zugverbindung SBB Fahrplan Gleis Umsteigen drucken Blatt Bahn Reise Train connection platform print sheet'],['waehrung','Währungsrechner','Währung Währungsrechner Wechselkurs Kurs Devisen Geld wechseln umrechnen Euro Dollar Pfund Dirham Yuan Yen Currency exchange'],['wetterlive','Wetter live','Wetter live Regenradar Radar Prognose Temperatur Regen Schnee Wind Sonne Gewitter Nebel'],['tram','Tram & Bus','Tram Bus Abfahrten Stockerstrasse Haltestelle VBZ ZVV ÖV'],['flug','Flugstatus','Flug Flugnummer Verspätung Gate Landung Ankunft'],['ski','Ski & Bergbahnen','Ski Schnee Pisten Bergbahnen Skigebiet Flumserberg Titlis Laax Arosa Davos Stoos Ybrig'],['webcams','Webcams','Webcam Uetliberg See Live Kamera Wetter'],['verkehr','Flughafen & HB','Züge Flüge Abfahrten Ankünfte Flughafen Hauptbahnhof Bahn SBB'],['karte','Karte','Karte Stadtplan Restaurants Bars Weihnachtsmärkte Michelin'],['paket','Paketservice','Post Paket Brief Versand Porto Schweiz Ausland'],['taxi','Taxi-Rechner','Taxi Preis Fahrt Schätzung Flughafen'],['baukasten','Antwort-Baukasten','Bestätigung Brief Restaurantbestätigung Transfer Stylist No Show Taxibestätigung Tour Signatur']];
 function gsTitle(k,x){
   if(k==='gaeste')return gkVoll(x);
   if(k==='limousinen')return [x.gast||'Fahrt',x.service].filter(Boolean).join(' · ');
@@ -5348,6 +5493,6 @@ setInterval(()=>{if(!document.hidden&&user)loadFeeds()},15*60e3);
  window.addEventListener('appinstalled',function(){if(b)b.hidden=true});
 })();
 </script>
-<!--DZ--><style id="dz-fix">.app:not(:has(#main .dash)){--ink:inherit;--line:inherit;--panel:inherit;--ok:inherit;background:transparent;color:inherit}.app #nav a{justify-content:flex-start}.app #nav a.on,.app #nav a:hover,.side .cm-fav a.on,.side .cm-fav a:hover{color:#f5f1e8}@media(max-width:900px){.nav .cm-fav{display:contents}.nav .cm-fav .cm-fedit{width:auto;flex:none;margin:0;white-space:nowrap}.nav .cm-hide{display:flex!important}}</style><script defer src="chez-moritz.js?v=1797730886"></script>
+<!--DZ--><style id="dz-fix">.app:not(:has(#main .dash)){--ink:inherit;--line:inherit;--panel:inherit;--ok:inherit;background:transparent;color:inherit}.app #nav a{justify-content:flex-start}.app #nav a.on,.app #nav a:hover,.side .cm-fav a.on,.side .cm-fav a:hover{color:#f5f1e8}@media(max-width:900px){.nav .cm-fav{display:contents}.nav .cm-fav .cm-fedit{width:auto;flex:none;margin:0;white-space:nowrap}.nav .cm-hide{display:flex!important}}</style><script defer src="chez-moritz.js?v=1797771900"></script>
 </body>
 </html>

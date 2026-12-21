@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-21",
+"_t": 1797828783678,
+"datum": "2026-12-21",
+"inhalt": "Wetter: Nieselregen, 2 bis 5 °C, Regen 2.0 mm, Wind 11 km/h, Sonnenuntergang 16:38.\n\nFür den Desk:\n• Vormittags bewölkt mit etwas Regen, später Auflockerungen und meist trocken. Schirme bereitstellen.\n• Montag: Kunsthaus, Rietberg, Haus Konstruktiv, FIFA Museum und Museum für Gestaltung geschlossen. Landesmuseum heute ausnahmsweise 10–17 Uhr offen.\n• Abendtipps: Weihnachten mit Mozart in der Tonhalle (17:30), La Scintilla im Opernhaus (19:00) und Circus Conelli (19:30) laut Spielplan mit Karten. Ausverkauft: Der Zauberer von Oz (Pfauen) und Hermanos Gutiérrez (Kaufleuten).\n\nProgramm heute:\n10:30 Weihnachten & Krippen: Winterlicht im Glas, Landesmuseum Zürich\n14:00 Circus Conelli, Bauschänzli, Stadthausquai 2\n17:30 Musikalischer Adventskalender, Opernhaus Zürich, Eingangsfoyer\n17:30 Weihnachten mit Mozart, Tonhalle Zürich, Grosser Saal (Tipp)\n18:30 The Michael Jackson Celebration, Kongresshaus Zürich, Kongresssaal\n19:00 2. La Scintilla Konzert, Opernhaus Zürich, Hauptbühne (Tipp)\n19:30 Der Geist der Weihnacht (Musical), Theater 11, Thurgauerstrasse 7\n19:30 Adventsmusik im Kerzenschein, Kirche St. Josef, Röntgenstrasse 80\n20:00 Der Zauberer von Oz, Schauspielhaus Zürich, Pfauen\n20:00 Hermanos Gutiérrez, Kaufleuten, Klubsaal",
+"titel": "Nieselregen, 2 bis 5 °C · Montag: viele Museen zu, Landesmuseum offen"
+},
+{
 "_id": "2026-12-20",
 "_t": 1797742377967,
 "datum": "2026-12-20",
@@ -57,5 +64,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-20T04:52:57Z"
+"stand": "2026-12-21T04:53:03Z"
 }

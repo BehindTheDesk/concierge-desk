@@ -762,6 +762,49 @@ label.zbOpt{display:flex;flex-direction:row;gap:10px;align-items:flex-start;padd
 <script src="lib/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
+/*OEV-START*/
+// ---- Fahrplan mit Ersatzquelle (21.12.2026): zuerst transport.opendata.ch, fällt der Dienst aus, search.ch.
+// oevFetch(url,ms) nimmt dieselbe opendata-URL und liefert immer eine Antwort im opendata-Format.
+const OEV={down:0};
+const oevIso=s=>String(s||'').replace(' ','T');
+const oevDel=d=>{const n=parseInt(String(d||'').replace('+',''),10);return isNaN(n)?0:n};
+const oevPlus=(s,min)=>{if(!s||!min)return null;const d=new Date(oevIso(s));if(isNaN(d))return null;d.setMinutes(d.getMinutes()+min);
+  const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':00'};
+function oevHalt(name,id,zeit,art,gleis,del){const g=String(gleis||''),o={station:{id:String(id||''),name:name||''},platform:g.replace(/!$/,''),delay:del};
+  o[art]=oevIso(zeit);const pr={};if(/!$/.test(g))pr.platform=g.replace(/!$/,'');const z=oevPlus(zeit,del);if(z)pr[art]=z;o.prognosis=pr;return o}
+function oevKat(l){const g=l['*G']||'',t=l.type||'';if(t==='tram')return 'T';if(/bus/.test(t)&&!g)return 'B';if(t==='ship'||t==='boat')return 'BAT';return g||(t==='walk'?'':String(l.line||'').replace(/[\d\s]+$/,''))}
+function oevConn(c){const legs=(c.legs||[]).filter(l=>l.exit);const sec=legs.map(l=>{const e=l.exit||{};
+    const ab=oevHalt(l.name,l.stopid,l.departure,'departure',l.track,oevDel(l.dep_delay)),an=oevHalt(e.name,e.stopid,e.arrival,'arrival',e.track,oevDel(e.arr_delay));
+    if(l.type==='walk')return {walk:{duration:l.runningtime||0},departure:ab,arrival:an,journey:null};
+    const kat=oevKat(l);let nr=l['*L']||String(l.line||'').replace(/^\D+\s*/,'');
+    return {journey:{category:kat,number:nr,to:(l.terminal&&l.terminal.name)||l.terminal||'',operator:l.operator||''},departure:ab,arrival:an,walk:null}});
+  const d=Math.round(c.duration||0),p=n=>String(n).padStart(2,'0');
+  const first=sec[0],last=sec[sec.length-1];
+  return {from:first?first.departure:oevHalt(c.from,'',c.departure,'departure','',oevDel(c.dep_delay)),
+    to:last?last.arrival:oevHalt(c.to,'',c.arrival,'arrival','',oevDel(c.arr_delay)),
+    duration:p(Math.floor(d/86400))+'d'+p(Math.floor(d%86400/3600))+':'+p(Math.floor(d%3600/60))+':00',
+    transfers:Math.max(0,sec.filter(s=>s.journey).length-1),sections:sec,quelle:'search.ch'}}
+async function oevErsatz(u){const q=u.searchParams,typ=u.pathname.split('/').pop(),base='https://search.ch/timetable/api/';let s=new URLSearchParams();
+  if(typ==='connections'){s.set('from',q.get('from')||'');s.set('to',q.get('to')||'');if(q.get('date'))s.set('date',q.get('date'));if(q.get('time'))s.set('time',q.get('time'));
+    const N=Math.min(+q.get('limit')||4,16),an=q.get('isArrivalTime')==='1';s.set('show_delays','1');s.set('show_trackchanges','1');
+    if(an){s.set('time_type','arrival');s.set('pre',String(N));s.set('num','2')}else s.set('num',String(N));
+    const r=await fetch(base+'route.json?'+s);if(!r.ok)throw new Error('http');const j=await r.json();let cs=(j.connections||[]).map(oevConn);
+    if(an&&q.get('date')&&q.get('time')){const bis=q.get('date')+'T'+String(q.get('time')).padStart(5,'0');cs=cs.filter(c=>String(c.to.arrival||'').slice(0,16)<=bis).slice(-N)}
+    const pt=j.points||[];return {connections:cs,from:pt[0]?{id:pt[0].id,name:pt[0].text}:null,to:pt[pt.length-1]?{id:pt[pt.length-1].id,name:pt[pt.length-1].text}:null,quelle:'search.ch'}}
+  if(typ==='locations'){s.set('term',q.get('query')||'');s.set('show_ids','1');const r=await fetch(base+'completion.json?'+s);if(!r.ok)throw new Error('http');const j=await r.json();
+    return {stations:(Array.isArray(j)?j:[]).filter(x=>x.label&&(!x.iconclass||!/adr|poi/.test(x.iconclass))).map(x=>({id:x.id||null,name:x.label})),quelle:'search.ch'}}
+  if(typ==='stationboard'){s.set('stop',q.get('id')||q.get('station')||'');s.set('limit',q.get('limit')||'20');s.set('show_delays','1');s.set('show_tracks','1');
+    const r=await fetch(base+'stationboard.json?'+s);if(!r.ok)throw new Error('http');const j=await r.json();
+    return {stationboard:(j.connections||[]).map(x=>{const t=x.type||'',del=oevDel(x.dep_delay),z=oevPlus(x.time,del);
+      return {category:t==='tram'?'T':/bus/.test(t)?'B':(x['*G']||''),number:x['*L']||x.line||'',to:(x.terminal&&x.terminal.name)||'',
+        stop:{departure:oevIso(x.time),delay:x.dep_delay==null?null:del,platform:x.track||'',prognosis:z?{departure:z}:{}}}}),quelle:'search.ch'}}
+  throw new Error('typ')}
+async function oevFetch(url,ms){const u=new URL(url);
+  if(Date.now()-OEV.down>5*60e3){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);
+    try{const r=await fetch(url,{signal:c.signal});if(r.ok){const j=await r.json();OEV.down=0;return {ok:true,status:200,json:async()=>j}}}catch(e){}finally{clearTimeout(t)}
+    OEV.down=Date.now()}
+  const j=await oevErsatz(u);return {ok:true,status:200,json:async()=>j}}
+/*OEV-END*/
 {
 const S={
  limousinen:{t:'Limousinen',g:'Tagesgeschäft',d:'Alle Fahrten mit SGS: Abholzeit, Gast, Flug und Status.',auto:'Fahrten aus dem SGS-Portal werden regelmässig automatisch übernommen (Markierung „auto“, nur lesen). Eigene Fahrten mit + Neu eintragen.',sort:'datum',
@@ -1322,7 +1365,7 @@ async function loadHB(force){
   const rows=new Map();let fails=0;
   await Promise.all(ORIG.map(async([frm,label])=>{
     const q=new URLSearchParams([['from',frm],['to','Zürich HB'],['date',ds],['time',ts],['isArrivalTime','1'],['limit','16'],...OF.map(f=>['fields[]',f])]);
-    try{const r=await fetch('https://transport.opendata.ch/v1/connections?'+q);if(!r.ok)throw new Error('http');const j=await r.json();
+    try{const r=await oevFetch('https://transport.opendata.ch/v1/connections?'+q);if(!r.ok)throw new Error('http');const j=await r.json();
       for(const c of j.connections||[]){if(c.transfers!==0)continue;const t=c.to||{},arr=pDate(t.arrival);if(isNaN(arr))continue;
         if(arr<now.getTime()-10*60e3||arr>until)continue;
         const jn=((c.sections||[])[0]||{}).journey||{},cat=jn.category||'',num=String(jn.number||'').replace(/^0+/,'');
@@ -2876,7 +2919,7 @@ async function zbSuche(i,richtung){const f=ZB.fahrten[i];if(!f||!f.von.trim()||!
   if(!/^\d{1,2}:\d\d$/.test(zeit)){f.err=L2('Uhrzeit bitte als HH:MM eingeben.','Please enter the time as HH:MM.');zbDraw();return}
   f.busy=1;f.err='';zbDraw();
   const q=new URLSearchParams({from:f.von.trim(),to:f.nach.trim(),date:datum,time:zeit,limit:'6'});if(an)q.set('isArrivalTime','1');
-  try{const r=await fetch('https://transport.opendata.ch/v1/connections?'+q);if(!r.ok)throw new Error('http');const j=await r.json();
+  try{const r=await oevFetch('https://transport.opendata.ch/v1/connections?'+q);if(!r.ok)throw new Error('http');const j=await r.json();
     const cs=(j.connections||[]).filter(c=>c.sections&&c.sections.length);
     if(!cs.length)f.err=L2('Keine Verbindung gefunden. Ort genau so wählen, wie er in der Liste vorgeschlagen wird (z. B. „Interlaken Ost“).','No connection found. Pick the place exactly as suggested in the list (e.g. "Interlaken Ost").');
     f.res=cs;f.sel=0;if(cs.length&&!richtung&&an){f.sel=cs.length-1}
@@ -2884,7 +2927,7 @@ async function zbSuche(i,richtung){const f=ZB.fahrten[i];if(!f||!f.von.trim()||!
   catch(e){f.err=L2('Fahrplan nicht erreichbar. Internet prüfen und nochmals suchen.','Timetable not reachable. Check the connection and search again.')}
   f.busy=0;zbDraw()}
 async function zbVorschlag(v){v=v.trim();if(v.length<2||v===ZB.acq)return;ZB.acq=v;
-  try{const r=await fetch('https://transport.opendata.ch/v1/locations?type=station&query='+encodeURIComponent(v));const j=await r.json();
+  try{const r=await oevFetch('https://transport.opendata.ch/v1/locations?type=station&query='+encodeURIComponent(v));const j=await r.json();
     const dl=$('#zbDl');if(dl)dl.innerHTML=(j.stations||[]).filter(s=>s.name).slice(0,10).map(s=>`<option value="${esc(s.name)}">`).join('')}catch(e){}}
 // Feste Hinweise zu grossen Bahnhöfen (nur wo die Lage der Gleise sicher ist)
 function zbOrtHinweis(ort,gleis,en){const n=parseInt(gleis,10);if(!ort)return '';
@@ -4243,7 +4286,7 @@ async function trLoad(force){
   TR.busy=true;
   const f=['stationboard/category','stationboard/number','stationboard/to','stationboard/stop/departure','stationboard/stop/delay','stationboard/stop/prognosis/departure','stationboard/stop/platform'];
   const q=new URLSearchParams([['id',TR.id],['limit','40'],...f.map(x=>['fields[]',x])]);
-  try{const r=await lvT('https://transport.opendata.ch/v1/stationboard?'+q);if(!r.ok)throw 0;const j=await r.json();
+  try{const r=await oevFetch('https://transport.opendata.ch/v1/stationboard?'+q,10000);if(!r.ok)throw 0;const j=await r.json();
     TR.list=(j.stationboard||[]).map(x=>{const s=x.stop||{},plan=pDate(s.departure).getTime(),pr=s.prognosis&&s.prognosis.departure?pDate(s.prognosis.departure).getTime():NaN;
       const dl=!isNaN(pr)?Math.round((pr-plan)/60e3):(+s.delay||0);
       return{plan,ab:plan+Math.max(dl,0)*60e3,dl,live:!isNaN(pr)||s.delay!=null,linie:String(x.number||'').replace(/^0+/,'')||'?',art:x.category==='T'?'Tram':x.category==='B'?'Bus':(x.category||''),nach:String(x.to||'').replace(/^Zürich,\s*/,'')}})

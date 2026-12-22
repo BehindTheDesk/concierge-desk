@@ -2317,10 +2317,11 @@ function bkGruss(){
 }
 function bkYmd(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||'')?d.split('-').map(Number):null}
 function bkDatum(d){const a=bkYmd(d);if(!a)return '';return new Date(a[0],a[1]-1,a[2]).toLocaleDateString(BK.sprache==='en'?'en-GB':'de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
-// wie in den Vorlagen: "24th of November 2026" / "24. November 2026"
+// "1st of January 2027" (Tag ohne führende Null) / "1. Januar 2027"; bkTagEn = "1st of January"
+function bkTagEn(t,m){const suf=t%100>=11&&t%100<=13?'th':({1:'st',2:'nd',3:'rd'}[t%10]||'th');return `${t}${suf} of ${BK_MON_EN[m-1]}`}
 function bkDatumBrief(d){const a=bkYmd(d);if(!a)return '';const[y,m,t]=a;
   if(BK.sprache!=='en')return `${t}. ${BK_MON_DE[m-1]} ${y}`;
-  const suf=t%100>=11&&t%100<=13?'th':({1:'st',2:'nd',3:'rd'}[t%10]||'th');return `${String(t).padStart(2,'0')}${suf} of ${BK_MON_EN[m-1]} ${y}`}
+  return `${bkTagEn(t,m)} ${y}`}
 // wie in den Vorlagen: "07:00 pm" / "19:00 Uhr"
 // „1030“, „10.30“, „9:5“, „2:30 pm“, „14 Uhr“ → „10:30“ usw.; anderes bleibt wie getippt
 function bkZeitNorm(v){const s=String(v||'').trim(),m=s.match(/^(\d{1,2})(?:\s*[:.h]\s*(\d{1,2})|(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.|uhr|h)?$/i);if(!m)return s;
@@ -2360,9 +2361,9 @@ function bkInhalt(){
     const mittag=BK.zeit&&BK.zeit<'16:00',meal=en?(mittag?'lunch':'dinner'):(mittag?'Mittagessen':'Abendessen');
     if(BK.rart==='noshow'){
       const fee=bkChf(BK.schf),n=parseInt(P,10)||0,tot=fee&&n?bkChf(n*parseFloat(fee)):'';
-      const dk=(()=>{const a=bkYmd(BK.datum);return a?(en?`${BK_MON_EN[a[1]-1]} ${a[2]}`:`${a[2]}. ${BK_MON_DE[a[1]-1]}`):''})(),zk=bkZeitBrief(BK.zeit,1);
+      const dk=(()=>{const a=bkYmd(BK.datum);return a?(en?bkTagEn(a[2],a[1]):`${a[2]}. ${BK_MON_DE[a[1]-1]}`):''})(),zk=bkZeitBrief(BK.zeit,1);
       const blocks=en?[
-        {p:`We have been informed by ${R||'the restaurant'} that the ${meal} reservation under your name${dk?' on '+dk:''}${zk?' at '+zk:''} was not attended.`},
+        {p:`We have been informed by ${R||'the restaurant'} that the ${meal} reservation under your name${dk?' on the '+dk:''}${zk?' at '+zk:''} was not attended.`},
         {p:`As the booking was made for ${n>1?'a total of '+n+' guests':n===1?'1 guest':'your party'}, the restaurant has advised us that a no-show fee of CHF ${fee||'…'} per person applies, as outlined in the reservation confirmation previously shared with you.`},
         {p:`We would like to inform you that the total amount of CHF ${tot||'…'}, plus a 5% service charge, has been charged to your room account.`},
         {p:`For your reference, I have reattached the original ${meal} confirmation outlining the cancellation policy.`},
@@ -2499,7 +2500,7 @@ function bkInhalt(){
 // Begleit-E-Mail: kurzer Text, die Bestätigung selbst hängt als PDF an. Stornogebühr steht trotzdem drin.
 function bkBegl(){return BK.modus==='transfer'||(BK.modus==='restaurant'&&BK.rart!=='noshow')}
 function bkBeglInhalt(){
-  const c=bkInhalt(),en=BK.sprache==='en',am=(d,z)=>{const D=bkDatumBrief(d),Z=bkZeitBrief(z);return(D?(en?' on ':' am ')+D:'')+(Z?(en?' at ':' um ')+Z:'')};
+  const c=bkInhalt(),en=BK.sprache==='en',am=(d,z)=>{const D=bkDatumBrief(d),Z=bkZeitBrief(z);return(D?(en?' on the ':' am ')+D:'')+(Z?(en?' at ':' um ')+Z:'')};
   const blocks=[],H={h:en?'Please note the cancellation policy:':'Bitte beachten Sie die Stornierungsbedingungen:',fett:1};
   if(BK.modus==='transfer'){
     const rk=BK.art!=='Dispo'&&BK.rueck,an=BK.art==='Anreise';

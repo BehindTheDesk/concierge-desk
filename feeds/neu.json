@@ -144,6 +144,28 @@
 "quelle": "https://meetz.ch/openings/schweizer-weinstube-zurich"
 },
 {
+"_id": "dorsi",
+"_t": 1797918577592,
+"adresse": "Talstrasse 40, 8001 Zürich",
+"beschreibung": "Bar und Restaurant auf Zeit (Enddatum offen) mit moderner Brasserie-Küche zum Teilen, Aperitivo, Martinis und späteren DJ-Sets, Di–Sa ab 17 Uhr, Private Dining bis 24 Personen.",
+"bis": "",
+"eroeffnet": "2026-10-16",
+"kueche": "Moderne Brasserie, Gerichte zum Teilen",
+"name": "Dorsi",
+"quelle": "https://meetz.ch/openings/dorsi"
+},
+{
+"_id": "no-junk",
+"_t": 1797918577592,
+"adresse": "Lintheschergasse 13, 8001 Zürich",
+"beschreibung": "Kleine Bowl-Bar mit überwiegend lokalen Hofprodukten und Signature-Rezepten von Silvio Germann, Mo–Sa 11–20 Uhr, vor Ort oder zum Mitnehmen.",
+"bis": "",
+"eroeffnet": "2026-10-13",
+"kueche": "Bowls und Smoothies",
+"name": "No Junk",
+"quelle": "https://meetz.ch/openings/no-junk"
+},
+{
 "_id": "kju",
 "_t": 1796906500000,
 "adresse": "Josefstrasse 112, 8005 Zürich",
@@ -287,5 +309,5 @@
 "quelle": "https://meetz.ch/openings/florhof-bar-brasserie"
 }
 ],
-"stand": "2026-12-21T05:48:39Z"
+"stand": "2026-12-22T05:49:37Z"
 }

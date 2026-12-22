@@ -2367,13 +2367,13 @@ function bkInhalt(){
         {p:`We would like to inform you that the total amount of CHF ${tot||'…'}, plus a 5% service charge, has been charged to your room account.`},
         {p:`For your reference, I have reattached the original ${meal} confirmation outlining the cancellation policy.`},
         {p:'We kindly ask for your understanding, as maintaining strong relationships with our partner restaurants is essential for securing exclusive bookings for our guests.'},
-        {p:'Please don’t hesitate to contact us if you have any questions.'}]:[
+        {p:'Should you require any further assistance, please don’t hesitate to contact us.'}]:[
         {p:`${R?'Das Restaurant '+R:'Das Restaurant'} hat uns mitgeteilt, dass die Reservierung zum ${meal} auf Ihren Namen${dk?' am '+dk:''}${BK.zeit?' um '+bkZeitBrief(BK.zeit):''} nicht wahrgenommen wurde.`},
         {p:`Da die Reservierung für ${n>1?'insgesamt '+n+' Personen':n===1?'1 Person':'Ihre Gruppe'} bestand, verrechnet das Restaurant gemäss der Ihnen zugestellten Reservierungsbestätigung eine No-Show-Gebühr von CHF ${fee||'…'} pro Person.`},
         {p:`Der Gesamtbetrag von CHF ${tot||'…'} zuzüglich 5 % Servicegebühr wurde Ihrem Zimmerkonto belastet.`},
         {p:'Zu Ihrer Information habe ich die ursprüngliche Reservierungsbestätigung mit den Stornobedingungen nochmals angehängt.'},
         {p:'Wir bitten um Ihr Verständnis. Gute Beziehungen zu unseren Partnerrestaurants sind wichtig, damit wir unseren Gästen auch künftig besondere Reservierungen ermöglichen können.'},
-        {p:'Bei Fragen stehen wir Ihnen jederzeit gerne zur Verfügung.'}];
+        {p:'Sollten Sie weitere Unterstützung benötigen, zögern Sie bitte nicht, uns zu kontaktieren.'}];
       return{betreff:(en?'No-show fee':'No-Show-Gebühr')+(R?' – '+R:'')+(dk?', '+dk:''),titel:en?'No-show fee':'No-Show-Gebühr',blocks,fuss:[]};
     }
     const L=en?['Date','Time','People','Attire']:['Datum','Zeit','Personen','Dresscode'];
@@ -2520,7 +2520,7 @@ function bkBeglInhalt(){
     else blocks.push({p:en?`In case of a no-show or a cancellation less than ${h} ${h==='1'?'hour':'hours'} before the reservation time, a cancellation fee of CHF ${chf} per person may be charged. This may be charged to your room incl. a 5% hotel fee.`
       :`Bei Nichterscheinen oder einer Stornierung weniger als ${h} ${h==='1'?'Stunde':'Stunden'} vor der Reservierung kann eine Gebühr von CHF ${chf} pro Person erhoben werden. Diese kann Ihrem Zimmer zuzüglich 5 % Hotelgebühr belastet werden.`});
   }
-  blocks.push({p:en?'You will find all further details in the attached document. Should you have any questions or wish to make changes, please do not hesitate to contact us.':'Alle weiteren Details finden Sie im angehängten Dokument. Bei Fragen oder Änderungswünschen sind wir jederzeit gerne für Sie da.'});
+  blocks.push({p:en?'You will find all further details in the attached document.':'Alle weiteren Details finden Sie im angehängten Dokument.'},{p:en?'Should you require any further assistance, please don’t hesitate to contact us.':'Sollten Sie weitere Unterstützung benötigen, zögern Sie bitte nicht, uns zu kontaktieren.'});
   return{betreff:c.betreff,titel:c.titel,blocks,fuss:[]}}
 // Was als E-Mail rausgeht: Begleit-E-Mail oder (alle anderen Anlässe) die ganze Bestätigung
 function bkMailInhalt(){return bkBegl()?bkBeglInhalt():bkInhalt()}

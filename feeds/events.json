@@ -2,12 +2,12 @@
 "eintraege": [
 {
 "_id": "zh-2026-11-21-circus-conelli-der-weihnachtszirkus",
-"_t": 1797828783836,
+"_t": 1797915171851,
 "bis": "2026-12-31",
 "datum": "2026-11-21",
 "kategorie": "Show & Bühne",
 "link": "https://circus-conelli.ch/circus-vorstellung/",
-"notiz": "Akrobatik, Comedy und Live-Musik, ohne Tiere. Bis 23.12. um 14 und 19:30 Uhr, am 24.12. um 11 und 15 Uhr, am 26. und 27.12. drei Vorstellungen, am 25.12. geschlossen. Ausverkauft laut Spielplan: 24.12. und 26.12. um 15 Uhr.",
+"notiz": "Akrobatik, Comedy und Live-Musik, ohne Tiere. Um 14 und 19:30 Uhr bis 23.12. und vom 28. bis 30.12., am 24.12. um 11 und 15 Uhr, am 26.12. um 11, 15 und 19 Uhr, am 27.12. um 11, 15 und 19:30 Uhr, am 31.12. um 14 und 19 Uhr. Am 25.12. geschlossen. Ausverkauft laut Spielplan: 24.12. und 26.12. um 15 Uhr sowie 31.12. um 19 Uhr.",
 "ort": "Bauschänzli, Stadthausquai 2",
 "quelle": "Zürich heute",
 "titel": "Circus Conelli, der Weihnachtszirkus"
@@ -2601,6 +2601,102 @@
 "zeit": "20:00"
 },
 {
+"_id": "zh-2026-12-22-bellevue-noel",
+"_t": 1797915171851,
+"bis": "2026-12-23",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\n21. bis 23.12. 11 bis 22 Uhr, Fondue-Chalet und Bar bis 24 Uhr\nÜber 100 Stände, begehbarer Adventskranz (Zeitfenster-Ticket), Fondue-Chalet für bis zu 400 Gäste.",
+"ort": "Sechseläutenplatz, vor dem Opernhaus",
+"quelle": "Zürich heute",
+"titel": "Bellevue Noël"
+},
+{
+"_id": "zh-2026-12-22-marlitram",
+"_t": 1797915171851,
+"bis": "2026-12-23",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://bantliz.com/konzerte-zuerich-dezember-2026-weihnachtswoche",
+"notiz": "20.11. bis 23.12.2026\nFür Kinder von 4 bis 9 Jahren, letzte Fahrt am 23.12.",
+"ort": "ab Bellevue",
+"quelle": "Zürich heute",
+"titel": "Märlitram"
+},
+{
+"_id": "zh-2026-12-22-polarzauber-im-hb",
+"_t": 1797915171851,
+"bis": "2026-12-24",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 24.12.2026\n21. bis 23.12. 11 bis 21 Uhr, 24.12. 11 bis 16 Uhr\nFrüher Christkindlimarkt. Fondue-Express und Lindt-Weihnachtszug, ideal bei Regen.",
+"ort": "Hauptbahnhof, Bahnhofhalle",
+"quelle": "Zürich heute",
+"titel": "Polarzauber im HB"
+},
+{
+"_id": "zh-2026-12-22-singing-christmas-tree",
+"_t": 1797915171851,
+"bis": "2026-12-23",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\n21. bis 23.12. 16 bis 21 Uhr\nChöre auf der Baum-Bühne, Eintritt frei. Letzter Tag am 23.12.",
+"ort": "Werdmühleplatz",
+"quelle": "Zürich heute",
+"titel": "Singing Christmas Tree"
+},
+{
+"_id": "zh-2026-12-22-weihnachtsbeleuchtung-lucy",
+"_t": 1797915171851,
+"bis": "2027-01-04",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://www.nume.ch/?p=12491",
+"notiz": "19.11.2026 bis 4.1.2027\nSeit 19.11. eingeschaltet.",
+"ort": "Bahnhofstrasse",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsbeleuchtung «Lucy»"
+},
+{
+"_id": "zh-2026-12-22-weihnachtsmarkt-dorfli",
+"_t": 1797915171851,
+"bis": "2026-12-23",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\n21. bis 23.12. 11 bis 21 Uhr\nRund 70 Hütten, Feuershows auf Zwingli- und Hirschenplatz, «Pink Noël» im Rosenhof.",
+"ort": "Niederdorf, Altstadtgassen",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsmarkt Dörfli"
+},
+{
+"_id": "zh-2026-12-22-weihnachtsmarkt-munsterhof",
+"_t": 1797915171851,
+"bis": "2026-12-24",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 24.12.2026\n21. bis 23.12. 11 bis 21:30 Uhr, 24.12. offen\nZürcher Stände, Kulturzelt mit Konzerten an den meisten Abenden.\nBitte prüfen: Schlusszeit am 24.12. nicht publiziert",
+"ort": "Münsterhof, vor dem Fraumünster",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsmarkt Münsterhof"
+},
+{
+"_id": "zh-2026-12-22-zurcher-weihnachtsallee",
+"_t": 1797915171851,
+"bis": "2026-12-23",
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
+"notiz": "19.11. bis 23.12.2026\n21. bis 23.12. 11 bis 22 Uhr, Fondue-Chalet bis 24 Uhr\nFondue-Chalet, Karaoke-Bar und Kerzenziehen (bis 23.12.).",
+"ort": "Europaallee, beim HB",
+"quelle": "Zürich heute",
+"titel": "Zürcher Weihnachtsallee"
+},
+{
 "_id": "zh-2026-12-22-circus-conelli",
 "_t": 1797828783836,
 "datum": "2026-12-22",
@@ -2611,6 +2707,31 @@
 "quelle": "Zürich heute",
 "titel": "Circus Conelli",
 "zeit": "14:00"
+},
+{
+"_id": "zh-2026-12-22-kerzenziehen-an-der-zurcher-weihnachtsallee",
+"_t": 1797915171851,
+"datum": "2026-12-22",
+"ende": "22:00",
+"kategorie": "Familie",
+"link": "https://zuri.net/de/zurich/agenda/22-12-2026",
+"notiz": "Eigene Kerze aus Bienenwachs ziehen und verzieren, täglich bis 23.12.",
+"ort": "Europaallee, Gustav-Gull-Platz",
+"quelle": "Zürich heute",
+"titel": "Kerzenziehen an der Zürcher Weihnachtsallee",
+"zeit": "16:00"
+},
+{
+"_id": "zh-2026-12-22-illuminarium",
+"_t": 1797915171851,
+"datum": "2026-12-22",
+"kategorie": "Advent",
+"link": "https://illuminarium.ch/en",
+"notiz": "Hof frei zugänglich, Lichtshows mit Ticket ab 17:15. Noch bis 30.12., am 24. und 25.12. geschlossen.",
+"ort": "Landesmuseum, Innenhof",
+"quelle": "Zürich heute",
+"titel": "ILLUMINARIUM",
+"zeit": "16:45"
 },
 {
 "_id": "zh-2026-12-22-musikalischer-adventskalender",
@@ -2826,17 +2947,17 @@
 "zeit": "20:00"
 },
 {
-"_id": "zh-2026-12-23-sens-unik",
-"_t": 1797828783836,
+"_id": "zh-2026-12-23-samson-philipps-tenderlonious-uk-live",
+"_t": 1797915171851,
 "datum": "2026-12-23",
-"ende": "22:30",
+"ende": "23:30",
 "kategorie": "Konzert",
-"link": "https://kaufleuten.ch/en/event/sens-unik-konzert/",
-"notiz": "Hip-Hop-Formation aus Lausanne, Türöffnung 19 Uhr. Laut Kaufleuten ausverkauft, Ticketverlosung.",
-"ort": "Kaufleuten, Klubsaal",
+"link": "https://zuri.net/de/zurich/agenda/23-12-2026",
+"notiz": "Zeitgenössischer Jazz mit elektronischer Improvisation.",
+"ort": "Kasheme, Neugasse 56",
 "quelle": "Zürich heute",
-"titel": "Sens Unik",
-"zeit": "20:00"
+"titel": "Samson Philipps & Tenderlonious (UK) live",
+"zeit": "20:30"
 },
 {
 "_id": "zh-2026-12-24-circus-conelli",
@@ -2876,17 +2997,16 @@
 "zeit": "12:00"
 },
 {
-"_id": "zh-2026-12-24-huitres-bulles-im-philosophe",
-"_t": 1797828783836,
+"_id": "zh-2026-12-24-heiligabend-in-der-la-rotisserie",
+"_t": 1797915171851,
 "datum": "2026-12-24",
-"ende": "22:00",
 "kategorie": "Kulinarik",
-"link": "https://zuri.net/de/zurich/agenda/24-12-2026",
-"notiz": "Austern und Weine, dazu ein Austern-Spezialangebot mit Champagner.\nBitte prüfen: Betrieb am Feiertag vor der Empfehlung beim Lokal bestätigen.",
-"ort": "Mère Catherine, Altstadt",
+"link": "https://zurichguru.com/guide/christmas-in-zurich/",
+"notiz": "Festliches Abendessen ab 18 Uhr mit Blick auf die Limmat. Reservation nötig.\nBitte prüfen: Freie Tische direkt beim Restaurant erfragen.",
+"ort": "Storchen Zürich, Weinplatz 2",
 "quelle": "Zürich heute",
-"titel": "Huîtres & Bulles im Philosophe",
-"zeit": "15:00"
+"titel": "Heiligabend in der La Rôtisserie",
+"zeit": "18:00"
 },
 {
 "_id": "zh-2026-12-24-christmas-eve-mass-auf-englisch",
@@ -2899,6 +3019,18 @@
 "quelle": "Zürich heute",
 "tipp": true,
 "titel": "Christmas Eve Mass auf Englisch",
+"zeit": "19:00"
+},
+{
+"_id": "zh-2026-12-24-weihnachtsmenu-im-widder-restaurant",
+"_t": 1797915171851,
+"datum": "2026-12-24",
+"kategorie": "Kulinarik",
+"link": "https://zurichguru.com/guide/christmas-in-zurich/",
+"notiz": "Fünf bis sieben Gänge, vom 24. bis 26.12. mittags ab 12 Uhr und abends ab 19 Uhr.\nBitte prüfen: Freie Tische direkt beim Restaurant erfragen.",
+"ort": "Widder Hotel, Rennweg 7",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsmenü im Widder Restaurant",
 "zeit": "19:00"
 },
 {
@@ -2992,6 +3124,31 @@
 "zeit": "12:00"
 },
 {
+"_id": "zh-2026-12-25-weihnachten-in-der-la-rotisserie",
+"_t": 1797915171851,
+"datum": "2026-12-25",
+"kategorie": "Kulinarik",
+"link": "https://zurichguru.com/guide/christmas-in-zurich/",
+"notiz": "Festtagslunch ab 12 Uhr und Dinner ab 18 Uhr, mit Live-Harfe.\nBitte prüfen: Freie Tische direkt beim Restaurant erfragen.",
+"ort": "Storchen Zürich, Weinplatz 2",
+"quelle": "Zürich heute",
+"titel": "Weihnachten in der La Rôtisserie",
+"zeit": "12:00"
+},
+{
+"_id": "zh-2026-12-25-weihnachtsbrunch-im-echo",
+"_t": 1797915171851,
+"datum": "2026-12-25",
+"ende": "15:00",
+"kategorie": "Kulinarik",
+"link": "https://zurichguru.com/guide/christmas-in-zurich/",
+"notiz": "Brunch inklusive Getränke, täglich vom 25. bis 27.12. Mit Spielzimmer für Kinder.",
+"ort": "Zurich Marriott, Neumühlequai 42",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsbrunch im eCHo",
+"zeit": "12:00"
+},
+{
 "_id": "zh-2026-12-25-weihnachtszauber-im-sonnenberg",
 "_t": 1797828783836,
 "datum": "2026-12-25",
@@ -3016,19 +3173,6 @@
 "tipp": true,
 "titel": "Weihnachtskonzert: Bachs Weihnachtsoratorium",
 "zeit": "14:30"
-},
-{
-"_id": "zh-2026-12-25-huitres-bulles-im-philosophe",
-"_t": 1797828783836,
-"datum": "2026-12-25",
-"ende": "22:00",
-"kategorie": "Kulinarik",
-"link": "https://zuri.net/de/zurich/agenda/25-12-2026",
-"notiz": "Austern und Weine, dazu ein Austern-Spezialangebot mit Champagner.\nBitte prüfen: Betrieb am Feiertag vor der Empfehlung beim Lokal bestätigen.",
-"ort": "Mère Catherine, Altstadt",
-"quelle": "Zürich heute",
-"titel": "Huîtres & Bulles im Philosophe",
-"zeit": "15:00"
 },
 {
 "_id": "zh-2026-12-26-circus-conelli",
@@ -3081,6 +3225,19 @@
 "zeit": "12:00"
 },
 {
+"_id": "zh-2026-12-26-weihnachtsbrunch-im-echo",
+"_t": 1797915171851,
+"datum": "2026-12-26",
+"ende": "15:00",
+"kategorie": "Kulinarik",
+"link": "https://zurichguru.com/guide/christmas-in-zurich/",
+"notiz": "Brunch inklusive Getränke, täglich vom 25. bis 27.12. Mit Spielzimmer für Kinder.",
+"ort": "Zurich Marriott, Neumühlequai 42",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsbrunch im eCHo",
+"zeit": "12:00"
+},
+{
 "_id": "zh-2026-12-26-manon-lescaut-giacomo-puccini-letzte-vorstellung",
 "_t": 1797828783836,
 "datum": "2026-12-26",
@@ -3106,11 +3263,11 @@
 },
 {
 "_id": "zh-2026-12-26-der-geist-der-weihnacht-musical",
-"_t": 1797742378070,
+"_t": 1797915171851,
 "datum": "2026-12-26",
 "kategorie": "Show & Bühne",
 "link": "https://www.myswitzerland.com/en/experiences/events/der-geist-der-weihnacht/",
-"notiz": "Weihnachtsmusical nach Dickens' «A Christmas Carol», auf Deutsch. Auch um 19:30, letzte Vorstellung am 27.12.\nBitte prüfen: Zeiten laut Wochenplan des Veranstalters (Sa 14:30 und 19:30), Einzeltermin beim Theater 11 bestätigen.",
+"notiz": "Weihnachtsmusical nach Dickens' «A Christmas Carol», auf Deutsch. Auch um 19:30, letzte Vorstellung am 27.12.",
 "ort": "Theater 11, Thurgauerstrasse 7",
 "quelle": "Zürich heute",
 "titel": "Der Geist der Weihnacht (Musical)",
@@ -3127,19 +3284,6 @@
 "quelle": "Zürich heute",
 "tipp": true,
 "titel": "Der Nussknacker: Weihnachtsgala",
-"zeit": "15:00"
-},
-{
-"_id": "zh-2026-12-26-huitres-bulles-im-philosophe",
-"_t": 1797828783836,
-"datum": "2026-12-26",
-"ende": "22:00",
-"kategorie": "Kulinarik",
-"link": "https://zuri.net/de/zurich/agenda/26-12-2026",
-"notiz": "Gillardeau-Austern mit Crémant und Weinen, dazu ein Austern-Spezialangebot mit Champagner.\nBitte prüfen: Betrieb am Feiertag vor der Empfehlung beim Lokal bestätigen.",
-"ort": "Mère Catherine, Altstadt",
-"quelle": "Zürich heute",
-"titel": "Huîtres & Bulles im Philosophe",
 "zeit": "15:00"
 },
 {
@@ -3169,14 +3313,28 @@
 },
 {
 "_id": "zh-2026-12-27-circus-conelli",
-"_t": 1797828783836,
+"_t": 1797915171851,
 "datum": "2026-12-27",
 "kategorie": "Show & Bühne",
 "link": "https://circus-conelli.ch/circus-vorstellung/",
-"notiz": "Weihnachtszirkus, Vorstellungen um 11, 15 und am Abend. Laut Spielplan für alle Karten.\nBitte prüfen: Abendvorstellung je nach Quelle 19 oder 19:30 Uhr, beim Circus bestätigen.",
+"notiz": "Weihnachtszirkus, Vorstellungen um 11, 15 und 19:30 Uhr. Laut Spielplan für alle Karten.",
 "ort": "Bauschänzli, Stadthausquai 2",
 "quelle": "Zürich heute",
 "titel": "Circus Conelli",
+"zeit": "11:00"
+},
+{
+"_id": "zh-2026-12-27-klang-festtagskonzert-mit-dem-pacific-quartet-vi",
+"_t": 1797915171851,
+"datum": "2026-12-27",
+"ende": "12:30",
+"kategorie": "Klassik & Oper",
+"link": "https://www.guidle.com/de/veranstaltungen/klassisch/zuerich/klang-festtagskonzerte-lebenslust-zuerichberg_AmBUApb",
+"notiz": "Streichquartette von Haydn, Schumann und Mozart, mit Begrüssungsgetränk 45 Minuten vorher. Um 17 Uhr zweites Konzert mit dem Alma Quartett und Fabio Di Càsola (Klarinette).",
+"ort": "Sorell Hotel Zürichberg, Orellistrasse 21",
+"quelle": "Zürich heute",
+"tipp": true,
+"titel": "klang-Festtagskonzert mit dem Pacific Quartet Vienna",
 "zeit": "11:00"
 },
 {
@@ -3231,16 +3389,17 @@
 "zeit": "17:00"
 },
 {
-"_id": "zh-2026-12-27-der-zauberer-von-oz",
-"_t": 1797828783836,
+"_id": "zh-2026-12-27-klang-festtagskonzerte",
+"_t": 1797915171851,
+"bis": "2026-12-30",
 "datum": "2026-12-27",
-"kategorie": "Show & Bühne",
-"link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Mit englischen Übertiteln. Laut Spielplan ausverkauft, Restkarten an der Abendkasse.",
-"ort": "Schauspielhaus Zürich, Pfauen",
+"kategorie": "Klassik & Oper",
+"link": "https://www.guidle.com/de/veranstaltungen/klassisch/zuerich/klang-festtagskonzerte-lebenslust-zuerichberg_AmBUApb",
+"notiz": "Kammermusik ohne Pause, täglich um 17 Uhr, am 27.12. auch um 11 Uhr. Begrüssungsgetränk 45 Minuten vorher, auf Vorbestellung Dreigangmenü nach dem Konzert.",
+"ort": "Sorell Hotel Zürichberg, Orellistrasse 21",
 "quelle": "Zürich heute",
-"titel": "Der Zauberer von Oz",
-"zeit": "18:00"
+"titel": "klang-Festtagskonzerte",
+"zeit": "17:00"
 },
 {
 "_id": "zh-2026-12-27-der-zauberer-von-oz-mit-englischen-ubertiteln",
@@ -3282,14 +3441,13 @@
 },
 {
 "_id": "zh-2026-12-27-romeo-und-julia-ballett-letzte-vorstellung",
-"_t": 1797828783836,
+"_t": 1797915171851,
 "datum": "2026-12-27",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/",
-"notiz": "Ballett von Cathy Marston. Laut Spielplan (Stand 21.12.) Karten erhältlich.\nBitte prüfen: Am Vortag noch als ausverkauft gemeldet, Verfügbarkeit beim Opernhaus bestätigen.",
+"notiz": "Ballett von Cathy Marston. Laut Spielplan (Stand 21.12.) ausverkauft, Restkarten nach Verfügbarkeit an der Abendkasse.\nBitte prüfen: Verfügbarkeit ändert laufend, kurzfristig beim Opernhaus bestätigen.",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
-"tipp": true,
 "titel": "Romeo und Julia (Ballett): letzte Vorstellung",
 "zeit": "20:00"
 },
@@ -3307,16 +3465,114 @@
 "zeit": "20:00"
 },
 {
-"_id": "zh-2026-12-28-the-harlem-gospel-singers",
-"_t": 1797025827679,
+"_id": "zh-2026-12-28-kunsthaus-zurich-maria-lassnig-und-edvard-munch",
+"_t": 1797915171851,
+"datum": "2026-12-28",
+"ende": "18:00",
+"kategorie": "Kultur",
+"link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+"notiz": "Ausnahmsweise am Montag offen. Rund 160 Gemälde und Arbeiten auf Papier, bis 21.2.2027.",
+"ort": "Kunsthaus Zürich, Heimplatz 1",
+"quelle": "Zürich heute",
+"titel": "Kunsthaus Zürich: Maria Lassnig und Edvard Munch",
+"zeit": "10:00"
+},
+{
+"_id": "zh-2026-12-28-weihnachten-krippen",
+"_t": 1797915171851,
+"datum": "2026-12-28",
+"ende": "17:00",
+"kategorie": "Kultur",
+"link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+"notiz": "Krippenausstellung, das Museum ist heute ausnahmsweise offen.",
+"ort": "Landesmuseum Zürich",
+"quelle": "Zürich heute",
+"titel": "Weihnachten & Krippen",
+"zeit": "10:00"
+},
+{
+"_id": "zh-2026-12-28-rustung-ruhm-und-ritterburg",
+"_t": 1797915171851,
+"datum": "2026-12-28",
+"ende": "12:00",
+"kategorie": "Familie",
+"link": "https://zuri.net/de/zurich/agenda/28-12-2026",
+"notiz": "Führung für Kinder von 5 bis 9 Jahren.\nBitte prüfen: Sprache in der Agenda nicht angegeben.",
+"ort": "Landesmuseum Zürich",
+"quelle": "Zürich heute",
+"titel": "Rüstung, Ruhm und Ritterburg",
+"zeit": "11:00"
+},
+{
+"_id": "zh-2026-12-28-circus-conelli",
+"_t": 1797915171851,
+"datum": "2026-12-28",
+"kategorie": "Show & Bühne",
+"link": "https://circus-conelli.ch/circus-vorstellung/",
+"notiz": "Weihnachtszirkus, Vorstellungen um 14 und 19:30 Uhr. Laut Spielplan für beide Karten.",
+"ort": "Bauschänzli, Stadthausquai 2",
+"quelle": "Zürich heute",
+"titel": "Circus Conelli",
+"zeit": "14:00"
+},
+{
+"_id": "zh-2026-12-28-illuminarium",
+"_t": 1797915171851,
 "datum": "2026-12-28",
 "kategorie": "Advent",
-"link": "https://www.myswitzerland.com/ru/experiences/events/the-harlem-gospel-singers-1/",
-"notiz": "Acht US-Gospelkünstler mit sechsköpfiger Band, Gospel mit R&B-, Jazz- und Pop-Einflüssen.",
+"link": "https://illuminarium.ch/en",
+"notiz": "Hof frei zugänglich, Lichtshows mit Ticket ab 17:15. Noch bis 30.12.",
+"ort": "Landesmuseum, Innenhof",
+"quelle": "Zürich heute",
+"titel": "ILLUMINARIUM",
+"zeit": "16:45"
+},
+{
+"_id": "zh-2026-12-28-klang-festtagskonzert",
+"_t": 1797915171851,
+"datum": "2026-12-28",
+"kategorie": "Klassik & Oper",
+"link": "https://www.guidle.com/de/veranstaltungen/klassisch/zuerich/klang-festtagskonzerte-lebenslust-zuerichberg_AmBUApb",
+"notiz": "Kammermusik ohne Pause, Begrüssungsgetränk 45 Minuten vorher. Täglich um 17 Uhr bis 30.12.",
+"ort": "Sorell Hotel Zürichberg, Orellistrasse 21",
+"quelle": "Zürich heute",
+"tipp": true,
+"titel": "klang-Festtagskonzert",
+"zeit": "17:00"
+},
+{
+"_id": "zh-2026-12-28-the-harlem-gospel-singers",
+"_t": 1797915171851,
+"datum": "2026-12-28",
+"kategorie": "Konzert",
+"link": "https://www.guidle.com/de/veranstaltungen/musik/zuerich/the-harlem-gospel-singers_A9KaM9K",
+"notiz": "Acht US-Gospelkünstler mit sechsköpfiger Band, Gospel mit R&B-, Jazz- und Popeinflüssen.",
 "ort": "Theater 11, Thurgauerstrasse 7",
 "quelle": "Zürich heute",
+"tipp": true,
 "titel": "The Harlem Gospel Singers",
 "zeit": "19:30"
+},
+{
+"_id": "zh-2026-12-28-ich-erwarte-die-ankunft-des-teufels",
+"_t": 1797915171851,
+"datum": "2026-12-28",
+"kategorie": "Show & Bühne",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Einführung um 19:30. Migros-Theatermontag: alle Karten zum halben Preis. Übertitel im Spielplan nicht angegeben.",
+"ort": "Schauspielhaus Zürich, Pfauen",
+"quelle": "Zürich heute",
+"titel": "Ich erwarte die Ankunft des Teufels",
+"zeit": "20:00"
+},
+{
+"_id": "zh-2026-12-29-la-traviata-19-00-laut-spielplan-karten",
+"_t": 1797915171851,
+"datum": "2026-12-29",
+"link": "https://www.opernhaus.ch/en/spielplan/calendar/",
+"ort": "Opernhaus Zürich",
+"quelle": "Zürich heute",
+"titel": "La traviata (19:00, laut Spielplan Karten)"
 },
 {
 "_id": "zh-2026-12-29-la-traviata-giuseppe-verdi",
@@ -3385,6 +3641,17 @@
 "quelle": "Zürich heute",
 "titel": "Das grosse Heft mit englischen und französischen Übertiteln",
 "zeit": "20:00"
+},
+{
+"_id": "zh-2026-12-31-new-year-s-eve-dinner-party-in-der-la-rotisserie",
+"_t": 1797915171851,
+"datum": "2026-12-31",
+"kategorie": "Kulinarik",
+"link": "https://storchen.ch/en/eat-drink/la-rotisserie",
+"notiz": "Silvesterabend mit Dinner in der Altstadt.\nBitte prüfen: Uhrzeit auf der Seite nicht angegeben, beim Restaurant erfragen.",
+"ort": "Storchen Zürich, Weinplatz 2",
+"quelle": "Zürich heute",
+"titel": "New Year's Eve Dinner & Party in der La Rôtisserie"
 },
 {
 "_id": "zh-2026-12-31-new-year-s-eve-dinner-im-lux-restaurant-bar",
@@ -3469,11 +3736,11 @@
 },
 {
 "_id": "zh-2026-12-31-die-dreigroschenoper-silvestervorstellung",
-"_t": 1797655984239,
+"_t": 1797915171851,
 "datum": "2026-12-31",
 "kategorie": "Show & Bühne",
 "link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Silvestervorstellung mit Einführung um 19 Uhr, laut Spielplan Karten erhältlich. Im aktuellen Spielplan sind keine englischen Übertitel vermerkt.",
+"notiz": "Silvestervorstellung mit Einführung um 19 Uhr und Champagner-Empfang im Anschluss, laut Spielplan Karten erhältlich. Im aktuellen Spielplan sind keine englischen Übertitel vermerkt.",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Die Dreigroschenoper: Silvestervorstellung",
@@ -3584,6 +3851,16 @@
 "zeit": "19:00"
 },
 {
+"_id": "zh-2027-01-08-zsc-lions-gegen-hc-lugano",
+"_t": 1797915171851,
+"datum": "2027-01-08",
+"link": "https://www.nau.ch/sport/zsc-lions/matches",
+"ort": "Swiss Life Arena, Altstetten",
+"quelle": "Zürich heute",
+"titel": "ZSC Lions gegen HC Lugano",
+"zeit": "19:45"
+},
+{
 "_id": "zh-2027-01-13-hilary-hahn-und-gianandrea-noseda-mit-dem-tonhal",
 "_t": 1797828783836,
 "datum": "2027-01-13",
@@ -3604,6 +3881,6 @@
 "zeit": "14:00"
 }
 ],
-"quelle_stand": "2026-12-21T05:48:13+01:00",
-"stand": "2026-12-21T04:53:03Z"
+"quelle_stand": "2026-12-22T05:42:56+01:00",
+"stand": "2026-12-22T04:52:51Z"
 }

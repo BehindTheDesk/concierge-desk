@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-22",
+"_t": 1797915171723,
+"datum": "2026-12-22",
+"inhalt": "Wetter: Bedeckt, -1 bis 3 °C, Regen 0.0 mm, Wind 4 km/h, Sonnenuntergang 16:38.\n\nFür den Desk:\n• Love Actually in Concert im Kongresshaus ist laut Kongresshaus abgesagt. Gäste mit Karten an den Veranstalter verweisen (info@theculturecollective.co.uk).\n• Trocken, aber kalt: für die Märkte warme Kleidung empfehlen. Morgen letzter Tag für Bellevue Noël, Dörfli, Singing Christmas Tree und Weihnachtsallee.\n• Klassik-Abend: Manon Lescaut im Opernhaus (19 Uhr, laut Spielplan Karten; Vorstellung am 26.12. ausverkauft) und Die grosse Weihnachtsgala in der Tonhalle (19:30). Für englischsprachige Gäste: Stand-up-Comedy im Kon-Tiki (19:30).\n\nProgramm heute:\n14:00 Circus Conelli, Bauschänzli, Stadthausquai 2\n16:00 Kerzenziehen an der Zürcher Weihnachtsallee, Europaallee, Gustav-Gull-Platz\n16:45 ILLUMINARIUM, Landesmuseum, Innenhof\n17:30 Musikalischer Adventskalender, Opernhaus Zürich, Eingangsfoyer\n18:00 Taschenlampenführung im Kulturama, Kulturama\n19:00 Manon Lescaut (Giacomo Puccini), Opernhaus Zürich, Hauptbühne (Tipp)\n19:30 Die grosse Weihnachtsgala, Tonhalle Zürich (Tipp)\n19:30 Der Geist der Weihnacht (Musical), Theater 11, Thurgauerstrasse 7\n19:30 Kon-Tiki Comedy, Kon-Tiki\n20:00 Die Leiden des jungen Werther, Schauspielhaus Zürich, Pfauen",
+"titel": "Bedeckt, -1 bis 3 °C · Love Actually in Concert abgesagt"
+},
+{
 "_id": "2026-12-21",
 "_t": 1797828783678,
 "datum": "2026-12-21",
@@ -64,5 +71,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-21T04:53:03Z"
+"stand": "2026-12-22T04:52:51Z"
 }

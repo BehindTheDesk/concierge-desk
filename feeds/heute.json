@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-23",
+"_t": 1798001588281,
+"datum": "2026-12-23",
+"inhalt": "Wetter: Leichter Nieselregen, 1 bis 5 °C, Regen 1.3 mm, Wind 8 km/h.\n\nFür den Desk:\n• Letzter Tag für Bellevue Noël, Dörfli, Singing Christmas Tree, Weihnachtsallee und das Kerzenziehen an der Europaallee. Polarzauber und Münsterhof bis 24.12., ILLUMINARIUM bis 30.12. Schirme bereitstellen.\n• ZSC Lions gegen EHC Biel-Bienne (19:45, Swiss Life Arena): Taxis und Rückfahrten Richtung Altstetten früh planen. Danach bis 2.1. kein Heimspiel mehr.\n• La traviata (20 Uhr): laut Kalender des Opernhauses ausverkauft mit Restkarten an der Abendkasse, laut Stückseite noch Karten. Vor einer Zusage beim Opernhaus bestätigen. Alternativen: Die Dreigroschenoper mit englischen Übertiteln (19:30, laut Spielplan Karten) und Weihnachten mit Mozart in der Tonhalle (13 und 16:30 Uhr).\n\nProgramm heute:\n11:00 Fliegen über dem Bürkliplatz, Stadthausanlage, beim Bürkliplatz\n13:00 Weihnachten mit Mozart, Tonhalle Zürich, Grosser Saal (Tipp)\n14:00 Circus Conelli, Bauschänzli, Stadthausquai 2\n17:30 Musikalischer Adventskalender, Opernhaus Zürich, Eingangsfoyer\n18:30 Der Geist der Weihnacht (Musical), Theater 11, Thurgauerstrasse 7\n19:30 Die Dreigroschenoper, Schauspielhaus Zürich, Pfauen (Tipp)\n19:45 ZSC Lions gegen EHC Biel-Bienne, Swiss Life Arena, Vulkanstrasse 130 (Tipp)\n20:00 La traviata (Giuseppe Verdi), Opernhaus Zürich, Hauptbühne\n20:00 Sens Unik, Kaufleuten, Klubsaal, Pelikanstrasse 18\n20:30 Samson Philipps & Tenderlonious (UK) live, Kasheme, Neugasse 56",
+"titel": "Leichter Nieselregen, 1 bis 5 °C · Letzter Tag für mehrere Weihnachtsmärkte"
+},
+{
 "_id": "2026-12-22",
 "_t": 1797915171723,
 "datum": "2026-12-22",
@@ -71,5 +78,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-22T04:52:51Z"
+"stand": "2026-12-23T04:53:08Z"
 }

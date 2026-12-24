@@ -1,6 +1,17 @@
 {
 "eintraege": [
 {
+"_id": "charlatan-werdmuehleplatz",
+"_t": 1798091384792,
+"adresse": "Werdmühleplatz (Amtshaus V), 8001 Zürich",
+"beschreibung": "Eröffnet im März 2027: Ganztags-Bistro mit französischen Klassikern, Schweizer Küche und Holzkohlegrill am Abend, als Zwischennutzung für knapp zwei Jahre.",
+"bis": "",
+"eroeffnet": "2027-03-01",
+"kueche": "Französisch, Schweizerisch",
+"name": "Charlatan (Werdmühleplatz)",
+"quelle": "https://www.stadt-zuerich.ch/de/aktuell/medienmitteilungen/2026/11/charlatan-zieht-an-den-werdmuehleplatz.html"
+},
+{
 "_id": "haerz-popup",
 "_t": 1796906500000,
 "adresse": "Hardplatz 9, 8004 Zürich",
@@ -309,5 +320,5 @@
 "quelle": "https://meetz.ch/openings/florhof-bar-brasserie"
 }
 ],
-"stand": "2026-12-23T05:49:59Z"
+"stand": "2026-12-24T05:49:44Z"
 }

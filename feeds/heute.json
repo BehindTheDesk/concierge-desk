@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-24",
+"_t": 1798087979997,
+"datum": "2026-12-24",
+"inhalt": "Wetter: Bedeckt, 3 bis 9 °C, Regen 0.0 mm, Wind 17 km/h, Sonnenuntergang 16:39.\n\nFür den Desk:\n• Heiligabend: viele Läden schliessen gegen 16 Uhr, Sihlcity und Glatt um 17 Uhr, ShopVille im HB offen 9 bis 18 Uhr. Letzter Tag für Polarzauber (11 bis 16 Uhr) und Münsterhof. Kunsthaus und FIFA Museum bis 16 Uhr, Landesmuseum bis 14 Uhr, Rietberg geschlossen.\n• Taxis für den Abend früh vorbestellen. Mild und laut Prognose trocken.\n• Am Abend: Messe auf Englisch um 19 Uhr in St. Anton, Christnachtfeier mit Bach um 22 Uhr im Grossmünster. ILLUMINARIUM heute und morgen geschlossen, keine Vorstellung im Opernhaus.\n\nProgramm heute:\n11:00 Circus Conelli, Bauschänzli, Stadthausquai 2\n11:00 Polarzauber im HB: letzter Tag, Hauptbahnhof, Bahnhofhalle\n12:00 Weihnachtszauber im Sonnenberg, Restaurant Sonnenberg, Hitzigweg 15\n15:00 Huîtres & Bulles im Philosophe, Mère Catherine, Altstadt\n18:00 Heiligabend in der La Rôtisserie, Storchen Zürich, Weinplatz 2\n19:00 Christmas Eve Mass auf Englisch, Kirche St. Anton, Hottingen (Tipp)\n19:00 Weihnachtsmenü im Widder Restaurant, Widder Hotel, Rennweg 7\n19:30 Comedy Brew: English Stand-Up, ROBIN'S bar & coffee\n22:00 Christnachtfeier mit Bachs Weihnachtsoratorium, Grossmünster (Tipp)",
+"titel": "Bedeckt, 3 bis 9 °C · Heiligabend: Läden schliessen früher"
+},
+{
 "_id": "2026-12-23",
 "_t": 1798001588281,
 "datum": "2026-12-23",
@@ -78,5 +85,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-23T04:53:08Z"
+"stand": "2026-12-24T04:52:59Z"
 }

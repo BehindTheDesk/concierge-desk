@@ -2,12 +2,12 @@
 "eintraege": [
 {
 "_id": "zh-2026-11-21-circus-conelli-der-weihnachtszirkus",
-"_t": 1798087980155,
+"_t": 1798174382879,
 "bis": "2026-12-31",
 "datum": "2026-11-21",
 "kategorie": "Show & Bühne",
 "link": "https://circus-conelli.ch/circus-vorstellung/",
-"notiz": "Akrobatik, Comedy und Live-Musik, ohne Tiere. Am 24.12. um 11 Uhr (15 Uhr ausverkauft), am 25.12. geschlossen, am 26.12. um 11, 15 und 19 Uhr (15 Uhr ausverkauft), am 27.12. um 11, 15 und 19:30 Uhr, vom 28. bis 30.12. um 14 und 19:30 Uhr, am 31.12. um 14 Uhr und Silvester-Gala um 19 Uhr (ausverkauft).",
+"notiz": "Akrobatik, Comedy und Live-Musik, ohne Tiere. Am 25.12. geschlossen, am 26.12. um 11, 15 und 19 Uhr (15 Uhr ausverkauft), am 27.12. um 11, 15 und 19:30 Uhr, vom 28. bis 30.12. um 14 und 19:30 Uhr, am 31.12. um 14 Uhr und Silvester-Gala um 19 Uhr (ausverkauft).",
 "ort": "Bauschänzli, Stadthausquai 2",
 "quelle": "Zürich heute",
 "titel": "Circus Conelli, der Weihnachtszirkus"
@@ -3144,11 +3144,12 @@
 },
 {
 "_id": "zh-2026-12-24-weihnachtszauber-im-sonnenberg",
-"_t": 1797828783836,
+"_t": 1798174382879,
+"bis": "2026-12-25",
 "datum": "2026-12-24",
 "kategorie": "Kulinarik",
 "link": "https://zurichguru.com/guide/christmas-in-zurich/",
-"notiz": "Festliches Weihnachtsmenü mit Willkommensdrink: Mittag 12 bis 15 Uhr, Abendessen ab 17:30.",
+"notiz": "Festliches Weihnachtsmenü, an beiden Tagen Mittag 12 bis 15 Uhr und Abendessen ab 17:30.",
 "ort": "Restaurant Sonnenberg, Hitzigweg 15",
 "quelle": "Zürich heute",
 "titel": "Weihnachtszauber im Sonnenberg",
@@ -3231,12 +3232,36 @@
 "zeit": "22:00"
 },
 {
+"_id": "zh-2026-12-25-illuminarium",
+"_t": 1798174382879,
+"bis": "2026-12-30",
+"datum": "2026-12-25",
+"kategorie": "Advent",
+"link": "https://illuminarium.ch/en",
+"notiz": "5.11. bis 30.12.2026, 24. und 25.12. geschlossen\nMo bis Sa ab 16:45 Uhr, So ab 15 Uhr. Outdoor-Bars bis 23 Uhr, Indoor-Club und Restaurant bis 24 Uhr\nHof frei zugänglich, Lichtshows mit Ticket ab 17:15 Uhr, Fondue-Chalet 17 bis 23 Uhr (Reservation empfohlen). DJ-Bereich Do bis Sa ab 20 Uhr ab 21 Jahren. Kids Disco am Sonntag ab 15 Uhr. Letzter Tag am 30.12.",
+"ort": "Landesmuseum, Innenhof",
+"quelle": "Zürich heute",
+"titel": "ILLUMINARIUM"
+},
+{
+"_id": "zh-2026-12-25-weihnachtsbeleuchtung-lucy",
+"_t": 1798174382879,
+"bis": "2027-01-04",
+"datum": "2026-12-25",
+"kategorie": "Advent",
+"link": "https://www.nume.ch/?p=12491",
+"notiz": "19.11.2026 bis 4.1.2027\nSeit 19.11. eingeschaltet.",
+"ort": "Bahnhofstrasse",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsbeleuchtung «Lucy»"
+},
+{
 "_id": "zh-2026-12-25-dolder-eisbahn",
-"_t": 1797828783836,
+"_t": 1798174382879,
 "datum": "2026-12-25",
 "ende": "17:45",
 "kategorie": "Familie",
-"link": "https://doldereisundbad.ch/eisbahn/",
+"link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
 "notiz": "Offene Eisbahn auf dem Zürichberg, am Weihnachtstag geöffnet.",
 "ort": "Dolder Eis & Bad, Adlisbergstrasse 36",
 "quelle": "Zürich heute",
@@ -3245,11 +3270,11 @@
 },
 {
 "_id": "zh-2026-12-25-festgottesdienst-mit-musik-von-bach",
-"_t": 1797828783836,
+"_t": 1798174382879,
 "datum": "2026-12-25",
 "kategorie": "Advent",
 "link": "https://zurichguru.com/guide/christmas-in-zurich/",
-"notiz": "In beiden Kirchen um 10 Uhr mit Auszügen aus dem Weihnachtsoratorium.",
+"notiz": "In beiden Kirchen um 10 Uhr mit Auszügen aus dem Weihnachtsoratorium. Gottesdienst auf Deutsch.",
 "ort": "Grossmünster und Fraumünster",
 "quelle": "Zürich heute",
 "titel": "Festgottesdienst mit Musik von Bach",
@@ -3346,6 +3371,19 @@
 "zeit": "14:30"
 },
 {
+"_id": "zh-2026-12-25-huitres-bulles-im-philosophe",
+"_t": 1798174382879,
+"datum": "2026-12-25",
+"ende": "22:00",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/25-12-2026",
+"notiz": "Austern und Champagner in der Altstadt, laut Agenda auch am Weihnachtstag.\nBitte prüfen: Betrieb am Feiertag beim Lokal bestätigen.",
+"ort": "Mère Catherine, Altstadt",
+"quelle": "Zürich heute",
+"titel": "Huîtres & Bulles im Philosophe",
+"zeit": "15:00"
+},
+{
 "_id": "zh-2026-12-26-circus-conelli",
 "_t": 1797828783836,
 "datum": "2026-12-26",
@@ -3359,11 +3397,11 @@
 },
 {
 "_id": "zh-2026-12-26-der-kleine-prinz",
-"_t": 1798001588435,
+"_t": 1798174382879,
 "datum": "2026-12-26",
 "kategorie": "Familie",
 "link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Familienstück. Laut Spielplan wenige Karten, auch für die zweite Vorstellung um 16 Uhr.",
+"notiz": "Familienstück. Laut Spielplan wenige Karten für 11 Uhr, die Vorstellung um 16 Uhr ist ausverkauft (Restkarten an der Abendkasse).",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Der kleine Prinz",
@@ -3459,11 +3497,11 @@
 },
 {
 "_id": "zh-2026-12-26-illuminarium",
-"_t": 1798001588435,
+"_t": 1798174382879,
 "datum": "2026-12-26",
 "kategorie": "Advent",
 "link": "https://illuminarium.ch/en",
-"notiz": "Nach zwei Tagen Pause wieder offen, Hof frei zugänglich, Lichtshows mit Ticket ab 17:15. Ab 20 Uhr Zutritt ab 21 Jahren. Noch bis 30.12.",
+"notiz": "Nach zwei Tagen Pause wieder offen, Hof frei zugänglich, Lichtshows mit Ticket ab 17:15. ILLU.DANCE mit DJs ab 19 Uhr, ab 20 Uhr Zutritt ab 21 Jahren. Noch bis 30.12.",
 "ort": "Landesmuseum, Innenhof",
 "quelle": "Zürich heute",
 "tipp": true,
@@ -3481,18 +3519,6 @@
 "quelle": "Zürich heute",
 "titel": "Romeo und Julia (Ballett)",
 "zeit": "19:30"
-},
-{
-"_id": "zh-2026-12-27-circus-conelli",
-"_t": 1797915171851,
-"datum": "2026-12-27",
-"kategorie": "Show & Bühne",
-"link": "https://circus-conelli.ch/circus-vorstellung/",
-"notiz": "Weihnachtszirkus, Vorstellungen um 11, 15 und 19:30 Uhr. Laut Spielplan für alle Karten.",
-"ort": "Bauschänzli, Stadthausquai 2",
-"quelle": "Zürich heute",
-"titel": "Circus Conelli",
-"zeit": "11:00"
 },
 {
 "_id": "zh-2026-12-27-klang-festtagskonzert-mit-dem-pacific-quartet-vi",
@@ -3574,11 +3600,11 @@
 },
 {
 "_id": "zh-2026-12-27-der-zauberer-von-oz-mit-englischen-ubertiteln",
-"_t": 1797655984239,
+"_t": 1798174382879,
 "datum": "2026-12-27",
 "kategorie": "Show & Bühne",
-"link": "https://www.schauspielhaus.ch/en/spielplan/38226/der-zauberer-von-oz",
-"notiz": "Laut Spielplan ausverkauft, Restkarten an der Abendkasse.",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Laut Spielplan wenige Karten. Nächste Vorstellung mit englischen Übertiteln am 2.1. um 20 Uhr.",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Der Zauberer von Oz mit englischen Übertiteln",
@@ -3714,11 +3740,11 @@
 },
 {
 "_id": "zh-2026-12-28-the-harlem-gospel-singers",
-"_t": 1797915171851,
+"_t": 1798174382879,
 "datum": "2026-12-28",
 "kategorie": "Konzert",
 "link": "https://www.guidle.com/de/veranstaltungen/musik/zuerich/the-harlem-gospel-singers_A9KaM9K",
-"notiz": "Acht US-Gospelkünstler mit sechsköpfiger Band, Gospel mit R&B-, Jazz- und Popeinflüssen.",
+"notiz": "Acht US-Gospelkünstler mit sechsköpfiger Band, Gospel mit R&B-, Jazz- und Popeinflüssen, auf Englisch gesungen.",
 "ort": "Theater 11, Thurgauerstrasse 7",
 "quelle": "Zürich heute",
 "tipp": true,
@@ -4037,26 +4063,77 @@
 "titel": "Pierre Omer's Swing Revue"
 },
 {
-"_id": "zh-2026-12-31-silvesterzauber-am-see-streetfood-ab-11-30-glock",
-"_t": 1797828783836,
+"_id": "zh-2026-12-31-silvestermenu-im-zunfthaus-zur-zimmerleuten",
+"_t": 1798174382879,
 "datum": "2026-12-31",
-"link": "https://www.silvesterzauber.ch/",
-"ort": "Seebecken, Bürkliplatz bis General-Guisan-Quai",
+"kategorie": "Kulinarik",
+"link": "https://www.guidle.com/de/museen/kinder/veranstaltungen/zuerich/silvestermenue-im-zunfthaus-zur-zimmerleuten_AY5rhsf",
+"notiz": "Fünfgängiges Silvestermenü im Zunfthaus an der Limmat.\nBitte prüfen: Uhrzeit in der Quelle nicht angegeben, beim Zunfthaus erfragen.",
+"ort": "Zunfthaus zur Zimmerleuten, Limmatquai 40",
 "quelle": "Zürich heute",
-"titel": "Silvesterzauber am See: Streetfood ab 11:30, Glockengeläut 23:40, Feuerwerk mit Musik 00:20 bis 00:35"
+"titel": "Silvestermenü im Zunfthaus zur Zimmerleuten"
 },
 {
 "_id": "zh-2026-12-31-silvesterzauber-am-see",
-"_t": 1798001588435,
+"_t": 1798174382879,
 "datum": "2026-12-31",
 "kategorie": "Kultur",
 "link": "https://www.silvesterzauber.ch/",
-"notiz": "Streetfood und Bars ab 11:30, Magic Kids Zone im Kongresshaus 14 bis 17:30, Musik auf den Festplätzen ab 20 Uhr. Glockengeläut 23:40 bis 23:58, Lichterlöschen um 00:19, Feuerwerk über dem See 00:20 bis 00:35. Musik draussen bis 02:30, Magic Party im Kongresshaus bis 5 Uhr. Eintritt frei, privates Feuerwerk auf dem Festgelände verboten.",
-"ort": "Bürkliplatz, Schifflände, General-Guisan-Quai",
+"notiz": "Streetfood und Bars ab 11:30, Magic Kids Zone im Kongresshaus 14 bis 17:30, Festplätze mit Musik ab 20 Uhr, Glockengeläut 23:40 bis 23:58, Feuerwerk mit Musik 00:20 bis 00:35. Musik draussen bis 02:30, Magic Party im Kongresshaus bis 5 Uhr. Eintritt frei.",
+"ort": "Seebecken, Bellevue bis General-Guisan-Quai",
 "quelle": "Zürich heute",
 "tipp": true,
 "titel": "Silvesterzauber am See",
 "zeit": "11:30"
+},
+{
+"_id": "zh-2026-12-31-circus-conelli",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"kategorie": "Show & Bühne",
+"link": "https://circus-conelli.ch/circus-vorstellung/",
+"notiz": "Letzte Nachmittagsvorstellung des Jahres, laut Spielplan Karten. Die Silvester-Gala um 19 Uhr ist ausverkauft.",
+"ort": "Bauschänzli, Stadthausquai 2",
+"quelle": "Zürich heute",
+"titel": "Circus Conelli",
+"zeit": "14:00"
+},
+{
+"_id": "zh-2026-12-31-cinderella-das-musical",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"kategorie": "Familie",
+"link": "https://www.guidle.com/de/museen/kinder/veranstaltungen/zuerich/cinderella-das-musical_AJRYc6B",
+"notiz": "Familienmusical auf Deutsch, empfohlen ab 6 Jahren.",
+"ort": "Theater 11, Thurgauerstrasse 7",
+"quelle": "Zürich heute",
+"titel": "Cinderella: Das Musical",
+"zeit": "16:00"
+},
+{
+"_id": "zh-2026-12-31-silvesterauftakt-tribute-to-john-lennon",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"kategorie": "Show & Bühne",
+"link": "https://www.guidle.com/de/fRSEHr",
+"notiz": "Musiktheater zum Auftakt der Silvesternacht, danach Silvester-Dinner im Restaurant Rigiblick möglich.",
+"ort": "Theater Rigiblick, Germaniastrasse 99",
+"quelle": "Zürich heute",
+"titel": "Silvesterauftakt: Tribute to John Lennon",
+"zeit": "17:00"
+},
+{
+"_id": "zh-2026-12-31-die-lustige-witwe-franz-lehar",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"kategorie": "Klassik & Oper",
+"link": "https://www.opernhaus.ch/en/spielplan/calendar/",
+"notiz": "Inszenierung von Barrie Kosky, auf Deutsch mit deutschen und englischen Übertiteln. Laut Spielplan Karten erhältlich.",
+"ort": "Opernhaus Zürich, Hauptbühne",
+"quelle": "Zürich heute",
+"tipp": true,
+"titel": "Die lustige Witwe (Franz Lehár)",
+"zeit": "18:00"
 },
 {
 "_id": "zh-2026-12-31-die-lustige-witwe-lehar",
@@ -4071,6 +4148,30 @@
 "zeit": "18:00"
 },
 {
+"_id": "zh-2026-12-31-night-of-the-opera-im-sonnenberg",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/31-12-2026",
+"notiz": "Siebengang-Galadinner mit Opernmusik und Champagner auf der Terrasse mit Blick auf das Feuerwerk.\nBitte prüfen: Freie Plätze direkt beim Restaurant erfragen.",
+"ort": "Restaurant Sonnenberg, Hitzigweg 15",
+"quelle": "Zürich heute",
+"titel": "Night of the Opera im Sonnenberg",
+"zeit": "18:00"
+},
+{
+"_id": "zh-2026-12-31-silvester-galadinner-im-lake-side",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"kategorie": "Kulinarik",
+"link": "https://www.guidle.com/de/veranstaltungen/print/zuerich/silvester-galadinner-am-zuerichsee_ARDchqP",
+"notiz": "Champagner-Apéro mit Austern und Kaviar auf der Winterterrasse, danach Galadinner in fünf Gängen direkt am See.\nBitte prüfen: Freie Plätze direkt beim Restaurant erfragen.",
+"ort": "Lake Side, Bellerivestrasse 170",
+"quelle": "Zürich heute",
+"titel": "Silvester-Galadinner im Lake Side",
+"zeit": "18:30"
+},
+{
 "_id": "zh-2026-12-31-circus-conelli-silvester-gala",
 "_t": 1797828783836,
 "datum": "2026-12-31",
@@ -4083,12 +4184,24 @@
 "zeit": "19:00"
 },
 {
+"_id": "zh-2026-12-31-fortuna-silvester-im-neni",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/31-12-2026",
+"notiz": "Sechsgang-Dinner mit Shows und Wahrsagerin, danach Party.\nBitte prüfen: Adresse und freie Plätze beim Restaurant erfragen.",
+"ort": "NENI Zurich",
+"quelle": "Zürich heute",
+"titel": "FORTUNA: Silvester im NENI",
+"zeit": "19:00"
+},
+{
 "_id": "zh-2026-12-31-silvesterkonzert-mit-wayne-marshall",
-"_t": 1797655984239,
+"_t": 1798174382879,
 "datum": "2026-12-31",
 "kategorie": "Klassik & Oper",
-"link": "https://www.tonhalle-orchester.ch/en/concerts/kalender/silvesterkonzert-mit-wayne-marshall-2055653/",
-"notiz": "Tonhalle-Orchester mit Werken von Gershwin, Ellington, Bernstein, Tschaikowsky und Farrington. Auch am 30.12. um 19:30.",
+"link": "https://tonhallezuerich.ch/home-tz/konzerte/kalender/",
+"notiz": "Tonhalle-Orchester unter Wayne Marshall: Gershwin, Ellington, Bernstein, Tschaikowsky und Farrington.",
 "ort": "Tonhalle Zürich",
 "quelle": "Zürich heute",
 "tipp": true,
@@ -4096,12 +4209,25 @@
 "zeit": "19:00"
 },
 {
+"_id": "zh-2026-12-31-comedy-brew-english-stand-up",
+"_t": 1798174382879,
+"datum": "2026-12-31",
+"ende": "22:00",
+"kategorie": "Show & Bühne",
+"link": "https://zuri.net/de/zurich/agenda/31-12-2026",
+"notiz": "Rund zehn englischsprachige Comedians am Silvesterabend.",
+"ort": "ROBIN'S bar & coffee",
+"quelle": "Zürich heute",
+"titel": "Comedy Brew: English Stand-Up",
+"zeit": "19:30"
+},
+{
 "_id": "zh-2026-12-31-die-dreigroschenoper-silvestervorstellung",
-"_t": 1797915171851,
+"_t": 1798174382879,
 "datum": "2026-12-31",
 "kategorie": "Show & Bühne",
 "link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Silvestervorstellung mit Einführung um 19 Uhr und Champagner-Empfang im Anschluss, laut Spielplan Karten erhältlich. Im aktuellen Spielplan sind keine englischen Übertitel vermerkt.",
+"notiz": "Laut Spielplan Karten erhältlich. Übertitel im Spielplan nicht angegeben.",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Die Dreigroschenoper: Silvestervorstellung",
@@ -4164,6 +4290,30 @@
 "quelle": "Zürich heute",
 "titel": "Alice im Wunderland (Kinderoper)",
 "zeit": "14:00"
+},
+{
+"_id": "zh-2027-01-02-vivaldis-die-vier-jahreszeiten",
+"_t": 1798174382879,
+"datum": "2027-01-02",
+"kategorie": "Klassik & Oper",
+"link": "https://tonhallezuerich.ch/home-tz/konzerte/kalender/",
+"notiz": "Capriccio Barockorchester, Violine und Leitung Leila Schayegh: Vivaldi, Bach und Geminiani.\nBitte prüfen: Saal im Kalender nicht angegeben.",
+"ort": "Tonhalle Zürich",
+"quelle": "Zürich heute",
+"titel": "Vivaldis «Die vier Jahreszeiten»",
+"zeit": "14:30"
+},
+{
+"_id": "zh-2027-01-02-beethoven-neujahrskonzert",
+"_t": 1798174382879,
+"datum": "2027-01-02",
+"kategorie": "Klassik & Oper",
+"link": "https://tonhallezuerich.ch/home-tz/konzerte/kalender/",
+"notiz": "Prague Royal Philharmonic unter Heiko Mathias Förster, mit Marek Kozák am Klavier.\nBitte prüfen: Saal im Kalender nicht angegeben.",
+"ort": "Tonhalle Zürich",
+"quelle": "Zürich heute",
+"titel": "Beethoven-Neujahrskonzert",
+"zeit": "18:30"
 },
 {
 "_id": "zh-2027-01-02-zsc-lions-gegen-ev-zug",
@@ -4251,6 +4401,6 @@
 "zeit": "15:45"
 }
 ],
-"quelle_stand": "2026-12-24T05:43:51+01:00",
-"stand": "2026-12-24T04:53:00Z"
+"quelle_stand": "2026-12-25T05:45:25+01:00",
+"stand": "2026-12-25T04:53:02Z"
 }

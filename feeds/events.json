@@ -2,12 +2,12 @@
 "eintraege": [
 {
 "_id": "zh-2026-11-21-circus-conelli-der-weihnachtszirkus",
-"_t": 1798174382879,
+"_t": 1798260777214,
 "bis": "2026-12-31",
 "datum": "2026-11-21",
 "kategorie": "Show & Bühne",
 "link": "https://circus-conelli.ch/circus-vorstellung/",
-"notiz": "Akrobatik, Comedy und Live-Musik, ohne Tiere. Am 25.12. geschlossen, am 26.12. um 11, 15 und 19 Uhr (15 Uhr ausverkauft), am 27.12. um 11, 15 und 19:30 Uhr, vom 28. bis 30.12. um 14 und 19:30 Uhr, am 31.12. um 14 Uhr und Silvester-Gala um 19 Uhr (ausverkauft).",
+"notiz": "Akrobatik, Comedy und Live-Musik, ohne Tiere. Am 26.12. um 11, 15 und 19 Uhr (15 Uhr ausverkauft), am 27.12. um 11, 15 und 19:30 Uhr, vom 28. bis 30.12. um 14 und 19:30 Uhr, am 31.12. um 14 Uhr und Silvester-Gala um 19 Uhr (ausverkauft).",
 "ort": "Bauschänzli, Stadthausquai 2",
 "quelle": "Zürich heute",
 "titel": "Circus Conelli, der Weihnachtszirkus"
@@ -157,134 +157,6 @@
 "ort": "Europaallee, beim HB",
 "quelle": "Zürich heute",
 "titel": "Zürcher Weihnachtsallee"
-},
-{
-"_id": "zh-2026-12-11-huitres-bulles-im-philosophe",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"ende": "22:00",
-"kategorie": "Kulinarik",
-"link": "https://zuri.net/de/zurich/agenda/11-12-2026",
-"notiz": "Austern mit Schaumwein und Champagner in der Altstadt.",
-"ort": "Mère Catherine, Niederdorf",
-"quelle": "Zürich heute",
-"titel": "Huîtres & Bulles im Philosophe",
-"zeit": "15:00"
-},
-{
-"_id": "zh-2026-12-11-liedfest-zurich-sturm-und-zwang-lenz-fragmente",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"ende": "23:00",
-"kategorie": "Klassik & Oper",
-"link": "https://www.liedfest.ch/lenz-fragmente",
-"notiz": "Siebenstündiges Lied-Happening über den Dichter Lenz aus Musiktheater, Vortrag und Performance.",
-"ort": "ZKO-Haus, Seefeldstrasse 305",
-"quelle": "Zürich heute",
-"titel": "Liedfest Zürich: Sturm und Zwang, Lenz-Fragmente",
-"zeit": "16:30"
-},
-{
-"_id": "zh-2026-12-11-musikalischer-adventskalender",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"kategorie": "Advent",
-"link": "https://www.opernhaus.ch/en/spielplan/calendar/musikalischer_adventskalender/",
-"ort": "Opernhaus Zürich, Eingangsfoyer",
-"quelle": "Zürich heute",
-"titel": "Musikalischer Adventskalender",
-"zeit": "17:30"
-},
-{
-"_id": "zh-2026-12-11-manon-lescaut-giacomo-puccini",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"kategorie": "Klassik & Oper",
-"link": "https://www.opernhaus.ch/en/spielplan/calendar/manon-lescaut/",
-"notiz": "Weitere Vorstellungen am 15., 18., 22. und 26.12.",
-"ort": "Opernhaus Zürich, Hauptbühne",
-"quelle": "Zürich heute",
-"tipp": true,
-"titel": "Manon Lescaut (Giacomo Puccini)",
-"zeit": "19:00"
-},
-{
-"_id": "zh-2026-12-11-coda-klassische-konzerte-im-viadukt",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"ende": "22:00",
-"kategorie": "Klassik & Oper",
-"link": "https://zuri.net/de/zurich/agenda/11-12-2026",
-"notiz": "Klavier und Cello mit Werken von Haydn, Schumann, Debussy, Ravel und Webern.",
-"ort": "Impact Hub Zürich, Viadukt Bogen D",
-"quelle": "Zürich heute",
-"titel": "CODA: Klassische Konzerte im Viadukt",
-"zeit": "19:30"
-},
-{
-"_id": "zh-2026-12-11-galakonzert-rossini-la-scala-di-seta",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"kategorie": "Klassik & Oper",
-"link": "https://www.tonhalle-orchester.ch/en/concerts/kalender/galakonzert-freundeskreis-2055616/",
-"notiz": "Halbszenisch mit dem Tonhalle-Orchester, Leitung Jan Willem de Vriend. Kurzeinführung 19 Uhr, danach Apéro im Konzertfoyer. Weitere Aufführungen am 12.12. (18:30) und 13.12. (17 Uhr).",
-"ort": "Tonhalle Zürich, Grosse Tonhalle",
-"quelle": "Zürich heute",
-"tipp": true,
-"titel": "Galakonzert: Rossini «La scala di seta»",
-"zeit": "19:30"
-},
-{
-"_id": "zh-2026-12-11-mummenschanz-adieu",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"ende": "21:00",
-"kategorie": "Show & Bühne",
-"link": "https://www.guidle.com/de/veranstaltungen/kleinkunst/zuerich/mummenschanz-adieu_A2ubw3U",
-"notiz": "Abschiedstournee der Maskentheater-Company.",
-"ort": "Theater 11, Thurgauerstrasse 7",
-"quelle": "Zürich heute",
-"titel": "Mummenschanz: Adieu!",
-"zeit": "19:30"
-},
-{
-"_id": "zh-2026-12-11-dakhabrakha-the-sound-of-free-ukraine",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"ende": "22:30",
-"kategorie": "Konzert",
-"link": "https://zuri.net/de/zurich/agenda/11-12-2026",
-"notiz": "Weltmusik der ukrainischen Band, Konzertabend im Spirgarten.",
-"ort": "Hotel Spirgarten, Lindenplatz 5, Altstetten",
-"quelle": "Zürich heute",
-"titel": "DakhaBrakha: The Sound of Free Ukraine",
-"zeit": "20:00"
-},
-{
-"_id": "zh-2026-12-11-magic-kingdom",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"kategorie": "Show & Bühne",
-"link": "https://www.schauspielhaus.ch/en/spielplan/38239/magic-kingdom",
-"notiz": "Von Álvaro Nogales und Adrián Perea.",
-"ort": "Schauspielhaus Zürich, Schiffbau Box",
-"quelle": "Zürich heute",
-"titel": "Magic Kingdom",
-"zeit": "20:00"
-},
-{
-"_id": "zh-2026-12-11-weihnachtskonzert-bei-kerzenlicht",
-"_t": 1797025827679,
-"datum": "2026-12-11",
-"ende": "21:30",
-"kategorie": "Advent",
-"link": "https://www.guidle.com/de/veranstaltungen/klassisch/zuerich/weihnachtskonzert-bei-kerzenlicht_ACF9E9x",
-"notiz": "Weihnachtsgeschichte nach Lukas und Matthäus mit rund 200 Mitwirkenden, Chören und Orchester. Zweiter und letzter Abend, Türöffnung 19:30, Abendkasse ab 19 Uhr.",
-"ort": "Fraumünster",
-"quelle": "Zürich heute",
-"tipp": true,
-"titel": "Weihnachtskonzert bei Kerzenlicht",
-"zeit": "20:00"
 },
 {
 "_id": "zh-2026-12-12-bellevue-noel",
@@ -3333,12 +3205,12 @@
 },
 {
 "_id": "zh-2026-12-25-weihnachtsbrunch-im-echo",
-"_t": 1797915171851,
+"_t": 1798260777214,
+"bis": "2026-12-27",
 "datum": "2026-12-25",
-"ende": "15:00",
 "kategorie": "Kulinarik",
 "link": "https://zurichguru.com/guide/christmas-in-zurich/",
-"notiz": "Brunch inklusive Getränke, täglich vom 25. bis 27.12. Mit Spielzimmer für Kinder.",
+"notiz": "Täglich 12 bis 15 Uhr, inklusive Getränke.",
 "ort": "Zurich Marriott, Neumühlequai 42",
 "quelle": "Zürich heute",
 "titel": "Weihnachtsbrunch im eCHo",
@@ -3384,6 +3256,31 @@
 "zeit": "15:00"
 },
 {
+"_id": "zh-2026-12-26-weihnachtsbeleuchtung-lucy",
+"_t": 1798260777214,
+"bis": "2027-01-04",
+"datum": "2026-12-26",
+"kategorie": "Advent",
+"link": "https://www.nume.ch/?p=12491",
+"notiz": "19.11.2026 bis 4.1.2027\nSeit 19.11. eingeschaltet.",
+"ort": "Bahnhofstrasse",
+"quelle": "Zürich heute",
+"titel": "Weihnachtsbeleuchtung «Lucy»"
+},
+{
+"_id": "zh-2026-12-26-dolder-eisbahn",
+"_t": 1798260777214,
+"datum": "2026-12-26",
+"ende": "22:30",
+"kategorie": "Familie",
+"link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+"notiz": "Offene Eisbahn auf dem Zürichberg, auch am Feiertag bis 22:30 offen.",
+"ort": "Dolder Eis & Bad, Adlisbergstrasse 36",
+"quelle": "Zürich heute",
+"titel": "Dolder Eisbahn",
+"zeit": "09:00"
+},
+{
 "_id": "zh-2026-12-26-circus-conelli",
 "_t": 1797828783836,
 "datum": "2026-12-26",
@@ -3397,11 +3294,11 @@
 },
 {
 "_id": "zh-2026-12-26-der-kleine-prinz",
-"_t": 1798174382879,
+"_t": 1798260777214,
 "datum": "2026-12-26",
 "kategorie": "Familie",
 "link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Familienstück. Laut Spielplan wenige Karten für 11 Uhr, die Vorstellung um 16 Uhr ist ausverkauft (Restkarten an der Abendkasse).",
+"notiz": "Familienstück. Laut Spielplan sind beide Vorstellungen (11 und 16 Uhr) ausverkauft, Restkarten an der Abendkasse.",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Der kleine Prinz",
@@ -3422,28 +3319,15 @@
 },
 {
 "_id": "zh-2026-12-26-gondola-island-kasefondue-in-skigondeln",
-"_t": 1797828783836,
+"_t": 1798260777214,
 "datum": "2026-12-26",
 "ende": "21:30",
 "kategorie": "Kulinarik",
 "link": "https://zuri.net/de/zurich/agenda/26-12-2026",
-"notiz": "Käsefondue in echten Skigondeln am See, Gondeln ab 4 Personen buchbar.\nBitte prüfen: Betrieb am Feiertag vor der Empfehlung beim Lokal bestätigen.",
+"notiz": "Käsefondue in echten Skigondeln am See, Winter-Pop-up bis 14.2.2027.",
 "ort": "Lake Side",
 "quelle": "Zürich heute",
 "titel": "Gondola Island: Käsefondue in Skigondeln",
-"zeit": "12:00"
-},
-{
-"_id": "zh-2026-12-26-weihnachtsbrunch-im-echo",
-"_t": 1797915171851,
-"datum": "2026-12-26",
-"ende": "15:00",
-"kategorie": "Kulinarik",
-"link": "https://zurichguru.com/guide/christmas-in-zurich/",
-"notiz": "Brunch inklusive Getränke, täglich vom 25. bis 27.12. Mit Spielzimmer für Kinder.",
-"ort": "Zurich Marriott, Neumühlequai 42",
-"quelle": "Zürich heute",
-"titel": "Weihnachtsbrunch im eCHo",
 "zeit": "12:00"
 },
 {
@@ -3497,11 +3381,11 @@
 },
 {
 "_id": "zh-2026-12-26-illuminarium",
-"_t": 1798174382879,
+"_t": 1798260777214,
 "datum": "2026-12-26",
 "kategorie": "Advent",
 "link": "https://illuminarium.ch/en",
-"notiz": "Nach zwei Tagen Pause wieder offen, Hof frei zugänglich, Lichtshows mit Ticket ab 17:15. ILLU.DANCE mit DJs ab 19 Uhr, ab 20 Uhr Zutritt ab 21 Jahren. Noch bis 30.12.",
+"notiz": "Nach zwei Tagen Pause wieder offen, Hof frei zugänglich. Lichtshows ab 17:15, ab 20 Uhr «Art x Electronica». ILLU.DANCE mit DJs ab 19 Uhr, ab 20 Uhr Zutritt ab 21 Jahren. Fondue-Chalet 17 bis 23 Uhr. Noch bis 30.12.",
 "ort": "Landesmuseum, Innenhof",
 "quelle": "Zürich heute",
 "tipp": true,
@@ -3510,15 +3394,27 @@
 },
 {
 "_id": "zh-2026-12-26-romeo-und-julia-ballett",
-"_t": 1798087980155,
+"_t": 1798260777214,
 "datum": "2026-12-26",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/",
-"notiz": "Ballett von Cathy Marston zu Prokofjew. Laut Kalender Karten erhältlich. Letzte Vorstellung am 27.12.\nBitte prüfen: Verfügbarkeit ändert laufend, kurzfristig beim Opernhaus bestätigen.",
+"notiz": "Ballett von Cathy Marston zu Prokofjew. Laut Kalender ausverkauft, auch die letzte Vorstellung am 27.12. Restkarten nur nach Verfügbarkeit an der Abendkasse.",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
 "titel": "Romeo und Julia (Ballett)",
 "zeit": "19:30"
+},
+{
+"_id": "zh-2026-12-27-der-kleine-prinz",
+"_t": 1798260777214,
+"datum": "2026-12-27",
+"kategorie": "Familie",
+"link": "https://www.schauspielhaus.ch/en/spielplan",
+"notiz": "Familienstück, laut Spielplan wenige Karten.",
+"ort": "Schauspielhaus Zürich, Pfauen",
+"quelle": "Zürich heute",
+"titel": "Der kleine Prinz",
+"zeit": "11:00"
 },
 {
 "_id": "zh-2026-12-27-klang-festtagskonzert-mit-dem-pacific-quartet-vi",
@@ -3561,12 +3457,12 @@
 },
 {
 "_id": "zh-2026-12-27-eisdisco-mit-feuerwerk",
-"_t": 1797828783836,
+"_t": 1798260777214,
 "datum": "2026-12-27",
 "ende": "22:00",
 "kategorie": "Familie",
 "link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
-"notiz": "Eislaufen zu Musik auf der offenen Eisbahn.\nBitte prüfen: Auf der Seite der Eisbahn selbst nicht bestätigt, dort nachfragen.",
+"notiz": "Eislaufen zu Musik auf der offenen Eisbahn, laut Newly Swissed mit Feuerwerk.\nBitte prüfen: Auf der Seite der Eisbahn selbst nicht bestätigt, dort nachfragen.",
 "ort": "Dolder Eisbahn, Adlisbergstrasse 36",
 "quelle": "Zürich heute",
 "titel": "Eisdisco mit Feuerwerk",
@@ -3574,12 +3470,11 @@
 },
 {
 "_id": "zh-2026-12-27-singe-gottesdienst-mit-bachs-weihnachtsoratorium",
-"_t": 1798087980155,
+"_t": 1798260777214,
 "datum": "2026-12-27",
-"ende": "18:00",
 "kategorie": "Klassik & Oper",
 "link": "https://reformiert-zuerich.ch/event/weihnachtsoratorium-93/",
-"notiz": "Fraumünster-Chor, Vokalsolisten und Barockorchester le buisson prospérant, Leitung Jörg Ulrich Busch. Ausnahmsweise um 17 statt 10 Uhr.",
+"notiz": "Fraumünster-Chor und Barockorchester le buisson prospérant, Leitung Jörg Ulrich Busch. 17 bis 18 Uhr.",
 "ort": "Fraumünster",
 "quelle": "Zürich heute",
 "titel": "Singe-Gottesdienst mit Bachs Weihnachtsoratorium (Kantate III)",
@@ -3638,11 +3533,11 @@
 },
 {
 "_id": "zh-2026-12-27-romeo-und-julia-ballett-letzte-vorstellung",
-"_t": 1798087980155,
+"_t": 1798260777214,
 "datum": "2026-12-27",
 "kategorie": "Klassik & Oper",
 "link": "https://www.opernhaus.ch/en/spielplan/calendar/",
-"notiz": "Ballett von Cathy Marston zu Prokofjew. Laut Kalender Karten erhältlich.\nBitte prüfen: Verfügbarkeit ändert laufend, kurzfristig beim Opernhaus bestätigen.",
+"notiz": "Ballett von Cathy Marston zu Prokofjew. Laut Kalender ausverkauft, Restkarten nur nach Verfügbarkeit an der Abendkasse.",
 "ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
 "titel": "Romeo und Julia (Ballett): letzte Vorstellung",
@@ -3660,6 +3555,19 @@
 "quelle": "Zürich heute",
 "titel": "The NERDY COMEDY Show: X-mas Sidequest",
 "zeit": "20:00"
+},
+{
+"_id": "zh-2026-12-28-dolder-eisbahn",
+"_t": 1798260777214,
+"datum": "2026-12-28",
+"ende": "22:30",
+"kategorie": "Familie",
+"link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+"notiz": "Offene Eisbahn auf dem Zürichberg, zwischen den Jahren bis 22:30 offen.",
+"ort": "Dolder Eis & Bad, Adlisbergstrasse 36",
+"quelle": "Zürich heute",
+"titel": "Dolder Eisbahn",
+"zeit": "09:00"
 },
 {
 "_id": "zh-2026-12-28-kunsthaus-zurich-maria-lassnig-und-edvard-munch",
@@ -3699,6 +3607,19 @@
 "quelle": "Zürich heute",
 "titel": "Rüstung, Ruhm und Ritterburg",
 "zeit": "11:00"
+},
+{
+"_id": "zh-2026-12-28-gondola-island-kasefondue-in-skigondeln",
+"_t": 1798260777214,
+"datum": "2026-12-28",
+"ende": "21:30",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/28-12-2026",
+"notiz": "Käsefondue in echten Skigondeln am See.",
+"ort": "Lake Side",
+"quelle": "Zürich heute",
+"titel": "Gondola Island: Käsefondue in Skigondeln",
+"zeit": "12:00"
 },
 {
 "_id": "zh-2026-12-28-circus-conelli",
@@ -4148,6 +4069,18 @@
 "zeit": "18:00"
 },
 {
+"_id": "zh-2026-12-31-mask-on-silvester-maskenball",
+"_t": 1798260777214,
+"datum": "2026-12-31",
+"kategorie": "Show & Bühne",
+"link": "https://zuri.net/de/zurich/agenda/31-12-2026",
+"notiz": "Maskenball mit Galadinner, Burlesque-Show und DJ, laut Agenda 18 bis 2 Uhr.",
+"ort": "Schiffbauplatz",
+"quelle": "Zürich heute",
+"titel": "Mask On! Silvester-Maskenball",
+"zeit": "18:00"
+},
+{
 "_id": "zh-2026-12-31-night-of-the-opera-im-sonnenberg",
 "_t": 1798174382879,
 "datum": "2026-12-31",
@@ -4158,6 +4091,30 @@
 "quelle": "Zürich heute",
 "titel": "Night of the Opera im Sonnenberg",
 "zeit": "18:00"
+},
+{
+"_id": "zh-2026-12-31-silvester-im-metropol-sechs-gang-menu",
+"_t": 1798260777214,
+"datum": "2026-12-31",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/31-12-2026",
+"notiz": "Japanisch inspiriertes Sechs-Gang-Menü mit Trüffel, Yuzu und Wasabi.\nBitte prüfen: Adresse in der Agenda nicht angegeben, freie Plätze direkt beim Restaurant erfragen.",
+"ort": "Metropol",
+"quelle": "Zürich heute",
+"titel": "Silvester im Metropol: Sechs-Gang-Menü",
+"zeit": "18:00"
+},
+{
+"_id": "zh-2026-12-31-night-of-the-moon-silvester-im-carlton",
+"_t": 1798260777214,
+"datum": "2026-12-31",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/31-12-2026",
+"notiz": "Galadinner in fünf Gängen mit Weinbegleitung, Live-Musik und Afterparty.\nBitte prüfen: Freie Plätze direkt beim Restaurant erfragen.",
+"ort": "Carlton Restaurant & Bar, Bahnhofstrasse 41",
+"quelle": "Zürich heute",
+"titel": "Night of the Moon: Silvester im Carlton",
+"zeit": "18:30"
 },
 {
 "_id": "zh-2026-12-31-silvester-galadinner-im-lake-side",
@@ -4223,49 +4180,133 @@
 },
 {
 "_id": "zh-2026-12-31-die-dreigroschenoper-silvestervorstellung",
-"_t": 1798174382879,
+"_t": 1798260777214,
 "datum": "2026-12-31",
 "kategorie": "Show & Bühne",
 "link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Laut Spielplan Karten erhältlich. Übertitel im Spielplan nicht angegeben.",
+"notiz": "Silvestervorstellung mit Einführung um 19 Uhr und Champagner-Empfang im Anschluss. Laut Spielplan wenige Karten. Übertitel im Spielplan nicht angegeben.",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Die Dreigroschenoper: Silvestervorstellung",
 "zeit": "19:30"
 },
 {
-"_id": "zh-2027-01-01-neujahrskonzert-fuchs-jordan-11-15-auch-am-2-1-u",
-"_t": 1797828783836,
+"_id": "zh-2027-01-01-zoo-zurich",
+"_t": 1798260777214,
 "datum": "2027-01-01",
-"link": "https://www.opernhaus.ch/en/spielplan/calendar/neujahrskonzert-1/",
-"ort": "Opernhaus Zürich",
+"ende": "17:00",
+"kategorie": "Familie",
+"link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+"notiz": "Auch an Neujahr offen, Masoala Regenwald ab 10 Uhr.",
+"ort": "Zoo Zürich",
 "quelle": "Zürich heute",
-"titel": "Neujahrskonzert «Fuchs & Jordan» (11:15, auch am 2.1. um 19:30)"
+"titel": "Zoo Zürich",
+"zeit": "09:00"
+},
+{
+"_id": "zh-2027-01-01-weihnachten-krippen",
+"_t": 1798260777214,
+"datum": "2027-01-01",
+"ende": "17:00",
+"kategorie": "Kultur",
+"link": "https://zuri.net/de/zurich/agenda/01-01-2027",
+"notiz": "Das Landesmuseum ist an Neujahr offen. Krippenausstellung noch bis 3.1.",
+"ort": "Landesmuseum Zürich",
+"quelle": "Zürich heute",
+"titel": "Weihnachten & Krippen",
+"zeit": "10:00"
+},
+{
+"_id": "zh-2027-01-01-dolder-eisbahn",
+"_t": 1798260777214,
+"datum": "2027-01-01",
+"ende": "20:30",
+"kategorie": "Familie",
+"link": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+"notiz": "Offene Eisbahn auf dem Zürichberg, an Neujahr 11 bis 20:30 Uhr.",
+"ort": "Dolder Eis & Bad, Adlisbergstrasse 36",
+"quelle": "Zürich heute",
+"titel": "Dolder Eisbahn",
+"zeit": "11:00"
 },
 {
 "_id": "zh-2027-01-01-neujahrskonzert-fuchs-jordan",
-"_t": 1797025827679,
+"_t": 1798260777214,
 "datum": "2027-01-01",
+"ende": "13:05",
 "kategorie": "Klassik & Oper",
-"link": "https://www.opernhaus.ch/en/spielplan/calendar/neujahrskonzert-1/",
-"notiz": "Zweites Konzert am 2.1. um 19:30.",
-"ort": "Opernhaus Zürich",
+"link": "https://www.myswitzerland.com/en-ch/experiences/events/fuchs-jordan/",
+"notiz": "Philippe Jordan dirigiert das Orchester der Oper Zürich: Operette und Wiener Walzer, Ouvertüren und Polkas, dazu Ravels «La valse». Laut Kalender Karten, zweites Konzert am 2.1. um 19:30.",
+"ort": "Opernhaus Zürich, Hauptbühne",
 "quelle": "Zürich heute",
 "tipp": true,
 "titel": "Neujahrskonzert «Fuchs & Jordan»",
 "zeit": "11:15"
 },
 {
-"_id": "zh-2027-01-01-neujahrskonzert-mit-asya-fateyeva-und-tjasha-gaf",
-"_t": 1797828783836,
+"_id": "zh-2027-01-01-gondola-island-kasefondue-in-skigondeln",
+"_t": 1798260777214,
 "datum": "2027-01-01",
+"ende": "21:30",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/01-01-2027",
+"notiz": "Käsefondue in echten Skigondeln am See, laut Agenda auch an Neujahr.",
+"ort": "Lake Side",
+"quelle": "Zürich heute",
+"titel": "Gondola Island: Käsefondue in Skigondeln",
+"zeit": "12:00"
+},
+{
+"_id": "zh-2027-01-01-cinderella-das-musical",
+"_t": 1798260777214,
+"datum": "2027-01-01",
+"ende": "16:50",
+"kategorie": "Familie",
+"link": "https://www.myswitzerland.com/en-ch/experiences/events/cinderella-das-musical/",
+"notiz": "Familienmusical auf Deutsch, empfohlen ab 6 Jahren. Noch bis 3.1.",
+"ort": "Theater 11, Thurgauerstrasse 7",
+"quelle": "Zürich heute",
+"titel": "Cinderella: Das Musical",
+"zeit": "14:30"
+},
+{
+"_id": "zh-2027-01-01-huitres-bulles-im-philosophe",
+"_t": 1798260777214,
+"datum": "2027-01-01",
+"ende": "22:00",
+"kategorie": "Kulinarik",
+"link": "https://zuri.net/de/zurich/agenda/01-01-2027",
+"notiz": "Austern und Champagner in der Altstadt.\nBitte prüfen: Öffnung an Neujahr vor der Empfehlung beim Lokal bestätigen.",
+"ort": "Mère Catherine, Altstadt",
+"quelle": "Zürich heute",
+"titel": "Huîtres & Bulles im Philosophe",
+"zeit": "15:00"
+},
+{
+"_id": "zh-2027-01-01-neujahrskonzert-mit-asya-fateyeva-und-tjasha-gaf",
+"_t": 1798260777214,
+"datum": "2027-01-01",
+"ende": "19:00",
 "kategorie": "Klassik & Oper",
-"link": "https://www.ticketcorner.ch/en/event/neujahrskonzert-zuercher-kammerorchester-tonhalle-zuerich-22069290/",
-"notiz": "Zürcher Kammerorchester, Leitung Daniel Bard: Tailleferre, Glasunow, Prokofjew und Tschaikowsky.",
+"link": "https://www.guidle.com/de/veranstaltungen/musik/zuerich/neujahrskonzert-mit-asya-fateyeva-und-tjasha-gafner_ACgh4L4",
+"notiz": "Zürcher Kammerorchester unter Daniel Bard mit Saxophon und Harfe: Tailleferre, Glasunow, Prokofjews «Klassische» Sinfonie und Tschaikowsky.",
 "ort": "Tonhalle Zürich",
 "quelle": "Zürich heute",
+"tipp": true,
 "titel": "Neujahrskonzert mit Asya Fateyeva und Tjasha Gafner",
 "zeit": "17:00"
+},
+{
+"_id": "zh-2027-01-01-la-traviata-giuseppe-verdi",
+"_t": 1798260777214,
+"datum": "2027-01-01",
+"kategorie": "Klassik & Oper",
+"link": "https://www.opernhaus.ch/en/spielplan/calendar/",
+"notiz": "AMAG Volksvorstellung. Laut Kalender ausverkauft, Restkarten nach Verfügbarkeit an der Abendkasse.",
+"ort": "Opernhaus Zürich, Hauptbühne",
+"quelle": "Zürich heute",
+"titel": "La traviata (Giuseppe Verdi)",
+"zeit": "19:00"
 },
 {
 "_id": "zh-2027-01-02-neujahrskonzert-der-zurcher-symphoniker",
@@ -4304,6 +4345,28 @@
 "zeit": "14:30"
 },
 {
+"_id": "zh-2027-01-02-swiss-orchestra-brilliant-fantasy",
+"_t": 1798260777214,
+"datum": "2027-01-02",
+"kategorie": "Klassik & Oper",
+"link": "https://www.guidle.com/de/veranstaltungen/klassisch/zuerich/swiss-orchestra-brilliant-fantasy_AMT9YSr",
+"notiz": "Neujahrskonzert unter Lena-Lisa Wüstendörfer mit Valentine Michaud (Saxophon): Glasunow, Bornes Carmen-Fantasie, Dvořáks Streicherserenade, Annen-Polka und Radetzky-Marsch. Türöffnung 16 Uhr.",
+"ort": "Kunsthaus Zürich, Heimplatz 1",
+"quelle": "Zürich heute",
+"titel": "Swiss Orchestra «Brilliant Fantasy»",
+"zeit": "17:00"
+},
+{
+"_id": "zh-2027-01-02-swiss-orchestra-brilliant-fantasy-neujahrskonzer",
+"_t": 1798260777214,
+"datum": "2027-01-02",
+"link": "https://www.guidle.com/de/veranstaltungen/klassisch/zuerich/swiss-orchestra-brilliant-fantasy_AMT9YSr",
+"ort": "Kunsthaus Zürich",
+"quelle": "Zürich heute",
+"titel": "Swiss Orchestra «Brilliant Fantasy»: Neujahrskonzert mit Valentine Michaud, Saxophon",
+"zeit": "17:00"
+},
+{
 "_id": "zh-2027-01-02-beethoven-neujahrskonzert",
 "_t": 1798174382879,
 "datum": "2027-01-02",
@@ -4327,15 +4390,24 @@
 },
 {
 "_id": "zh-2027-01-02-der-zauberer-von-oz-mit-englischen-ubertiteln",
-"_t": 1797655984239,
+"_t": 1798260777214,
 "datum": "2027-01-02",
 "kategorie": "Show & Bühne",
 "link": "https://www.schauspielhaus.ch/en/spielplan",
-"notiz": "Laut Spielplan wenige Karten.",
+"notiz": "Laut Spielplan ausverkauft, Restkarten an der Abendkasse.",
 "ort": "Schauspielhaus Zürich, Pfauen",
 "quelle": "Zürich heute",
 "titel": "Der Zauberer von Oz mit englischen Übertiteln",
 "zeit": "20:00"
+},
+{
+"_id": "zh-2027-01-03-neujahrskonzert-der-altstadtkirchen-17-00-famili",
+"_t": 1798260777214,
+"datum": "2027-01-03",
+"link": "https://www.guidle.com/de/veranstaltungen/print/zuerich/neujahrskonzert-der-altstadtkirchen-2027_AF7FfEA",
+"ort": "Fraumünster",
+"quelle": "Zürich heute",
+"titel": "Neujahrskonzert der Altstadtkirchen (17:00, Familienkonzert 15:30, Eintritt frei)"
 },
 {
 "_id": "zh-2027-01-03-wiener-neujahrskonzert",
@@ -4350,6 +4422,18 @@
 "zeit": "11:00"
 },
 {
+"_id": "zh-2027-01-03-neujahrskonzert-der-altstadtkirchen",
+"_t": 1798260777214,
+"datum": "2027-01-03",
+"kategorie": "Klassik & Oper",
+"link": "https://www.guidle.com/de/veranstaltungen/print/zuerich/neujahrskonzert-der-altstadtkirchen-2027_AF7FfEA",
+"notiz": "Orchesterwerkstatt Appenzell mit vier jungen Solistinnen und Solisten, rund 60 Minuten. Um 15:30 Neujahrskonzert für Kinder und Familien (rund 30 Minuten). Eintritt frei, Kollekte für Solidara Zürich.",
+"ort": "Fraumünster",
+"quelle": "Zürich heute",
+"titel": "Neujahrskonzert der Altstadtkirchen",
+"zeit": "17:00"
+},
+{
 "_id": "zh-2027-01-06-la-traviata-giuseppe-verdi",
 "_t": 1798001588435,
 "datum": "2027-01-06",
@@ -4362,6 +4446,15 @@
 "zeit": "19:00"
 },
 {
+"_id": "zh-2027-01-07-neujahrskonzert-des-swiss-brass-consort-19-00-ei",
+"_t": 1798260777214,
+"datum": "2027-01-07",
+"link": "https://www.guidle.com/de/veranstaltungen/musik/zuerich/neujahrskonzert_AZKaptS",
+"ort": "Kirche St. Peter",
+"quelle": "Zürich heute",
+"titel": "Neujahrskonzert des Swiss Brass Consort (19:00, Eintritt frei, Kollekte)"
+},
+{
 "_id": "zh-2027-01-08-zsc-lions-gegen-hc-lugano",
 "_t": 1797915171851,
 "datum": "2027-01-08",
@@ -4370,15 +4463,6 @@
 "quelle": "Zürich heute",
 "titel": "ZSC Lions gegen HC Lugano",
 "zeit": "19:45"
-},
-{
-"_id": "zh-2027-01-09-la-traviata-19-30-laut-spielplan-karten-opernkin",
-"_t": 1798001588435,
-"datum": "2027-01-09",
-"link": "https://www.opernhaus.ch/en/spielplan/calendar/la-traviata-1/",
-"ort": "Opernhaus Zürich",
-"quelle": "Zürich heute",
-"titel": "La traviata (19:30, laut Spielplan Karten, Opernkinotag mit Live-Übertragung in ausgewählte Kinos)"
 },
 {
 "_id": "zh-2027-01-13-hilary-hahn-und-gianandrea-noseda-mit-dem-tonhal",
@@ -4391,16 +4475,26 @@
 "zeit": "19:30"
 },
 {
-"_id": "zh-2027-01-17-zsc-lions-gegen-ajoie",
-"_t": 1798087980155,
-"datum": "2027-01-17",
-"link": "https://www.nau.ch/sport/zsc-lions/matches",
-"ort": "Swiss Life Arena, Altstetten",
+"_id": "zh-2027-01-16-daniil-trifonov-und-paavo-jarvi-prokofjew-klavie",
+"_t": 1798260777214,
+"datum": "2027-01-16",
+"link": "https://www.myswitzerland.com/en/experiences/events/trifonov-jaervi/",
+"ort": "Tonhalle Zürich",
 "quelle": "Zürich heute",
-"titel": "ZSC Lions gegen Ajoie",
-"zeit": "15:45"
+"titel": "Daniil Trifonov und Paavo Järvi: Prokofjew, Klavierkonzert Nr. 2 und Sinfonie Nr. 7",
+"zeit": "19:30"
+},
+{
+"_id": "zh-2027-01-19-die-fantastischen-vier-der-letzte-bus-final-tour",
+"_t": 1798260777214,
+"datum": "2027-01-19",
+"link": "https://www.mvp.de/oesterreich/veranstaltungen/die-fantastischen-vier-der-letze-bus-final-tour-zuerich-19-01/",
+"ort": "Hallenstadion, Oerlikon",
+"quelle": "Zürich heute",
+"titel": "Die Fantastischen Vier: «Der letzte Bus», Final Tour",
+"zeit": "20:00"
 }
 ],
-"quelle_stand": "2026-12-25T05:45:25+01:00",
-"stand": "2026-12-25T04:53:02Z"
+"quelle_stand": "2026-12-26T05:47:06+01:00",
+"stand": "2026-12-26T04:52:57Z"
 }

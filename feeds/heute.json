@@ -1,6 +1,13 @@
 {
 "eintraege": [
 {
+"_id": "2026-12-26",
+"_t": 1798260777001,
+"datum": "2026-12-26",
+"inhalt": "Wetter: Bedeckt, 2 bis 6 °C, Regen 0.0 mm, Wind 4 km/h.\n\nFür den Desk:\n• Stephanstag ist Feiertag: Läden zu, ShopVille im HB 9 bis 20 Uhr offen. Lindt Home of Chocolate geschlossen. Offen: Kunsthaus und FIFA Museum 10 bis 18 Uhr, Landesmuseum 10 bis 17 Uhr, Zoo 9 bis 17 Uhr, Dolder Eisbahn 9 bis 22:30 Uhr.\n• Opernhaus laut Kalender ausverkauft: Manon Lescaut (13 Uhr, letzte Vorstellung) und Romeo und Julia (19:30). Restkarten nur an der Abendkasse. Auch Der kleine Prinz im Schauspielhaus ist ausverkauft.\n• Alternativen mit Karten: Festtags-Matinee (11:15) und Nussknacker (15 Uhr) in der Tonhalle, Circus Conelli um 11 und 19 Uhr. Es bleibt trocken.\n\nProgramm heute:\n09:00 Dolder Eisbahn, Dolder Eis & Bad, Adlisbergstrasse 36\n11:00 Der kleine Prinz, Schauspielhaus Zürich, Pfauen\n11:00 Circus Conelli, Bauschänzli, Stadthausquai 2\n11:15 Festliche Matinee, Tonhalle Zürich, Kleine Tonhalle (Tipp)\n12:00 Gondola Island: Käsefondue in Skigondeln, Lake Side\n13:00 Manon Lescaut (Giacomo Puccini): letzte Vorstellung, Opernhaus Zürich, Hauptbühne\n14:30 Der Geist der Weihnacht (Musical), Theater 11, Thurgauerstrasse 7\n15:00 Der Nussknacker: Weihnachtsgala, Tonhalle Zürich, Grosser Saal (Tipp)\n16:45 ILLUMINARIUM, Landesmuseum, Innenhof (Tipp)\n19:30 Romeo und Julia (Ballett), Opernhaus Zürich, Hauptbühne",
+"titel": "Bedeckt, 2 bis 6 °C · Stephanstag: Läden geschlossen, Opernhaus ausverkauft"
+},
+{
 "_id": "2026-12-25",
 "_t": 1798174382638,
 "datum": "2026-12-25",
@@ -92,5 +99,5 @@
 "titel": "Regenschauer, 1 bis 5 °C · Klassik-Abend in Oper, Tonhalle und Fraumünster"
 }
 ],
-"stand": "2026-12-25T04:53:02Z"
+"stand": "2026-12-26T04:52:57Z"
 }

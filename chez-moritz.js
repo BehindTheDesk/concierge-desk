@@ -166,7 +166,6 @@
         kalender: "cal",
         events: "music",
         dienstplaene: "team",
-        gaeste: "idcard",
         tram: "tram",
         flug: "plane",
         verkehr: "board",
@@ -237,7 +236,6 @@
     anfragen: "Anfragen",
     cuebergabe: "Übergabe",
     reservierungen: "Reservierungen",
-    gaeste: "Gästekartei",
     flug: "Flugstatus",
   };
   const links = (keys) =>
@@ -249,7 +247,7 @@
       l.prepend(icon(k));
       return [l];
     });
-  const FAV_DEFAULT = ["limousinen", "anfragen", "cuebergabe", "reservierungen", "gaeste"];
+  const FAV_DEFAULT = ["limousinen", "anfragen", "cuebergabe", "reservierungen"];
   const who = () => {
     try { return (firebase.auth().currentUser || {}).email || ""; } catch { return ""; }
   };
